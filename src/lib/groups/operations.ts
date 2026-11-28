@@ -5,7 +5,7 @@
  * Dashboard re-exports everything from here — do not duplicate.
  */
 
-import type { ISODate, LangCode } from '@/features/groups/types';
+import type { GroupHealthRowVM, ISODate, LangCode } from '@/features/groups/types';
 import type {
   AvailabilityBlock,
   SubstituteCandidate,
@@ -639,4 +639,19 @@ export function forecast(params: ForecastParams, baseline: ForecastBaseline): Fo
       : null,
     hireGap: Math.max(0, totalNeeded - baseline.activeTeacherCount),
   };
+}
+
+/**
+ * How many groups each teacher teaches today, by organization's assignments — lead and co-teacher
+ * alike — over the groups the groups page lists (active, not a SOLO's hidden one). OPEN-QUESTIONS
+ * П-11 (OQ-112 → B): counted from the week's lessons, a co-teacher and the lead of a group with
+ * no dated lessons read «0 groups» beside a groups page that names them.
+ */
+export function assignedGroupCounts(groups: readonly GroupHealthRowVM[]): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (const g of groups) {
+    if (g.isDefault || g.status !== 'active') continue;
+    for (const id of new Set(g.teacherIds ?? [])) counts.set(id, (counts.get(id) ?? 0) + 1);
+  }
+  return counts;
 }

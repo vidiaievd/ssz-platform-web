@@ -1,8 +1,8 @@
 import 'server-only';
 
-import { getSchoolTeachersResult, getTimetable } from '@/features/groups/api/queries';
+import { getGroups, getSchoolTeachersResult, getTimetable } from '@/features/groups/api/queries';
 import type { TeacherLoadRow, WorkloadKpis } from '@/features/teachers/types';
-import { prepHours, effectiveLoad, dayPeak, consecPeak, healthState } from '@/lib/groups/operations';
+import { prepHours, effectiveLoad, dayPeak, consecPeak, healthState, assignedGroupCounts } from '@/lib/groups/operations';
 
 export interface CommandCenterComposite {
   kpis: WorkloadKpis;
@@ -19,10 +19,13 @@ export interface CommandCenterComposite {
  * the command-center and teachers BFF routes.
  */
 export async function buildCommandCenter(schoolId: string): Promise<CommandCenterComposite> {
-  const [{ teachers: orgTeachers, error: teachersError }, timetableResult] = await Promise.all([
+  const [{ teachers: orgTeachers, error: teachersError }, timetableResult, groupsResult] = await Promise.all([
     getSchoolTeachersResult(schoolId),
     getTimetable(schoolId),
+    getGroups(schoolId).catch(() => null),
   ]);
+  // Groups by assignment; hours stay the week's lessons. Unreadable groups → the timetable's count.
+  const assigned = groupsResult && !groupsResult.unavailable ? assignedGroupCounts(groupsResult.groups) : null;
 
   const timetableByTeacher = new Map(
     ('data' in timetableResult ? timetableResult.data : []).map((tt) => [tt.userId, tt]),
@@ -44,7 +47,7 @@ export async function buildCommandCenter(schoolId: string): Promise<CommandCente
       effectiveLoad: effectiveLoad(contactHours, prep),
       utilizationPct: tt?.pct ?? 0,
       healthState: healthState(contactHours, t.maxWeeklyHours, tt?.conflicts ?? 0, dayPeak(slots), consecPeak(slots)),
-      groupCount: tt?.groups ?? 0,
+      groupCount: assigned !== null ? (assigned.get(t.userId) ?? 0) : (tt?.groups ?? 0),
       conflictCount: tt?.conflicts ?? 0,
       maxWeeklyContactHours: t.maxWeeklyHours,
       lessonsPerWeek: tt?.lessons?.length ?? 0,

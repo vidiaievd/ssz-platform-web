@@ -81,8 +81,8 @@
     "workload": {
       "title": "Lærernes arbeidsmengde",
       "empty": "Ingen tildelinger ennå",
-      "over": "{count} over kapasitet · snitt {pct}%",
-      "avg": "snitt {pct}%",
+      "over": "{count} over kapasitet · snitt {pct}% · etter ukas timer",
+      "avg": "snitt {pct}% · etter ukas timer",
       "timetable": "Timeplan",
       "conflicts": "{count, plural, one {# tidskonflikt} other {# tidskonflikter}} denne uken",
       "open": "Åpne timeplanen →"
