@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { useSchoolLearner } from '@/features/student/exercises/api/use-school-learner';
 
 import {
   AttemptRequestError,
@@ -80,6 +81,8 @@ export function TranslateSolver({
   onChecked,
 }: TranslateSolverProps) {
   const t = useTranslations('ExerciseRunner');
+  // On one's own the work is only finished — «Done», not «Hand in» (OPEN-QUESTIONS П-9).
+  const schoolLearner = useSchoolLearner();
 
   const start = useStartAttempt(exerciseId);
   const [attemptId, setAttemptId] = useState<string | null>(null);
@@ -415,7 +418,9 @@ export function TranslateSolver({
             >
               {submit.isPending || confirmingDelivery
                 ? t('translate.sending')
-                : t('translate.send')}
+                : schoolLearner
+                  ? t('translate.send')
+                  : t('handInDone')}
             </button>
             {/*
             Why the button is off, or — once it is on — what handing in will do. The

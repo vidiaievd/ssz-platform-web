@@ -1,6 +1,7 @@
 {
   "practice": "Øving",
   "graded": "Lekse",
+  "handInDone": "Ferdig",
   "exit": "Avslutt øvelse",
   "setProgress": "{current} av {total}",
   "gradedBanner": "Vurdert · svar sendes til læreren din, ingen umiddelbar tilbakemelding.",

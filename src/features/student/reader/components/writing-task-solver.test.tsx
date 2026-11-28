@@ -23,6 +23,11 @@ const precheck = vi.hoisted(() => ({ available: false }));
 vi.mock('@/features/student/precheck/use-precheck-availability', () => ({
   usePrecheckAvailability: () => precheck.available,
 }));
+// Whether the course is read through a school comes from the learner's enrolments (П-9).
+const school = vi.hoisted(() => ({ learner: true }));
+vi.mock('@/features/student/exercises/api/use-school-learner', () => ({
+  useSchoolLearner: () => school.learner,
+}));
 
 import { WritingTaskSolver } from './writing-task-solver';
 
@@ -212,6 +217,7 @@ const write = (text: string) => fireEvent.change(field(), { target: { value: tex
 
 afterEach(() => {
   precheck.available = false;
+  school.learner = true;
   vi.unstubAllGlobals();
   vi.useRealTimers();
 });
@@ -255,16 +261,27 @@ describe('WritingTaskSolver', () => {
     renderSolver(fetchMock);
     await screen.findByRole('textbox', { name: 'Your text' });
 
-    const button = screen.getByRole('button', { name: 'Hand in for review' });
-    expect(button).toBeDisabled();
+    // П-9: no dimmed button while the hand-in cannot be made — only the note of what is left.
+    expect(screen.queryByRole('button', { name: 'Hand in for review' })).toBeNull();
 
     write('ett to tre');
     expect(screen.getByText('At least 5 words required — 2 to go')).toBeInTheDocument();
-    expect(button).toBeDisabled();
+    expect(screen.queryByRole('button', { name: 'Hand in for review' })).toBeNull();
 
     write('ett to tre fire fem');
-    expect(button).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'Hand in for review' })).toBeEnabled();
     expect(screen.getByText('Every submission is read by a teacher')).toBeInTheDocument();
+  });
+
+  it('says «Done» and promises no teacher to a learner without a school (П-9)', async () => {
+    school.learner = false;
+    const { fetchMock } = mockApi();
+    renderSolver(fetchMock);
+    await screen.findByRole('textbox', { name: 'Your text' });
+    write('ett to tre fire fem');
+    expect(screen.getByRole('button', { name: 'Done' })).toBeEnabled();
+    expect(screen.queryByRole('button', { name: 'Hand in for review' })).toBeNull();
+    expect(screen.queryByText('Every submission is read by a teacher')).toBeNull();
   });
 
   it('hands the text in and waits for a person, reporting no verdict of its own', async () => {

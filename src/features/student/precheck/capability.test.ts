@@ -39,9 +39,8 @@ describe('precheckCapable', () => {
     }
   });
 
-  it('rehearses read_aloud only when it is read from a text', () => {
-    expect(precheckCapable('read_aloud', 'read')).toBe(true);
-    expect(precheckCapable('read_aloud', 'monologue')).toBe(false);
+  // П-9: the sentence drill's «Say» is read_aloud's rehearsal; a whole-take «Check» is gone.
+  it('has no rehearsal of read_aloud', () => {
     expect(precheckCapable('read_aloud')).toBe(false);
   });
 });

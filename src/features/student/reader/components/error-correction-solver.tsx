@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { useSchoolLearner } from '@/features/student/exercises/api/use-school-learner';
 
 import {
   AttemptRequestError,
@@ -107,6 +108,8 @@ export function ErrorCorrectionSolver({
   onChecked,
 }: ErrorCorrectionSolverProps) {
   const t = useTranslations('ExerciseRunner');
+  // On one's own the work is only finished — «Done», not «Hand in» (OPEN-QUESTIONS П-9).
+  const schoolLearner = useSchoolLearner();
 
   const start = useStartAttempt(exerciseId);
   const [attemptId, setAttemptId] = useState<string | null>(null);
@@ -453,7 +456,9 @@ export function ErrorCorrectionSolver({
             >
               {submit.isPending || confirmingDelivery
                 ? t('errorCorrection.sending')
-                : t('errorCorrection.send')}
+                : schoolLearner
+                  ? t('errorCorrection.send')
+                  : t('handInDone')}
             </button>
             {!allTouched && (
               <span className="text-[12.5px] text-(--ssz-text-muted)">

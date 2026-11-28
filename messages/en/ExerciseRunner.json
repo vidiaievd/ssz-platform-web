@@ -1,6 +1,7 @@
 {
   "practice": "Practice",
   "graded": "Homework",
+  "handInDone": "Done",
   "exit": "Exit exercise",
   "setProgress": "{current} of {total}",
   "gradedBanner": "Graded · answers are submitted to your teacher, no instant feedback.",

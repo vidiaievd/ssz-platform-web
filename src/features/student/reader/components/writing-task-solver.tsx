@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { useSchoolLearner } from '@/features/student/exercises/api/use-school-learner';
 
 import {
   fetchDraft,
@@ -83,6 +84,8 @@ export function WritingTaskSolver({
   onChecked,
 }: WritingTaskSolverProps) {
   const t = useTranslations('ExerciseRunner');
+  // On one's own the work is only finished — «Done», and no teacher reads it (OPEN-QUESTIONS П-9).
+  const schoolLearner = useSchoolLearner();
 
   const start = useStartAttempt(exerciseId);
   const [attemptId, setAttemptId] = useState<string | null>(null);
@@ -326,7 +329,12 @@ export function WritingTaskSolver({
         })
       : gate.block === 'long'
         ? t('writingTask.tooLong', { max: projection.settings.maxWords })
-        : t('writingTask.readByTeacher');
+        : schoolLearner
+          ? t('writingTask.readByTeacher')
+          : null;
+  // A hand-in that cannot be made yet is not drawn (OPEN-QUESTIONS П-9, as on the phone): the
+  // note says what is left instead of a dimmed button.
+  const sending = submit.isPending || confirmingDelivery;
 
   /**
    * Every edit, and the "saving" line that goes with it.
@@ -377,17 +385,21 @@ export function WritingTaskSolver({
       {phase === 'draft' ? (
         <>
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              disabled={!gate.canSubmit || submit.isPending || confirmingDelivery}
-              onClick={send}
-              className="rounded-xl px-5 py-2.5 text-[14px] font-bold text-white disabled:opacity-60"
-              style={{ background: GRADED_ACCENT }}
-            >
-              {submit.isPending || confirmingDelivery
-                ? t('writingTask.sending')
-                : t('writingTask.send')}
-            </button>
+            {(gate.canSubmit || sending) && (
+              <button
+                type="button"
+                disabled={sending}
+                onClick={send}
+                className="rounded-xl px-5 py-2.5 text-[14px] font-bold text-white disabled:opacity-60"
+                style={{ background: GRADED_ACCENT }}
+              >
+                {sending
+                  ? t('writingTask.sending')
+                  : schoolLearner
+                    ? t('writingTask.send')
+                    : t('handInDone')}
+              </button>
+            )}
             {precheckOn && (
               <PrecheckButton
                 run={precheck}
@@ -395,7 +407,7 @@ export function WritingTaskSolver({
                 disabled={submit.isPending || confirmingDelivery}
               />
             )}
-            <span className="text-[12.5px] text-(--ssz-text-muted)">{note}</span>
+            {note !== null && <span className="text-[12.5px] text-(--ssz-text-muted)">{note}</span>}
 
             {/* 47.0.B: what a failed send actually did, resolved against the server first. */}
             {sendFailure === 'not-delivered' && (
