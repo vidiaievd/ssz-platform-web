@@ -27,7 +27,7 @@ import {
 } from '@/lib/dashboard/queries';
 import { wsHref } from '@/features/workspaces/lib/href';
 import { buildTodaysClasses, utcDay } from '@/features/dashboard/lib/todays-classes';
-import { operationsKpis, withOperationsKpis } from '@/features/dashboard/lib/operations-widgets';
+import { groupGapsForViewer, operationsKpis, withOperationsKpis } from '@/features/dashboard/lib/operations-widgets';
 
 import type {
   WidgetData,
@@ -228,7 +228,8 @@ export async function SchoolDashboard({ params }: Props) {
   const activityWidget = adaptActivity(activity);
   const courseHealthWidget = adaptCourseHealth(courseHealth);
   const atRiskWidget = adaptAtRisk(atRisk);
-  const groupGapsWidget = adaptGroupGaps(groupGaps);
+  // A teacher reads the rows of their own groups, as the groups card beside it (П-12).
+  const groupGapsWidget = groupGapsForViewer(adaptGroupGaps(groupGaps), groupsHealthWidget, role);
   const waitingWorkWidget: WidgetData<WaitingWorkPayload> =
     'status' in waitingWork ? { status: 'unavailable' } : { status: 'ok', data: waitingWork };
   // Names and head counts from organization: a row of an unreadable group still shows, unnamed.

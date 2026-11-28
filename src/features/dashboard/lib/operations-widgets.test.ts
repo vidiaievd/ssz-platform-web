@@ -3,7 +3,16 @@ import { describe, expect, it } from 'vitest';
 import type { GroupHealthRowVM } from '@/features/groups/types';
 import type { TeacherLoadRow, WorkloadKpis } from '@/features/teachers/types';
 
-import { groupsHealthWidget, operationsKpis, teacherWorkloadWidget, withOperationsKpis } from './operations-widgets';
+import type { GroupGap } from '@/lib/dashboard/types';
+
+import type { GroupsHealthData, WidgetData } from '../types';
+import {
+  groupGapsForViewer,
+  groupsHealthWidget,
+  operationsKpis,
+  teacherWorkloadWidget,
+  withOperationsKpis,
+} from './operations-widgets';
 
 const group = (over: Partial<GroupHealthRowVM> = {}): GroupHealthRowVM => ({
   id: 'g1',
@@ -168,5 +177,45 @@ describe('withOperationsKpis', () => {
       data: [{ key: 'active_groups', value: 3 }],
     });
     expect(withOperationsKpis({ status: 'unavailable' }, [])).toEqual({ status: 'unavailable' });
+  });
+});
+
+describe('groupGapsForViewer (OPEN-QUESTIONS П-12)', () => {
+  const gap = (groupId: string): GroupGap => ({
+    groupId,
+    name: groupId,
+    courseId: null,
+    courseTitle: null,
+    students: 3,
+    delivered: 40,
+    absorbed: 30,
+    state: 'ok',
+  });
+  const gaps: WidgetData<GroupGap[]> = { status: 'ok', data: [gap('mine'), gap('theirs')] };
+  const myGroups: WidgetData<GroupsHealthData> = {
+    status: 'ok',
+    data: {
+      activeCount: 1,
+      attentionCount: 0,
+      groups: [{ id: 'mine', name: 'mine', lang: 'nb', level: 'A2', primaryTeacherName: null, studentCount: 3, max: 0, alerts: [] }],
+    },
+  };
+
+  it('shows a teacher the rows of their own groups only — the groups card’s list', () => {
+    const shown = groupGapsForViewer(gaps, myGroups, 'teacher');
+    expect(shown.status === 'ok' && shown.data.map((g) => g.groupId)).toEqual(['mine']);
+  });
+
+  it('shows a teacher without groups nothing of the school', () => {
+    expect(groupGapsForViewer(gaps, { status: 'empty' }, 'teacher')).toEqual({ status: 'ok', data: [] });
+  });
+
+  it('says unavailable rather than the whole school when the teacher’s groups cannot be read', () => {
+    expect(groupGapsForViewer(gaps, { status: 'unavailable' }, 'teacher')).toEqual({ status: 'unavailable' });
+  });
+
+  it('leaves the owner and the admin the whole school', () => {
+    expect(groupGapsForViewer(gaps, myGroups, 'owner')).toBe(gaps);
+    expect(groupGapsForViewer(gaps, myGroups, 'admin')).toBe(gaps);
   });
 });

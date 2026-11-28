@@ -1,6 +1,8 @@
 import type { GroupHealthRowVM } from '@/features/groups/types';
 import type { TeacherLoadRow, WorkloadKpis } from '@/features/teachers/types';
 
+import type { GroupGap } from '@/lib/dashboard/types';
+
 import type { DashboardRole, GroupsHealthData, Kpi, TeacherWorkloadData, WidgetData } from '../types';
 
 /**
@@ -46,6 +48,23 @@ export function groupsHealthWidget(
       })),
     },
   };
+}
+
+/**
+ * «Taught against taken away» as the viewer may read it (OPEN-QUESTIONS П-12, OQ-113): a teacher
+ * sees the rows of their own groups only — the very list of the groups card beside it — the owner
+ * and the admin the whole school. When a teacher's groups could not be read, the card is
+ * unavailable rather than the whole school's.
+ */
+export function groupGapsForViewer(
+  gaps: WidgetData<GroupGap[]>,
+  groups: WidgetData<GroupsHealthData>,
+  role: DashboardRole,
+): WidgetData<GroupGap[]> {
+  if (role !== 'teacher' || gaps.status !== 'ok') return gaps;
+  if (groups.status === 'unavailable') return { status: 'unavailable' };
+  const mine = new Set(groups.status === 'ok' ? groups.data.groups.map((g) => g.id) : []);
+  return { status: 'ok', data: gaps.data.filter((g) => mine.has(g.groupId)) };
 }
 
 export function teacherWorkloadWidget(
