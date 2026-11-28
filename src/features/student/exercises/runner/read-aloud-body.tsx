@@ -106,12 +106,20 @@ export interface ReadAloudBodyProps {
   submitted?: readonly SubmittedRecording[];
   /** The teacher's verdict, drawn under the handed-in takes in `graded`. */
   graded?: ReactNode;
+  /**
+   * `sent` to a school that has a model listen first (plan 80; OQ-110): its provisional
+   * verdict, or that it is coming — drawn under the «with the teacher» card.
+   */
+  aiFirst?: ReactNode;
   onSubmit: () => void;
   onRetryUpload: (itemId: string, n: number) => void;
-  /** «Check» before the hand-in and what it answered (plan 84), drawn above the hand-in. */
-  precheck?: ReactNode;
   submitting?: boolean;
   error?: string | null;
+  /**
+   * At a school the work goes to be read; on one's own it is only finished — «Done», and no
+   * «a teacher listens» (OPEN-QUESTIONS П-9). True when unknown.
+   */
+  schoolLearner?: boolean;
   /** False in a static preview: everything renders, nothing accepts input. */
   interactive?: boolean;
   /** Forces a layout — the builder preview's phone/desktop switch, and tests (jsdom measures 0). */
@@ -164,11 +172,12 @@ export function ReadAloudBody({
   carried = [],
   submitted = [],
   graded,
+  aiFirst,
   onSubmit,
-  precheck,
   onRetryUpload,
   submitting = false,
   error = null,
+  schoolLearner = true,
   interactive = true,
   layout,
   accent,
@@ -305,8 +314,6 @@ export function ReadAloudBody({
             </div>
           )}
 
-          {precheck}
-
           <SubmitActions
             recorder={recorder}
             config={config}
@@ -314,6 +321,7 @@ export function ReadAloudBody({
             interactive={interactive}
             submitting={submitting}
             error={error}
+            schoolLearner={schoolLearner}
             onSubmit={onSubmit}
             accent={accent}
           />
@@ -371,6 +379,7 @@ export function ReadAloudBody({
               )}
             </div>
           )}
+          {stage === 'sent' && aiFirst}
           {stage === 'graded' && graded}
         </>
       )}
@@ -815,6 +824,7 @@ function SubmitActions({
   interactive,
   submitting,
   error,
+  schoolLearner,
   onSubmit,
   accent,
 }: {
@@ -824,10 +834,12 @@ function SubmitActions({
   interactive: boolean;
   submitting: boolean;
   error: string | null;
+  schoolLearner: boolean;
   onSubmit: () => void;
   accent: string;
 }) {
   const t = useTranslations('ExerciseRunner.readAloud');
+  const tRunner = useTranslations('ExerciseRunner');
   const { state } = recorder;
   const block = submitBlock(state, config);
   const busy = ['prep', 'count', 'rec', 'stopping'].includes(state.phase);
@@ -839,20 +851,27 @@ function SubmitActions({
         ? t('tooShort', { labels: shortOnes(state, config).map(labelOf).join(', ') })
         : block === 'uploading'
           ? t('uploading')
-          : t('readByTeacher');
+          : schoolLearner
+            ? t('readByTeacher')
+            : null;
+  // A hand-in that cannot be made yet is not drawn (OPEN-QUESTIONS П-9, as on the phone): a dead
+  // button under the recorder read as a second, broken control. The note says what is left.
+  const shown = submitting || (block === null && !busy);
 
   return (
     <div className="flex flex-col gap-2">
-      <button
-        type="button"
-        disabled={!interactive || block !== null || busy || submitting}
-        onClick={onSubmit}
-        className={`w-full rounded-(--ssz-radius-sm) p-3 text-sm font-semibold text-white disabled:opacity-50 ${RA_FOCUS}`}
-        style={{ background: accent }}
-      >
-        {submitting ? t('sending') : t('submit')}
-      </button>
-      <p className="m-0 text-center text-xs text-(--ssz-text-muted)">{note}</p>
+      {shown && (
+        <button
+          type="button"
+          disabled={!interactive || submitting}
+          onClick={onSubmit}
+          className={`w-full rounded-(--ssz-radius-sm) p-3 text-sm font-semibold text-white disabled:opacity-50 ${RA_FOCUS}`}
+          style={{ background: accent }}
+        >
+          {submitting ? t('sending') : schoolLearner ? t('submit') : tRunner('handInDone')}
+        </button>
+      )}
+      {note !== null && <p className="m-0 text-center text-xs text-(--ssz-text-muted)">{note}</p>}
       {error !== null && (
         <p
           role="alert"

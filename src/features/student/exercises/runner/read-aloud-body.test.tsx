@@ -57,6 +57,7 @@ function Harness({
   draft = null,
   onSubmit = () => undefined,
   carriedIds = [],
+  schoolLearner = true,
 }: {
   ex: ReadAloudContent;
   port: MockRecorder | null;
@@ -65,6 +66,7 @@ function Harness({
   onSubmit?: () => void;
   /** Prompts passed earlier: out of the recorder, into the «passed» list. */
   carriedIds?: string[];
+  schoolLearner?: boolean;
 }) {
   const whole = deal(ex);
   const projection = { ...whole, prompts: whole.prompts.filter((p) => !carriedIds.includes(p.id)) };
@@ -83,6 +85,7 @@ function Harness({
       submitted={[{ itemId: 'p1aaaa', assetId: 'a1', seconds: 20, takes: 1 }]}
       onSubmit={onSubmit}
       onRetryUpload={() => undefined}
+      schoolLearner={schoolLearner}
       layout="phone"
       accent="#333"
     />
@@ -120,7 +123,8 @@ describe('ReadAloudBody', () => {
   it('says why the hand-in is off — prompts left, then too short (RA-R7, RA-R8)', async () => {
     render(wrap(<Harness ex={quick()} port={port} />));
     expect(screen.getByText('2 recordings left.')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Hand in for review' })).toBeDisabled();
+    // П-9: a hand-in that cannot be made yet is not drawn at all — the note says what is left.
+    expect(screen.queryByRole('button', { name: 'Hand in for review' })).toBeNull();
 
     port.nextTakeSeconds(1);
     await userEvent.click(screen.getByRole('button', { name: 'Start recording' }));
@@ -132,6 +136,28 @@ describe('ReadAloudBody', () => {
     expect(screen.getByRole('button', { name: 'Record again (2 left)' })).toBeInTheDocument();
     // The first prompt has a take now; the second still has none.
     expect(screen.getByText('1 recording left.')).toBeInTheDocument();
+  });
+
+  const everyPromptRecorded: Draft = {
+    takes: {
+      p1aaaa: [{ n: 1, assetId: 'a1', seconds: 20 }],
+      p2bbbb: [{ n: 1, assetId: 'a2', seconds: 20 }],
+    },
+    chosen: {},
+  };
+
+  it('draws the hand-in once every prompt is recorded, to a school’s teacher', () => {
+    render(wrap(<Harness ex={quick()} port={port} draft={everyPromptRecorded} />));
+    expect(screen.getByRole('button', { name: 'Hand in for review' })).toBeEnabled();
+    expect(screen.getByText('Every recording is listened to by a teacher.')).toBeInTheDocument();
+  });
+
+  // П-9: on one's own nobody listens — the work is only finished.
+  it('says «Done» and promises no teacher to a learner without a school', () => {
+    render(wrap(<Harness ex={quick()} port={port} draft={everyPromptRecorded} schoolLearner={false} />));
+    expect(screen.getByRole('button', { name: 'Done' })).toBeEnabled();
+    expect(screen.queryByRole('button', { name: 'Hand in for review' })).toBeNull();
+    expect(screen.queryByText('Every recording is listened to by a teacher.')).toBeNull();
   });
 
   it('lets the student choose among takes under chooseBest (RA-R4, RA-R5)', async () => {

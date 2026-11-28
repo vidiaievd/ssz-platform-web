@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { useSchoolLearner } from '@/features/student/exercises/api/use-school-learner';
 
 import {
   AttemptRequestError,
@@ -36,13 +37,20 @@ import {
   type TranslateVerdicts,
 } from '@/features/student/exercises/runner';
 import { ErrorState, LearningSkeleton } from '@/features/learning';
-import { AiReviewPanel } from '@/features/student/ai-review';
+import {
+  AiFirstPanel,
+  AiReviewPanel,
+  aiFirstFromAttempt,
+  aiFirstFromSubmit,
+  type AiFirstTarget,
+} from '@/features/student/ai-review';
 import {
   PrecheckButton,
   PrecheckResultPanel,
   usePrecheckAvailability,
   usePrecheckRun,
 } from '@/features/student/precheck';
+import { submitPassed } from '@/features/student/exercises/lib/submit-passed';
 
 export interface TranslateSolverProps {
   exerciseId: string;
@@ -73,6 +81,8 @@ export function TranslateSolver({
   onChecked,
 }: TranslateSolverProps) {
   const t = useTranslations('ExerciseRunner');
+  // On one's own the work is only finished — «Done», not «Hand in» (OPEN-QUESTIONS П-9).
+  const schoolLearner = useSchoolLearner();
 
   const start = useStartAttempt(exerciseId);
   const [attemptId, setAttemptId] = useState<string | null>(null);
@@ -94,6 +104,8 @@ export function TranslateSolver({
   const [allWritten, setAllWritten] = useState(false);
   /** How the submission ended: approved outright, or handed to a teacher. */
   const [sent, setSent] = useState<HandedIn | null>(null);
+  /** The hand-in a model reads before the teacher (plan 80; OQ-110), shown under «sent». */
+  const [aiFirst, setAiFirst] = useState<AiFirstTarget | null>(null);
   /** Per sentence, as the server decided it. Absent when a restored attempt kept none. */
   const [routing, setRouting] = useState<TranslateRouting | null>(null);
   /**
@@ -160,6 +172,7 @@ export function TranslateSolver({
           // and no sign they ever sent them.
           const handedIn = handedInFromStatus(saved.status, saved.schoolId);
           setSent(handedIn);
+          setAiFirst(aiFirstFromAttempt(saved));
           // Back within the seconds a model takes: wait for it here, as after a hand-in.
           if (handedIn === 'ai') setAwaited(saved.id);
           setRouting(readRouting(saved.validationDetails));
@@ -232,11 +245,12 @@ export function TranslateSolver({
           clearAnswerDraft(exerciseId);
           const handedIn = handedInFromSubmit(data);
           setSent(handedIn);
+          setAiFirst(aiFirstFromSubmit(data));
           if (handedIn === 'ai') setAwaited(data.attemptId);
           setRouting(readRouting(data.details));
           // `null` on a routed answer: it has been done, and whether it was right is the
           // teacher's to say. The reader counts it as attempted either way.
-          if (submissions === 0) onChecked?.(data.requiresReview ? null : data.correct);
+          if (submissions === 0) onChecked?.(data.requiresReview ? null : submitPassed(data));
           setSubmissions((n) => n + 1);
         },
         onError: async () => {
@@ -309,6 +323,7 @@ export function TranslateSolver({
     setFeedback(null);
     setChecksLeft(null);
     setSent(null);
+    setAiFirst(null);
     setRouting(null);
     setReview(null);
     setAwaited(null);
@@ -403,7 +418,9 @@ export function TranslateSolver({
             >
               {submit.isPending || confirmingDelivery
                 ? t('translate.sending')
-                : t('translate.send')}
+                : schoolLearner
+                  ? t('translate.send')
+                  : t('handInDone')}
             </button>
             {/*
             Why the button is off, or — once it is on — what handing in will do. The
@@ -523,6 +540,17 @@ export function TranslateSolver({
                     ? t('translate.withTeacherSplit', { approved, total: items.length })
                     : t('translate.withTeacherWhen')}
                 </p>
+              )}
+              {sent === 'review' && aiFirst !== null && (
+                <div className="mt-3">
+                  <AiFirstPanel
+                    exerciseId={exerciseId}
+                    attemptId={aiFirst.attemptId}
+                    // The panel names items by template only for reading, essays and questions.
+                    templateCode="translate_to_target"
+                    initial={aiFirst.initial}
+                  />
+                </div>
               )}
               {sent === 'unread' && (
                 <p className="mt-1 text-[12.5px] text-(--ssz-text-secondary)">

@@ -8,10 +8,11 @@ import type { Feedback, FeedbackAtom, FeedbackWord, PrecheckRemaining, PrecheckR
 /**
  * Templates the engine rehearses (its `precheckCapability`, Q3): the two with a free reading
  * against the key, and the three only a model can read. Everything checked on the spot — gaps,
- * choices — is left out: a rehearsal there would hand over the answer. `read_aloud` is rehearsed
- * only when read from a text; a monologue has nothing to hold the reading against.
+ * choices — is left out: a rehearsal there would hand over the answer. `read_aloud` has none
+ * (OPEN-QUESTIONS П-9, as on the phone): a whole-take «Check» beside each sentence's «Say» was a
+ * second, costlier way to the same answer; the sentence drill is its rehearsal.
  */
-export function precheckCapable(templateCode: string, readAloudMode?: string): boolean {
+export function precheckCapable(templateCode: string): boolean {
   switch (templateCode) {
     case 'translate_to_target':
     case 'translate_from_target':
@@ -19,8 +20,6 @@ export function precheckCapable(templateCode: string, readAloudMode?: string): b
     case 'writing_task':
     case 'short_answer':
       return true;
-    case 'read_aloud':
-      return readAloudMode === 'read';
     default:
       return false;
   }

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { useSchoolLearner } from '@/features/student/exercises/api/use-school-learner';
 
 import {
   fetchDraft,
@@ -33,7 +34,13 @@ import { useExerciseAudio } from '@/features/student/exercises/audio';
 import { SchoolTaskLocked } from '@/features/school-lifecycle';
 import { recentSchoolRefusal } from '@/features/school-lifecycle/types';
 import { ErrorState, LearningSkeleton } from '@/features/learning';
-import { AiReviewPanel } from '@/features/student/ai-review';
+import {
+  AiFirstPanel,
+  AiReviewPanel,
+  aiFirstFromAttempt,
+  aiFirstFromSubmit,
+  type AiFirstTarget,
+} from '@/features/student/ai-review';
 import {
   PrecheckButton,
   PrecheckResultPanel,
@@ -77,6 +84,8 @@ export function WritingTaskSolver({
   onChecked,
 }: WritingTaskSolverProps) {
   const t = useTranslations('ExerciseRunner');
+  // On one's own the work is only finished — «Done», and no teacher reads it (OPEN-QUESTIONS П-9).
+  const schoolLearner = useSchoolLearner();
 
   const start = useStartAttempt(exerciseId);
   const [attemptId, setAttemptId] = useState<string | null>(null);
@@ -107,6 +116,8 @@ export function WritingTaskSolver({
    * this screen waits for, or nobody — the card under the read-only text says which.
    */
   const [handedIn, setHandedIn] = useState<HandedIn>('review');
+  /** The hand-in a model reads before the teacher (plan 80; OQ-110), shown under «sent». */
+  const [aiFirst, setAiFirst] = useState<AiFirstTarget | null>(null);
   const [attemptNo, setAttemptNo] = useState(1);
   const [saveState, setSaveState] = useState<DraftSaveState>('idle');
   /** The verdict the learner came back to, or the model's that this screen waited for. */
@@ -167,6 +178,7 @@ export function WritingTaskSolver({
               const reader = handedInFromStatus(last.status, last.schoolId);
               setPhase(reader === 'passed' ? 'graded' : 'sent');
               setHandedIn(reader);
+              setAiFirst(aiFirstFromAttempt(last));
               // Back within the seconds a model takes: wait for it here, as after a hand-in.
               if (reader === 'ai') setAwaited(last.id);
               return;
@@ -281,6 +293,7 @@ export function WritingTaskSolver({
           setPhase('sent');
           const reader = handedInFromSubmit(data);
           setHandedIn(reader);
+          setAiFirst(aiFirstFromSubmit(data));
           if (reader === 'ai') setAwaited(data.attemptId);
           setSaveState('idle');
           // Always `null`: a written text is never judged by the machine, and reporting
@@ -316,7 +329,12 @@ export function WritingTaskSolver({
         })
       : gate.block === 'long'
         ? t('writingTask.tooLong', { max: projection.settings.maxWords })
-        : t('writingTask.readByTeacher');
+        : schoolLearner
+          ? t('writingTask.readByTeacher')
+          : null;
+  // A hand-in that cannot be made yet is not drawn (OPEN-QUESTIONS П-9, as on the phone): the
+  // note says what is left instead of a dimmed button.
+  const sending = submit.isPending || confirmingDelivery;
 
   /**
    * Every edit, and the "saving" line that goes with it.
@@ -342,6 +360,7 @@ export function WritingTaskSolver({
     setValue({ text: '', ticked: [] });
     setPhase('draft');
     setHandedIn('review');
+    setAiFirst(null);
     setAwaited(null);
     setAttemptNo((n) => n + 1);
     setVerdict(null);
@@ -366,17 +385,21 @@ export function WritingTaskSolver({
       {phase === 'draft' ? (
         <>
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              disabled={!gate.canSubmit || submit.isPending || confirmingDelivery}
-              onClick={send}
-              className="rounded-xl px-5 py-2.5 text-[14px] font-bold text-white disabled:opacity-60"
-              style={{ background: GRADED_ACCENT }}
-            >
-              {submit.isPending || confirmingDelivery
-                ? t('writingTask.sending')
-                : t('writingTask.send')}
-            </button>
+            {(gate.canSubmit || sending) && (
+              <button
+                type="button"
+                disabled={sending}
+                onClick={send}
+                className="rounded-xl px-5 py-2.5 text-[14px] font-bold text-white disabled:opacity-60"
+                style={{ background: GRADED_ACCENT }}
+              >
+                {sending
+                  ? t('writingTask.sending')
+                  : schoolLearner
+                    ? t('writingTask.send')
+                    : t('handInDone')}
+              </button>
+            )}
             {precheckOn && (
               <PrecheckButton
                 run={precheck}
@@ -384,7 +407,7 @@ export function WritingTaskSolver({
                 disabled={submit.isPending || confirmingDelivery}
               />
             )}
-            <span className="text-[12.5px] text-(--ssz-text-muted)">{note}</span>
+            {note !== null && <span className="text-[12.5px] text-(--ssz-text-muted)">{note}</span>}
 
             {/* 47.0.B: what a failed send actually did, resolved against the server first. */}
             {sendFailure === 'not-delivered' && (
@@ -433,6 +456,16 @@ export function WritingTaskSolver({
                   : t('writingTask.deliveredWhen')}
               </p>
             )
+          )}
+          {handedIn === 'review' && aiFirst !== null && (
+            <div className="mt-3">
+              <AiFirstPanel
+                exerciseId={exerciseId}
+                attemptId={aiFirst.attemptId}
+                templateCode="writing_task"
+                initial={aiFirst.initial}
+              />
+            </div>
           )}
         </div>
       ) : (

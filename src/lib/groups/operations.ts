@@ -5,7 +5,7 @@
  * Dashboard re-exports everything from here — do not duplicate.
  */
 
-import type { ISODate, LangCode } from '@/features/groups/types';
+import type { GroupHealthRowVM, ISODate, LangCode } from '@/features/groups/types';
 import type {
   AvailabilityBlock,
   SubstituteCandidate,
@@ -33,7 +33,7 @@ export type GroupForOps = {
   coPrimaryTeacherId: string | null;
   slots: Slot[];
   studentCount: number;
-  capacity: { min: number; max: number };
+  capacity: { min: number; max: number | null };
 };
 
 export type TeacherForOps = {
@@ -64,6 +64,24 @@ export type TeacherLoadResult = {
 export function timeToMinutes(hhmm: string): number {
   const [h, m] = hhmm.split(':').map(Number);
   return (h ?? 0) * 60 + (m ?? 0);
+}
+
+/** The longest lesson the timetable takes — mirrors scheduling-service's `MAX_LESSON_MINUTES`. */
+export const MAX_LESSON_MINUTES = 4 * 60;
+
+export type LessonTimeProblem = 'end-before-start' | 'too-long';
+
+/**
+ * Why a weekly slot or a session cannot have this time, or `null` when it can.
+ * The same rule the server applies (422 `END_TIME_NOT_AFTER_START` / `LESSON_TOO_LONG`).
+ * An unfilled field is no problem yet — the form is still being typed.
+ */
+export function lessonTimeProblem(start: HHMM, end: HHMM): LessonTimeProblem | null {
+  if (!start || !end) return null;
+  const length = timeToMinutes(end) - timeToMinutes(start);
+  if (length <= 0) return 'end-before-start';
+  if (length > MAX_LESSON_MINUTES) return 'too-long';
+  return null;
 }
 
 export function slotsOverlap(a: Slot, b: Slot): boolean {
@@ -133,7 +151,7 @@ export function groupAlerts(
     }
   }
 
-  if (group.studentCount > group.capacity.max) {
+  if (group.capacity.max !== null && group.studentCount > group.capacity.max) {
     alerts.push({ type: 'over', severity: 'warn', label: `${group.studentCount}/${group.capacity.max} — over capacity` });
   } else if (group.studentCount < group.capacity.min) {
     alerts.push({ type: 'under', severity: 'warn', label: `${group.studentCount}/${group.capacity.min} — under minimum` });
@@ -219,11 +237,13 @@ export function projectedCapacity(
   addCount: number,
 ): { projected: number; over: boolean; under: boolean; withinCapacity: boolean } {
   const projected = group.studentCount + addCount;
+  // A group without a ceiling is never over it.
+  const over = group.capacity.max !== null && projected > group.capacity.max;
   return {
     projected,
-    over: projected > group.capacity.max,
+    over,
     under: projected < group.capacity.min,
-    withinCapacity: projected >= group.capacity.min && projected <= group.capacity.max,
+    withinCapacity: projected >= group.capacity.min && !over,
   };
 }
 
@@ -619,4 +639,19 @@ export function forecast(params: ForecastParams, baseline: ForecastBaseline): Fo
       : null,
     hireGap: Math.max(0, totalNeeded - baseline.activeTeacherCount),
   };
+}
+
+/**
+ * How many groups each teacher teaches today, by organization's assignments — lead and co-teacher
+ * alike — over the groups the groups page lists (active, not a SOLO's hidden one). OPEN-QUESTIONS
+ * П-11 (OQ-112 → B): counted from the week's lessons, a co-teacher and the lead of a group with
+ * no dated lessons read «0 groups» beside a groups page that names them.
+ */
+export function assignedGroupCounts(groups: readonly GroupHealthRowVM[]): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (const g of groups) {
+    if (g.isDefault || g.status !== 'active') continue;
+    for (const id of new Set(g.teacherIds ?? [])) counts.set(id, (counts.get(id) ?? 0) + 1);
+  }
+  return counts;
 }

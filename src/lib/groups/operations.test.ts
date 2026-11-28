@@ -1,8 +1,12 @@
+import type { GroupHealthRowVM } from '@/features/groups/types';
 // @vitest-environment node
 
 import { describe, it, expect } from 'vitest';
 
 import {
+  assignedGroupCounts,
+  lessonTimeProblem,
+  MAX_LESSON_MINUTES,
   slotsOverlap,
   groupAlerts,
   teacherConflicts,
@@ -83,6 +87,12 @@ describe('groupAlerts', () => {
     const group = makeGroup({ studentCount: 15, capacity: { min: 5, max: 12 } });
     const alerts = groupAlerts(group, null, [group]);
     expect(alerts.some((a) => a.type === 'over')).toBe(true);
+  });
+
+  it('emits no over-capacity alert for a group without a ceiling (OQ-111)', () => {
+    const group = makeGroup({ studentCount: 15, capacity: { min: 5, max: null } });
+    const alerts = groupAlerts(group, null, [group]);
+    expect(alerts.some((a) => a.type === 'over')).toBe(false);
   });
 
   it('emits under-minimum warn when studentCount < min', () => {
@@ -279,6 +289,12 @@ describe('projectedCapacity', () => {
   it('over when projected exceeds max', () => {
     expect(projectedCapacity(group, 5).over).toBe(true);
     expect(projectedCapacity(group, 5).withinCapacity).toBe(false);
+  });
+
+  it('never over without a ceiling (OQ-111)', () => {
+    const open: GroupForOps = { ...group, capacity: { min: 5, max: null } };
+    expect(projectedCapacity(open, 500).over).toBe(false);
+    expect(projectedCapacity(open, 500).withinCapacity).toBe(true);
   });
 
   it('under when projected is below min', () => {
@@ -595,5 +611,67 @@ describe('forecast', () => {
     const term1Students = 80; // no growth
     const expectedGroups = Math.ceil(term1Students / 10);
     expect(result.projection[0]!.contactHours).toBe(expectedGroups * 2);
+  });
+});
+
+describe('lessonTimeProblem', () => {
+  it('takes an ordinary lesson and one of exactly the longest length', () => {
+    expect(MAX_LESSON_MINUTES).toBe(240);
+    expect(lessonTimeProblem('18:00', '19:30')).toBeNull();
+    expect(lessonTimeProblem('09:00', '13:00')).toBeNull();
+  });
+
+  it('refuses a lesson that ends when it starts or before', () => {
+    expect(lessonTimeProblem('10:00', '10:00')).toBe('end-before-start');
+    expect(lessonTimeProblem('19:00', '18:00')).toBe('end-before-start');
+  });
+
+  it('refuses a lesson longer than four hours — the NO-A2-2026 slot "00:00–13:45"', () => {
+    expect(lessonTimeProblem('09:00', '13:01')).toBe('too-long');
+    expect(lessonTimeProblem('00:00', '13:45')).toBe('too-long');
+  });
+
+  it('says nothing while a field is still empty', () => {
+    expect(lessonTimeProblem('', '10:00')).toBeNull();
+    expect(lessonTimeProblem('09:00', '')).toBeNull();
+  });
+});
+
+describe('assignedGroupCounts (OPEN-QUESTIONS П-11)', () => {
+  const group = (id: string, teacherIds: string[], over: Partial<GroupHealthRowVM> = {}): GroupHealthRowVM => ({
+    id,
+    name: id,
+    lang: 'nb',
+    level: 'A2',
+    courseName: null,
+    status: 'active',
+    mode: 'online',
+    primaryTeacher: null,
+    coPrimaryTeacher: null,
+    slots: [],
+    studentCount: 0,
+    capacity: { min: 0, max: null },
+    alerts: [],
+    teacherIds,
+    ...over,
+  });
+
+  it('counts a co-teacher and the lead of a group with no lessons — as the groups page names them', () => {
+    const counts = assignedGroupCounts([group('B1', ['lead', 'co']), group('B2', ['co']), group('undated', ['teacher4'])]);
+    expect(counts.get('co')).toBe(2);
+    expect(counts.get('lead')).toBe(1);
+    expect(counts.get('teacher4')).toBe(1);
+  });
+
+  it('leaves out a SOLO’s hidden group and groups that are not active', () => {
+    const counts = assignedGroupCounts([
+      group('hidden', ['tutor'], { isDefault: true }),
+      group('done', ['tutor'], { status: 'archived' }),
+    ]);
+    expect(counts.get('tutor')).toBeUndefined();
+  });
+
+  it('counts a teacher named twice in one group once', () => {
+    expect(assignedGroupCounts([group('B1', ['t', 't'])]).get('t')).toBe(1);
   });
 });

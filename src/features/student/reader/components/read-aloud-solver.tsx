@@ -3,10 +3,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useQueries, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
+import { useSchoolLearner } from '@/features/student/exercises/api/use-school-learner';
 
 import { useExerciseForRunner } from '@/features/content/api/use-exercise';
 import { uploadRecording, type AssetResponse } from '@/features/media';
-import { AiReviewPanel } from '@/features/student/ai-review';
+import {
+  AiFirstPanel,
+  AiReviewPanel,
+  aiFirstFromAttempt,
+  aiFirstFromSubmit,
+  type AiFirstTarget,
+} from '@/features/student/ai-review';
 import {
   AttemptRequestError,
   fetchDraft,
@@ -55,14 +62,6 @@ import {
 import { ErrorState, LearningSkeleton } from '@/features/learning';
 import { useExerciseProsody, useSentenceCheck } from '@/features/student/prosody';
 import { useReadingModeStore } from '@/features/student/reader/stores/reading-mode-store';
-import {
-  PrecheckButton,
-  PrecheckResultPanel,
-  precheckCapable,
-  usePrecheckAvailability,
-  usePrecheckRun,
-} from '@/features/student/precheck';
-import { toRehearsalDraft } from '@/features/student/precheck/read-aloud-draft';
 
 export interface ReadAloudSolverProps {
   exerciseId: string;
@@ -180,6 +179,8 @@ type Opening =
       recordings: SubmittedRecording[];
       unread: boolean;
       byAi: boolean;
+      /** A school's model listens before the teacher (plan 80; OQ-110). */
+      aiFirst?: AiFirstTarget | null;
     }
   | { stage: 'graded'; recordings: SubmittedRecording[]; verdict: AttemptRecord };
 
@@ -265,6 +266,7 @@ function ReadAloudRun({
               recordings: handedIn,
               unread: false,
               byAi: handedInFromStatus(mine.status, mine.schoolId) === 'ai',
+              aiFirst: aiFirstFromAttempt(mine),
             };
           } else if (Object.keys(draft.takes).length > 0) {
             opening = { stage: 'draft', draft };
@@ -403,6 +405,7 @@ function ReadAloudSession({
   createPort,
 }: SessionProps) {
   const t = useTranslations('ExerciseRunner.readAloud');
+  const schoolLearner = useSchoolLearner();
   const [port] = useState(createPort);
   // Pronunciation under the passage (plan 86, §4i.2): «Meaning» until the learner leaves it, and
   // only then is the layer fetched. Only a `read` task has a passage to mark.
@@ -453,6 +456,10 @@ function ReadAloudSession({
       ? opening.byAi
       : opening.stage === 'graded' && opening.verdict.reviewedBy === 'ai',
   );
+  /** The hand-in a model listens to before the teacher (plan 80; OQ-110). */
+  const [aiFirst, setAiFirst] = useState<AiFirstTarget | null>(
+    opening.stage === 'sent' ? (opening.aiFirst ?? null) : null,
+  );
   /** The attempt handed in: the one reopened, or this one once it is sent. */
   const [handedInId, setHandedInId] = useState(
     opening.stage === 'sent' ? opening.attemptId : attemptId,
@@ -473,10 +480,6 @@ function ReadAloudSession({
   const audio = useExerciseAudio(document);
   const submit = useSubmitAnswer(exerciseId, attemptId);
   const saveDraft = useSaveDraft(exerciseId, attemptId);
-  // «Check» before the hand-in (plan 84): the takes uploaded so far, a passage at a time —
-  // only for a reading from a text, which is all a model can hold a reading against.
-  const precheckOn = usePrecheckAvailability() && precheckCapable('read_aloud', projection.mode);
-  const precheck = usePrecheckRun(exerciseId, attemptId);
 
   const labelOf = (itemId: string) => {
     const i = projection.prompts.findIndex((p) => p.id === itemId);
@@ -510,9 +513,6 @@ function ReadAloudSession({
       upload(take);
     },
   });
-
-  const rehearsal = toRehearsalDraft(recorder.state, config);
-  const heardIds = new Set((rehearsal?.recordings ?? []).map((r) => r.itemId));
 
   // Every uploaded take and the choice between them, onto the attempt (RA-R10). Keyed by the
   // draft's own content, so a level or a tick does not send it again.
@@ -605,6 +605,7 @@ function ReadAloudSession({
       setStage('sent');
       setUnread(handedIn === 'unread');
       setByAi(handedIn === 'ai');
+      setAiFirst(data === undefined ? null : aiFirstFromSubmit(data));
       setHandedInId(attemptId);
       // The takes the teacher will not hear go (DECISIONS §1); a failed delete costs nothing
       // but storage (§8 item 5).
@@ -711,32 +712,24 @@ function ReadAloudSession({
       sourceOf={sourceOf}
       submitted={submitted}
       graded={graded}
-      onSubmit={send}
-      onRetryUpload={retryUpload}
-      {...(precheckOn && !precheck.closed
+      {...(aiFirst !== null && !byAi && !unread
         ? {
-            precheck: (
-              <div>
-                <PrecheckButton
-                  run={precheck}
-                  draft={rehearsal}
-                  disabled={
-                    submit.isPending ||
-                    confirming ||
-                    ['prep', 'count', 'rec', 'stopping'].includes(recorder.state.phase)
-                  }
-                />
-                <PrecheckResultPanel
-                  run={precheck}
-                  passageLabel={(i) => labelOf(projection.prompts[i]?.id ?? '')}
-                  itemLabel={labelOf}
-                  heardItemIds={heardIds}
-                />
-              </div>
+            aiFirst: (
+              <AiFirstPanel
+                exerciseId={exerciseId}
+                attemptId={aiFirst.attemptId}
+                templateCode={TEMPLATE_CODE}
+                initial={aiFirst.initial}
+                promptLabel={labelOf}
+                passageOf={(itemId) => projection.prompts.find((p) => p.id === itemId)?.text ?? null}
+              />
             ),
           }
         : {})}
+      onSubmit={send}
+      onRetryUpload={retryUpload}
       submitting={submit.isPending || confirming}
+      schoolLearner={schoolLearner}
       error={error}
       accent={GRADED_ACCENT}
       prosody={{
