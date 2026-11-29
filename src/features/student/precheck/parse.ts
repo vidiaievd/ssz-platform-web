@@ -3,6 +3,7 @@ import type {
   FeedbackAtom,
   FeedbackItem,
   FeedbackKind,
+  FeedbackPhoneme,
   FeedbackWord,
   PrecheckAi,
   PrecheckRemaining,
@@ -41,6 +42,26 @@ function parseAtom(raw: unknown): FeedbackAtom | null {
   return { atomId: raw.atomId, status: raw.status, ruleTitle: raw.ruleTitle, title: raw.title };
 }
 
+function isTime(v: unknown): v is number {
+  return typeof v === 'number' && Number.isFinite(v) && v >= 0;
+}
+
+/** A word's sounds in order; one unreadable — none at all, never half a word marked. */
+function parsePhonemes(raw: unknown): FeedbackPhoneme[] | null {
+  if (!Array.isArray(raw)) return null;
+  const out: FeedbackPhoneme[] = [];
+  for (const entry of raw) {
+    if (!isRecord(entry) || typeof entry.symbol !== 'string') return null;
+    out.push({
+      symbol: entry.symbol,
+      accuracy: typeof entry.accuracy === 'number' ? entry.accuracy : null,
+      startMs: isTime(entry.startMs) ? entry.startMs : null,
+      durationMs: isTime(entry.durationMs) ? entry.durationMs : null,
+    });
+  }
+  return out;
+}
+
 function parseFeedback(raw: unknown): Feedback | null {
   if (!isRecord(raw) || typeof raw.summary !== 'string' || !Array.isArray(raw.items)) return null;
   const items: FeedbackItem[] = [];
@@ -59,11 +80,18 @@ function parseFeedback(raw: unknown): Feedback | null {
   const words: FeedbackWord[] = [];
   for (const entry of Array.isArray(raw.words) ? raw.words : []) {
     if (!isRecord(entry) || typeof entry.text !== 'string') continue;
-    words.push({
+    const word: FeedbackWord = {
       text: entry.text,
       passageIndex: typeof entry.passageIndex === 'number' ? entry.passageIndex : null,
       accuracy: typeof entry.accuracy === 'number' ? entry.accuracy : null,
-    });
+    };
+    if (isTime(entry.startMs) && isTime(entry.endMs) && entry.endMs >= entry.startMs) {
+      word.startMs = entry.startMs;
+      word.endMs = entry.endMs;
+    }
+    const phonemes = parsePhonemes(entry.phonemes);
+    if (phonemes !== null) word.phonemes = phonemes;
+    words.push(word);
   }
   return { summary: raw.summary, items, words };
 }

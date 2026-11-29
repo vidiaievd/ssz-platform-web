@@ -8,26 +8,22 @@ import { cn } from '@/lib/utils';
 import { ProsodyLegend } from './prosody-legend';
 import type { ProsodySettings } from './prosody-settings';
 import { ProsodyText } from './prosody-text';
-import type { SentenceRecording } from './sentence-recording';
-import { SentenceTake } from './sentence-take';
 import { drillSentences, type DrillUnit } from './sentence-view';
 
 export interface SentenceDrillProps {
   units: readonly DrillUnit[];
   settings: ProsodySettings;
   lang?: string;
-  /** The attempt's way to hear a take of the sentence; absent — the drill only shows. */
-  recording?: SentenceRecording;
   className?: string;
 }
 
 /**
  * Pronunciation by sentence (plan 86, §4i.2): one sentence large with the chosen lens, the
  * legend of that lens under it, and the list of all sentences to move between. A sentence is
- * the right unit — one thing in front of the eyes, short enough to say again. With a `recording` (step 6g) the learner
- * says the sentence and hears a model's reading of it, outside the exercise's own checks.
+ * the right unit — one thing in front of the eyes. Saying it moved to the reading's
+ * pronunciation trainer (platform plan 95): word by word, against a reference.
  */
-export function SentenceDrill({ units, settings, lang, recording, className }: SentenceDrillProps) {
+export function SentenceDrill({ units, settings, lang, className }: SentenceDrillProps) {
   const t = useTranslations('ExerciseRunner.prosody');
   const sentences = useMemo(() => drillSentences(units), [units]);
   const [picked, setAt] = useState(0);
@@ -79,15 +75,6 @@ export function SentenceDrill({ units, settings, lang, recording, className }: S
       />
 
       {settings.legend && <ProsodyLegend lens={settings.lens} />}
-
-      {recording !== undefined && (
-        <SentenceTake
-          key={current.key}
-          itemId={current.unitKey}
-          sentence={current.text}
-          recording={recording}
-        />
-      )}
 
       {sentences.length > 1 && (
         <ol aria-label={t('drillList')} className="flex flex-col gap-0.5 border-t border-(--ssz-border-default) pt-2">

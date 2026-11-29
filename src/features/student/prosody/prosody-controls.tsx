@@ -16,6 +16,12 @@ export interface ProsodyControlsProps {
   loading?: boolean;
   /** «Melody» is offered only where someone marked the phrase (a text nobody marked has no melody). */
   melody?: boolean;
+  /**
+   * Whether «By sentence» is offered. A reading's hand-in screen draws the passage whole (П-8,
+   * platform plan 95): there a stored «By sentence» shows as «Whole text», and the tries live in
+   * the pronunciation trainer. The lesson reader keeps the mode.
+   */
+  sentences?: boolean;
   className?: string;
 }
 
@@ -40,9 +46,12 @@ export function ProsodyControls({
   onChange,
   loading = false,
   melody = true,
+  sentences = true,
   className,
 }: ProsodyControlsProps) {
   const t = useTranslations('ExerciseRunner.prosody');
+  const modes = sentences ? MODES : MODES.filter((m) => m !== 'sentences');
+  const mode = !sentences && settings.mode === 'sentences' ? 'text' : settings.mode;
   const lenses = PROSODY_LENSES.filter((l) => l !== 'melody' || melody || settings.lens === 'melody');
   // Explicit branches, not `t(`mode_${mode}`)`: a template key makes tsc run out of memory on these messages.
   const modeLabel: Record<ProsodyMode, string> = {
@@ -60,16 +69,16 @@ export function ProsodyControls({
   return (
     <div className={cn('flex flex-col gap-2', className)}>
       <div role="radiogroup" aria-label={t('group')} className="flex flex-wrap items-center gap-1.5">
-        {MODES.map((mode) => (
+        {modes.map((m) => (
           <button
-            key={mode}
+            key={m}
             type="button"
             role="radio"
-            aria-checked={settings.mode === mode}
-            className={choice(settings.mode === mode)}
-            onClick={() => onChange({ ...settings, mode })}
+            aria-checked={mode === m}
+            className={choice(mode === m)}
+            onClick={() => onChange({ ...settings, mode: m })}
           >
-            {modeLabel[mode]}
+            {modeLabel[m]}
           </button>
         ))}
         {loading && (
@@ -78,7 +87,7 @@ export function ProsodyControls({
           </span>
         )}
       </div>
-      {settings.mode !== 'meaning' && (
+      {mode !== 'meaning' && (
         <>
           <div
             role="radiogroup"

@@ -15,6 +15,14 @@ export function inlineView(settings: ProsodySettings): ProsodyView {
   return { lens: settings.mode === 'text' ? settings.lens : null };
 }
 
+/**
+ * A reading's hand-in screen (П-8, platform plan 95): the passage is always drawn whole, so a
+ * lens is drawn on it in «By sentence» too — that mode is the lesson reader's.
+ */
+export function wholeTextView(settings: ProsodySettings): ProsodyView {
+  return { lens: settings.mode === 'meaning' ? null : settings.lens };
+}
+
 /** Whether the pronunciation has to be fetched at all. */
 export function wantsProsody(settings: ProsodySettings): boolean {
   return settings.mode !== 'meaning';

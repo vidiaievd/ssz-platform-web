@@ -805,6 +805,48 @@
       "rules": "{n} opptak per oppgave · svar innen 48 timer",
       "rulesListen": "{n} opptak per oppgave, du kan høre deg selv først · svar innen 48 timer",
       "start": "Start"
+    },
+    "trainer": {
+      "open": "Øv på ord",
+      "title": "Uttaletrening",
+      "close": "Lukk",
+      "loading": "Henter ordene…",
+      "position": "Ord {n} av {total}",
+      "weak": "Øv mer",
+      "previous": "Forrige ord",
+      "next": "Neste ord",
+      "listen": "Lytt",
+      "slower": "Saktere (0,75×)",
+      "slowerShort": "0,75×",
+      "say": "Si det",
+      "stop": "Stopp",
+      "checking": "Lytter…",
+      "reference": "Forbilde · syntetisk stemme",
+      "yours": "Ditt forsøk",
+      "tapHint": "Klikk på en bølge for å høre den.",
+      "scale": "{seconds} s",
+      "refLoading": "Henter forbildet…",
+      "refFailed": "Fikk ikke hentet forbildet nå.",
+      "retry": "Prøv igjen",
+      "noRefTone": "Ikke noe forbilde for dette ordet: den syntetiske stemmen bommer på tonen, og et feil forbilde er verre enn ingen.",
+      "noRefLexicon": "Ikke noe forbilde for dette ordet: det står ikke i uttaleordboka.",
+      "noRefAmbiguous": "Ikke noe forbilde: ordet uttales forskjellig etter hva det betyr.",
+      "noRef": "Ikke noe forbilde for dette ordet.",
+      "noRefHint": "Du kan likevel si det og få det hørt.",
+      "score": "Hørt: {score} av 100",
+      "notTimed": "Fant ikke ordet i opptaket — hele forsøket vises.",
+      "loadFailed": "Fikk ikke hentet ordene — prøv igjen.",
+      "empty": "Det er ingen ord å øve på i denne teksten.",
+      "closed": "Sjekk er ikke tilgjengelig for denne oppgaven.",
+      "micDenied": "Mikrofonen er blokkert — gi dette nettstedet tilgang og prøv igjen.",
+      "micMissing": "Fant ingen mikrofon.",
+      "line": {
+        "failed": "Fikk ikke hørt det nå — prøv igjen om litt.",
+        "notReady": "Opptaket var ikke klart — si det igjen.",
+        "inaudible": "For stille eller for mye støy — kom nærmere og si det igjen.",
+        "tryLimit": "Du har øvd nok på dette ordet i dag — kom tilbake i morgen.",
+        "unsupported": "Ord på dette språket kan ikke høres ennå."
+      }
     }
   },
   "minimalPairs": {
@@ -989,25 +1031,6 @@
     "drillCounter": "Setning {n} av {total}",
     "drillPrev": "Forrige",
     "drillNext": "Neste",
-    "drillList": "Alle setninger",
-    "take": {
-      "record": "Si det",
-      "again": "Si det på nytt",
-      "stop": "Stopp",
-      "recording": "Tar opp …",
-      "hearing": "Lytter …",
-      "mic": {
-        "denied": "Mikrofonen er blokkert – tillat den for dette nettstedet og prøv igjen.",
-        "noDevice": "Fant ingen mikrofon."
-      },
-      "line": {
-        "failed": "Kunne ikke høre det akkurat nå – prøv igjen om litt.",
-        "notReady": "Opptaket var ikke klart – si det på nytt.",
-        "inaudible": "For svakt eller for mye støy – kom nærmere og si det på nytt.",
-        "tryLimit": "Du har prøvd denne setningen nok for i dag – kom tilbake i morgen.",
-        "closed": "Setningssjekk er ikke tilgjengelig for dette arbeidet.",
-        "unsupported": "Setninger på dette språket kan ikke høres ennå."
-      }
-    }
+    "drillList": "Alle setninger"
   }
 }

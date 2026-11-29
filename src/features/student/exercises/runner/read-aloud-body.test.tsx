@@ -58,6 +58,7 @@ function Harness({
   onSubmit = () => undefined,
   carriedIds = [],
   schoolLearner = true,
+  onTrainer,
 }: {
   ex: ReadAloudContent;
   port: MockRecorder | null;
@@ -67,6 +68,8 @@ function Harness({
   /** Prompts passed earlier: out of the recorder, into the «passed» list. */
   carriedIds?: string[];
   schoolLearner?: boolean;
+  /** The pronunciation trainer's door (plan 95): with it, the pronunciation layer is offered too. */
+  onTrainer?: () => void;
 }) {
   const whole = deal(ex);
   const projection = { ...whole, prompts: whole.prompts.filter((p) => !carriedIds.includes(p.id)) };
@@ -88,6 +91,17 @@ function Harness({
       schoolLearner={schoolLearner}
       layout="phone"
       accent="#333"
+      {...(onTrainer === undefined
+        ? {}
+        : {
+            prosody: {
+              settings: { mode: 'sentences', lens: 'stress', legend: false },
+              onSettings: () => undefined,
+              loading: false,
+              layers: {},
+              onTrainer,
+            },
+          })}
     />
   );
 }
@@ -110,6 +124,27 @@ describe('ReadAloudBody', () => {
     );
   });
   afterEach(() => vi.unstubAllGlobals());
+
+  it('offers the pronunciation trainer under the recorder, never «By sentence» (П-8, plan 95)', async () => {
+    const onTrainer = vi.fn();
+    render(wrap(<Harness ex={quick()} port={port} onTrainer={onTrainer} />));
+    expect(screen.queryByRole('radio', { name: 'By sentence' })).toBeNull();
+    expect(screen.getByRole('radio', { name: 'Whole text' })).toHaveAttribute('aria-checked', 'true');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Practice words' }));
+    expect(onTrainer).toHaveBeenCalledTimes(1);
+
+    // While the recorder holds the microphone, the trainer waits.
+    port.nextTakeSeconds(3);
+    await userEvent.click(screen.getByRole('button', { name: 'Start recording' }));
+    await flush();
+    expect(screen.getByRole('button', { name: 'Practice words' })).toBeDisabled();
+  });
+
+  it('has no trainer where there is no attempt to try against', () => {
+    render(wrap(<Harness ex={quick()} port={port} />));
+    expect(screen.queryByRole('button', { name: 'Practice words' })).toBeNull();
+  });
 
   it('opens on the microphone check, which advises and never locks (RA-R1, Q7-A)', async () => {
     render(wrap(<Harness ex={sampleDocument()} port={port} />));
