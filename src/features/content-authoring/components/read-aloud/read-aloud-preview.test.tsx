@@ -131,7 +131,8 @@ describe('ReadAloudPreview — live (RA-B17)', () => {
     await recordOne(user);
     await user.click(screen.getByRole('button', { name: 'Restart the attempt' }));
     expect(screen.getByRole('button', { name: 'Start recording' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Hand in for review' })).toBeDisabled();
+    // П-9: a hand-in that cannot be made yet is not drawn at all.
+    expect(screen.queryByRole('button', { name: 'Hand in for review' })).toBeNull();
   });
 });
 
