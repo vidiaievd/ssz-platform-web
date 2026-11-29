@@ -844,6 +844,7 @@
         "failed": "Fikk ikke hørt det nå — prøv igjen om litt.",
         "notReady": "Opptaket var ikke klart — si det igjen.",
         "inaudible": "For stille eller for mye støy — kom nærmere og si det igjen.",
+        "silent": "Vi hørte ingenting — si ordet en gang til, nærmere mikrofonen.",
         "tryLimit": "Du har øvd nok på dette ordet i dag — kom tilbake i morgen.",
         "unsupported": "Ord på dette språket kan ikke høres ennå."
       }

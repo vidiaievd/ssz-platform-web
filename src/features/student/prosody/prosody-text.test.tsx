@@ -297,6 +297,7 @@ describe('answerOf (a sentence heard)', () => {
     [{ status: 'refused', reason: 'attempt_limit' }, 'tryLimit'],
     [{ status: 'refused', reason: 'language_not_supported' }, 'unsupported'],
     [{ status: 'refused', reason: 'not_available' }, 'failed'],
+    [{ status: 'refused', reason: 'no_speech' }, 'silent'],
     [{ status: 'failed', errorCode: 'recording_inaudible' }, 'inaudible'],
     [{ status: 'failed', errorCode: 'recording_not_ready' }, 'notReady'],
     [{ status: 'failed', errorCode: 'timeout' }, 'failed'],

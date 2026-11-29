@@ -844,6 +844,7 @@
         "failed": "Couldn't hear that just now — try again in a moment.",
         "notReady": "The recording wasn't ready — say it again.",
         "inaudible": "Too quiet or too noisy to hear — move closer and say it again.",
+        "silent": "Nothing was heard — say the word again, closer to the microphone.",
         "tryLimit": "You've tried this word enough for today — come back tomorrow.",
         "unsupported": "Words in this language can't be heard yet."
       }

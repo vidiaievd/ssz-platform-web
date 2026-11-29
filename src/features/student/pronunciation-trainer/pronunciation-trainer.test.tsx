@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -178,6 +178,29 @@ describe('PronunciationTrainer (platform plan 95, web step 12)', () => {
     expect(audio.currentTime).toBeCloseTo(0.3);
   });
 
+  it('says the word was not found and does not claim it reads well (step 13a)', async () => {
+    const empty = parsePrecheckResult({
+      ai: { status: 'ok' },
+      feedback: { summary: '', items: [], words: [] },
+    });
+    mount(
+      vi.fn(
+        async () =>
+          ({
+            answer: { kind: 'heard', result: empty! },
+            peaks: [0.1, 0.4],
+            durationMs: 4100,
+          }) as TrySaid,
+      ),
+    );
+    await screen.findByRole('button', { name: 'Listen' });
+    await userEvent.click(screen.getByRole('button', { name: 'Say it' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Stop' }));
+    expect(await screen.findByText(/wasn.t found in the recording/)).toBeInTheDocument();
+    expect(screen.queryByText(/it reads well/)).toBeNull();
+    expect(screen.getByTestId('wave-try')).toBeInTheDocument();
+  });
+
   it('marks a word weak when this visit’s try heard it unclear', async () => {
     mount(vi.fn(async () => heard('oslo', 40)));
     await screen.findByRole('button', { name: 'Listen' });
@@ -204,6 +227,75 @@ describe('PronunciationTrainer (platform plan 95, web step 12)', () => {
     expect(screen.queryByRole('button', { name: 'Say it' })).toBeNull();
     // The try is still drawn from the recorder's own envelope.
     expect(screen.getByTestId('wave-try')).toBeInTheDocument();
+  });
+
+  describe('stops by itself (step 13a)', () => {
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    /** Lets the screen run `ms` with the microphone at `level`. */
+    async function hear(level: number, ms: number) {
+      port.hear(level);
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(ms);
+      });
+    }
+
+    async function sayWithFakeTime(sayWord: ReturnType<typeof vi.fn>) {
+      vi.useFakeTimers({
+        toFake: ['setInterval', 'clearInterval', 'setTimeout', 'clearTimeout', 'performance'],
+      });
+      mount(sayWord as never);
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(0);
+      });
+      fireEvent.click(screen.getByRole('button', { name: 'Say it' }));
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(0);
+      });
+      expect(port.calls.start).toBe(1);
+    }
+
+    it('sends the try once the word is said and the room is quiet again', async () => {
+      const sayWord = vi.fn(async (_: SayWordInput) => heard('takk', 80));
+      await sayWithFakeTime(sayWord);
+      await hear(0.1, 450);
+      await hear(0.8, 500);
+      expect(port.calls.stop).toBe(0);
+      await hear(0.1, 1_000);
+      expect(port.calls.stop).toBe(1);
+      expect(sayWord).toHaveBeenCalledTimes(1);
+      expect(screen.getByText('Heard: 80 of 100')).toBeInTheDocument();
+    });
+
+    it('throws a try with no voice away unsent, and says nothing was heard', async () => {
+      const sayWord = vi.fn(async (_: SayWordInput) => heard('takk', 80));
+      await sayWithFakeTime(sayWord);
+      await hear(0.1, 7_500);
+      expect(port.calls.cancel).toBe(1);
+      expect(port.calls.stop).toBe(0);
+      expect(sayWord).not.toHaveBeenCalled();
+      expect(screen.getByRole('alert')).toHaveTextContent('Nothing was heard');
+      expect(screen.getByRole('button', { name: 'Say it' })).toBeInTheDocument();
+    });
+  });
+
+  it('says nothing was heard when the server found no voice in the try', async () => {
+    mount(
+      vi.fn(
+        async () =>
+          ({
+            answer: { kind: 'line', line: 'silent' },
+            peaks: [0.1, 0.2],
+            durationMs: 3000,
+          }) as TrySaid,
+      ),
+    );
+    await screen.findByRole('button', { name: 'Listen' });
+    await userEvent.click(screen.getByRole('button', { name: 'Say it' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Stop' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Nothing was heard');
   });
 
   it('says so when the microphone is blocked and sends nothing', async () => {

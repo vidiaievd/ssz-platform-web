@@ -19,6 +19,7 @@ import {
   type TrainerWord,
   type TrainerWords,
 } from './api';
+import { AUTO_STOP_POLL_MS, createAutoStop } from './auto-stop';
 import { DualWave, type WaveTrack } from './dual-wave';
 import { useWavePlayer, type WavePlayerDeps } from './use-wave-player';
 import {
@@ -39,6 +40,9 @@ import {
  * Azure Finn, «Say it» records a try, which goes up as a recording of the attempt, is heard
  * through `sentence-checks` with the word as the sentence and deleted at once — never handed in.
  * The two waves are drawn on one grid; a click on either plays it with the cursor running along.
+ *
+ * «Say it» stops by itself once the word is said and the room is quiet again (step 13a, thresholds
+ * in `auto-stop.ts`); a try with no voice is thrown away unsent. The button still stops by hand.
  *
  * The weak words come first (the server's last review); a try heard as unclear here marks the
  * word too, since the server keeps no tries. The browser's own HTTP cache keeps a fetched clip;
@@ -103,12 +107,21 @@ export function PronunciationTrainer({
   const [weakHere, setWeakHere] = useState<ReadonlySet<string>>(() => new Set());
   const [phase, setPhase] = useState<Phase>('idle');
   const [micError, setMicError] = useState<'denied' | 'noDevice' | null>(null);
+  /** The last try had no voice and was thrown away unsent (step 13a). */
+  const [heardNothing, setHeardNothing] = useState(false);
   const [closed, setClosed] = useState(false);
   const [speed, setSpeed] = useState<Speed>(1);
   const player = useWavePlayer(playerDeps);
   const port = useRef<RecorderPort | null>(null);
   const live = useRef(true);
   const urls = useRef<string[]>([]);
+  /** A try is being finished — the automatic stop and the button must not both send it. */
+  const stopping = useRef(false);
+  /** The latest `finish` / `giveUp`, for the automatic stop's timer. */
+  const onAuto = useRef<{ stop: () => void; silent: () => void }>({
+    stop: () => {},
+    silent: () => {},
+  });
 
   useEffect(() => {
     live.current = true;
@@ -200,12 +213,14 @@ export function PronunciationTrainer({
     player.stop();
     setIndex(to);
     setMicError(null);
+    setHeardNothing(false);
   }
 
   async function begin() {
     if (!current || phase !== 'idle') return;
     player.stop();
     setMicError(null);
+    setHeardNothing(false);
     port.current ??= createPort();
     const opened = await port.current.open();
     if (opened !== 'ok') {
@@ -218,10 +233,27 @@ export function PronunciationTrainer({
     setPhase('rec');
   }
 
+  /** No voice in the try: nothing to send, nothing to draw (step 13a). */
+  function giveUp() {
+    if (stopping.current) return;
+    port.current?.cancel();
+    setPhase('idle');
+    setHeardNothing(true);
+  }
+
   async function finish() {
     const active = port.current;
     const word = current;
-    if (active === null || !word) return;
+    if (active === null || !word || stopping.current) return;
+    stopping.current = true;
+    try {
+      await send(active, word);
+    } finally {
+      stopping.current = false;
+    }
+  }
+
+  async function send(active: RecorderPort, word: TrainerWord) {
     const key = wordKey(word);
     setPhase('checking');
     const capture = await active.stop();
@@ -263,6 +295,28 @@ export function PronunciationTrainer({
     });
     setPhase('idle');
   }
+
+  // The timer calls the functions of the latest render, not of the one that started it.
+  useEffect(() => {
+    onAuto.current = { stop: () => void finish(), silent: giveUp };
+  });
+
+  // The automatic stop listens while a try records.
+  useEffect(() => {
+    if (phase !== 'rec') return;
+    const auto = createAutoStop();
+    const began = performance.now();
+    const timer = setInterval(() => {
+      const active = port.current;
+      if (active === null) return;
+      const verdict = auto.feed(Math.max(...active.levels()), performance.now() - began);
+      if (verdict === 'go') return;
+      clearInterval(timer);
+      if (verdict === 'stop') onAuto.current.stop();
+      else onAuto.current.silent();
+    }, AUTO_STOP_POLL_MS);
+    return () => clearInterval(timer);
+  }, [phase]);
 
   /* ── The waves ─────────────────────────────────────────────────────── */
 
@@ -309,6 +363,8 @@ export function PronunciationTrainer({
   const recording = phase === 'rec';
   const weak = current ? current.weak || weakHere.has(wordKey(current)) : false;
   const heardResult = attempt?.answer.kind === 'heard' ? attempt.answer.result : null;
+  /** The model answered, but the word is not in what it heard: nothing about it was measured. */
+  const untimed = heardResult !== null && heardResult.ai.status === 'ok' && attempt?.heard === null;
 
   let body: ReactNode;
   if (load.state === 'loading') {
@@ -381,9 +437,7 @@ export function PronunciationTrainer({
             {t('score', { score: Math.round(attempt.heard.accuracy) })}
           </p>
         )}
-        {heardResult !== null && heardResult.ai.status === 'ok' && attempt?.heard === null && (
-          <Note>{t('notTimed')}</Note>
-        )}
+        {untimed && <Note>{t('notTimed')}</Note>}
 
         {closed ? (
           <Note>{t('closed')}</Note>
@@ -411,6 +465,7 @@ export function PronunciationTrainer({
             {phase === 'checking' ? t('checking') : recording ? t('stop') : t('say')}
           </button>
         )}
+        {heardNothing && <Note role="alert">{t('line.silent')}</Note>}
         {micError !== null && (
           <Note role="alert">{micError === 'denied' ? t('micDenied') : t('micMissing')}</Note>
         )}
@@ -418,7 +473,8 @@ export function PronunciationTrainer({
           <Note role="alert">{lineText(t, attempt.answer.line)}</Note>
         )}
 
-        {heardResult !== null && <PrecheckPanel result={heardResult} />}
+        {/* An unmeasured word has no remarks to make — «it reads well» would be a lie (step 13a). */}
+        {heardResult !== null && !untimed && <PrecheckPanel result={heardResult} />}
       </div>
     );
   }
@@ -494,6 +550,8 @@ function lineText(
       return t('line.notReady');
     case 'inaudible':
       return t('line.inaudible');
+    case 'silent':
+      return t('line.silent');
     case 'tryLimit':
       return t('line.tryLimit');
     case 'unsupported':

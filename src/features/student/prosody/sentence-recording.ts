@@ -1,7 +1,15 @@
 import { parsePrecheckResult, type PrecheckResult } from '@/features/student/precheck';
 
 /** Why a sentence (or a trainer's word, plan 95) got no remarks. */
-export type SentenceLine = 'failed' | 'notReady' | 'inaudible' | 'tryLimit' | 'closed' | 'unsupported';
+export type SentenceLine =
+  | 'failed'
+  | 'notReady'
+  | 'inaudible'
+  /** No voice in the take once its silence was cut (plan 95, step 13a). */
+  | 'silent'
+  | 'tryLimit'
+  | 'closed'
+  | 'unsupported';
 
 /** The reading of the engine's `sentence-checks` answer — the trainer's word tries use it. */
 export type SentenceAnswer =
@@ -21,6 +29,8 @@ export function answerOf(raw: unknown): SentenceAnswer {
         return { kind: 'line', line: 'tryLimit' };
       case 'language_not_supported':
         return { kind: 'line', line: 'unsupported' };
+      case 'no_speech':
+        return { kind: 'line', line: 'silent' };
       case 'pool_empty': {
         const result = parsePrecheckResult({ ai: { status: 'refused', reason: 'pool_empty' } });
         return result === null ? { kind: 'line', line: 'failed' } : { kind: 'heard', result };
