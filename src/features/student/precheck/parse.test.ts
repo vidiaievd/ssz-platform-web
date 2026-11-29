@@ -49,7 +49,9 @@ describe('parsePrecheckResult', () => {
 
     expect(result?.feedback?.items.map((i) => i.kind)).toEqual(['grammar', 'lexis']);
     expect(result?.feedback?.items[1]?.severity).toBe('minor');
-    expect(result?.feedback?.words).toEqual([{ text: 'jeg', passageIndex: 0, accuracy: 91 }]);
+    expect(result?.feedback?.words).toEqual([
+      { text: 'jeg', passageIndex: 0, accuracy: 91, phonemes: [] },
+    ]);
   });
 
   it('keeps the feedback only when the model actually answered', () => {
@@ -94,6 +96,43 @@ describe('parsePrecheckResult', () => {
       { atomId: 'a1', status: 'in_queue', ruleTitle: 'Inversjon', title: 'V2' },
       null,
       null,
+    ]);
+  });
+
+  it('keeps a heard word’s time and its timed sounds (plan 95, step 3), and no half of them', () => {
+    const words = (list: unknown[]) =>
+      parsePrecheckResult({
+        ai: { status: 'ok' },
+        feedback: { summary: '', items: [], words: list },
+      })?.feedback?.words;
+    expect(
+      words([
+        {
+          text: 'takk',
+          accuracy: 54,
+          startMs: 320,
+          endMs: 780,
+          phonemes: [
+            { symbol: 't', accuracy: 90, startMs: 320, durationMs: 60 },
+            { symbol: 'ɑ', accuracy: 41 },
+          ],
+        },
+      ]),
+    ).toEqual([
+      {
+        text: 'takk',
+        passageIndex: null,
+        accuracy: 54,
+        startMs: 320,
+        endMs: 780,
+        phonemes: [
+          { symbol: 't', accuracy: 90, startMs: 320, durationMs: 60 },
+          { symbol: 'ɑ', accuracy: 41, startMs: null, durationMs: null },
+        ],
+      },
+    ]);
+    expect(words([{ text: 'x', startMs: 500, endMs: 100, phonemes: [{ symbol: 1 }] }])).toEqual([
+      { text: 'x', passageIndex: null, accuracy: null },
     ]);
   });
 });

@@ -60,7 +60,8 @@ import {
   type SubmittedRecording,
 } from '@/lib/shared-kernel/read-aloud';
 import { ErrorState, LearningSkeleton } from '@/features/learning';
-import { useExerciseProsody, useSentenceCheck } from '@/features/student/prosody';
+import { useExerciseProsody } from '@/features/student/prosody';
+import { PronunciationTrainer } from '@/features/student/pronunciation-trainer';
 import { useReadingModeStore } from '@/features/student/reader/stores/reading-mode-store';
 
 export interface ReadAloudSolverProps {
@@ -415,7 +416,8 @@ function ReadAloudSession({
   const setProsodyLens = useReadingModeStore((s) => s.setProsodyLens);
   const prosodyLegend = useReadingModeStore((s) => s.showProsodyLegend);
   const setProsodyLegend = useReadingModeStore((s) => s.setShowProsodyLegend);
-  const sentenceCheck = useSentenceCheck(exerciseId, attemptId);
+  /** The pronunciation trainer over the session (platform plan 95, П-8): the takes stay under it. */
+  const [trainerOpen, setTrainerOpen] = useState(false);
   const prosodyQuery = useExerciseProsody(
     exerciseId,
     projection.mode === 'read' && prosodyMode !== 'meaning',
@@ -696,55 +698,74 @@ function ReadAloudSession({
     );
 
   return (
-    <ReadAloudBody
-      projection={todo}
-      carried={carried}
-      recorder={recorder}
-      config={config}
-      {...(title === undefined ? {} : { title })}
-      {...(instruction === undefined ? {} : { instruction })}
-      stage={stage}
-      unread={unread}
-      byAi={byAi}
-      aiWait={aiWait}
-      dropped={dropped}
-      {...(unread ? { onRedo } : {})}
-      sourceOf={sourceOf}
-      submitted={submitted}
-      graded={graded}
-      {...(aiFirst !== null && !byAi && !unread
-        ? {
-            aiFirst: (
-              <AiFirstPanel
-                exerciseId={exerciseId}
-                attemptId={aiFirst.attemptId}
-                templateCode={TEMPLATE_CODE}
-                initial={aiFirst.initial}
-                promptLabel={labelOf}
-                passageOf={(itemId) => projection.prompts.find((p) => p.id === itemId)?.text ?? null}
-              />
-            ),
-          }
-        : {})}
-      onSubmit={send}
-      onRetryUpload={retryUpload}
-      submitting={submit.isPending || confirming}
-      schoolLearner={schoolLearner}
-      error={error}
-      accent={GRADED_ACCENT}
-      prosody={{
-        settings: { mode: prosodyMode, lens: prosodyLens, legend: prosodyLegend },
-        onSettings: (next) => {
-          setProsodyMode(next.mode);
-          setProsodyLens(next.lens);
-          setProsodyLegend(next.legend);
-        },
-        loading: prosodyQuery.isFetching,
-        layers: prosodyQuery.data ?? {},
-        // A sentence can be tried only while the work is open: after the hand-in nothing is checked.
-        ...(stage === 'draft' ? { recording: { createPort, check: sentenceCheck } } : {}),
-      }}
-      audio={audio}
-    />
+    <>
+      <ReadAloudBody
+        projection={todo}
+        carried={carried}
+        recorder={recorder}
+        config={config}
+        {...(title === undefined ? {} : { title })}
+        {...(instruction === undefined ? {} : { instruction })}
+        stage={stage}
+        unread={unread}
+        byAi={byAi}
+        aiWait={aiWait}
+        dropped={dropped}
+        {...(unread ? { onRedo } : {})}
+        sourceOf={sourceOf}
+        submitted={submitted}
+        graded={graded}
+        {...(aiFirst !== null && !byAi && !unread
+          ? {
+              aiFirst: (
+                <AiFirstPanel
+                  exerciseId={exerciseId}
+                  attemptId={aiFirst.attemptId}
+                  templateCode={TEMPLATE_CODE}
+                  initial={aiFirst.initial}
+                  promptLabel={labelOf}
+                  passageOf={(itemId) => projection.prompts.find((p) => p.id === itemId)?.text ?? null}
+                />
+              ),
+            }
+          : {})}
+        onSubmit={send}
+        onRetryUpload={retryUpload}
+        submitting={submit.isPending || confirming}
+        schoolLearner={schoolLearner}
+        error={error}
+        accent={GRADED_ACCENT}
+        prosody={{
+          settings: { mode: prosodyMode, lens: prosodyLens, legend: prosodyLegend },
+          onSettings: (next) => {
+            setProsodyMode(next.mode);
+            setProsodyLens(next.lens);
+            setProsodyLegend(next.legend);
+          },
+          loading: prosodyQuery.isFetching,
+          layers: prosodyQuery.data ?? {},
+          // Words can be tried only while the work is open: after the hand-in nothing is checked.
+          ...(stage === 'draft'
+            ? {
+                onTrainer: () => {
+                  if (audio.playing) audio.toggle();
+                  setTrainerOpen(true);
+                },
+              }
+            : {}),
+        }}
+        audio={audio}
+      />
+      {trainerOpen && stage === 'draft' && (
+        <PronunciationTrainer
+          exerciseId={exerciseId}
+          attemptId={attemptId}
+          // Every passage, the passed ones too: a word is shown as the text writes it.
+          prompts={projection.prompts.map((p) => ({ id: p.id, text: p.text ?? '' }))}
+          createPort={createPort}
+          onClose={() => setTrainerOpen(false)}
+        />
+      )}
+    </>
   );
 }

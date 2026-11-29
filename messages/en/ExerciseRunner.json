@@ -805,6 +805,49 @@
       "rules": "{n, plural, one {# recording} other {# recordings}} per task · answer within 48 hours",
       "rulesListen": "{n, plural, one {# recording} other {# recordings}} per task, you can hear yourself first · answer within 48 hours",
       "start": "Start"
+    },
+    "trainer": {
+      "open": "Practice words",
+      "title": "Pronunciation practice",
+      "close": "Close",
+      "loading": "Loading the words…",
+      "position": "Word {n} of {total}",
+      "weak": "Needs work",
+      "previous": "Previous word",
+      "next": "Next word",
+      "listen": "Listen",
+      "slower": "Slower (0.75×)",
+      "slowerShort": "0.75×",
+      "say": "Say it",
+      "stop": "Stop",
+      "checking": "Listening…",
+      "reference": "Reference · synthetic voice",
+      "yours": "Your try",
+      "tapHint": "Click a wave to hear it.",
+      "scale": "{seconds} s",
+      "refLoading": "Getting the reference…",
+      "refFailed": "Couldn't get the reference just now.",
+      "retry": "Try again",
+      "noRefTone": "No reference for this word: the synthetic voice gets its tone wrong, and a wrong model is worse than none.",
+      "noRefLexicon": "No reference for this word: it is not in the pronunciation dictionary.",
+      "noRefAmbiguous": "No reference: this word is said differently depending on its meaning.",
+      "noRef": "No reference for this word.",
+      "noRefHint": "You can still say it and have it heard.",
+      "score": "Heard: {score} of 100",
+      "notTimed": "The word wasn't found in the recording — the whole try is shown.",
+      "loadFailed": "Couldn't load the words — try again.",
+      "empty": "There are no words to practise in this text.",
+      "closed": "Checking is not available for this work.",
+      "micDenied": "The microphone is blocked — allow it for this site and try again.",
+      "micMissing": "No microphone found.",
+      "line": {
+        "failed": "Couldn't hear that just now — try again in a moment.",
+        "notReady": "The recording wasn't ready — say it again.",
+        "inaudible": "Too quiet or too noisy to hear — move closer and say it again.",
+        "silent": "Nothing was heard — say the word again, closer to the microphone.",
+        "tryLimit": "You've tried this word enough for today — come back tomorrow.",
+        "unsupported": "Words in this language can't be heard yet."
+      }
     }
   },
   "minimalPairs": {
@@ -989,25 +1032,6 @@
     "drillCounter": "Sentence {n} of {total}",
     "drillPrev": "Previous",
     "drillNext": "Next",
-    "drillList": "All sentences",
-    "take": {
-      "record": "Say it",
-      "again": "Say it again",
-      "stop": "Stop",
-      "recording": "Recording…",
-      "hearing": "Listening…",
-      "mic": {
-        "denied": "The microphone is blocked — allow it for this site and try again.",
-        "noDevice": "No microphone found."
-      },
-      "line": {
-        "failed": "Couldn't hear that just now — try again in a moment.",
-        "notReady": "The recording wasn't ready — say it again.",
-        "inaudible": "Too quiet or too noisy to hear — move closer and say it again.",
-        "tryLimit": "You've tried this sentence enough for today — come back tomorrow.",
-        "closed": "Checking sentences isn't available for this work.",
-        "unsupported": "Sentences in this language can't be heard yet."
-      }
-    }
+    "drillList": "All sentences"
   }
 }

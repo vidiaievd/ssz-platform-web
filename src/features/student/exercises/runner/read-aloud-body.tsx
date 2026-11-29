@@ -1,16 +1,22 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { ArrowLeft, ArrowRight, Check, CircleAlert, Headphones, Lock } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  AudioLines,
+  Check,
+  CircleAlert,
+  Headphones,
+  Lock,
+} from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { useContainerWidth } from '@/hooks';
 import {
   ProsodyControls,
-  SentenceDrill,
-  type SentenceRecording,
   hasPhraseMarks,
-  inlineView,
+  wholeTextView,
   type ProsodySettings,
   type PromptProsody,
 } from '@/features/student/prosody';
@@ -140,8 +146,11 @@ export interface ReadAloudProsody {
   loading: boolean;
   /** Per prompt id; the text guards against a layer drawn for other words. */
   layers: Readonly<Record<string, PromptProsody>>;
-  /** Say a sentence and hear it (step 6g); absent once the work is handed in. */
-  recording?: SentenceRecording;
+  /**
+   * Opens the pronunciation trainer (platform plan 95, П-8): word by word against a reference,
+   * over this screen. Absent where there is no attempt to try against (a preview).
+   */
+  onTrainer?: () => void;
 }
 
 /**
@@ -257,19 +266,11 @@ export function ReadAloudBody({
               onChange={prosody.onSettings}
               loading={prosody.loading}
               melody={hasPhraseMarks(Object.values(prosody.layers).map((p) => p.layer))}
+              sentences={false}
             />
           )}
-          {prosody !== undefined &&
-            projection.mode === 'read' &&
-            prosody.settings.mode === 'sentences' &&
-            prosody.layers[prompt.id]?.text === prompt.text && (
-              <SentenceDrill
-                units={[{ key: prompt.id, ...prosody.layers[prompt.id]! }]}
-                settings={prosody.settings}
-                lang={projection.language || undefined}
-                {...(prosody.recording ? { recording: prosody.recording } : {})}
-              />
-            )}
+          {/* What is handed in is the whole passage, so it is always drawn whole (OQ-S3 s19, П-8):
+              saying a piece of it is the trainer's, below the recorder. */}
           <Material
             mode={projection.mode}
             prompt={prompt}
@@ -279,7 +280,7 @@ export function ReadAloudBody({
                   prosody: {
                     layer: prosody.layers[prompt.id]!.layer,
                     sounds: prosody.layers[prompt.id]!.sounds,
-                    view: inlineView(prosody.settings),
+                    view: wholeTextView(prosody.settings),
                   },
                 }
               : {})}
@@ -312,6 +313,13 @@ export function ReadAloudBody({
                 {t('next')}
               </NavButton>
             </div>
+          )}
+
+          {prosody?.onTrainer !== undefined && projection.mode === 'read' && (
+            <TrainerButton
+              onClick={prosody.onTrainer}
+              disabled={!interactive || BUSY_PHASES.includes(state.phase)}
+            />
           )}
 
           <SubmitActions
@@ -384,6 +392,26 @@ export function ReadAloudBody({
         </>
       )}
     </div>
+  );
+}
+
+/** The recorder is taking the microphone: nothing else may start or leave. */
+const BUSY_PHASES: readonly string[] = ['prep', 'count', 'rec', 'stopping'];
+
+/** «Practice words» — secondary, under the recorder (П-8): the hand-in stays the main action. */
+function TrainerButton({ onClick, disabled }: { onClick: () => void; disabled: boolean }) {
+  const t = useTranslations('ExerciseRunner.readAloud.trainer');
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      className={`inline-flex items-center justify-center gap-2 self-stretch rounded-(--ssz-radius-md) border px-4 py-2.5 text-sm font-semibold text-(--ssz-text-primary) hover:bg-(--ssz-bg-subtle) disabled:opacity-45 ${RA_FOCUS}`}
+      style={{ borderColor: 'var(--ssz-border-strong)' }}
+    >
+      <AudioLines size={15} aria-hidden="true" />
+      {t('open')}
+    </button>
   );
 }
 
@@ -842,7 +870,7 @@ function SubmitActions({
   const tRunner = useTranslations('ExerciseRunner');
   const { state } = recorder;
   const block = submitBlock(state, config);
-  const busy = ['prep', 'count', 'rec', 'stopping'].includes(state.phase);
+  const busy = BUSY_PHASES.includes(state.phase);
 
   const note =
     block === 'unrecorded'

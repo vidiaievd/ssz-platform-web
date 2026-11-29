@@ -5,4 +5,4 @@ export { PrecheckPanel } from './precheck-panel';
 export { usePrecheckAvailability } from './use-precheck-availability';
 export { usePrecheckRun } from './use-precheck-run';
 export type { PrecheckRun } from './use-precheck-run';
-export type { Feedback, PrecheckResult } from './types';
+export type { Feedback, FeedbackPhoneme, FeedbackWord, PrecheckResult } from './types';

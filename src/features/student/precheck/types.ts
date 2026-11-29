@@ -35,11 +35,25 @@ export interface FeedbackItem {
   atom: FeedbackAtom | null;
 }
 
+/** One sound of a heard word (platform plan 95, step 3): its time is on the recording's clock. */
+export interface FeedbackPhoneme {
+  /** IPA; empty where the word's readings differ in it — timed and scored, not named. */
+  symbol: string;
+  accuracy: number | null;
+  startMs: number | null;
+  durationMs: number | null;
+}
+
 export interface FeedbackWord {
   text: string;
   passageIndex: number | null;
   /** 0–100; null when the provider gave no pronunciation scores. */
   accuracy: number | null;
+  /** Where the word is in the recording, ms — the trainer cuts the learner's wave to it. */
+  startMs?: number;
+  endMs?: number;
+  /** Absent when the word's sounds were not aligned (plan 88): no marks, the word scored whole. */
+  phonemes?: FeedbackPhoneme[];
 }
 
 /** The model's reading of the work (platform `AiFeedback`, minus what the web does not draw). */

@@ -6,6 +6,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('@/features/groups/api/queries', () => ({
   getSchoolTeachersResult: vi.fn(),
   getTimetable: vi.fn(),
+  // Groups by assignment (a9207911): unreadable here, so the timetable's count stands.
+  getGroups: vi.fn(() => Promise.resolve(null)),
 }));
 
 const { GET } = await import('./route');

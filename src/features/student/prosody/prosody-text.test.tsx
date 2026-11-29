@@ -14,10 +14,9 @@ import {
 import { ProsodyControls } from './prosody-controls';
 import { ProsodyLegend } from './prosody-legend';
 import { ProsodyText } from './prosody-text';
-import { createMockRecorder } from '@/features/student/exercises/recorder';
 
 import { SentenceDrill } from './sentence-drill';
-import { answerOf, type SentenceAnswer } from './sentence-recording';
+import { answerOf } from './sentence-recording';
 
 const TEXT = 'Jeg heter Anna, og jeg snakker norsk.';
 
@@ -181,6 +180,18 @@ describe('ProsodyControls', () => {
     ]);
   });
 
+  it('leaves «By sentence» out where the passage is drawn whole, and shows a stored one as «Whole text»', () => {
+    render(
+      withIntl(
+        <ProsodyControls settings={{ ...base, mode: 'sentences' }} onChange={() => {}} sentences={false} />,
+      ),
+    );
+    expect(screen.queryByRole('radio', { name: 'By sentence' })).toBeNull();
+    expect(screen.getByRole('radio', { name: 'Meaning' })).toHaveAttribute('aria-checked', 'false');
+    expect(screen.getByRole('radio', { name: 'Whole text' })).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByRole('radiogroup', { name: 'What to show' })).toBeInTheDocument();
+  });
+
   it('changes the mode and keeps the lens', async () => {
     const onChange = vi.fn();
     render(withIntl(<ProsodyControls settings={base} onChange={onChange} />));
@@ -286,64 +297,12 @@ describe('answerOf (a sentence heard)', () => {
     [{ status: 'refused', reason: 'attempt_limit' }, 'tryLimit'],
     [{ status: 'refused', reason: 'language_not_supported' }, 'unsupported'],
     [{ status: 'refused', reason: 'not_available' }, 'failed'],
+    [{ status: 'refused', reason: 'no_speech' }, 'silent'],
     [{ status: 'failed', errorCode: 'recording_inaudible' }, 'inaudible'],
     [{ status: 'failed', errorCode: 'recording_not_ready' }, 'notReady'],
     [{ status: 'failed', errorCode: 'timeout' }, 'failed'],
     [null, 'failed'],
   ])('says %j in a line: %s', (raw, line) => {
     expect(answerOf(raw)).toEqual({ kind: 'line', line });
-  });
-});
-
-describe('SentenceDrill with a recording (plan 86, step 6g)', () => {
-  const settings = { mode: 'sentences', lens: 'stress', legend: false } as const;
-  const unit = { key: 'p1', text: 'Jeg heter Anna. Hun snakker norsk.', layer: emptyProsodyLayer(), sounds: [] };
-
-  it('records the sentence on show, sends it with its prompt and draws what was heard', async () => {
-    const port = createMockRecorder();
-    const check = vi.fn(
-      async (): Promise<SentenceAnswer> => ({
-        kind: 'line',
-        line: 'tryLimit',
-      }),
-    );
-    render(withIntl(<SentenceDrill units={[unit]} settings={settings} recording={{ createPort: () => port, check }} />));
-
-    await userEvent.click(screen.getByRole('button', { name: 'Say it' }));
-    expect(port.calls.start).toBe(1);
-    await userEvent.click(screen.getByRole('button', { name: 'Stop' }));
-
-    expect(check).toHaveBeenCalledWith(
-      expect.objectContaining({ itemId: 'p1', sentence: 'Jeg heter Anna.' }),
-    );
-    expect(await screen.findByRole('alert')).toHaveTextContent('tried this sentence enough');
-    expect(port.calls.close).toBe(1);
-  });
-
-  it('says so when the microphone is blocked, and sends nothing', async () => {
-    const port = createMockRecorder();
-    port.openWith('denied');
-    const check = vi.fn();
-    render(withIntl(<SentenceDrill units={[unit]} settings={settings} recording={{ createPort: () => port, check }} />));
-
-    await userEvent.click(screen.getByRole('button', { name: 'Say it' }));
-    expect(await screen.findByRole('alert')).toHaveTextContent('microphone is blocked');
-    expect(check).not.toHaveBeenCalled();
-  });
-
-  it('takes the button away once the attempt cannot be checked any more', async () => {
-    const port = createMockRecorder();
-    const check = vi.fn(async (): Promise<SentenceAnswer> => ({ kind: 'line', line: 'closed' }));
-    render(withIntl(<SentenceDrill units={[unit]} settings={settings} recording={{ createPort: () => port, check }} />));
-
-    await userEvent.click(screen.getByRole('button', { name: 'Say it' }));
-    await userEvent.click(screen.getByRole('button', { name: 'Stop' }));
-    await screen.findByRole('alert');
-    expect(screen.queryByRole('button', { name: /Say it/ })).toBeNull();
-  });
-
-  it('offers no microphone without a recording', () => {
-    render(withIntl(<SentenceDrill units={[unit]} settings={settings} />));
-    expect(screen.queryByRole('button', { name: 'Say it' })).toBeNull();
   });
 });
