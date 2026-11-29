@@ -62,7 +62,7 @@ describe('«Check» before hand-in', () => {
 
     expect(await screen.findByText('Two small slips.')).toBeInTheDocument();
     expect(screen.getByText(/har gå\s+→\s+har gått/)).toBeInTheDocument();
-    expect(screen.getByText(/your teacher sets the grade/i)).toBeInTheDocument();
+    expect(screen.getByText(/nothing is graded/i)).toBeInTheDocument();
     expect(screen.getByText('About 2 checks left')).toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalledWith(
       '/api/exercises/ex-1/attempts/att-1/check',
@@ -180,7 +180,39 @@ describe('«Check» before hand-in', () => {
       await userEvent.click(screen.getByRole('button', { name: 'Check' }));
       await userEvent.click(await screen.findByRole('button', { name: 'Add to review' }));
 
-      await waitFor(() => expect(screen.queryByRole('button', { name: 'Add to review' })).toBeNull());
+      await waitFor(() =>
+        expect(screen.queryByRole('button', { name: 'Add to review' })).toBeNull(),
+      );
     });
+  });
+});
+
+describe('a month of checks spent (plan 91, phase 1a, point 7)', () => {
+  afterEach(() => window.localStorage.clear());
+
+  const SPENT = {
+    ...OK,
+    ai: { status: 'refused', reason: 'learner_limit' },
+    feedback: null,
+    remaining: { exercise: 2, learnerChecksApprox: 0 },
+  };
+
+  it('is told once, at the refusal — the next exercise draws no button', async () => {
+    vi.stubGlobal('fetch', reply(200, SPENT));
+    const first = mount();
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    expect(
+      await screen.findByText("You have used this month's checks. They come back next month."),
+    ).toBeInTheDocument();
+    first.unmount();
+
+    mount();
+    expect(screen.queryByRole('button', { name: 'Check' })).toBeNull();
+  });
+
+  it('a mark from an earlier month does not hide the button', () => {
+    window.localStorage.setItem('ssz:precheck:spent-month', '2000-01');
+    mount();
+    expect(screen.getByRole('button', { name: 'Check' })).toBeInTheDocument();
   });
 });

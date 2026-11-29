@@ -966,7 +966,7 @@
     "button": "Sjekk",
     "failed": "Kunne ikke sjekke akkurat nå — prøv igjen om litt",
     "title": "KI-tips",
-    "subtitle": "Et tips før du leverer. Ingenting sendes og ingenting vurderes — læreren din setter karakteren.",
+    "subtitle": "Et tips før du leverer. Ingenting sendes og ingenting vurderes.",
     "noScores": "Ingen uttalepoeng for dette språket — bare ordene som ble hørt.",
     "noRemarks": "Ingen merknader — det leser godt.",
     "revisit": {
@@ -979,8 +979,8 @@
     "left": "Omtrent {count} sjekker igjen",
     "line": {
       "keySettles": "Alt stemmer med fasiten. Ingenting å rette.",
-      "exerciseLimit": "Du har brukt alle sjekkene for denne oppgaven. Du kan fortsatt sende den til læreren.",
-      "learnerLimit": "Du har brukt sjekkene dine for denne måneden. Du kan fortsatt sende den til læreren.",
+      "exerciseLimit": "Du har brukt alle sjekkene for denne oppgaven. Du kan fortsatt levere den.",
+      "learnerLimit": "Du har brukt opp månedens sjekker. De kommer tilbake neste måned.",
       "poolEmpty": "Skolens sjekker er brukt opp for nå. Du kan fortsatt sende den til læreren.",
       "emptyAnswer": "Skriv eller ta opp noe først, og sjekk deretter.",
       "notReady": "Opptaket er ikke klart ennå — vent litt og sjekk på nytt.",
