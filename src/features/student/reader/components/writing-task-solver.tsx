@@ -47,6 +47,7 @@ import {
   usePrecheckAvailability,
   usePrecheckRun,
 } from '@/features/student/precheck';
+import { WorkOutcome } from '@/features/student/self-review';
 
 export interface WritingTaskSolverProps {
   exerciseId: string;
@@ -124,6 +125,11 @@ export function WritingTaskSolver({
   const [verdict, setVerdict] = useState<AttemptRecord | null>(null);
   /** The handed-in attempt a model is reading, while this screen waits for its verdict. */
   const [awaited, setAwaited] = useState<string | null>(null);
+  /**
+   * The attempt that was handed in — the one whose key and self-rating the result card reads
+   * (plan 91, 1a.4). Not `attemptId`: coming back opens a fresh attempt beside the finished one.
+   */
+  const [closedId, setClosedId] = useState<string | null>(null);
   const [sendFailure, setSendFailure] = useState<SubmitFailureResolution | null>(null);
   const [confirmingDelivery, setConfirmingDelivery] = useState(false);
   /**
@@ -175,6 +181,7 @@ export function WritingTaskSolver({
             if (submitted !== null) {
               setValue(submitted);
               setVerdict(last);
+              setClosedId(last.id);
               const reader = handedInFromStatus(last.status, last.schoolId);
               setPhase(reader === 'passed' ? 'graded' : 'sent');
               setHandedIn(reader);
@@ -267,7 +274,9 @@ export function WritingTaskSolver({
   if (lockedBy !== null && phase === 'draft') {
     return (
       <SchoolTaskLocked
-        line={instruction === undefined || instruction === '' ? projection.instruction : instruction}
+        line={
+          instruction === undefined || instruction === '' ? projection.instruction : instruction
+        }
         draft={value.text}
         status={lockedBy}
       />
@@ -291,6 +300,7 @@ export function WritingTaskSolver({
       {
         onSuccess: (data) => {
           setPhase('sent');
+          setClosedId(data.attemptId);
           const reader = handedInFromSubmit(data);
           setHandedIn(reader);
           setAiFirst(aiFirstFromSubmit(data));
@@ -312,6 +322,7 @@ export function WritingTaskSolver({
           setConfirmingDelivery(false);
           if (resolution === 'delivered') {
             setPhase('sent');
+            setClosedId(attemptId);
             onChecked?.(null);
           } else {
             setSendFailure(resolution);
@@ -362,6 +373,7 @@ export function WritingTaskSolver({
     setHandedIn('review');
     setAiFirst(null);
     setAwaited(null);
+    setClosedId(null);
     setAttemptNo((n) => n + 1);
     setVerdict(null);
     setSaveState('idle');
@@ -433,7 +445,7 @@ export function WritingTaskSolver({
         >
           <p className="text-[14px] font-semibold text-(--ssz-text-primary)">
             {handedIn === 'unread'
-              ? t('writingTask.unread')
+              ? t('selfReview.done')
               : handedIn === 'ai'
                 ? t('aiReview.reading')
                 : handedIn === 'dropped'
@@ -449,13 +461,15 @@ export function WritingTaskSolver({
               {aiWait === 'slow' ? t('aiReview.slow') : t('aiReview.readingWhen')}
             </p>
           ) : (
-            handedIn !== 'dropped' && (
+            handedIn === 'review' && (
               <p className="mt-1 text-[12.5px] text-(--ssz-text-secondary)">
-                {handedIn === 'unread'
-                  ? t('writingTask.unreadWhy')
-                  : t('writingTask.deliveredWhen')}
+                {t('writingTask.deliveredWhen')}
               </p>
             )
+          )}
+          {/* Nobody reads it (plan 91, 1a.4): the author's answer and the learner's own rating. */}
+          {(handedIn === 'unread' || handedIn === 'dropped') && closedId !== null && (
+            <WorkOutcome exerciseId={exerciseId} attemptId={closedId} revision={handedIn} />
           )}
           {handedIn === 'review' && aiFirst !== null && (
             <div className="mt-3">
@@ -481,6 +495,10 @@ export function WritingTaskSolver({
             onRewrite={rewrite}
             nextAttemptNo={attemptNo + 1}
           />
+          {/* The author's answer beside the verdict (plan 91, 1a.3a): `showModel: afterGraded`. */}
+          {verdict !== null && (
+            <WorkOutcome exerciseId={exerciseId} attemptId={verdict.id} revision={verdict.status} />
+          )}
           {/* A model's marks: its remarks under the label that says whose they are. Its
             summary is the comment on the card above already. */}
           {verdict?.reviewedBy === 'ai' && (

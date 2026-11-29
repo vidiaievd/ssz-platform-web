@@ -135,6 +135,8 @@ function mockApi(
     aiReview?: unknown;
     /** The last attempt once something was handed in, when it differs from `last`. */
     lastAfterSubmit?: unknown;
+    /** What `GET .../attempts/<id>/key` answers (plan 91, 1a.4). */
+    key?: unknown;
   } = {},
 ) {
   let handedIn = false;
@@ -167,6 +169,20 @@ function mockApi(
       return responses.aiReview === undefined
         ? json({ code: 'NO_AI_REVIEW' }, 404)
         : json(responses.aiReview);
+    }
+    if (path.endsWith('/key')) {
+      return json(
+        responses.key ?? {
+          status: 'IN_PROGRESS',
+          templateCode: 'writing_task',
+          key: null,
+          selfRating: null,
+          selfRatedAt: null,
+        },
+      );
+    }
+    if (path.endsWith('/self-rating')) {
+      return json({ attemptId: 'att-1', rating: 'GOOD', ratedAt: '2026-11-29T12:00:00.000Z' });
     }
     if (path.endsWith('/check')) return json(CHECKED);
     if (path.endsWith('/submit')) {
@@ -396,7 +412,14 @@ describe('WritingTaskSolver', () => {
           countsAt: null,
         },
       }),
-      aiReview: { outcome: 'returned', items: [], summary: 'Se på verbet.', marks: null, reviewedAt: null, disputedAt: null },
+      aiReview: {
+        outcome: 'returned',
+        items: [],
+        summary: 'Se på verbet.',
+        marks: null,
+        reviewedAt: null,
+        disputedAt: null,
+      },
     });
     renderSolver(fetchMock);
     await screen.findByRole('textbox', { name: 'Your text' });
@@ -417,9 +440,21 @@ describe('WritingTaskSolver', () => {
       last: attemptRecord({
         schoolId: 'school-1',
         aiFirst: true,
-        provisionalVerdict: { outcome: 'approved', comment: null, at: '2026-11-27T10:01:00.000Z', countsAt: null },
+        provisionalVerdict: {
+          outcome: 'approved',
+          comment: null,
+          at: '2026-11-27T10:01:00.000Z',
+          countsAt: null,
+        },
       }),
-      aiReview: { outcome: 'approved', items: [], summary: null, marks: null, reviewedAt: null, disputedAt: null },
+      aiReview: {
+        outcome: 'approved',
+        items: [],
+        summary: null,
+        marks: null,
+        reviewedAt: null,
+        disputedAt: null,
+      },
     });
     renderSolver(fetchMock);
 
@@ -427,24 +462,52 @@ describe('WritingTaskSolver', () => {
   });
 
   // Plan 79, step 2.1c: self-study with no AI review closes the attempt as NO_REVIEWER.
-  it('says nobody will read the text when the engine has no reviewer for it', async () => {
-    const { fetchMock } = mockApi({ submit: { ...ROUTED, reviewer: 'none' } });
+  // Plan 91, 1a.4: with nobody to read it, the author's answer and the learner's own rating.
+  const NO_REVIEWER_KEY = {
+    status: 'NO_REVIEWER',
+    templateCode: 'writing_task',
+    key: {
+      templateCode: 'writing_task',
+      model: 'Hei Kari! Takk for sist.',
+      points: [],
+      rubric: null,
+    },
+    selfRating: null,
+    selfRatedAt: null,
+  };
+
+  it('with nobody to read the text: the author’s answer and the self-rating', async () => {
+    const { fetchMock, calls } = mockApi({
+      submit: { ...ROUTED, reviewer: 'none' },
+      key: NO_REVIEWER_KEY,
+    });
     renderSolver(fetchMock);
     await screen.findByRole('textbox', { name: 'Your text' });
 
     write('ett to tre fire fem');
     await userEvent.click(screen.getByRole('button', { name: 'Hand in for review' }));
 
-    expect(await screen.findByText('Handed in. Nobody will read it.')).toBeInTheDocument();
+    expect(await screen.findByText('Done.')).toBeInTheDocument();
+    expect(await screen.findByText('Hei Kari! Takk for sist.')).toBeInTheDocument();
     expect(screen.queryByText(/Your teacher responds/)).not.toBeInTheDocument();
+    expect(screen.queryByText('Handed in. Nobody will read it.')).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'I managed' }));
+    expect(await screen.findByText('Your rating: I managed.')).toBeInTheDocument();
+    expect(calls.find((c) => c.path.endsWith('/self-rating'))?.body).toEqual({ rating: 'GOOD' });
   });
 
-  it('shows text nobody could read as handed in, not as graded', async () => {
-    const { fetchMock } = mockApi({ last: attemptRecord({ status: 'NO_REVIEWER' }) });
+  it('shows text nobody could read as handed in, with the rating asked of the attempt handed in', async () => {
+    const { fetchMock, calls } = mockApi({
+      last: attemptRecord({ id: 'att-old', status: 'NO_REVIEWER' }),
+      key: NO_REVIEWER_KEY,
+    });
     renderSolver(fetchMock);
 
-    expect(await screen.findByText('Handed in. Nobody will read it.')).toBeInTheDocument();
+    expect(await screen.findByText('Done.')).toBeInTheDocument();
     expect(screen.getByText('Levert tekst fra i går')).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'With difficulty' })).toBeInTheDocument();
+    expect(calls.some((c) => c.path.endsWith('/attempts/att-old/key'))).toBe(true);
   });
 
   describe('a model reads the text (plan 79, 2.3c2)', () => {
