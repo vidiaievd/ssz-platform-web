@@ -37,3 +37,17 @@ export function useTrialDaysLeft(): number | null {
   const entitlements = useContext(EntitlementsContext);
   return trialDaysLeft(entitlements, new Date());
 }
+
+/**
+ * Whether the shell stands in a learner's own account on the free plan — the only reader of the
+ * quiet line about paid AI review (platform plan 91, phase 1a, point 7). A workspace, a paid or
+ * trial subscription, or no provider at all → false: when unsure, say nothing.
+ */
+export function useOnFreeOwnPlan(): boolean {
+  const entitlements = useContext(EntitlementsContext);
+  return (
+    entitlements !== null &&
+    entitlements.account.type === 'user' &&
+    entitlements.subscription === null
+  );
+}

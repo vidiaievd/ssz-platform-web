@@ -1033,5 +1033,25 @@
     "drillPrev": "Forrige",
     "drillNext": "Neste",
     "drillList": "Alle setninger"
+  },
+  "selfReview": {
+    "done": "Ferdig.",
+    "keyTitle": "Forfatterens svar",
+    "points": "Dette bør svaret dekke",
+    "required": "(obligatorisk)",
+    "alsoRight": "Også riktig:",
+    "rubric": "Slik vurderes arbeidet",
+    "askWithKey": "Sammenlign svaret ditt med forfatterens. Hvordan gikk det?",
+    "askWithoutKey": "Hvordan gikk det?",
+    "askWhy": "Vurderingen din avgjør når oppgaven kommer tilbake til repetisjon.",
+    "ratingGood": "Jeg klarte det",
+    "ratingHard": "Med strev",
+    "ratingAgain": "Jeg klarte det ikke",
+    "ratedAs": "Din vurdering: {rating}.",
+    "ratedWhy": "Oppgaven kommer tilbake til repetisjon når det er tid.",
+    "rateFailed": "Vurderingen ble ikke lagret. Prøv igjen.",
+    "rateClosed": "Dette arbeidet kan ikke vurderes her lenger.",
+    "plusHint": "Flere KI-gjennomganger følger med Plus.",
+    "plusHintClose": "Skjul"
   }
 }
