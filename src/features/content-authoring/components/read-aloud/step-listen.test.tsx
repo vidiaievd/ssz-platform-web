@@ -101,6 +101,22 @@ describe('StepListen — the note (RA-B6)', () => {
   });
 });
 
+describe('StepListen — the example answer for the student (plan 91, 1a.3b)', () => {
+  it('is offered on a monologue prompt and written into the document', async () => {
+    const changes: ReadAloudDocument[] = [];
+    const { user } = renderStep({ ...sampleReadAloud(), mode: 'monologue' }, (next) => changes.push(next));
+    const fields = screen.getAllByLabelText('Example answer for the student');
+    expect(fields).toHaveLength(2);
+    await user.type(fields[0]!, 'Jeg');
+    expect(changes.at(-1)?.prompts[0]?.model).toBe('Jeg');
+  });
+
+  it('is not offered when reading a passage aloud', () => {
+    renderStep(sampleReadAloud());
+    expect(screen.queryByLabelText('Example answer for the student')).not.toBeInTheDocument();
+  });
+});
+
 describe('StepListen — a11y', () => {
   it('has no axe violations', async () => {
     const { container } = renderStep(sampleReadAloud());
