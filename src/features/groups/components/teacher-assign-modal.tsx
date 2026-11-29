@@ -337,40 +337,46 @@ export function TeacherAssignModal({
         },
         override,
       );
-      if (result.ok) {
-        const warnings = result.warnings ?? [];
-        const label = warnings.length > 0
-          ? `Assigned ${selected?.name} as ${role} — ${warnings.length} warning${warnings.length > 1 ? 's' : ''}`
-          : `Assigned ${selected?.name} as ${role}`;
-        toast.success(label);
-        closeModal();
-        router.refresh();
-      } else {
-        if (result.conflicts && result.conflicts.length > 0) {
-          setServerError(
-            t('assignTeacher.serverRejected', {
-              reasons: result.conflicts.map((c) => c.type).join(', '),
-            }),
-          );
-        } else if (result.blocked === 'role-taken') {
-          setReplaceFor(choiceKey);
-          setServerError(
-            t(role === 'co-primary' ? 'assignTeacher.errorCoPrimaryTaken' : 'assignTeacher.errorPrimaryTaken', {
-              name: selected?.name ?? '',
-            }),
-          );
-        } else if (result.blocked) {
-          setServerError(
-            result.blocked === 'no-primary'
-              ? t('assignTeacher.errorNoPrimary')
-              : result.blocked === 'already-in-group'
-                ? t('assignTeacher.errorAlreadyInGroup')
-                : t('assignTeacher.errorBlocked'),
-          );
+      // React does not keep updates made after an `await` inside the transition: without
+      // this the message would commit at once and the button would stay "Assigning…" until
+      // a later render. Wrapped, the message, the "Replace" button and `isPending = false`
+      // land in the same commit.
+      startTransition(() => {
+        if (result.ok) {
+          const warnings = result.warnings ?? [];
+          const label = warnings.length > 0
+            ? `Assigned ${selected?.name} as ${role} — ${warnings.length} warning${warnings.length > 1 ? 's' : ''}`
+            : `Assigned ${selected?.name} as ${role}`;
+          toast.success(label);
+          closeModal();
+          router.refresh();
         } else {
-          setServerError(t('assignTeacher.errorGeneric'));
+          if (result.conflicts && result.conflicts.length > 0) {
+            setServerError(
+              t('assignTeacher.serverRejected', {
+                reasons: result.conflicts.map((c) => c.type).join(', '),
+              }),
+            );
+          } else if (result.blocked === 'role-taken') {
+            setReplaceFor(choiceKey);
+            setServerError(
+              t(role === 'co-primary' ? 'assignTeacher.errorCoPrimaryTaken' : 'assignTeacher.errorPrimaryTaken', {
+                name: selected?.name ?? '',
+              }),
+            );
+          } else if (result.blocked) {
+            setServerError(
+              result.blocked === 'no-primary'
+                ? t('assignTeacher.errorNoPrimary')
+                : result.blocked === 'already-in-group'
+                  ? t('assignTeacher.errorAlreadyInGroup')
+                  : t('assignTeacher.errorBlocked'),
+            );
+          } else {
+            setServerError(t('assignTeacher.errorGeneric'));
+          }
         }
-      }
+      });
     });
   }
 
