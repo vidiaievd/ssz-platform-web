@@ -3,11 +3,11 @@
 import { useParams } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
 
-import type { Entitlements } from '@/features/entitlements';
+import { useCan, type Entitlements } from '@/features/entitlements';
 import type { AiPrecheckSettings } from '@/features/school/types/ai-precheck';
 
 /** The feature key a school's plan needs before its learners rehearse with a model. */
-const FEATURE = 'ai.practice';
+const FEATURE = 'ai.practice' as const;
 
 interface EnrollmentRow {
   containerId?: string;
@@ -37,27 +37,29 @@ async function schoolOf(courseId: string): Promise<string | null> {
 
 /**
  * Whether «Check» with a model is drawn for the exercises of the course on screen (platform
- * plan 84, web step 8).
+ * plan 84, web step 8; plan 91, step 1a.4 for a learner without a school).
  *
- * The rehearsal is a school's: the school pays, and it has to have switched it on
- * (`GET schools/:id/ai-precheck`) and have `ai.practice` in its plan. Which school is the
- * learner's enrolment in the course — read from the route, since the solvers know only their
- * exercise; a page outside a course (a redo from «My work») has no course and draws nothing.
- * This only hides a button: the engine checks the same things and refuses with 403 (or answers
- * `refused`), so a wrong guess here lets nothing in.
+ * At a school the school pays: it has to have switched the rehearsal on
+ * (`GET schools/:id/ai-precheck`) and have `ai.practice` in its plan. Without a school the
+ * learner's own plan pays (plan 91, step 1a.2) — `ai.practice` in the rights the student shell
+ * read for them. Which school is the learner's enrolment in the course — read from the route,
+ * since the solvers know only their exercise; a page outside a course (a redo from «My work»)
+ * has no course and draws nothing. This only hides a button: the engine checks the same things
+ * and refuses with 403 (or answers `refused`), so a wrong guess here lets nothing in.
  */
 export function usePrecheckAvailability(): boolean {
   const params = useParams<{ courseId?: string }>();
   const courseId = typeof params?.courseId === 'string' ? params.courseId : null;
+  const ownPlan = useCan()(FEATURE);
 
-  const { data } = useQuery<boolean>({
+  const { data } = useQuery<boolean | 'own'>({
     queryKey: ['precheck-availability', courseId],
     enabled: courseId !== null,
     staleTime: 5 * 60_000,
     refetchOnWindowFocus: false,
     queryFn: async () => {
       const schoolId = await schoolOf(courseId as string);
-      if (schoolId === null) return false;
+      if (schoolId === null) return 'own';
       const [setting, rights] = await Promise.all([
         getJson<AiPrecheckSettings>(`/api/schools/${schoolId}/ai-precheck`),
         getJson<Entitlements>(`/api/subscriptions/me?workspaceId=${schoolId}`),
@@ -65,5 +67,5 @@ export function usePrecheckAvailability(): boolean {
       return setting?.enabled === true && rights?.features[FEATURE]?.enabled === true;
     },
   });
-  return data === true;
+  return data === 'own' ? ownPlan : data === true;
 }

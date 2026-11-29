@@ -673,6 +673,33 @@ describe('WritingTaskSolver', () => {
       expect(screen.queryByRole('button', { name: 'Check' })).toBeNull();
     });
 
+    it('on one’s own, «Check» is the main button and comes before the hand-in (plan 91, 1a.4)', async () => {
+      precheck.available = true;
+      school.learner = false;
+      const { fetchMock } = mockApi();
+      renderSolver(fetchMock);
+      await screen.findByRole('textbox', { name: 'Your text' });
+      write('ett to tre fire fem');
+
+      const check = screen.getByRole('button', { name: 'Check' });
+      const done = screen.getByRole('button', { name: 'Done' });
+      expect(check).toHaveAttribute('data-primary', 'true');
+      expect(check.compareDocumentPosition(done) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+
+    it('at a school, «Check» stays second to the hand-in', async () => {
+      precheck.available = true;
+      const { fetchMock } = mockApi();
+      renderSolver(fetchMock);
+      await screen.findByRole('textbox', { name: 'Your text' });
+      write('ett to tre fire fem');
+
+      const check = screen.getByRole('button', { name: 'Check' });
+      const send = screen.getByRole('button', { name: 'Hand in for review' });
+      expect(check).not.toHaveAttribute('data-primary');
+      expect(send.compareDocumentPosition(check) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+
     it('rehearses the text on the open attempt and hands in nothing', async () => {
       precheck.available = true;
       const { fetchMock, calls } = mockApi();

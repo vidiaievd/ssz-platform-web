@@ -346,6 +346,19 @@ export function WritingTaskSolver({
   // A hand-in that cannot be made yet is not drawn (OPEN-QUESTIONS П-9, as on the phone): the
   // note says what is left instead of a dimmed button.
   const sending = submit.isPending || confirmingDelivery;
+  /**
+   * On one's own nobody reads the hand-in, so the rehearsal is the review there is: «Check»
+   * comes first and filled, the hand-in second (plan 91, phase 1a, point 2).
+   */
+  const precheckFirst = precheckOn && !schoolLearner;
+  const precheckButton = (
+    <PrecheckButton
+      run={precheck}
+      draft={value.text.trim() === '' ? null : { text: value.text, ticked: value.ticked }}
+      disabled={sending}
+      primary={precheckFirst}
+    />
+  );
 
   /**
    * Every edit, and the "saving" line that goes with it.
@@ -397,13 +410,20 @@ export function WritingTaskSolver({
       {phase === 'draft' ? (
         <>
           <div className="mt-4 flex flex-wrap items-center gap-3">
+            {precheckFirst && precheckButton}
             {(gate.canSubmit || sending) && (
               <button
                 type="button"
                 disabled={sending}
                 onClick={send}
-                className="rounded-xl px-5 py-2.5 text-[14px] font-bold text-white disabled:opacity-60"
-                style={{ background: GRADED_ACCENT }}
+                className={`rounded-xl border-[1.5px] px-5 py-2.5 text-[14px] font-bold disabled:opacity-60 ${
+                  precheckFirst ? 'bg-transparent' : 'text-white'
+                }`}
+                style={
+                  precheckFirst
+                    ? { borderColor: GRADED_ACCENT, color: GRADED_ACCENT }
+                    : { borderColor: GRADED_ACCENT, background: GRADED_ACCENT }
+                }
               >
                 {sending
                   ? t('writingTask.sending')
@@ -412,13 +432,7 @@ export function WritingTaskSolver({
                     : t('handInDone')}
               </button>
             )}
-            {precheckOn && (
-              <PrecheckButton
-                run={precheck}
-                draft={value.text.trim() === '' ? null : { text: value.text, ticked: value.ticked }}
-                disabled={submit.isPending || confirmingDelivery}
-              />
-            )}
+            {precheckOn && !precheckFirst && precheckButton}
             {note !== null && <span className="text-[12.5px] text-(--ssz-text-muted)">{note}</span>}
 
             {/* 47.0.B: what a failed send actually did, resolved against the server first. */}

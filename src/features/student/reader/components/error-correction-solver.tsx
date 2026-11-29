@@ -133,6 +133,11 @@ export function ErrorCorrectionSolver({
   // engine reads the key first and asks the model only for what the key cannot settle.
   const precheckOn = usePrecheckAvailability();
   const precheck = usePrecheckRun(exerciseId, attemptId);
+  /**
+   * On one's own nobody reads the hand-in, so the rehearsal is the review there is: «Check»
+   * comes first and filled, the hand-in second (plan 91, phase 1a, point 2).
+   */
+  const precheckFirst = precheckOn && !schoolLearner;
 
   const [value, setValue] = useState<ErrorCorrectionValue>({});
   /** The last self-check the server answered, cleared the moment the work changes. */
@@ -418,6 +423,7 @@ export function ErrorCorrectionSolver({
                 draft={untouchedCount === totalItems ? null : { items: value }}
                 disabled={submit.isPending || confirmingDelivery}
                 onResult={takeSelfCheck}
+                primary={precheckFirst}
               />
             ) : (
               projection.flow.selfCheck > 0 && (
@@ -458,8 +464,14 @@ export function ErrorCorrectionSolver({
               type="button"
               disabled={submit.isPending || confirmingDelivery}
               onClick={allTouched ? send : showUntouched}
-              className="rounded-xl px-5 py-2.5 text-[14px] font-bold text-white disabled:opacity-60"
-              style={{ background: PRACTICE_ACCENT }}
+              className={`rounded-xl border-[1.5px] px-5 py-2.5 text-[14px] font-bold disabled:opacity-60 ${
+                precheckFirst ? 'bg-transparent' : 'text-white'
+              }`}
+              style={
+                precheckFirst
+                  ? { borderColor: PRACTICE_ACCENT, color: PRACTICE_ACCENT }
+                  : { borderColor: PRACTICE_ACCENT, background: PRACTICE_ACCENT }
+              }
             >
               {submit.isPending || confirmingDelivery
                 ? t('errorCorrection.sending')
