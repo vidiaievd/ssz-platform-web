@@ -117,6 +117,11 @@ export interface ReadAloudBodyProps {
    * verdict, or that it is coming — drawn under the «with the teacher» card.
    */
   aiFirst?: ReactNode;
+  /**
+   * The author's answer and, for work nobody reviews, the learner's own rating (platform plan 91,
+   * 1a.4) — drawn under the `unread` card and under the verdict.
+   */
+  outcome?: ReactNode;
   onSubmit: () => void;
   onRetryUpload: (itemId: string, n: number) => void;
   submitting?: boolean;
@@ -182,6 +187,7 @@ export function ReadAloudBody({
   submitted = [],
   graded,
   aiFirst,
+  outcome,
   onSubmit,
   onRetryUpload,
   submitting = false,
@@ -361,8 +367,8 @@ export function ReadAloudBody({
               <p className="m-0">
                 {unread ? (
                   <>
-                    <b>{t('sent.unreadTitle')}</b>{' '}
-                    {dropped ? t('sent.droppedBody') : t('sent.unreadBody')}
+                    <b>{t('sent.unreadTitle')}</b>
+                    {dropped && <> {t('sent.droppedBody')}</>}
                   </>
                 ) : byAi ? (
                   <>
@@ -388,7 +394,9 @@ export function ReadAloudBody({
             </div>
           )}
           {stage === 'sent' && aiFirst}
+          {stage === 'sent' && unread && outcome}
           {stage === 'graded' && graded}
+          {stage === 'graded' && outcome}
         </>
       )}
     </div>

@@ -815,6 +815,11 @@ export interface AttemptRecord {
   aiFirst?: boolean;
   /** That model's verdict while the teacher's is awaited — it does not count yet. */
   provisionalVerdict?: ProvisionalVerdict | null;
+  /**
+   * The learner's own rating of `NO_REVIEWER` work (platform plan 91, 1a.3c); null while it waits
+   * for one. Absent from engines before the step.
+   */
+  selfRating?: 'GOOD' | 'HARD' | 'AGAIN' | null;
 }
 
 /**

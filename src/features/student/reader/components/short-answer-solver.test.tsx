@@ -98,6 +98,8 @@ interface ApiOptions {
   lastAfterSubmit?: unknown;
   /** What `GET .../ai-review` answers; 404 without one. */
   aiReview?: unknown;
+  /** What `GET .../attempts/<id>/key` answers (plan 91, 1a.4). */
+  key?: unknown;
 }
 
 function mockApi(options: ApiOptions = {}) {
@@ -121,6 +123,17 @@ function mockApi(options: ApiOptions = {}) {
       return json(body);
     }
 
+    if (path.endsWith('/key')) {
+      return json(
+        options.key ?? {
+          status: 'IN_PROGRESS',
+          templateCode: 'short_answer',
+          key: null,
+          selfRating: null,
+          selfRatedAt: null,
+        },
+      );
+    }
     if (path.endsWith('/ai-review')) {
       return options.aiReview === undefined
         ? json({ code: 'NO_AI_REVIEW' }, 404)
@@ -242,8 +255,49 @@ describe('ShortAnswerSolver', () => {
   });
 
   // Plan 79, step 2.1c: self-study with no AI review closes the attempt as NO_REVIEWER.
-  it('says nobody will check the set further when the engine has no reviewer for it', async () => {
-    renderSolver(mockApi({ submit: { ...ROUTED, reviewer: 'none' } }));
+  it('asks the rating of a set closed earlier with nobody to check it, above the fresh one', async () => {
+    const api = mockApi({
+      last: {
+        attempt: {
+          id: 'att-old',
+          exerciseId: 'ex-1',
+          templateCode: 'short_answer',
+          status: 'NO_REVIEWER',
+          selfRating: null,
+          submittedAnswer: { answers: [] },
+        },
+      },
+      key: {
+        status: 'NO_REVIEWER',
+        templateCode: 'short_answer',
+        key: null,
+        selfRating: null,
+        selfRatedAt: null,
+      },
+    });
+    renderSolver(api);
+
+    expect(await screen.findByRole('button', { name: 'I managed' })).toBeInTheDocument();
+    expect(api.mock.calls.some(([u]) => String(u).endsWith('/attempts/att-old/key'))).toBe(true);
+    expect(screen.getByRole('textbox')).toBeInTheDocument();
+  });
+
+  it('with nobody to check the set: the model answers and the self-rating', async () => {
+    renderSolver(
+      mockApi({
+        submit: { ...ROUTED, reviewer: 'none' },
+        key: {
+          status: 'NO_REVIEWER',
+          templateCode: 'short_answer',
+          key: {
+            templateCode: 'short_answer',
+            questions: [{ id: 'sa1', prompt: 'Hvor lenge?', model: 'I tre år.', why: '' }],
+          },
+          selfRating: null,
+          selfRatedAt: null,
+        },
+      }),
+    );
     await screen.findByRole('textbox');
 
     await handIn('Han har jobbet der i tre år.');
@@ -252,9 +306,11 @@ describe('ShortAnswerSolver', () => {
     await userEvent.click(await screen.findByRole('button', { name: /send for checking/i }));
 
     await waitFor(() =>
-      expect(screen.getByRole('status')).toHaveTextContent('Nobody will check them further'),
+      expect(screen.getByRole('status')).toHaveTextContent('Nobody reviews these answers'),
     );
     expect(screen.getByRole('status')).not.toHaveTextContent('Your teacher');
+    expect(await screen.findByText('I tre år.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'With difficulty' })).toBeInTheDocument();
   });
 
   it('says the AI is reading the set, then shows its verdict under its label (plan 79, 2.3c2)', async () => {

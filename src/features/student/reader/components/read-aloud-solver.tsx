@@ -14,6 +14,7 @@ import {
   aiFirstFromSubmit,
   type AiFirstTarget,
 } from '@/features/student/ai-review';
+import { WorkOutcome } from '@/features/student/self-review';
 import {
   AttemptRequestError,
   fetchDraft,
@@ -715,6 +716,24 @@ function ReadAloudSession({
         sourceOf={sourceOf}
         submitted={submitted}
         graded={graded}
+        outcome={
+          stage === 'graded' && verdict !== null ? (
+            <WorkOutcome
+              exerciseId={exerciseId}
+              attemptId={verdict.id}
+              revision={verdict.status}
+              showKey={projection.mode !== 'read'}
+            />
+          ) : stage === 'sent' && unread ? (
+            <WorkOutcome
+              exerciseId={exerciseId}
+              attemptId={handedInId}
+              revision={dropped ? 'dropped' : 'unread'}
+              // A passage read aloud is its own example: the text is on the screen already.
+              showKey={projection.mode !== 'read'}
+            />
+          ) : undefined
+        }
         {...(aiFirst !== null && !byAi && !unread
           ? {
               aiFirst: (
@@ -724,7 +743,9 @@ function ReadAloudSession({
                   templateCode={TEMPLATE_CODE}
                   initial={aiFirst.initial}
                   promptLabel={labelOf}
-                  passageOf={(itemId) => projection.prompts.find((p) => p.id === itemId)?.text ?? null}
+                  passageOf={(itemId) =>
+                    projection.prompts.find((p) => p.id === itemId)?.text ?? null
+                  }
                 />
               ),
             }
