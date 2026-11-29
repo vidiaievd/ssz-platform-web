@@ -1046,6 +1046,10 @@
       "title": "Mangler oversettelser for noen grensesnittspråk",
       "fix": "Legg til de manglende oversettelsene"
     },
+    "SELF_STUDY_NO_KEY": {
+      "title": "En elev uten skole får ikke noe svar å sammenligne med",
+      "fix": "I et offentlig kurs er det ingen som vurderer arbeidet til en slik elev: oppgaven slutter med forfatterens svar og elevens egen vurdering. Skriv et eksempelsvar (for høytlesing: på hver muntlige oppgave) og la elevene se det når arbeidet er avsluttet"
+    },
     "GAPFILL_EX_NO_SENTENCES": {
       "title": "Luketeksten har ingen setninger",
       "fix": "Legg til minst én setning i steg 1"

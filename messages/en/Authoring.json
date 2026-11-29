@@ -1046,6 +1046,10 @@
       "title": "Missing translations for some UI languages",
       "fix": "Add the missing localizations"
     },
+    "SELF_STUDY_NO_KEY": {
+      "title": "A learner without a school gets no answer to compare with",
+      "fix": "In a public course nobody reviews such a learner's work: the exercise ends with the author's answer and their own rating. Write an example answer (for read-aloud, on every spoken prompt) and let learners see it after the work is closed"
+    },
     "GAPFILL_EX_NO_SENTENCES": {
       "title": "Gap-fill has no sentences",
       "fix": "Add at least one sentence in step 1"
