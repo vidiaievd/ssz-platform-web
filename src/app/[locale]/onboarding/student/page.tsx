@@ -10,6 +10,7 @@ import { requireVerifiedUser } from '@/lib/auth/protect';
 import { getStudentProfile } from '@/features/profile/api/get-student-profile';
 import { OnboardingShell } from '@/features/profile/components/onboarding/shell';
 import { getMyProfile } from '@/features/profile/api/get-my-profile';
+import { onboardingLocale } from '@/features/profile/lib/onboarding-defaults';
 
 type Props = {
   searchParams: Promise<{ token?: string }>;
@@ -53,7 +54,7 @@ export default async function OnboardStudentPage({ searchParams }: Props) {
         initialProfileValues={{
           displayName: profile?.displayName ?? '',
           timezone: profile?.timezone || detectedTimezone,
-          uiLocale: (profile?.uiLocale as 'en' | 'nb' | 'uk' | 'ru') ?? (locale as 'en' | 'nb' | 'uk' | 'ru') ?? 'en',
+          uiLocale: onboardingLocale(locale),
         }}
       />
     </div>

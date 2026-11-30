@@ -98,7 +98,8 @@
       "removed": "Fjernet {language}",
       "duplicate": {
         "error": "Du har allerede lagt til dette språket"
-      }
+      },
+      "placeholder": "Velg et språk"
     }
   },
   "targets": {

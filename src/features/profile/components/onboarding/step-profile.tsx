@@ -1,6 +1,6 @@
 'use client';
 
-import { useTransition } from 'react';
+import { useEffect, useTransition } from 'react';
 import { useForm, useController, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
@@ -14,6 +14,7 @@ import { onboardingProfileSchema, type OnboardingProfileValues } from '../../sch
 import { saveProfileStepAction } from '../../actions/save-profile-step';
 import { useOnboardingStore } from '../../stores/onboarding-store';
 import { TimezoneSelect } from './timezone-select';
+import { onboardingTimezone } from '../../lib/onboarding-defaults';
 
 type StepProfileProps = {
   initialValues: OnboardingProfileValues;
@@ -40,6 +41,15 @@ export function StepProfile({ initialValues, headingRef, onNext }: StepProfilePr
 
   const { field: tzField } = useController({ name: 'timezone', control });
   const { field: localeField } = useController({ name: 'uiLocale', control });
+
+  // The server cannot see the person's zone; the browser can. Runs once, on the first render's value.
+  const initialTimezone = initialValues.timezone;
+  const setTimezone = tzField.onChange;
+  useEffect(() => {
+    const browser = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const offered = onboardingTimezone(initialTimezone, browser);
+    if (offered !== initialTimezone) setTimezone(offered);
+  }, [initialTimezone, setTimezone]);
 
   const bioValue = useWatch({ control, name: 'bio' }) ?? '';
   const bioLength = bioValue.length;

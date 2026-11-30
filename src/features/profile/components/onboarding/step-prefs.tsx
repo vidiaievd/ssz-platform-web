@@ -192,7 +192,7 @@ export function StepPrefs({ headingRef, onBack, onDone }: StepPrefsProps) {
                 disabled={isLoading}
                 autoFocus={newRowIdx === idx}
                 removeLabel={t('prefs.targets.remove', { language: target.code || '…' })}
-                languagePlaceholder={t('prefs.native.placeholder')}
+                languagePlaceholder={t('prefs.targets.placeholder')}
               />
             ))}
             <Button

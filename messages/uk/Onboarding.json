@@ -98,7 +98,8 @@
       "removed": "Видалено {language}",
       "duplicate": {
         "error": "Ви вже додали цю мову"
-      }
+      },
+      "placeholder": "Оберіть мову"
     }
   },
   "targets": {
