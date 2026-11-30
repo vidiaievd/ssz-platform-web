@@ -239,7 +239,7 @@ function buildCtaHref(opts: {
     const active = modules.find((m) => m.status === 'in_progress');
     if (active) return `${base}/courses/${courseId}/${active.moduleId}`;
   }
-  if (scenario === 'start') {
+  if (scenario === 'start' || scenario === 'begin') {
     const next = modules.find((m) => m.status === 'not_started');
     if (next) return `${base}/courses/${courseId}/${next.moduleId}`;
   }

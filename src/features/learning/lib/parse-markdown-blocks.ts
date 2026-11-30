@@ -268,8 +268,19 @@ export function parseMarkdownBlocks(chunk: string): MarkdownBlock[] {
         const match = BULLET.exec(current.text);
         if (!match) break;
         const itemStart = current.start + (current.text.length - match[1]!.length);
-        items.push(joinPieces([trimmedPiece(chunk, itemStart, itemStart + match[1]!.length)], ''));
+        const pieces: SourcePiece[] = [trimmedPiece(chunk, itemStart, itemStart + match[1]!.length)];
         i += 1;
+        // An indented line under an item continues it (CommonMark): a long item wrapped in the
+        // source is one item, not an item and a stray paragraph (plan 91, finding 1.8-9).
+        while (i < lines.length) {
+          const next = lines[i]!;
+          if (!next.trim() || !/^\s/.test(next)) break;
+          const nextTrimmed = next.trim();
+          if (BULLET.test(nextTrimmed) || HEADING.test(nextTrimmed) || IMAGE_LINE.test(nextTrimmed)) break;
+          pieces.push(trimmedPiece(chunk, lineStart[i]!, lineStart[i]! + next.length));
+          i += 1;
+        }
+        items.push(joinPieces(pieces, ' '));
       }
       blocks.push({ kind: 'list', items });
       continue;

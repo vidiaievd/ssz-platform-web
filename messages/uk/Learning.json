@@ -196,7 +196,11 @@
       "historyLabel": "ЛИШЕ ПЕРЕГЛЯД",
       "historyTitle": "Курс лишився для перегляду",
       "historyMeta": "Уроки можна перечитати, але нові вправи почати не можна.",
-      "historyCta": "Переглянути уроки"
+      "historyCta": "Переглянути уроки",
+      "beginLabel": "ПЕРШИЙ БЛОК",
+      "beginTitle": "Почніть курс",
+      "beginMeta": "Почніть з першого блоку — читайте, слухайте, вправляйтеся.",
+      "beginCta": "Почати"
     },
     "viewToggle": {
       "units": "Блоки",
@@ -207,7 +211,8 @@
       "statusActive": "В процесі",
       "statusLocked": "Заблоковано",
       "lessons": "{done} із {total} уроків",
-      "continueUnit": "Продовжити"
+      "continueUnit": "Продовжити",
+      "statusNotStarted": "Не розпочато"
     },
     "levelAccordion": {
       "units": "{done} із {total} блоків"

@@ -19,6 +19,7 @@ import {
 } from '@/features/student/exercises/audio';
 
 import { Instr } from './instr';
+import { PassageMarkdown } from './passage-markdown';
 
 /**
  * Where the runner is — BEHAVIOR §6, the state machine.
@@ -439,7 +440,7 @@ export function MultipleChoiceGroupBody({
             {/* Below the split the passage stacks above the table and gets its own
                 scroll, so a long text does not push the statements off the screen (R26). */}
             <div
-              className="overflow-y-auto px-3.5 py-3 whitespace-pre-wrap"
+              className="overflow-y-auto px-3.5 py-3"
               style={{
                 borderLeft: '2px solid var(--ssz-border-strong)',
                 background: 'var(--ssz-bg-subtle)',
@@ -451,7 +452,7 @@ export function MultipleChoiceGroupBody({
                 maxHeight: split ? undefined : 210,
               }}
             >
-              {passage}
+              <PassageMarkdown text={passage} />
             </div>
           </div>
         )}

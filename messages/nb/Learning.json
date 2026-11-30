@@ -196,7 +196,11 @@
       "historyLabel": "KUN LESING",
       "historyTitle": "Kurset er bevart for lesing",
       "historyMeta": "Du kan lese leksjonene igjen, men nye øvelser kan ikke startes.",
-      "historyCta": "Les leksjonene"
+      "historyCta": "Les leksjonene",
+      "beginLabel": "FØRSTE ENHET",
+      "beginTitle": "Start kurset",
+      "beginMeta": "Begynn med første enhet — les, lytt og øv.",
+      "beginCta": "Start"
     },
     "viewToggle": {
       "units": "Enhetsflyt",
@@ -207,7 +211,8 @@
       "statusActive": "Pågår",
       "statusLocked": "Låst",
       "lessons": "{done} av {total} leksjoner",
-      "continueUnit": "Fortsett"
+      "continueUnit": "Fortsett",
+      "statusNotStarted": "Ikke startet"
     },
     "levelAccordion": {
       "units": "{done} av {total} enheter"

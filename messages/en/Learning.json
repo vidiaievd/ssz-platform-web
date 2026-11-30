@@ -196,7 +196,11 @@
       "historyLabel": "READ ONLY",
       "historyTitle": "This course is kept for reading",
       "historyMeta": "You can read the lessons again, but new exercises can’t be started.",
-      "historyCta": "Read the lessons"
+      "historyCta": "Read the lessons",
+      "beginLabel": "FIRST UNIT",
+      "beginTitle": "Start the course",
+      "beginMeta": "Begin with the first unit — read, listen, practise.",
+      "beginCta": "Start"
     },
     "viewToggle": {
       "units": "Unit flow",
@@ -207,7 +211,8 @@
       "statusActive": "In progress",
       "statusLocked": "Locked",
       "lessons": "{done} of {total} lessons",
-      "continueUnit": "Continue"
+      "continueUnit": "Continue",
+      "statusNotStarted": "Not started"
     },
     "levelAccordion": {
       "units": "{done} of {total} units"

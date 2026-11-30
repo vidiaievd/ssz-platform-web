@@ -129,11 +129,14 @@ interface UnitRowProps {
 function UnitRow({ unit, unitHref }: UnitRowProps) {
   const t = useTranslations('Learning.courseHome.unitFlowList');
 
-  const statusLabel = {
-    done: t('statusDone'),
-    active: t('statusActive'),
-    locked: t('statusLocked'),
-  }[unit.status];
+  const statusLabel =
+    unit.status === 'active' && unit.started === false
+      ? t('statusNotStarted')
+      : {
+          done: t('statusDone'),
+          active: t('statusActive'),
+          locked: t('statusLocked'),
+        }[unit.status];
 
   return (
     <li
