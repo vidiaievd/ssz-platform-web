@@ -56,7 +56,7 @@ export function WorkOutcome({ exerciseId, attemptId, revision, showKey = true }:
           exerciseId={exerciseId}
           attemptId={attemptId}
           rating={state.rating}
-          hasKey={state.key !== null}
+          hasKey={keyShown}
           onRated={state.setRating}
         />
       )}

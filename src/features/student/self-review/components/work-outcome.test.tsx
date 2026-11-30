@@ -40,11 +40,11 @@ function attempt(over: Record<string, unknown> = {}) {
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 
-function mount(entitlements: Entitlements | null = FREE, attemptId = 'att-1') {
+function mount(entitlements: Entitlements | null = FREE, attemptId = 'att-1', showKey = true) {
   return render(
     <NextIntlClientProvider locale="en" messages={enMessages}>
       <EntitlementsProvider entitlements={entitlements}>
-        <WorkOutcome exerciseId="ex-1" attemptId={attemptId} revision="unread" />
+        <WorkOutcome exerciseId="ex-1" attemptId={attemptId} revision="unread" showKey={showKey} />
       </EntitlementsProvider>
     </NextIntlClientProvider>,
   );
@@ -112,6 +112,16 @@ describe('the end of free-form work nobody reviews', () => {
     mount();
     expect(await screen.findByText('How did it go?')).toBeTruthy();
     expect(screen.queryByText("The author's answer")).toBeNull();
+  });
+
+  it('a key the screen keeps hidden is not offered to compare with (plan 91, 1.8-20)', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => json(200, attempt())),
+    );
+    mount(FREE, 'att-1', false);
+    expect(await screen.findByText('How did it go?')).toBeTruthy();
+    expect(screen.queryByText("Compare your answer with the author's. How did it go?")).toBeNull();
   });
 
   it('after a verdict: the key without the rubric and without the rating', async () => {

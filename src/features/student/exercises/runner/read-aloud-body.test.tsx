@@ -261,6 +261,14 @@ describe('ReadAloudBody', () => {
     expect(screen.getByText('Hva vil du ha?')).toBeInTheDocument();
     expect(screen.queryByText('Jeg søkte', { exact: false })).toBeNull();
   });
+
+  it('draws a dialogue turn with the pronunciation layer on and no layer for it (plan 91, 1.8-19)', () => {
+    const ex = quick();
+    ex.mode = 'dialogue';
+    ex.prompts[0]!.turn = { situation: 'På telefonen.', partner: 'Hva tenker du om lønnen?' };
+    render(wrap(<Harness ex={ex} port={port} onTrainer={() => undefined} />));
+    expect(screen.getByText('Hva tenker du om lønnen?')).toBeInTheDocument();
+  });
 });
 
 describe('ReadAloudGraded', () => {

@@ -222,6 +222,9 @@ export function ReadAloudBody({
     );
   }
 
+  // A dialogue or monologue prompt has no `text`, and a prompt with no layer would match it:
+  // `undefined === undefined` let the layer of nothing through and the screen fell over.
+  const promptLayer = prosody?.layers[prompt.id];
   const recorded = recordedCount(state, config);
 
   return (
@@ -281,11 +284,13 @@ export function ReadAloudBody({
             mode={projection.mode}
             prompt={prompt}
             language={projection.language}
-            {...(prosody !== undefined && prosody.layers[prompt.id]?.text === prompt.text
+            {...(prosody !== undefined &&
+            promptLayer !== undefined &&
+            promptLayer.text === prompt.text
               ? {
                   prosody: {
-                    layer: prosody.layers[prompt.id]!.layer,
-                    sounds: prosody.layers[prompt.id]!.sounds,
+                    layer: promptLayer.layer,
+                    sounds: promptLayer.sounds,
                     view: wholeTextView(prosody.settings),
                   },
                 }
