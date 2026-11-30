@@ -7,7 +7,8 @@ import { EntitlementsProvider, type Entitlements } from '@/features/entitlements
 
 import { usePrecheckAvailability } from './use-precheck-availability';
 
-vi.mock('next/navigation', () => ({ useParams: () => ({ courseId: 'course-1' }) }));
+const route = vi.hoisted(() => ({ params: { courseId: 'course-1' } as { courseId?: string } }));
+vi.mock('next/navigation', () => ({ useParams: () => route.params }));
 
 const own = (practice: boolean): Entitlements => ({
   account: { type: 'user', externalId: 'u1' },
@@ -35,7 +36,10 @@ const json = (body: unknown) =>
     headers: { 'content-type': 'application/json' },
   });
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  route.params = { courseId: 'course-1' };
+});
 
 describe('«Check» for a learner without a school (plan 91, 1a.4)', () => {
   it('is drawn when the learner’s own plan has ai.practice', async () => {
@@ -77,6 +81,46 @@ describe('«Check» for a learner without a school (plan 91, 1a.4)', () => {
     await waitFor(() =>
       expect(fetchMock.mock.calls.some(([u]) => String(u).endsWith('/ai-precheck'))).toBe(true),
     );
+    await new Promise((r) => setTimeout(r, 0));
+    expect(result.current).toBe(false);
+  });
+});
+
+// Plan 91, 1.8-24: a redo from «My work» has no course in the route, and the button was never
+// drawn — also for a learner whose own plan pays wherever the work is.
+describe('«Check» outside a course', () => {
+  it('is drawn for a learner with no school anywhere, on their own plan', async () => {
+    route.params = {};
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => json([{ containerId: 'course-1', schoolId: null, status: 'ACTIVE' }])),
+    );
+    const { result } = renderHook(() => usePrecheckAvailability(), { wrapper: wrapper(own(true)) });
+    await waitFor(() => expect(result.current).toBe(true));
+  });
+
+  it('is not drawn when any active enrolment goes through a school — the payer is not known', async () => {
+    route.params = {};
+    const fetchMock = vi.fn(async () =>
+      json([
+        { containerId: 'course-1', schoolId: null, status: 'ACTIVE' },
+        { containerId: 'course-2', schoolId: 's1', status: 'ACTIVE' },
+      ]),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    const { result } = renderHook(() => usePrecheckAvailability(), { wrapper: wrapper(own(true)) });
+    await waitFor(() => expect(fetchMock).toHaveBeenCalled());
+    await new Promise((r) => setTimeout(r, 0));
+    expect(result.current).toBe(false);
+    expect(fetchMock.mock.calls).toHaveLength(1);
+  });
+
+  it('is not drawn when the enrolments cannot be read', async () => {
+    route.params = {};
+    const fetchMock = vi.fn(async () => new Response('', { status: 502 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const { result } = renderHook(() => usePrecheckAvailability(), { wrapper: wrapper(own(true)) });
+    await waitFor(() => expect(fetchMock).toHaveBeenCalled());
     await new Promise((r) => setTimeout(r, 0));
     expect(result.current).toBe(false);
   });
