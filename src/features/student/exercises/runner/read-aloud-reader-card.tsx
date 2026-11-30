@@ -16,6 +16,12 @@ export interface ReadAloudReaderCardProps {
   onStart: () => void;
   /** False in the builder's preview: the card is drawn, the button does nothing. */
   interactive?: boolean;
+  /**
+   * The learner's own work: no school, no teacher to grade it or answer in 48 hours — the
+   * recording ends on self-review (plan 91, finding 1.8-18). The builder's preview keeps the
+   * school's words.
+   */
+  ownWork?: boolean;
   accent: string;
 }
 
@@ -33,6 +39,7 @@ export function ReadAloudReaderCard({
   instruction,
   onStart,
   interactive = true,
+  ownWork = false,
   accent,
 }: ReadAloudReaderCardProps) {
   const t = useTranslations('ExerciseRunner.readAloud');
@@ -67,7 +74,7 @@ export function ReadAloudReaderCard({
             {heading}
           </strong>
           <p className="m-0 mt-0.5 text-xs text-(--ssz-text-muted)">
-            {t('card.facts', {
+            {t(ownWork ? 'card.factsOwn' : 'card.facts', {
               mode:
                 projection.mode === 'read'
                   ? t('card.mode.read')
@@ -87,7 +94,13 @@ export function ReadAloudReaderCard({
         {shown}
       </p>
       <p className="m-0 text-xs text-(--ssz-text-muted)">
-        {listenBack ? t('card.rulesListen', { n: takes }) : t('card.rules', { n: takes })}
+        {ownWork
+          ? listenBack
+            ? t('card.rulesListenOwn', { n: takes })
+            : t('card.rulesOwn', { n: takes })
+          : listenBack
+            ? t('card.rulesListen', { n: takes })
+            : t('card.rules', { n: takes })}
       </p>
       <button
         type="button"

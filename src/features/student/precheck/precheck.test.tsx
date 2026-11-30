@@ -73,6 +73,20 @@ describe('«Check» before hand-in', () => {
     );
   });
 
+  // Plan 91, finding 1.8-15: a 25-second check showed only a spinning icon.
+  it('says the model is reading while the check runs, and stops saying it when it is back', async () => {
+    let answer: (r: Response) => void = () => {};
+    vi.stubGlobal('fetch', vi.fn(() => new Promise<Response>((resolve) => { answer = resolve; })));
+    mount();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    expect(await screen.findByText(/about half a minute/)).toBeInTheDocument();
+
+    answer(new Response(JSON.stringify(OK), { status: 200 }));
+    expect(await screen.findByText('Two small slips.')).toBeInTheDocument();
+    expect(screen.queryByText(/about half a minute/)).not.toBeInTheDocument();
+  });
+
   it('has nothing to check while the draft is empty', () => {
     vi.stubGlobal('fetch', reply(200, OK));
     mount(null);

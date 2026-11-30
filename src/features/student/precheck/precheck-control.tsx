@@ -60,6 +60,13 @@ export function PrecheckButton({
         )}
         {t('button')}
       </button>
+      {/* A model reads the work for 20–30 s; a spinning icon alone looked like nothing was
+          happening (plan 91, finding 1.8-15). */}
+      {run.busy && (
+        <span role="status" className="text-[12.5px] text-(--ssz-text-muted)">
+          {t('busy')}
+        </span>
+      )}
       {run.error !== null && (
         <span role="status" className="text-[12.5px] text-(--ssz-feedback-no-fg)">
           {run.error}

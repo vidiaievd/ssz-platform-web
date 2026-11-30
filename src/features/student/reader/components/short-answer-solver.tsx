@@ -49,6 +49,7 @@ import {
   usePrecheckRun,
 } from '@/features/student/precheck';
 import { WorkOutcome } from '@/features/student/self-review';
+import { useSchoolLearner } from '@/features/student/exercises/api/use-school-learner';
 import { submitPassed } from '@/features/student/exercises/lib/submit-passed';
 
 export interface ShortAnswerSolverProps {
@@ -142,6 +143,7 @@ export function ShortAnswerSolver({
   const [review, setReview] = useState<AttemptReview | null>(null);
   /** Who reads the set once it is in — a teacher, a model, nobody (plan 79, 2.1d and 2.3c2). */
   const [handedIn, setHandedIn] = useState<HandedIn>('review');
+  const schoolLearner = useSchoolLearner();
   /** The hand-in a model reads before the teacher (plan 80; OQ-110), shown under «sent». */
   const [aiFirst, setAiFirst] = useState<AiFirstTarget | null>(null);
   /** The handed-in attempt a model is reading, while this screen waits for its verdict. */
@@ -471,6 +473,7 @@ export function ShortAnswerSolver({
           sending={answer.isPending}
           error={error}
           handedIn={handedIn}
+          ownWork={!schoolLearner}
           aiSlow={aiWait === 'slow'}
           audio={audio}
           audioTranscript={transcript}

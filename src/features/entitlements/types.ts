@@ -32,6 +32,11 @@ export interface Entitlements {
    * top bar: rights themselves come from `features`, never from the status.
    */
   subscription: { status: 'trial' | 'active'; periodEnd: string | null } | null;
+  /**
+   * The plan the rights come from. A learner on the free plan usually *has* a subscription — to
+   * `free_individual`, opened at registration — so `subscription === null` does not say «free».
+   */
+  plan?: { code: string; version: number } | null;
   /** A key absent here is not available. */
   features: Partial<Record<string, FeatureEntitlement>>;
   /** When time alone changes this answer. ISO 8601. */

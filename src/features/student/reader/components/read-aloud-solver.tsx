@@ -119,6 +119,7 @@ export function ReadAloudSolver({
   createPort = createBrowserRecorder,
 }: ReadAloudSolverProps) {
   const display = useExerciseForRunner(exerciseId);
+  const schoolLearner = useSchoolLearner();
   const [stage, setStage] = useState<'deciding' | 'card' | 'run'>('deciding');
 
   const asked = useRef(false);
@@ -162,6 +163,7 @@ export function ReadAloudSolver({
       {...(title === undefined ? {} : { title })}
       {...(instruction === undefined ? {} : { instruction })}
       onStart={() => setStage('run')}
+      ownWork={!schoolLearner}
       accent={GRADED_ACCENT}
     />
   );

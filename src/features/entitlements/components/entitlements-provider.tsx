@@ -5,6 +5,7 @@ import { createContext, useCallback, useContext } from 'react';
 import { can } from '../lib/can';
 import { trialDaysLeft } from '../lib/trial';
 import type { Entitlements, FeatureKey } from '../types';
+import { onFreeOwnPlan } from '../lib/free-plan';
 
 const EntitlementsContext = createContext<Entitlements | null>(null);
 
@@ -44,10 +45,5 @@ export function useTrialDaysLeft(): number | null {
  * trial subscription, or no provider at all → false: when unsure, say nothing.
  */
 export function useOnFreeOwnPlan(): boolean {
-  const entitlements = useContext(EntitlementsContext);
-  return (
-    entitlements !== null &&
-    entitlements.account.type === 'user' &&
-    entitlements.subscription === null
-  );
+  return onFreeOwnPlan(useContext(EntitlementsContext));
 }
