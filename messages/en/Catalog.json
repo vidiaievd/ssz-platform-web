@@ -10,7 +10,7 @@
   "all": "All",
   "level": "Level",
   "language": "Language",
-  "results": "{count, plural, one {# course} other {# courses}}",
+  "results": "{count, plural, one {<b>#</b> course} other {<b>#</b> courses}}",
   "tabs": {
     "all": "All courses",
     "free": "Free",
@@ -59,5 +59,12 @@
   "teaserMore": "{count} more modules",
   "enrolledToast": "Enrolled — starting your first unit",
   "requestedToast": "Request sent — a teacher will place you soon",
-  "purchaseToast": "Redirecting to checkout…"
+  "purchaseToast": "Redirecting to checkout…",
+  "enrollFailed": "Could not enrol — try again in a moment.",
+  "sections": {
+    "read": "Read / Listen",
+    "vocab": "Vocabulary",
+    "grammar": "Grammar",
+    "practice": "Practice"
+  }
 }

@@ -67,6 +67,25 @@ describe('GET /api/content/containers', () => {
     ]);
   });
 
+  // Plan 91, finding 1.8-7: modules of a public course showed up as separate catalogue cards.
+  it('asks the public catalogue for courses only', async () => {
+    stubUpstream();
+
+    await GET(request('/api/content/containers?scope=public'));
+
+    const call = vi.mocked(serverFetch).mock.calls[0]?.[0] as { query?: Record<string, string> };
+    expect(call.query).toMatchObject({ visibility: 'public', containerType: 'course' });
+  });
+
+  it('keeps a type the catalogue caller asked for', async () => {
+    stubUpstream();
+
+    await GET(request('/api/content/containers?scope=public&type=module'));
+
+    const call = vi.mocked(serverFetch).mock.calls[0]?.[0] as { query?: Record<string, string> };
+    expect(call.query).toMatchObject({ containerType: 'module' });
+  });
+
   it('still returns the list when publish states cannot be resolved', async () => {
     // The list is worth showing without the badge.
     vi.mocked(serverFetch).mockImplementation((async ({ path }: { path: string }) => {

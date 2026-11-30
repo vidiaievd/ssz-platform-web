@@ -177,6 +177,8 @@ export const GLOBAL_NAMESPACES = [
 
 export const MARKETING_NAMESPACES = [
   'Home',
+  // The course page of the catalogue (`catalogue/[slug]`, CourseDetailView) — plan 91, finding 1.8-7.
+  'Catalog',
   'Marketing',
   'Discovery',
   'Enrollment',

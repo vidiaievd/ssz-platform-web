@@ -1,14 +1,16 @@
 /** Four fixed section chips shown on every syllabus module row. */
 import { BookOpen, AlignLeft, PenLine, Target } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 const SECTIONS = [
-  { key: 'read',     Icon: BookOpen,    label: 'Read / Listen' },
-  { key: 'vocab',    Icon: AlignLeft,   label: 'Vocabulary' },
-  { key: 'grammar',  Icon: PenLine,     label: 'Grammar' },
-  { key: 'practice', Icon: Target,      label: 'Practice' },
+  { key: 'read',     Icon: BookOpen },
+  { key: 'vocab',    Icon: AlignLeft },
+  { key: 'grammar',  Icon: PenLine },
+  { key: 'practice', Icon: Target },
 ] as const;
 
 export function SectionChips({ dim = false }: { dim?: boolean }) {
+  const t = useTranslations('Catalog.sections');
   return (
     <div
       style={{
@@ -19,7 +21,7 @@ export function SectionChips({ dim = false }: { dim?: boolean }) {
         opacity: dim ? 0.5 : 1,
       }}
     >
-      {SECTIONS.map(({ key, Icon, label }) => (
+      {SECTIONS.map(({ key, Icon }) => (
         <span
           key={key}
           style={{
@@ -35,7 +37,7 @@ export function SectionChips({ dim = false }: { dim?: boolean }) {
           }}
         >
           <Icon size={12} color="var(--ssz-text-muted)" aria-hidden="true" />
-          {label}
+          {t(key)}
         </span>
       ))}
     </div>

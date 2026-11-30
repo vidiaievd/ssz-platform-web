@@ -113,7 +113,10 @@ export function CatalogFilterBar({ resultCount }: CatalogFilterBarProps) {
 
         {resultCount !== null && (
           <span className="ml-auto text-[13px] text-(--ssz-text-muted)" aria-live="polite" aria-atomic="true">
-            <strong className="text-(--ssz-text-secondary)">{resultCount}</strong> {t('results', { count: resultCount })}
+            {t.rich('results', {
+              count: resultCount,
+              b: (chunks) => <strong className="text-(--ssz-text-secondary)">{chunks}</strong>,
+            })}
           </span>
         )}
       </div>

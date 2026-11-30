@@ -6,12 +6,13 @@ import { Users, BookOpen, Target, Layers, ChevronLeft, Play } from 'lucide-react
 import { toast } from 'sonner';
 
 import { Button } from '@/components/ui/button';
-import { Link } from '@/lib/i18n/navigation';
+import { Link, useRouter } from '@/lib/i18n/navigation';
 import type { Container, ContainerItem } from '@/features/content/types';
 import { CoverArt } from './cover-art';
 import { AccessPanel, resolveCtaState } from './access-panel';
 import { ModuleRow } from './module-row';
 import { PreviewModal } from './preview-modal';
+import { enrollInCourse } from '../api/enroll-in-course';
 
 export type GatedMode = 'soft' | 'preview' | 'teaser';
 
@@ -39,7 +40,9 @@ export function CourseDetailView({
   backHref = '/student/catalogue',
 }: CourseDetailViewProps) {
   const t = useTranslations('Catalog');
+  const router = useRouter();
   const [previewOpen, setPreviewOpen] = useState(false);
+  const [enrolling, setEnrolling] = useState(false);
 
   const accessState = resolveCtaState(container.accessTier, isEnrolled);
 
@@ -70,11 +73,29 @@ export function CourseDetailView({
   } as const;
   const ctaLabel = ctaLabelMap[accessState];
 
-  function handleCta() {
-    if (accessState === 'enroll')   { toast.success(t('enrolledToast'));  return; }
+  const courseHomeHref = `/student/courses/${container.id}`;
+
+  async function handleCta() {
+    if (accessState === 'continue') {
+      router.push(courseHomeHref);
+      return;
+    }
+    if (accessState === 'enroll') {
+      if (enrolling) return;
+      setEnrolling(true);
+      const outcome = await enrollInCourse(container.id);
+      if (outcome === 'failed') {
+        setEnrolling(false);
+        toast.error(t('enrollFailed'));
+        return;
+      }
+      // `already`: the learner is on the course already — the course home is where to go all the same.
+      if (outcome === 'enrolled') toast.success(t('enrolledToast'));
+      router.push(courseHomeHref);
+      return;
+    }
     if (accessState === 'request')  { toast.success(t('requestedToast')); return; }
     if (accessState === 'purchase') { toast.info(t('purchaseToast'));      return; }
-    // 'continue' → navigate to course home (handled by router in production)
   }
 
   const previewModule = modules[0];
