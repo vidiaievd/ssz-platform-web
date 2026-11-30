@@ -8,19 +8,42 @@ import type { StudentCourse, StudentSchool } from '../types/learning';
 import { getStudentSchools } from './get-student-schools';
 
 /**
- * learning-service progress rows. These describe *how far* the student got,
- * never *what they have access to* — a course is missing here until the first
- * attempt is recorded, which is exactly why it cannot drive the course list.
+ * learning-service's progress overlay of one course (`GET progress/course/:id`): every
+ * leaf item with the student's status. It says *how far* the student got, never *what
+ * they have access to*, so it only decorates a course the access routes found.
+ *
+ * `GET progress` is not this: it lists per-item rows with no course on them, and
+ * reading it as per-course rows left every course at 0 % (plan 91, 1.8-31).
  */
-const RawProgressItem = z.object({
+const RawCourseProgress = z.object({
   containerId: z.string(),
-  completedItems: z.number().int().min(0).default(0),
   totalItems: z.number().int().min(0).default(0),
-  progressPercent: z.number().min(0).max(100).default(0),
-  lastAccessedAt: z.string().optional(),
-  nextItemId: z.string().optional(),
-  nextItemTitle: z.string().optional(),
+  completedItems: z.number().int().min(0).default(0),
+  completionRatio: z.number().min(0).max(1).default(0),
+  items: z.array(z.object({ status: z.string() })).default([]),
 });
+
+type CourseProgress = {
+  completedItems: number;
+  totalItems: number;
+  progressPercent: number;
+  started: boolean;
+};
+
+async function fetchCourseProgress(id: string): Promise<CourseProgress | null> {
+  const raw = await safe(
+    () => serverFetch({ service: 'progress', path: `/progress/course/${id}` }),
+    null,
+  );
+  const overlay = RawCourseProgress.safeParse(raw).data;
+  if (!overlay) return null;
+  return {
+    completedItems: overlay.completedItems,
+    totalItems: overlay.totalItems,
+    progressPercent: Math.round(overlay.completionRatio * 100),
+    started: overlay.items.some((i) => i.status.toUpperCase() !== 'NOT_STARTED'),
+  };
+}
 
 const RawEnrollment = z.object({
   containerId: z.string().optional(),
@@ -128,7 +151,7 @@ async function fetchContainers(ids: string[]): Promise<Map<string, Container>> {
 }
 
 /**
- * Every course the student can open, from all three access routes, with
+ * Every course the student can open, from every access route, with
  * progress laid over the top. A student enrolled yesterday who has not opened
  * anything still gets their full list back — at 0%.
  */
@@ -137,17 +160,12 @@ export async function getMyCourses(
   /** Pass an already-fetched list to avoid re-running the school aggregate. */
   prefetchedSchools?: StudentSchool[],
 ): Promise<StudentCourse[]> {
-  const [schools, rawProgress, rawEnrollments] = await Promise.all([
+  const [schools, rawEnrollments] = await Promise.all([
     prefetchedSchools
       ? Promise.resolve(prefetchedSchools)
       : safe(() => getStudentSchools(myUserId), [] as StudentSchool[]),
-    safe(() => serverFetch({ service: 'progress', path: '/progress' }), null),
     safe(() => serverFetch({ service: 'enrollment', path: '/enrollments' }), null),
   ]);
-
-  const progressByContainer = new Map(
-    (z.array(RawProgressItem).safeParse(rawProgress).data ?? []).map((p) => [p.containerId, p]),
-  );
 
   const fromSchools = await schoolCourses(schools, myUserId);
 
@@ -171,18 +189,18 @@ export async function getMyCourses(
     });
   }
 
-  // Union of all three routes. A container reachable through a school keeps the
+  // Union of both access routes. A container reachable through a school keeps the
   // school label even when the student also enrolled in it themselves.
   const containerIds = [
-    ...new Set([
-      ...fromSchools.keys(),
-      ...enrolled.map((e) => e.containerId!),
-      ...progressByContainer.keys(),
-    ]),
+    ...new Set([...fromSchools.keys(), ...enrolled.map((e) => e.containerId!)]),
   ];
   if (!containerIds.length) return [];
 
-  const containers = await fetchContainers(containerIds);
+  const [containers, progressEntries] = await Promise.all([
+    fetchContainers(containerIds),
+    Promise.all(containerIds.map(async (id) => [id, await fetchCourseProgress(id)] as const)),
+  ]);
+  const progressByContainer = new Map(progressEntries);
 
   return containerIds.flatMap((id) => {
     const container = containers.get(id);
@@ -209,13 +227,14 @@ export async function getMyCourses(
         level: container.difficultyLevel ?? null,
         source,
         school,
-        started: progress !== undefined,
+        started: progress?.started ?? false,
         progressPercent: progress?.progressPercent ?? 0,
         completedItems: progress?.completedItems ?? 0,
-        totalItems: progress?.totalItems ?? container.lessonCount ?? 0,
-        lastAccessedAt: progress?.lastAccessedAt ?? null,
-        nextItemId: progress?.nextItemId ?? null,
-        nextItemTitle: progress?.nextItemTitle ?? null,
+        totalItems: progress?.totalItems || container.lessonCount || 0,
+        // Neither is in the overlay; the course card falls back to its own wording.
+        lastAccessedAt: null,
+        nextItemId: null,
+        nextItemTitle: null,
       },
     ];
   });

@@ -22,7 +22,7 @@ export interface CourseProgressCardData {
   completedItems: number;
   totalItems: number;
   wordsLearned?: number;
-  nextUnitLabel: string;
+  nextUnitLabel?: string;
   nextItemTitle: string;
   /** Omitted when the course has never been opened — the line is then dropped entirely. */
   lastActiveLabel?: string;
@@ -93,9 +93,11 @@ export function CourseProgressCard({ course, onOpen, className }: CourseProgress
 
       <div className="flex items-center gap-2.5 pt-0.5">
         <div className="min-w-0 flex-1">
-          <div className="text-[10.5px] font-bold tracking-wider text-(--ssz-text-muted) uppercase">
-            {t('upNext', { unit: course.nextUnitLabel })}
-          </div>
+          {course.nextUnitLabel && (
+            <div className="text-[10.5px] font-bold tracking-wider text-(--ssz-text-muted) uppercase">
+              {t('upNext', { unit: course.nextUnitLabel })}
+            </div>
+          )}
           <div className="mt-0.5 truncate text-[13px] font-semibold text-(--ssz-text-primary)">
             {course.nextItemTitle}
           </div>
