@@ -30,20 +30,20 @@ const OK = {
   remaining: { exercise: 2, learnerChecksApprox: 7 },
 };
 
-function Harness({ draft }: { draft: unknown }) {
+function Harness({ draft, ownPlan }: { draft: unknown; ownPlan?: boolean }) {
   const run = usePrecheckRun('ex-1', 'att-1');
   return (
     <>
       <PrecheckButton run={run} draft={draft} />
-      <PrecheckResultPanel run={run} />
+      <PrecheckResultPanel run={run} {...(ownPlan === undefined ? {} : { ownPlan })} />
     </>
   );
 }
 
-const mount = (draft: unknown = { text: 'Jeg har gå.' }) =>
+const mount = (draft: unknown = { text: 'Jeg har gå.' }, ownPlan?: boolean) =>
   render(
     <NextIntlClientProvider locale="en" messages={enMessages}>
-      <Harness draft={draft} />
+      <Harness draft={draft} {...(ownPlan === undefined ? {} : { ownPlan })} />
     </NextIntlClientProvider>,
   );
 
@@ -63,7 +63,7 @@ describe('«Check» before hand-in', () => {
     expect(await screen.findByText('Two small slips.')).toBeInTheDocument();
     expect(screen.getByText(/har gå\s+→\s+har gått/)).toBeInTheDocument();
     expect(screen.getByText(/nothing is graded/i)).toBeInTheDocument();
-    expect(screen.getByText('About 2 checks left')).toBeInTheDocument();
+    expect(screen.getByText('2 checks left')).toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalledWith(
       '/api/exercises/ex-1/attempts/att-1/check',
       expect.objectContaining({
@@ -228,5 +228,28 @@ describe('a month of checks spent (plan 91, phase 1a, point 7)', () => {
     window.localStorage.setItem('ssz:precheck:spent-month', '2000-01');
     mount();
     expect(screen.getByRole('button', { name: 'Check' })).toBeInTheDocument();
+  });
+});
+
+// Plan 91, 1.8-25: a learner without a school was told the school's checks were spent and to
+// send the work to a teacher — when it was their own plan's credits, and there is no teacher.
+describe('the pool spent', () => {
+  const EMPTY = { ...OK, ai: { status: 'refused', reason: 'pool_empty' }, feedback: null };
+
+  it('on one’s own plan names the plan, not a school or a teacher', async () => {
+    vi.stubGlobal('fetch', reply(200, EMPTY));
+    mount(undefined, true);
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    expect(
+      await screen.findByText("Your plan's AI checks have run out for this period. You can still finish the work."),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/teacher|school/i)).toBeNull();
+  });
+
+  it('at a school still names the school’s checks', async () => {
+    vi.stubGlobal('fetch', reply(200, EMPTY));
+    mount();
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    expect(await screen.findByText(/Your school's checks have run out/)).toBeInTheDocument();
   });
 });

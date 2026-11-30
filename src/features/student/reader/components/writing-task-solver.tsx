@@ -447,7 +447,7 @@ export function WritingTaskSolver({
               </span>
             )}
           </div>
-          {precheckOn && <PrecheckResultPanel run={precheck} />}
+          {precheckOn && <PrecheckResultPanel run={precheck} ownPlan={!schoolLearner} />}
         </>
       ) : phase === 'sent' ? (
         <div

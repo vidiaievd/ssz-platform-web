@@ -79,6 +79,8 @@ export interface PronunciationTrainerProps {
   prompts: readonly { id: string; text: string }[];
   /** A fresh microphone; the session's own recorder is not shared. */
   createPort: () => RecorderPort;
+  /** The learner's own plan pays for the tries, not a school's (plan 91, 1.8-25). */
+  ownPlan?: boolean;
   onClose: () => void;
   /** For tests. */
   sayWord?: typeof defaultSayWord;
@@ -92,6 +94,7 @@ export function PronunciationTrainer({
   attemptId,
   prompts,
   createPort,
+  ownPlan = false,
   onClose,
   sayWord = defaultSayWord,
   player: playerDeps,
@@ -474,7 +477,7 @@ export function PronunciationTrainer({
         )}
 
         {/* An unmeasured word has no remarks to make — «it reads well» would be a lie (step 13a). */}
-        {heardResult !== null && !untimed && <PrecheckPanel result={heardResult} />}
+        {heardResult !== null && !untimed && <PrecheckPanel result={heardResult} ownPlan={ownPlan} />}
       </div>
     );
   }

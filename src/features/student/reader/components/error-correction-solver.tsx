@@ -500,7 +500,7 @@ export function ErrorCorrectionSolver({
               </span>
             )}
           </div>
-          {precheckOn && <PrecheckResultPanel run={precheck} />}
+          {precheckOn && <PrecheckResultPanel run={precheck} ownPlan={!schoolLearner} />}
         </>
       ) : (
         <div

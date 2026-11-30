@@ -786,6 +786,7 @@ function ReadAloudSession({
           // Every passage, the passed ones too: a word is shown as the text writes it.
           prompts={projection.prompts.map((p) => ({ id: p.id, text: p.text ?? '' }))}
           createPort={createPort}
+          ownPlan={!schoolLearner}
           onClose={() => setTrainerOpen(false)}
         />
       )}

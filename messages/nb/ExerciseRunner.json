@@ -981,11 +981,13 @@
       "failed": "Kunne ikke legge til – prøv igjen senere"
     },
     "left": "Omtrent {count} sjekker igjen",
+    "leftExact": "{count} sjekker igjen",
     "line": {
       "keySettles": "Alt stemmer med fasiten. Ingenting å rette.",
       "exerciseLimit": "Du har brukt alle sjekkene for denne oppgaven. Du kan fortsatt levere den.",
       "learnerLimit": "Du har brukt opp månedens sjekker. De kommer tilbake neste måned.",
       "poolEmpty": "Skolens sjekker er brukt opp for nå. Du kan fortsatt sende den til læreren.",
+      "planEmpty": "KI-sjekkene i abonnementet ditt er brukt opp for denne perioden. Du kan fortsatt gjøre ferdig arbeidet.",
       "emptyAnswer": "Skriv eller ta opp noe først, og sjekk deretter.",
       "notReady": "Opptaket er ikke klart ennå — vent litt og sjekk på nytt.",
       "failed": "Sjekken fungerte ikke denne gangen. Prøv igjen."

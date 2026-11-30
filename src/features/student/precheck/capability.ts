@@ -30,6 +30,7 @@ export type PrecheckLine =
   | 'exerciseLimit'
   | 'learnerLimit'
   | 'poolEmpty'
+  | 'planEmpty'
   | 'emptyAnswer'
   | 'notReady'
   | 'failed';
@@ -43,7 +44,12 @@ export type PrecheckNotice =
   /** Only the free half ran, and this school's learners do not ask a model. */
   | { kind: 'none' };
 
-export function noticeOf(result: PrecheckResult): PrecheckNotice {
+/**
+ * `ownPlan` — the learner rehearses on their own plan, not a school's (plan 91, step 1a.2): a
+ * spent pool is then their plan's credits, and there is no school and no teacher to name
+ * (plan 91, 1.8-25).
+ */
+export function noticeOf(result: PrecheckResult, ownPlan = false): PrecheckNotice {
   const ai = result.ai;
   switch (ai.status) {
     case 'ok':
@@ -61,7 +67,8 @@ export function noticeOf(result: PrecheckResult): PrecheckNotice {
     case 'refused':
       if (ai.reason === 'exercise_limit') return { kind: 'line', key: 'exerciseLimit' };
       if (ai.reason === 'learner_limit') return { kind: 'line', key: 'learnerLimit' };
-      if (ai.reason === 'pool_empty') return { kind: 'line', key: 'poolEmpty' };
+      if (ai.reason === 'pool_empty')
+        return { kind: 'line', key: ownPlan ? 'planEmpty' : 'poolEmpty' };
       if (ai.reason === 'unaskable') return { kind: 'line', key: 'emptyAnswer' };
       return { kind: 'line', key: 'failed' };
     case 'not_asked':
@@ -75,15 +82,20 @@ export function mayAskAgain(remaining: PrecheckRemaining | null): boolean {
 }
 
 /**
- * «About N checks left» — the smaller of the exercise's and the month's, since either ends the
- * asking. `null` when neither is limited (or none was read): then nothing is promised.
+ * «N checks left» — the smaller of the exercise's and the month's, since either ends the asking.
+ * The exercise's count is exact; the month's is an estimate from this month's average check, so
+ * `approx` says which one is the smaller. `null` when neither is limited (or none was read): then
+ * nothing is promised.
  */
-export function checksLeft(remaining: PrecheckRemaining | null): number | null {
+export function checksLeft(
+  remaining: PrecheckRemaining | null,
+): { count: number; approx: boolean } | null {
   if (remaining === null) return null;
-  const counts = [remaining.exercise, remaining.learnerChecksApprox].filter(
-    (n): n is number => n !== null,
-  );
-  return counts.length === 0 ? null : Math.min(...counts);
+  const { exercise, learnerChecksApprox: month } = remaining;
+  if (exercise === null && month === null) return null;
+  if (month === null || (exercise !== null && exercise <= month))
+    return { count: exercise as number, approx: false };
+  return { count: month, approx: true };
 }
 
 export type AccuracyBand = 'good' | 'fair' | 'low';

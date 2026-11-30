@@ -534,6 +534,7 @@ function QuestionPrecheck({
   disabled: boolean;
 }) {
   const run = usePrecheckRun(exerciseId, attemptId);
+  const schoolLearner = useSchoolLearner();
   const trimmed = text.trim();
   return (
     <div className="mt-3">
@@ -542,7 +543,7 @@ function QuestionPrecheck({
         draft={trimmed === '' ? null : { answers: [{ questionId, text: trimmed }] }}
         disabled={disabled}
       />
-      <PrecheckResultPanel run={run} />
+      <PrecheckResultPanel run={run} ownPlan={!schoolLearner} />
     </div>
   );
 }

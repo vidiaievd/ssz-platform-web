@@ -63,6 +63,8 @@ describe('noticeOf', () => {
     expect(noticeOf(refused('exercise_limit'))).toEqual({ kind: 'line', key: 'exerciseLimit' });
     expect(noticeOf(refused('learner_limit'))).toEqual({ kind: 'line', key: 'learnerLimit' });
     expect(noticeOf(refused('pool_empty'))).toEqual({ kind: 'line', key: 'poolEmpty' });
+    // Plan 91, 1.8-25: on one's own plan the spent pool is the plan's — no school, no teacher.
+    expect(noticeOf(refused('pool_empty'), true)).toEqual({ kind: 'line', key: 'planEmpty' });
     expect(noticeOf(refused('unaskable'))).toEqual({ kind: 'line', key: 'emptyAnswer' });
     expect(noticeOf(refused('anything_else'))).toEqual({ kind: 'line', key: 'failed' });
   });
@@ -99,8 +101,15 @@ describe('limits', () => {
   it('promises the smaller of the two counts, and nothing when neither is limited', () => {
     expect(checksLeft(null)).toBeNull();
     expect(checksLeft({ exercise: null, learnerChecksApprox: null })).toBeNull();
-    expect(checksLeft({ exercise: 3, learnerChecksApprox: 8 })).toBe(3);
-    expect(checksLeft({ exercise: null, learnerChecksApprox: 5 })).toBe(5);
+    expect(checksLeft({ exercise: 3, learnerChecksApprox: 8 })).toEqual({ count: 3, approx: false });
+    expect(checksLeft({ exercise: null, learnerChecksApprox: 5 })).toEqual({ count: 5, approx: true });
+    expect(checksLeft({ exercise: 4, learnerChecksApprox: 2 })).toEqual({ count: 2, approx: true });
+  });
+
+  // Plan 91, 1.2.6: «about 0 checks left» under an exercise whose three checks are counted exactly.
+  it('calls the exercise’s count exact, also when no month is limited', () => {
+    expect(checksLeft({ exercise: 0, learnerChecksApprox: null })).toEqual({ count: 0, approx: false });
+    expect(checksLeft({ exercise: 2, learnerChecksApprox: 2 })).toEqual({ count: 2, approx: false });
   });
 });
 
