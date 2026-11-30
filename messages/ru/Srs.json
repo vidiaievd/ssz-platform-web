@@ -26,7 +26,7 @@
     "hard": "Трудно",
     "good": "Хорошо",
     "easy": "Легко",
-    "intervalIn": "через {label}",
+    "intervalIn": "{unit, select, lessDay {сегодня} day {через {count, plural, one {# день} few {# дня} many {# дней} other {# дня}}} week {через {count, plural, one {# неделю} few {# недели} many {# недель} other {# недели}}} month {через {count, plural, one {# месяц} few {# месяца} many {# месяцев} other {# месяца}}} other {через {count, plural, one {# год} few {# года} many {# лет} other {# года}}}}",
     "ariaAgain": "Ещё раз — следующее повторение {interval}",
     "ariaHard": "Трудно — следующее повторение {interval}",
     "ariaGood": "Хорошо — следующее повторение {interval}",

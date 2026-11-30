@@ -26,7 +26,7 @@
     "hard": "Важко",
     "good": "Добре",
     "easy": "Легко",
-    "intervalIn": "через {label}",
+    "intervalIn": "{unit, select, lessDay {сьогодні} day {через {count, plural, one {# день} few {# дні} many {# днів} other {# дня}}} week {через {count, plural, one {# тиждень} few {# тижні} many {# тижнів} other {# тижня}}} month {через {count, plural, one {# місяць} few {# місяці} many {# місяців} other {# місяця}}} other {через {count, plural, one {# рік} few {# роки} many {# років} other {# року}}}}",
     "ariaAgain": "Ще раз — наступне повторення {interval}",
     "ariaHard": "Важко — наступне повторення {interval}",
     "ariaGood": "Добре — наступне повторення {interval}",
