@@ -12,10 +12,12 @@ import { Field, Input } from "@/components/ui/input";
 import { forgotPasswordAction } from "../actions/forgot-password";
 import { forgotPasswordSchema, type ForgotPasswordInput } from "../schemas";
 import { useErrorMessage } from '@/lib/errors/use-error-message';
+import { useValidationMessage } from '@/features/auth/lib/validation-message';
 
 export function ForgotPasswordForm() {
   const t = useTranslations("Auth.ForgotPassword");
   const tErrors = useErrorMessage();
+  const tv = useValidationMessage();
   const [isPending, startTransition] = useTransition();
   const [serverError, setServerError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
@@ -69,7 +71,7 @@ export function ForgotPasswordForm() {
       <Field
         label={t("email")}
         htmlFor="email"
-        error={errors.email?.message}
+        error={tv(errors.email?.message)}
         required
       >
         <Input

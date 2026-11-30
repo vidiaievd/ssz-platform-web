@@ -12,6 +12,7 @@ import { Field, Input } from "@/components/ui/input";
 import { resetPasswordAction } from "../actions/reset-password";
 import { resetPasswordSchema, type ResetPasswordInput } from "../schemas";
 import { useErrorMessage } from '@/lib/errors/use-error-message';
+import { useValidationMessage } from '@/features/auth/lib/validation-message';
 
 type ResetPasswordFormProps = {
   token: string;
@@ -20,6 +21,7 @@ type ResetPasswordFormProps = {
 export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
   const t = useTranslations("Auth.ResetPassword");
   const tErrors = useErrorMessage();
+  const tv = useValidationMessage();
   const [isPending, startTransition] = useTransition();
   const [serverError, setServerError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
@@ -75,7 +77,7 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
       <Field
         label={t("password")}
         htmlFor="password"
-        error={errors.password?.message}
+        error={tv(errors.password?.message)}
         required
       >
         <Input
@@ -91,7 +93,7 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
       <Field
         label={t("passwordConfirm")}
         htmlFor="passwordConfirm"
-        error={errors.passwordConfirm?.message}
+        error={tv(errors.passwordConfirm?.message)}
         required
       >
         <Input
