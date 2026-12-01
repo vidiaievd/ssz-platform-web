@@ -261,3 +261,21 @@ describe('mfaChallengeAction', () => {
     expect(result.error.code).toBe('validation');
   });
 });
+
+// Plan 91, 1.8-54: a sign-in within the grace period withdraws the account deletion.
+describe('loginAction — deletion cancelled', () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  it('passes on that the sign-in cancelled a pending deletion', async () => {
+    server.use(
+      http.post('http://auth.test/api/v1/auth/login', () => HttpResponse.json({ ...TOKENS, deletionCancelled: true })),
+      http.get('http://auth.test/api/v1/auth/me', () => HttpResponse.json(ME_RESPONSE)),
+      http.get('http://profile.test/api/v1/profiles/me', () => HttpResponse.json(PROFILE_NO_PROFILE)),
+    );
+
+    const result = await loginAction({ email: 'user@example.com', password: 'ValidPass1!' });
+
+    expect(result.ok && result.value.stage === 'authenticated' && result.value.deletionCancelled).toBe(true);
+  });
+});
+

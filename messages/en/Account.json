@@ -58,7 +58,23 @@
     "sessionsHint": "View and revoke active login sessions across all your devices.",
     "sessionsComingSoon": "Coming soon",
     "copyEmail": "Copy email address",
-    "passwordResetCooldown": "You can resend in {seconds}s"
+    "passwordResetCooldown": "You can resend in {seconds}s",
+    "deleteAccount": {
+      "title": "Delete account",
+      "body": "Your account, words and progress will be deleted. For 30 days you can change your mind: signing in again cancels the deletion.",
+      "continue": "Delete account…",
+      "passwordHint": "Enter your password to delete the account.",
+      "password": "Password",
+      "confirm": "Delete account",
+      "cancel": "Cancel",
+      "wrongPassword": "Wrong password.",
+      "contactSupport": "This account has other roles (a school or authored content), so it can't be deleted here. Contact support.",
+      "locked": "Too many attempts. Try again later.",
+      "failed": "Could not delete the account. Try again.",
+      "doneTitle": "Deletion requested",
+      "doneBody": "The account will be deleted on {date} — signing in with your password before then cancels the deletion.",
+      "doneHome": "Go to the home page"
+    }
   },
   "notifications": {
     "title": "Notifications",

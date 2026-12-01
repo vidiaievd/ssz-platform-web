@@ -58,7 +58,23 @@
     "sessionsHint": "Se og tilbakekall aktive innloggingssesjoner på alle enhetene dine.",
     "sessionsComingSoon": "Kommer snart",
     "copyEmail": "Kopier e-postadresse",
-    "passwordResetCooldown": "Du kan sende på nytt om {seconds}s"
+    "passwordResetCooldown": "Du kan sende på nytt om {seconds}s",
+    "deleteAccount": {
+      "title": "Slett konto",
+      "body": "Kontoen, ordene og fremgangen din blir slettet. I 30 dager kan du angre: logger du inn igjen, avbrytes slettingen.",
+      "continue": "Slett konto…",
+      "passwordHint": "Skriv inn passordet ditt for å slette kontoen.",
+      "password": "Passord",
+      "confirm": "Slett konto",
+      "cancel": "Avbryt",
+      "wrongPassword": "Feil passord.",
+      "contactSupport": "Kontoen har andre roller (en skole eller eget innhold), så den kan ikke slettes her. Kontakt brukerstøtte.",
+      "locked": "For mange forsøk. Prøv igjen senere.",
+      "failed": "Kunne ikke slette kontoen. Prøv igjen.",
+      "doneTitle": "Sletting bestilt",
+      "doneBody": "Kontoen slettes {date} — logger du inn med passordet før det, avbrytes slettingen.",
+      "doneHome": "Til forsiden"
+    }
   },
   "notifications": {
     "title": "Varsler",
