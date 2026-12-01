@@ -220,3 +220,33 @@ async function codeOf(res: Response): Promise<string | null> {
   const body = (await res.json().catch(() => null)) as { code?: unknown } | null;
   return typeof body?.code === 'string' ? body.code : null;
 }
+
+/** media-service makes a recording's variants (the speech WAV among them) after finalize. */
+const READY_POLL_MS = 700;
+const READY_POLLS = 30;
+const SETTLED = new Set(['READY', 'FAILED', 'DELETED']);
+
+const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+/**
+ * Waits until media-service has processed an upload: a take sent to be heard before its speech
+ * variant exists comes back `recording_not_ready`. The asset as last read, or null when it could
+ * not be read or did not settle in about 20 s. Never throws.
+ */
+export async function waitUntilProcessed(
+  assetId: string,
+  wait: (ms: number) => Promise<void> = sleep,
+): Promise<AssetResponse | null> {
+  for (let i = 0; i < READY_POLLS; i++) {
+    try {
+      const res = await fetch(`/api/media/assets/${assetId}`);
+      if (!res.ok) return null;
+      const asset = (await res.json()) as AssetResponse;
+      if (asset.status === undefined || SETTLED.has(asset.status)) return asset;
+    } catch {
+      return null;
+    }
+    await wait(READY_POLL_MS);
+  }
+  return null;
+}

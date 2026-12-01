@@ -59,14 +59,18 @@ const capture: Capture = { blob: new Blob(['x']), mimeType: 'audio/webm', second
 
 let api: { [K in keyof SoundSessionApi]: ReturnType<typeof vi.fn> };
 const upload = vi.fn(async () => ({ assetId: 'r1' }));
+const settle = vi.fn(async () => null);
 
 function setup() {
-  return renderHook(() => useSoundSession({ language: 'nb', api: api as unknown as SoundSessionApi, upload }));
+  return renderHook(() =>
+    useSoundSession({ language: 'nb', api: api as unknown as SoundSessionApi, upload, settle }),
+  );
 }
 
 beforeEach(() => {
   vi.stubGlobal('fetch', vi.fn(async () => new Response(null, { status: 204 })));
   upload.mockClear();
+  settle.mockClear();
   api = { start: vi.fn(), items: vi.fn(), take: vi.fn(), submit: vi.fn() };
   api.start.mockResolvedValue({ ok: true, data: { session: session(), budget: null } });
   api.items.mockResolvedValue({ ok: true, data: items(session()) });
@@ -102,6 +106,23 @@ describe('useSoundSession', () => {
     expect(result.current.take).toBeNull();
   });
 
+  it('a take is heard only after media-service has processed it (1.8-35)', async () => {
+    const order: string[] = [];
+    settle.mockImplementationOnce(async () => {
+      order.push('settle');
+      return null;
+    });
+    api.take.mockImplementationOnce(async () => {
+      order.push('take');
+      return { ok: true, data: take({}) };
+    });
+    const { result } = setup();
+    await act(() => result.current.start());
+    await act(() => result.current.sendTake(capture));
+    expect(settle).toHaveBeenCalledWith('r1');
+    expect(order).toEqual(['settle', 'take']);
+  });
+
   it('a retry is not a take: the same step stays, with a notice', async () => {
     const { result } = setup();
     await act(() => result.current.start());
@@ -128,6 +149,7 @@ describe('useSoundSession', () => {
     await act(() => result.current.start());
     await act(() => result.current.sendTake(capture));
     expect(api.take).not.toHaveBeenCalled();
+    expect(settle).not.toHaveBeenCalled();
     expect(result.current.notice).toBe('uploadFailed');
     expect(result.current.phase).toBe('step');
   });

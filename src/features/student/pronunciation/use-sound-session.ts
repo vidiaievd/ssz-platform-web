@@ -4,7 +4,7 @@ import { useCallback, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 
 import type { Capture } from '@/features/student/exercises/recorder';
-import { uploadRecording } from '@/features/media/lib/upload';
+import { uploadRecording, waitUntilProcessed } from '@/features/media/lib/upload';
 
 import { soundSessionApi, type Refusal, type SoundSessionApi } from './session-api';
 import type {
@@ -89,9 +89,16 @@ export interface UseSoundSessionOptions {
   api?: SoundSessionApi;
   /** Uploads a take as a recording of the attempt; returns its asset id. */
   upload?: (input: { capture: Capture; attemptId: string; filename: string }) => Promise<{ assetId: string }>;
+  /** Waits until media-service has made the take's speech variant; never throws. */
+  settle?: (assetId: string) => Promise<unknown>;
 }
 
-export function useSoundSession({ language, api = soundSessionApi, upload }: UseSoundSessionOptions) {
+export function useSoundSession({
+  language,
+  api = soundSessionApi,
+  upload,
+  settle = waitUntilProcessed,
+}: UseSoundSessionOptions) {
   const locale = useLocale();
   const [state, setState] = useState<SoundSessionState>(INITIAL);
   const busy = useRef(false);
@@ -172,6 +179,9 @@ export function useSoundSession({ language, api = soundSessionApi, upload }: Use
           patch({ phase: 'step', notice: 'uploadFailed' });
           return;
         }
+        // Heard before media-service has made its speech variant, a take comes back «not ready»
+        // and the learner says it again for nothing (plan 91, 1.8-35).
+        await settle(assetId);
 
         const res = await api.take(session.attemptId, {
           recordingAssetId: assetId,
@@ -213,7 +223,7 @@ export function useSoundSession({ language, api = soundSessionApi, upload }: Use
         busy.current = false;
       }
     },
-    [api, locale, patch, showStep, state.phase, state.session, upload],
+    [api, locale, patch, settle, showStep, state.phase, state.session, upload],
   );
 
   /** From the verdict to the next step, or to the end. */
