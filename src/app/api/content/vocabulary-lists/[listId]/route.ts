@@ -20,6 +20,13 @@ export async function GET(
     if (e instanceof AppError && e.code === 'not_found') {
       return NextResponse.json({ error: 'Not found' }, { status: 404 });
     }
+    // A list the reader may not open is a refusal, not an outage (plan 91, 1.8-22).
+    if (e instanceof AppError && e.code === 'forbidden') {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+    }
+    if (e instanceof AppError && e.code === 'unauthenticated') {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
     return NextResponse.json({ error: 'Failed to fetch vocabulary list' }, { status: 502 });
   }
 }
