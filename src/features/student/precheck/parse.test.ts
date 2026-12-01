@@ -40,6 +40,7 @@ describe('parsePrecheckResult', () => {
       explanation: 'Past participle after «har».',
       severity: 'major',
       atom: null,
+      soundAtomId: null,
     });
     expect(result?.remaining).toEqual({ exercise: 2, learnerChecksApprox: null });
   });
@@ -134,5 +135,28 @@ describe('parsePrecheckResult', () => {
     expect(words([{ text: 'x', startMs: 500, endMs: 100, phonemes: [{ symbol: 1 }] }])).toEqual([
       { text: 'x', passageIndex: null, accuracy: null },
     ]);
+  });
+
+  it('keeps the sound a pronunciation remark is about, and nothing that is not a sound key', () => {
+    const itemWith = (atomRef: unknown) =>
+      parsePrecheckResult({
+        ...ANSWER,
+        feedback: {
+          summary: '',
+          items: [{ kind: 'pronunciation', explanation: 'u', atomRef }],
+          words: [],
+        },
+      })?.feedback?.items[0];
+
+    expect(itemWith({ atomType: 'sound', atomId: 'nb:uu', title: 'Norwegian u' })).toMatchObject({
+      soundAtomId: 'nb:uu',
+      atom: null,
+    });
+    expect(itemWith({ atomType: 'sound', atomId: 'nb:vowel_length' })?.soundAtomId).toBe(
+      'nb:vowel_length',
+    );
+    expect(itemWith({ atomType: 'sound', atomId: '../../admin' })?.soundAtomId).toBeNull();
+    expect(itemWith({ atomType: 'grammar_rule_atom', atomId: 'nb:uu' })?.soundAtomId).toBeNull();
+    expect(itemWith(null)?.soundAtomId).toBeNull();
   });
 });

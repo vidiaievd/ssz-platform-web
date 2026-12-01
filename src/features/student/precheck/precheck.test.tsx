@@ -74,6 +74,37 @@ describe('«Check» before hand-in', () => {
   });
 
   // Plan 91, finding 1.8-15: a 25-second check showed only a spinning icon.
+  it('links a sound remark to the sound’s card in a new tab, and a rule remark to nothing', async () => {
+    vi.stubGlobal(
+      'fetch',
+      reply(200, {
+        ...OK,
+        feedback: {
+          summary: '',
+          items: [
+            {
+              kind: 'pronunciation',
+              original: 'uskrevne',
+              explanation: 'Keep the tongue in the middle.',
+              severity: 'major',
+              atomRef: { atomType: 'sound', atomId: 'nb:uu', title: 'Norwegian u' },
+            },
+            OK.feedback.items[0],
+          ],
+          words: [],
+        },
+      }),
+    );
+    mount();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+
+    const link = await screen.findByRole('link', { name: 'How to make this sound' });
+    expect(link).toHaveAttribute('href', '/en/student/pronunciation/sound/nb%3Auu');
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(screen.getAllByRole('link')).toHaveLength(1);
+  });
+
   it('says the model is reading while the check runs, and stops saying it when it is back', async () => {
     let answer: (r: Response) => void = () => {};
     vi.stubGlobal('fetch', vi.fn(() => new Promise<Response>((resolve) => { answer = resolve; })));

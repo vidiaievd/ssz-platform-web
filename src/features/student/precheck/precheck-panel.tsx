@@ -2,7 +2,7 @@
 
 import { Sparkles } from 'lucide-react';
 import { useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 import {
   accuracyBand,
@@ -250,6 +250,7 @@ function RevisitRule({ rule, courseId }: { rule: FeedbackAtom; courseId: string 
 
 function Remark({ item }: { item: FeedbackItem }) {
   const t = useTranslations('ExerciseRunner.precheck');
+  const locale = useLocale();
   return (
     <div
       className={`flex flex-col gap-0.5 border-l-[3px] pl-2.5 ${
@@ -265,6 +266,18 @@ function Remark({ item }: { item: FeedbackItem }) {
         </p>
       )}
       <p className="text-[13.5px] leading-snug text-(--ssz-text-secondary)">{item.explanation}</p>
+      {/* The sound's card, as on the hand-in review: a new tab, so the work stays where it was.
+          A plain <a> with the locale by hand — the i18n router breaks the solvers' tests. */}
+      {item.soundAtomId !== null && (
+        <a
+          href={`/${locale}/student/pronunciation/sound/${encodeURIComponent(item.soundAtomId)}`}
+          target="_blank"
+          rel="noopener"
+          className="self-start text-[12.5px] text-(--ssz-text-accent) underline"
+        >
+          {t('soundHowTo')}
+        </a>
+      )}
     </div>
   );
 }

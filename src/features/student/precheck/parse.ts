@@ -42,6 +42,12 @@ function parseAtom(raw: unknown): FeedbackAtom | null {
   return { atomId: raw.atomId, status: raw.status, ruleTitle: raw.ruleTitle, title: raw.title };
 }
 
+/** A sound atom's natural key (`nb:kj`, plan 86): anything else is no card to open. */
+function parseSoundAtom(raw: unknown): string | null {
+  if (!isRecord(raw) || raw.atomType !== 'sound' || typeof raw.atomId !== 'string') return null;
+  return /^[a-z]{2,3}:[a-z0-9_]+$/.test(raw.atomId) ? raw.atomId : null;
+}
+
 function isTime(v: unknown): v is number {
   return typeof v === 'number' && Number.isFinite(v) && v >= 0;
 }
@@ -75,6 +81,7 @@ function parseFeedback(raw: unknown): Feedback | null {
       explanation: entry.explanation,
       severity: entry.severity === 'major' ? 'major' : 'minor',
       atom: parseAtom(entry.atomRef),
+      soundAtomId: parseSoundAtom(entry.atomRef),
     });
   }
   const words: FeedbackWord[] = [];

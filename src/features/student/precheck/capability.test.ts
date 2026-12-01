@@ -146,6 +146,7 @@ describe('rulesToRevisit', () => {
     explanation: 'x',
     severity: 'minor' as const,
     atom: atomId === null ? null : { atomId, status: 'covered' as const, ruleTitle: 'R', title: 't' },
+    soundAtomId: null,
   });
 
   it('lists each rule once, in the order first named', () => {
