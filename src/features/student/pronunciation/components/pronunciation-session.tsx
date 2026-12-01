@@ -370,7 +370,7 @@ function ResultCard({ result, onAgain }: { result: NonNullable<ReturnType<typeof
       )}
       {result.diagnosticWeak.length > 0 && (
         <p className="text-sm text-(--ssz-text-secondary)">
-          {t('weak')}: {result.diagnosticWeak.map((f) => `[${f}]`).join(' ')}
+          {t('weak')}: {result.diagnosticWeak.map((f) => `[${familyOf(f)}]`).join(' ')}
         </p>
       )}
       <div>

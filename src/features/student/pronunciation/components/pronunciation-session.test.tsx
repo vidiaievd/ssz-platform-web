@@ -106,6 +106,28 @@ describe('PronunciationSession', () => {
     expect((await screen.findByRole('status')).textContent).toBe(messages.progress.takes.replace('{n}', '3').replace('{max}', '10'));
   });
 
+  it('the result names the diagnostic’s weak sounds by family, not by atom id', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) =>
+        url.includes('/submit')
+          ? Response.json({
+              attemptId: 'a1',
+              score: 100,
+              doneReason: 'finished',
+              sounds: [{ atomId: 'nb:kj', passes: 3, fails: 0, rating: 'GOOD' }],
+              diagnosticWeak: ['nb:kj'],
+              flagged: [],
+            })
+          : Response.json({ ...SESSION, phase: 'done', doneReason: 'finished', takes: 3, takeIndex: 3, step: null, budget: null }),
+      ),
+    );
+    renderScreen();
+    await userEvent.click(screen.getByRole('button', { name: 'Start a session' }));
+    await userEvent.click(await screen.findByRole('button', { name: messages.ending.finish }));
+    expect(await screen.findByText(`${messages.result.weak}: [kj]`)).toBeTruthy();
+  });
+
   it('says why the door was closed', async () => {
     vi.stubGlobal(
       'fetch',
