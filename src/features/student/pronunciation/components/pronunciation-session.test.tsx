@@ -42,10 +42,10 @@ const SESSION = {
   },
 };
 
-function renderScreen() {
+function renderScreen(atomId?: string) {
   return render(
     <NextIntlClientProvider locale="en" messages={{ Pronunciation: messages }}>
-      <PronunciationSession />
+      <PronunciationSession atomId={atomId} />
     </NextIntlClientProvider>,
   );
 }
@@ -126,6 +126,35 @@ describe('PronunciationSession', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Start a session' }));
     await userEvent.click(await screen.findByRole('button', { name: messages.ending.finish }));
     expect(await screen.findByText(`${messages.result.weak}: [kj]`)).toBeTruthy();
+  });
+
+  it('a sound chosen with a session open: no promise to continue; once the day is spent, continue the open one', async () => {
+    markSessionOpen('a1', '2099-01-01T00:00:00.000Z');
+    const fetchMock = vi.fn(async (_url: string, init?: RequestInit) =>
+      JSON.parse(String(init?.body)).atomId === 'nb:sj'
+        ? Response.json({ error: 'Refused', code: 'SESSION_LIMIT' }, { status: 422 })
+        : Response.json({ ...SESSION, resumed: true, budget: null }),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    renderScreen('nb:sj');
+    await userEvent.click(await screen.findByRole('button', { name: 'Train sound [sj]' }));
+    expect((await screen.findByRole('alert')).textContent).toContain("today's sessions");
+    // Asking for [sj] again would only repeat the refusal: the open session is what is left.
+    expect(screen.queryByRole('button', { name: messages.refused.retry })).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: 'Continue the session' }));
+    const starts = fetchMock.mock.calls.filter(([url]) => url === '/api/sound-sessions');
+    expect(starts.map(([, init]) => JSON.parse(String(init?.body)))).toEqual([{ language: 'nb', atomId: 'nb:sj' }, { language: 'nb' }]);
+  });
+
+  it('the day spent and no session open: the refusal, and no button that repeats it', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => Response.json({ error: 'Refused', code: 'SESSION_LIMIT' }, { status: 422 })),
+    );
+    renderScreen();
+    await userEvent.click(screen.getByRole('button', { name: 'Start a session' }));
+    expect((await screen.findByRole('alert')).textContent).toContain("today's sessions");
+    expect(screen.queryByRole('button')).toBeNull();
   });
 
   it('says why the door was closed', async () => {

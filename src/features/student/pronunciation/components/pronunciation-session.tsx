@@ -43,10 +43,15 @@ export function PronunciationSession({ atomId }: { atomId?: string }) {
 
   if (s.phase === 'idle' || s.phase === 'starting' || s.phase === 'refused') {
     const refusedCode = s.refusal?.code;
+    const chosen = atomId !== undefined;
+    const limitReached = s.phase === 'refused' && refusedCode === 'SESSION_LIMIT';
+    // A start with a sound chosen may begin a new session; only without one does it go on with
+    // the open session — and that is what is left to do once the day's sessions are spent.
+    const continuing = s.resumable && (!chosen || limitReached);
     return (
       <section className={cardClass}>
-        {!s.resumable && <p className="text-sm text-(--ssz-text-secondary)">{t('start.hint')}</p>}
-        {atomId !== undefined && !s.resumable && (
+        {!continuing && <p className="text-sm text-(--ssz-text-secondary)">{t('start.hint')}</p>}
+        {chosen && !continuing && (
           <p className="text-sm font-medium text-(--ssz-text-primary)">{t('start.chosen', { family: familyOf(atomId) })}</p>
         )}
         {s.phase === 'refused' && (
@@ -56,24 +61,27 @@ export function PronunciationSession({ atomId }: { atomId?: string }) {
               : t('refused.generic')}
           </p>
         )}
-        <div>
-          <button
-            type="button"
-            className={buttonClass}
-            disabled={s.phase === 'starting'}
-            onClick={() => void s.start(atomId)}
-          >
-            {s.phase === 'starting'
-              ? t('start.starting')
-              : s.phase === 'refused'
-                ? t('refused.retry')
-                : s.resumable
+        {/* The day's sessions spent and none open: asking again only repeats the refusal. */}
+        {!(limitReached && !continuing) && (
+          <div>
+            <button
+              type="button"
+              className={buttonClass}
+              disabled={s.phase === 'starting'}
+              onClick={() => void s.start(continuing ? undefined : atomId)}
+            >
+              {s.phase === 'starting'
+                ? t('start.starting')
+                : continuing
                   ? t('start.resume')
-                  : atomId !== undefined
-                    ? t('start.trainSound', { family: familyOf(atomId) })
-                    : t('start.begin')}
-          </button>
-        </div>
+                  : s.phase === 'refused'
+                    ? t('refused.retry')
+                    : chosen
+                      ? t('start.trainSound', { family: familyOf(atomId) })
+                      : t('start.begin')}
+            </button>
+          </div>
+        )}
       </section>
     );
   }
