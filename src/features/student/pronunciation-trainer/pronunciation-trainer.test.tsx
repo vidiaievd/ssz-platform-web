@@ -229,6 +229,24 @@ describe('PronunciationTrainer (platform plan 95, web step 12)', () => {
     expect(screen.getByTestId('wave-try')).toBeInTheDocument();
   });
 
+  it('takes «Say it» away from a word whose tries for today are spent (plan 91, 1.8-47)', async () => {
+    const sayWord = vi.fn(
+      async () =>
+        ({ answer: { kind: 'line', line: 'tryLimit' }, peaks: null, durationMs: null }) as TrySaid,
+    );
+    mount(sayWord);
+    await screen.findByRole('button', { name: 'Listen' });
+    await userEvent.click(screen.getByRole('button', { name: 'Say it' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Stop' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('tried this word enough for today');
+    expect(screen.queryByRole('button', { name: 'Say it' })).toBeNull();
+    expect(sayWord).toHaveBeenCalledTimes(1);
+
+    // The next word can still be said.
+    await userEvent.click(screen.getByRole('button', { name: 'Next word' }));
+    expect(await screen.findByRole('button', { name: 'Say it' })).toBeInTheDocument();
+  });
+
   describe('stops by itself (step 13a)', () => {
     afterEach(() => {
       vi.useRealTimers();

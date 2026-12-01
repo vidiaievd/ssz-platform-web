@@ -113,6 +113,8 @@ export function PronunciationTrainer({
   /** The last try had no voice and was thrown away unsent (step 13a). */
   const [heardNothing, setHeardNothing] = useState(false);
   const [closed, setClosed] = useState(false);
+  /** Words whose tries for today are spent (`attempt_limit`): a further try gets the same refusal. */
+  const [spent, setSpent] = useState<ReadonlySet<string>>(() => new Set());
   const [speed, setSpeed] = useState<Speed>(1);
   const player = useWavePlayer(playerDeps);
   const port = useRef<RecorderPort | null>(null);
@@ -281,6 +283,9 @@ export function PronunciationTrainer({
     const heard = heardWord(result?.feedback?.words ?? [], word.word, totalMs);
     if (unclear(heard)) setWeakHere((all) => new Set(all).add(key));
     if (said.answer.kind === 'line' && said.answer.line === 'closed') setClosed(true);
+    if (said.answer.kind === 'line' && said.answer.line === 'tryLimit') {
+      setSpent((all) => new Set(all).add(word.word));
+    }
     // The wave and «listen to yourself» stay even when the try was not heard (Q3).
     setTries((all) => {
       const old = all[key];
@@ -444,6 +449,11 @@ export function PronunciationTrainer({
 
         {closed ? (
           <Note>{t('closed')}</Note>
+        ) : spent.has(current.word) ? (
+          // The refusal's line below says why; the reference and the other words stay open.
+          !(attempt?.answer.kind === 'line' && attempt.answer.line === 'tryLimit') && (
+            <Note>{t('line.tryLimit')}</Note>
+          )
         ) : (
           <button
             type="button"
@@ -477,7 +487,9 @@ export function PronunciationTrainer({
         )}
 
         {/* An unmeasured word has no remarks to make — «it reads well» would be a lie (step 13a). */}
-        {heardResult !== null && !untimed && <PrecheckPanel result={heardResult} ownPlan={ownPlan} />}
+        {heardResult !== null && !untimed && (
+          <PrecheckPanel result={heardResult} ownPlan={ownPlan} />
+        )}
       </div>
     );
   }
