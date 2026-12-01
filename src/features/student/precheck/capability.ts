@@ -98,6 +98,19 @@ export function checksLeft(
   return { count: month, approx: true };
 }
 
+/**
+ * The «N checks left» line under a result. A refusal for a spent plan, month or exercise says
+ * itself that nothing is left; the exercise's own counter would contradict it ("Осталось
+ * проверок: 3" under "the plan's checks are over", plan 91, 1.8-53), so no line then.
+ */
+export function checksLeftOf(result: PrecheckResult): { count: number; approx: boolean } | null {
+  const { ai } = result;
+  if (ai.status === 'refused' && SPENT_REASONS.has(ai.reason)) return null;
+  return checksLeft(result.remaining);
+}
+
+const SPENT_REASONS: ReadonlySet<string> = new Set(['pool_empty', 'learner_limit', 'exercise_limit']);
+
 export type AccuracyBand = 'good' | 'fair' | 'low';
 
 /** Bands of a word's score; the provider's own scale is 0–100. */

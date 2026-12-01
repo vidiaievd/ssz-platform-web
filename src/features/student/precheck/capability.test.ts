@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   accuracyBand,
   checksLeft,
+  checksLeftOf,
   mayAskAgain,
   noticeOf,
   precheckCapable,
@@ -152,5 +153,18 @@ describe('rulesToRevisit', () => {
   it('lists each rule once, in the order first named', () => {
     const feedback = { summary: 's', words: [], items: [item('b'), item(null), item('a'), item('b')] };
     expect(rulesToRevisit(feedback).map((r) => r.atomId)).toEqual(['b', 'a']);
+  });
+});
+
+// Plan 91, 1.8-53: "Осталось проверок: 3" stood under "the plan's checks are over".
+describe('checksLeftOf', () => {
+  const remaining = { exercise: 3, learnerCredits: null, learnerChecksApprox: null };
+
+  it.each(['pool_empty', 'learner_limit', 'exercise_limit'] as const)('a %s refusal promises no count', (reason) => {
+    expect(checksLeftOf({ ...base, ai: { status: 'refused', reason, detail: null }, remaining } as PrecheckResult)).toBeNull();
+  });
+
+  it('a result with remarks still says how many are left', () => {
+    expect(checksLeftOf({ ...base, remaining } as PrecheckResult)).toEqual({ count: 3, approx: false });
   });
 });

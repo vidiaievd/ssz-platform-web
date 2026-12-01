@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 
 import {
   accuracyBand,
-  checksLeft,
+  checksLeftOf,
   noticeOf,
   rulesToRevisit,
   wordsByPassage,
@@ -54,7 +54,7 @@ export function PrecheckPanel({
   const notice = noticeOf(result, ownPlan);
   if (notice.kind === 'none') return null;
 
-  const left = checksLeft(result.remaining);
+  const left = checksLeftOf(result);
   const readings = (result.reading?.prompts ?? []).filter(
     (prompt) => heardItemIds === undefined || heardItemIds.has(prompt.itemId),
   );
