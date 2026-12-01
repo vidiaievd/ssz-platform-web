@@ -140,7 +140,10 @@
     "ENROLLMENT_APPROVED": {
       "title": "Godkjent — plassering pågår",
       "body": "{school} godkjente søknaden din. Vi gir deg beskjed når du er plassert i en gruppe.",
-      "bodyFallback": "Søknaden din ble godkjent. Plassering pågår."
+      "bodyFallback": "Søknaden din ble godkjent. Plassering pågår.",
+      "soloTitle": "Du lærer med en privatlærer",
+      "soloBody": "{tutor} er nå privatlæreren din. Oppgavene dukker opp på startsiden.",
+      "soloBodyFallback": "Oppgavene fra privatlæreren din dukker opp på startsiden."
     },
     "ENROLLMENT_REJECTED": {
       "title": "Påmelding avvist",
@@ -155,7 +158,9 @@
       "title": "Du er i {group}!",
       "body": "Du har blitt tildelt {group} hos {school}. Sjekk timeplanen din.",
       "titleFallback": "Gruppe tildelt",
-      "bodyFallback": "Du har blitt tildelt en gruppe."
+      "bodyFallback": "Du har blitt tildelt en gruppe.",
+      "soloBody": "Gruppen «{group}» hos privatlæreren {tutor}. Sjekk timeplanen din.",
+      "soloBodyFallback": "Du er lagt til i gruppen «{group}». Sjekk timeplanen din."
     },
     "ATTEMPT_REVIEWED": {
       "title": "Læreren har rettet arbeidet ditt",

@@ -73,6 +73,11 @@ function isGroupAssignedData(data: unknown): data is GroupAssignedData {
   return !!data && typeof data === 'object' && 'groupId' in data && 'groupName' in data;
 }
 
+/** A tutor's workspace: never call it a school, never name its hidden default group (1.8-49). */
+function isSolo(data: EnrollmentApprovedData | GroupAssignedData): boolean {
+  return data.schoolKind === 'SOLO';
+}
+
 function isPlacementReviewReadyData(data: unknown): data is PlacementReviewReadyData {
   return !!data && typeof data === 'object' && 'schoolId' in data && 'studentId' in data;
 }
@@ -288,11 +293,19 @@ export const notificationRegistry: Record<NotificationType, NotificationRegistry
     category: 'Enrollment',
     priority: 'normal',
     actionable: false,
-    resolveTitle: (_data, t) => t('types.ENROLLMENT_APPROVED.title'),
-    resolveBody: (data, t) =>
-      isEnrollmentApprovedData(data)
-        ? t('types.ENROLLMENT_APPROVED.body', { school: data.schoolName })
-        : t('types.ENROLLMENT_APPROVED.bodyFallback'),
+    resolveTitle: (data, t) =>
+      isEnrollmentApprovedData(data) && isSolo(data)
+        ? t('types.ENROLLMENT_APPROVED.soloTitle')
+        : t('types.ENROLLMENT_APPROVED.title'),
+    resolveBody: (data, t) => {
+      if (!isEnrollmentApprovedData(data)) return t('types.ENROLLMENT_APPROVED.bodyFallback');
+      if (isSolo(data)) {
+        return data.tutorName
+          ? t('types.ENROLLMENT_APPROVED.soloBody', { tutor: data.tutorName })
+          : t('types.ENROLLMENT_APPROVED.soloBodyFallback');
+      }
+      return t('types.ENROLLMENT_APPROVED.body', { school: data.schoolName });
+    },
     getLink: (data, ctx) =>
       ctx.workspaceKind === 'student' && isEnrollmentApprovedData(data)
         ? `/student/dashboard#school-${data.schoolId}`
@@ -331,10 +344,15 @@ export const notificationRegistry: Record<NotificationType, NotificationRegistry
       isGroupAssignedData(data)
         ? t('types.GROUP_ASSIGNED.title', { group: data.groupName })
         : t('types.GROUP_ASSIGNED.titleFallback'),
-    resolveBody: (data, t) =>
-      isGroupAssignedData(data)
-        ? t('types.GROUP_ASSIGNED.body', { group: data.groupName, school: data.schoolName })
-        : t('types.GROUP_ASSIGNED.bodyFallback'),
+    resolveBody: (data, t) => {
+      if (!isGroupAssignedData(data)) return t('types.GROUP_ASSIGNED.bodyFallback');
+      if (isSolo(data)) {
+        return data.tutorName
+          ? t('types.GROUP_ASSIGNED.soloBody', { group: data.groupName, tutor: data.tutorName })
+          : t('types.GROUP_ASSIGNED.soloBodyFallback', { group: data.groupName });
+      }
+      return t('types.GROUP_ASSIGNED.body', { group: data.groupName, school: data.schoolName });
+    },
     getLink: (data, ctx) =>
       ctx.workspaceKind === 'student' && isGroupAssignedData(data)
         ? `/student/dashboard#school-${data.schoolId}`

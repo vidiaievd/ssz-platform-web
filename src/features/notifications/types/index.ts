@@ -56,6 +56,9 @@ export interface EnrollmentApprovedData {
   schoolId: string;
   schoolName: string;
   occurredAt: string;
+  /** A tutor's SOLO workspace (plan 91, 1.8-49): the notice names the tutor, never `schoolName` ("My students"). */
+  schoolKind?: 'SCHOOL' | 'SOLO';
+  tutorName?: string | null;
 }
 
 export interface GroupAssignedData {
@@ -65,6 +68,9 @@ export interface GroupAssignedData {
   groupId: string;
   groupName: string;
   occurredAt: string;
+  /** A tutor's SOLO workspace (plan 91, 1.8-49): the notice names the tutor, never `schoolName` ("My students"). */
+  schoolKind?: 'SCHOOL' | 'SOLO';
+  tutorName?: string | null;
 }
 
 export interface PlacementReviewReadyData {

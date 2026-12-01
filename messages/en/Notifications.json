@@ -140,7 +140,10 @@
     "ENROLLMENT_APPROVED": {
       "title": "Accepted — placement in progress",
       "body": "{school} accepted your application. We'll notify you once you're placed in a group.",
-      "bodyFallback": "Your application was accepted. Placement is in progress."
+      "bodyFallback": "Your application was accepted. Placement is in progress.",
+      "soloTitle": "You're studying with a tutor",
+      "soloBody": "{tutor} is now your tutor. Their assignments will appear on your home page.",
+      "soloBodyFallback": "Your tutor's assignments will appear on your home page."
     },
     "ENROLLMENT_REJECTED": {
       "title": "Enrollment rejected",
@@ -155,7 +158,9 @@
       "title": "You're in {group}!",
       "body": "You've been assigned to {group} at {school}. Check your schedule.",
       "titleFallback": "Group assigned",
-      "bodyFallback": "You've been assigned to a group."
+      "bodyFallback": "You've been assigned to a group.",
+      "soloBody": "Group “{group}” with your tutor {tutor}. Check your schedule.",
+      "soloBodyFallback": "You’ve been added to the group “{group}”. Check your schedule."
     },
     "ATTEMPT_REVIEWED": {
       "title": "Your teacher has marked your work",
