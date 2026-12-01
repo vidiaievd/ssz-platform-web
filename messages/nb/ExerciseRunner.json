@@ -827,7 +827,7 @@
       "retry": "Prøv igjen",
       "noRefTone": "Ikke noe forbilde for dette ordet: den syntetiske stemmen bommer på tonen, og et feil forbilde er verre enn ingen.",
       "noRefLexicon": "Ikke noe forbilde for dette ordet: det står ikke i uttaleordboka.",
-      "noRefAmbiguous": "Ikke noe forbilde: ordet uttales forskjellig etter hva det betyr.",
+      "noRefAmbiguous": "Ikke noe forbilde: ordet har mer enn én riktig uttale.",
       "noRef": "Ikke noe forbilde for dette ordet.",
       "noRefHint": "Du kan likevel si det og få det hørt.",
       "score": "Hørt: {score} av 100",
