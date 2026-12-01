@@ -73,8 +73,11 @@ export interface PrecheckRemaining {
 
 export type PrecheckAi =
   | { status: 'ok' }
-  /** `exercise_limit`, `learner_limit`, `pool_empty`, `unaskable`, `not_available`, … */
-  | { status: 'refused'; reason: string }
+  /**
+   * `exercise_limit`, `learner_limit`, `pool_empty`, `unaskable`, `not_available`, … `periodEnd`
+   * (ISO) on `pool_empty` when the server knew it: when the payer's credits renew (plan 96, step 5).
+   */
+  | { status: 'refused'; reason: string; periodEnd?: string }
   | { status: 'failed'; errorCode: string }
   /** `key_settles`, or why this school's learner cannot ask a model. */
   | { status: 'not_asked'; reason: string };

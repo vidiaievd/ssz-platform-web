@@ -31,7 +31,7 @@ const OK = {
 };
 
 function Harness({ draft, ownPlan }: { draft: unknown; ownPlan?: boolean }) {
-  const run = usePrecheckRun('ex-1', 'att-1');
+  const run = usePrecheckRun('ex-1', 'att-1', ownPlan);
   return (
     <>
       <PrecheckButton run={run} draft={draft} />
@@ -107,7 +107,15 @@ describe('«Check» before hand-in', () => {
 
   it('says the model is reading while the check runs, and stops saying it when it is back', async () => {
     let answer: (r: Response) => void = () => {};
-    vi.stubGlobal('fetch', vi.fn(() => new Promise<Response>((resolve) => { answer = resolve; })));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(
+        () =>
+          new Promise<Response>((resolve) => {
+            answer = resolve;
+          }),
+      ),
+    );
     mount();
 
     await userEvent.click(screen.getByRole('button', { name: 'Check' }));
@@ -265,6 +273,8 @@ describe('a month of checks spent (plan 91, phase 1a, point 7)', () => {
 // Plan 91, 1.8-25: a learner without a school was told the school's checks were spent and to
 // send the work to a teacher — when it was their own plan's credits, and there is no teacher.
 describe('the pool spent', () => {
+  afterEach(() => window.localStorage.clear());
+
   const EMPTY = { ...OK, ai: { status: 'refused', reason: 'pool_empty' }, feedback: null };
 
   it('on one’s own plan names the plan, not a school or a teacher', async () => {
@@ -272,7 +282,9 @@ describe('the pool spent', () => {
     mount(undefined, true);
     await userEvent.click(screen.getByRole('button', { name: 'Check' }));
     expect(
-      await screen.findByText("Your plan's AI checks have run out for this period. You can still finish the work."),
+      await screen.findByText(
+        "Your plan's AI checks have run out for this period. You can still finish the work.",
+      ),
     ).toBeInTheDocument();
     expect(screen.queryByText(/teacher|school/i)).toBeNull();
   });
@@ -282,5 +294,67 @@ describe('the pool spent', () => {
     mount();
     await userEvent.click(screen.getByRole('button', { name: 'Check' }));
     expect(await screen.findByText(/Your school's checks have run out/)).toBeInTheDocument();
+  });
+});
+
+// Plan 96, step 5 (OQ-116 → A): the own plan's spent credits are told once, and the button stays
+// away until the plan's period ends — not until the UTC month turns.
+describe('the own plan spent until its period ends', () => {
+  afterEach(() => window.localStorage.clear());
+
+  const future = new Date(Date.now() + 10 * 24 * 3600_000).toISOString();
+  const EMPTY = {
+    ...OK,
+    ai: { status: 'refused', reason: 'pool_empty', periodEnd: future },
+    feedback: null,
+    remaining: null,
+  };
+
+  it('is told once — the next exercise draws no button until the period ends', async () => {
+    vi.stubGlobal('fetch', reply(200, EMPTY));
+    const first = mount(undefined, true);
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    expect(await screen.findByText(/Your plan's AI checks have run out/)).toBeInTheDocument();
+    expect(JSON.parse(window.localStorage.getItem('ssz:precheck:spent-month')!)).toEqual({
+      until: future,
+    });
+    first.unmount();
+
+    mount(undefined, true);
+    expect(screen.queryByRole('button', { name: 'Check' })).toBeNull();
+  });
+
+  it('brings the button back once the period has ended', () => {
+    window.localStorage.setItem(
+      'ssz:precheck:spent-month',
+      JSON.stringify({ until: new Date(Date.now() - 1000).toISOString() }),
+    );
+    mount(undefined, true);
+    expect(screen.getByRole('button', { name: 'Check' })).toBeInTheDocument();
+  });
+
+  it('a school’s spent pool leaves no mark: the school may refill it any day', async () => {
+    vi.stubGlobal('fetch', reply(200, EMPTY));
+    const first = mount();
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    expect(await screen.findByText(/Your school's checks have run out/)).toBeInTheDocument();
+    expect(window.localStorage.getItem('ssz:precheck:spent-month')).toBeNull();
+    first.unmount();
+
+    mount();
+    expect(screen.getByRole('button', { name: 'Check' })).toBeInTheDocument();
+  });
+
+  it('without a known period end, the own plan is marked to the end of the UTC month', async () => {
+    vi.stubGlobal(
+      'fetch',
+      reply(200, { ...EMPTY, ai: { status: 'refused', reason: 'pool_empty' } }),
+    );
+    mount(undefined, true);
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    await screen.findByText(/Your plan's AI checks have run out/);
+    expect(window.localStorage.getItem('ssz:precheck:spent-month')).toBe(
+      new Date().toISOString().slice(0, 7),
+    );
   });
 });
