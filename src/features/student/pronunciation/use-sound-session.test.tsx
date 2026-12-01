@@ -25,6 +25,7 @@ const STEP = {
 const session = (over: Partial<SoundSession> = {}): SoundSession => ({
   attemptId: 'a1',
   resumed: false,
+  expiresAt: '2099-01-01T00:00:00.000Z',
   language: 'nb',
   basis: 'chosen',
   phase: 'drill',
@@ -68,6 +69,7 @@ function setup() {
 }
 
 beforeEach(() => {
+  window.localStorage.clear();
   vi.stubGlobal('fetch', vi.fn(async () => new Response(null, { status: 204 })));
   upload.mockClear();
   settle.mockClear();
@@ -168,6 +170,9 @@ describe('useSoundSession', () => {
     await act(() => result.current.finish());
     expect(api.submit).toHaveBeenCalledWith('a1', 'ru');
     expect(result.current.phase).toBe('result');
+    // Handed in: nothing left to continue after a reload (1.8-38).
+    expect(window.localStorage.getItem('ssz:sound-session:open')).toBeNull();
+    expect(result.current.resumable).toBe(false);
   });
 
   it('a session that is already done opens at the hand-in', async () => {

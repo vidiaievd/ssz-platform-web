@@ -45,8 +45,8 @@ export function PronunciationSession({ atomId }: { atomId?: string }) {
     const refusedCode = s.refusal?.code;
     return (
       <section className={cardClass}>
-        <p className="text-sm text-(--ssz-text-secondary)">{t('start.hint')}</p>
-        {atomId !== undefined && (
+        {!s.resumable && <p className="text-sm text-(--ssz-text-secondary)">{t('start.hint')}</p>}
+        {atomId !== undefined && !s.resumable && (
           <p className="text-sm font-medium text-(--ssz-text-primary)">{t('start.chosen', { family: familyOf(atomId) })}</p>
         )}
         {s.phase === 'refused' && (
@@ -67,9 +67,11 @@ export function PronunciationSession({ atomId }: { atomId?: string }) {
               ? t('start.starting')
               : s.phase === 'refused'
                 ? t('refused.retry')
-                : atomId !== undefined
-                  ? t('start.trainSound', { family: familyOf(atomId) })
-                  : t('start.begin')}
+                : s.resumable
+                  ? t('start.resume')
+                  : atomId !== undefined
+                    ? t('start.trainSound', { family: familyOf(atomId) })
+                    : t('start.begin')}
           </button>
         </div>
       </section>

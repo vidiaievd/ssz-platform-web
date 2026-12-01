@@ -3,9 +3,10 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import messages from '../../../../../messages/en/Pronunciation.json';
+import { markSessionOpen } from '../open-session-mark';
 import { PronunciationSession } from './pronunciation-session';
 
 vi.mock('@/lib/i18n/navigation', () => ({
@@ -19,6 +20,7 @@ vi.mock('@/lib/i18n/navigation', () => ({
 const SESSION = {
   attemptId: 'a1',
   resumed: false,
+  expiresAt: '2099-01-01T00:00:00.000Z',
   language: 'nb',
   basis: 'chosen',
   phase: 'drill',
@@ -49,6 +51,17 @@ function renderScreen() {
 }
 
 describe('PronunciationSession', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+  });
+
+  it('after a reload with a session left open, offers to continue it (1.8-38)', async () => {
+    markSessionOpen('a1', '2099-01-01T00:00:00.000Z');
+    renderScreen();
+    expect(await screen.findByRole('button', { name: 'Continue the session' })).toBeTruthy();
+    expect(screen.queryByText(messages.start.hint)).toBeNull();
+  });
+
   it('starts, shows the word in its frame with the base’s instruction, and warns about a low allowance', async () => {
     // The real parsers read the BFF's JSON, so go through them.
     vi.stubGlobal(
@@ -77,6 +90,8 @@ describe('PronunciationSession', () => {
     expect(screen.getByText('Tongue behind the teeth')).toBeTruthy();
     expect(screen.getByRole('note').textContent).toContain('3 of about 15');
     expect(screen.getByRole('button', { name: 'Record' })).toBeTruthy();
+    // The started session is remembered: a reload offers to continue it.
+    expect(window.localStorage.getItem('ssz:sound-session:open')).toContain('a1');
   });
 
   it('says why the door was closed', async () => {

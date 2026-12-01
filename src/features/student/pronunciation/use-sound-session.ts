@@ -5,7 +5,9 @@ import { useLocale } from 'next-intl';
 
 import type { Capture } from '@/features/student/exercises/recorder';
 import { uploadRecording, waitUntilProcessed } from '@/features/media/lib/upload';
+import { useMounted } from '@/hooks/use-mounted';
 
+import { clearSessionOpen, hasOpenSession, markSessionOpen } from './open-session-mark';
 import { soundSessionApi, type Refusal, type SoundSessionApi } from './session-api';
 import type {
   ReferenceClip,
@@ -102,6 +104,8 @@ export function useSoundSession({
   const locale = useLocale();
   const [state, setState] = useState<SoundSessionState>(INITIAL);
   const busy = useRef(false);
+  /** This browser left a session open: «start» will resume it (read after mount — no storage on the server). */
+  const resumable = useMounted() && hasOpenSession();
 
   const patch = useCallback((p: Partial<SoundSessionState>) => setState((s) => ({ ...s, ...p })), []);
 
@@ -139,6 +143,7 @@ export function useSoundSession({
         }
         const { session, budget } = res.data;
         patch({ session, budget });
+        markSessionOpen(session.attemptId, session.expiresAt);
         if (session.phase === 'done') {
           patch({ phase: 'ending' });
           return;
@@ -252,9 +257,11 @@ export function useSoundSession({
       const res = await api.submit(session.attemptId, locale);
       if (!res.ok) {
         // 409: already handed in elsewhere — nothing more to do for this session.
+        if (res.refusal.status === 409) clearSessionOpen();
         patch({ phase: 'ending', refusal: res.refusal });
         return;
       }
+      clearSessionOpen();
       patch({ phase: 'result', result: res.data, refusal: null });
     } finally {
       busy.current = false;
@@ -275,5 +282,5 @@ export function useSoundSession({
 
   const reset = useCallback(() => setState(INITIAL), []);
 
-  return { ...state, start, sendTake, next, finish, reload, reset };
+  return { ...state, resumable, start, sendTake, next, finish, reload, reset };
 }
