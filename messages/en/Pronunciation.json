@@ -49,6 +49,7 @@
     "stop": "Stop",
     "recording": "Recording…",
     "hearing": "Listening to you…",
+    "hearingLong": "Listening… If something is off, an explanation is on its way — this can take up to 20 seconds.",
     "mic": {
       "denied": "The microphone is blocked. Allow it in the browser and try again.",
       "noDevice": "No microphone found."

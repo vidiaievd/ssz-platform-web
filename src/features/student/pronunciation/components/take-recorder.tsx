@@ -10,6 +10,9 @@ import {
   type RecorderPort,
 } from '@/features/student/exercises/recorder';
 
+/** After this long a take is being explained by the model, not only heard (plan 91, 1.8-44). */
+const LONG_HEARING_MS = 5000;
+
 export interface TakeRecorderProps {
   /** A take is being heard; the button waits. */
   sending: boolean;
@@ -26,6 +29,7 @@ export function TakeRecorder({ sending, onCapture, createPort = createBrowserRec
   const t = useTranslations('Pronunciation.record');
   const [recording, setRecording] = useState(false);
   const [mic, setMic] = useState<'denied' | 'noDevice' | null>(null);
+  const [long, setLong] = useState(false);
   const port = useRef<RecorderPort | null>(null);
   const busy = useRef(false);
 
@@ -37,6 +41,16 @@ export function TakeRecorder({ sending, onCapture, createPort = createBrowserRec
     },
     [],
   );
+
+  // A miss explained by the model takes 10–20 s; «listening…» alone reads as stuck.
+  useEffect(() => {
+    if (!sending) return;
+    const timer = setTimeout(() => setLong(true), LONG_HEARING_MS);
+    return () => {
+      clearTimeout(timer);
+      setLong(false);
+    };
+  }, [sending]);
 
   async function begin() {
     if (busy.current) return;
@@ -82,7 +96,7 @@ export function TakeRecorder({ sending, onCapture, createPort = createBrowserRec
           {recording ? t('stop') : t('record')}
         </button>
         <span role="status" className="text-sm text-(--ssz-text-muted)">
-          {recording ? t('recording') : sending ? t('hearing') : ''}
+          {recording ? t('recording') : sending ? t(long ? 'hearingLong' : 'hearing') : ''}
         </span>
       </div>
       {mic !== null && (
