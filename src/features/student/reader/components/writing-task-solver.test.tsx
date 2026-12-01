@@ -510,6 +510,27 @@ describe('WritingTaskSolver', () => {
     expect(calls.some((c) => c.path.endsWith('/attempts/att-old/key'))).toBe(true);
   });
 
+  // Plan 91, 1.8-56: nobody asks for a rewrite of a self-checked text, so the learner may start one.
+  it('lets a self-checked text be written again as a new attempt', async () => {
+    const { fetchMock, calls } = mockApi({
+      last: attemptRecord({ id: 'att-old', status: 'NO_REVIEWER' }),
+      key: NO_REVIEWER_KEY,
+    });
+    renderSolver(fetchMock);
+
+    expect(await screen.findByText('Done.')).toBeInTheDocument();
+    const starts = () =>
+      calls.filter((c) => c.method === 'POST' && c.path.endsWith('/attempts')).length;
+    const before = starts();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Write again and hand in' }));
+
+    const box = await screen.findByRole('textbox', { name: 'Your text' });
+    expect(box).toHaveValue('');
+    expect(screen.queryByText('Done.')).not.toBeInTheDocument();
+    await waitFor(() => expect(starts()).toBe(before + 1));
+  });
+
   describe('a model reads the text (plan 79, 2.3c2)', () => {
     const AI_SCORED = attemptRecord({
       id: 'att-1',

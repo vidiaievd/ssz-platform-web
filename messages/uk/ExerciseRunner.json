@@ -343,6 +343,7 @@
     "delivered": "Здано.",
     "deliveredWhen": "Вчитель відповість протягом 48 годин.",
     "rewrite": "Переписати і здати знову (здача {n})",
+    "rewriteUnread": "Написати заново та здати",
     "points": "{score} / {max} балів",
     "percent": "{score} %",
     "mark": "{mark}/3",

@@ -485,6 +485,18 @@ export function WritingTaskSolver({
           {(handedIn === 'unread' || handedIn === 'dropped') && closedId !== null && (
             <WorkOutcome exerciseId={exerciseId} attemptId={closedId} revision={handedIn} />
           )}
+          {/* Nobody will ask for a rewrite, so the learner may start one (plan 91, 1.8-56),
+            as the self-checked read_aloud, short_answer and error_correction already allow. */}
+          {(handedIn === 'unread' || handedIn === 'dropped') && (
+            <button
+              type="button"
+              onClick={rewrite}
+              className="mt-3 text-[12.5px] font-semibold underline underline-offset-2"
+              style={{ color: GRADED_ACCENT }}
+            >
+              {t('writingTask.rewriteUnread')}
+            </button>
+          )}
           {handedIn === 'review' && aiFirst !== null && (
             <div className="mt-3">
               <AiFirstPanel
