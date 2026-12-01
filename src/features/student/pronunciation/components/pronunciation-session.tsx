@@ -114,7 +114,7 @@ export function PronunciationSession({ atomId }: { atomId?: string }) {
       {s.budget?.payer === 'school' && session.takes === 0 && s.phase === 'step' && (
         <p className="text-xs text-(--ssz-text-muted)">{t('start.schoolPays')}</p>
       )}
-      <Progress session={session} />
+      <Progress session={session} counted={s.phase === 'verdict' && s.heardOn !== null ? s.heardOn : session} />
 
       {(s.phase === 'step' || s.phase === 'sending') && session.step !== null && (
         <StepCard
@@ -157,17 +157,29 @@ export function PronunciationSession({ atomId }: { atomId?: string }) {
   );
 }
 
-function Progress({ session }: { session: SoundSession }) {
+/**
+ * The sounds as they stand now; the counter of the step on screen — on the verdict, the step the
+ * take was about (`counted`), not the next one; once done, the takes made (plan 91, 1.8-40).
+ */
+function Progress({ session, counted }: { session: SoundSession; counted: SoundSession }) {
   const t = useTranslations('Pronunciation.progress');
   const ts = useTranslations('Pronunciation.status');
-  const step = session.step;
+  const step = counted.step;
+  const line =
+    step?.phase === 'diagnostic'
+      ? t('diagnostic', { n: step.index + 1, total: step.total })
+      : counted.phase === 'done'
+        ? counted.takes > 0
+          ? t('takes', { n: counted.takes, max: counted.maxTakes })
+          : null
+        : t('takes', { n: Math.min(counted.takes + 1, counted.maxTakes), max: counted.maxTakes });
   return (
     <div className="flex flex-col gap-2">
-      <p role="status" className="text-xs text-(--ssz-text-muted)">
-        {step?.phase === 'diagnostic'
-          ? t('diagnostic', { n: step.index + 1, total: step.total })
-          : t('takes', { n: Math.min(session.takes + 1, session.maxTakes), max: session.maxTakes })}
-      </p>
+      {line !== null && (
+        <p role="status" className="text-xs text-(--ssz-text-muted)">
+          {line}
+        </p>
+      )}
       {session.sounds.length > 0 && (
         <ul aria-label={t('sounds')} className="flex flex-wrap gap-1.5">
           {session.sounds.map((sound) => (

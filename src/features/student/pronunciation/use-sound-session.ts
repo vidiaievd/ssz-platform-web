@@ -57,6 +57,8 @@ export interface SoundSessionState {
   instruction: SoundInstruction | null;
   /** The take the verdict screen is about. */
   take: TakeResult | null;
+  /** The session as it was when that take was said: the verdict counts the step it is about. */
+  heardOn: SoundSession | null;
   /** A take that did not count; the same step is still in front of the learner. */
   notice: TakeNotice | null;
   refusal: Refusal | null;
@@ -70,6 +72,7 @@ const INITIAL: SoundSessionState = {
   clips: [],
   instruction: null,
   take: null,
+  heardOn: null,
   notice: null,
   refusal: null,
   result: null,
@@ -221,6 +224,7 @@ export function useSoundSession({
         patch({
           session: take.session,
           take,
+          heardOn: session,
           phase: 'verdict',
           // `stopped`: the payer cannot go on; what was measured is handed in from the verdict screen.
         });
@@ -236,12 +240,12 @@ export function useSoundSession({
     const session = state.session;
     if (busy.current || session === null || state.phase !== 'verdict') return;
     if (session.phase === 'done' || state.take?.outcome === 'stopped') {
-      patch({ phase: 'ending', take: null });
+      patch({ phase: 'ending', take: null, heardOn: null });
       return;
     }
     busy.current = true;
     try {
-      await showStep(session.attemptId, { take: null });
+      await showStep(session.attemptId, { take: null, heardOn: null });
     } finally {
       busy.current = false;
     }

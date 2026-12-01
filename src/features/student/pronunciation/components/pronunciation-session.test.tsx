@@ -94,6 +94,18 @@ describe('PronunciationSession', () => {
     expect(window.localStorage.getItem('ssz:sound-session:open')).toContain('a1');
   });
 
+  it('once the session is done, counts the takes made, not a next one (1.8-40)', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () =>
+        Response.json({ ...SESSION, phase: 'done', doneReason: 'finished', takes: 3, takeIndex: 3, step: null, budget: null }),
+      ),
+    );
+    renderScreen();
+    await userEvent.click(screen.getByRole('button', { name: 'Start a session' }));
+    expect((await screen.findByRole('status')).textContent).toBe(messages.progress.takes.replace('{n}', '3').replace('{max}', '10'));
+  });
+
   it('says why the door was closed', async () => {
     vi.stubGlobal(
       'fetch',

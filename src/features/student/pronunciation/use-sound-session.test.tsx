@@ -102,10 +102,13 @@ describe('useSoundSession', () => {
     await act(() => result.current.sendTake(capture));
     expect(api.take).toHaveBeenCalledWith('a1', { recordingAssetId: 'r1', takeIndex: 0, explanationLanguage: 'ru' });
     expect(result.current.phase).toBe('verdict');
+    // The verdict is about the step the take was said on, not the next one (1.8-40).
+    expect(result.current.heardOn?.takeIndex).toBe(0);
     api.items.mockResolvedValue({ ok: true, data: items(session({ takeIndex: 1 })) });
     await act(() => result.current.next());
     expect(result.current.phase).toBe('step');
     expect(result.current.take).toBeNull();
+    expect(result.current.heardOn).toBeNull();
   });
 
   it('a take is heard only after media-service has processed it (1.8-35)', async () => {
