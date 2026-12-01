@@ -5,27 +5,15 @@ import { AppError } from '@/lib/errors';
 
 type Params = { params: Promise<{ token: string }> };
 
-async function tryAccept(path: string) {
-  await serverFetch({
-    service: 'organization',
-    path,
-    method: 'POST',
-  });
-}
-
 export async function POST(_req: NextRequest, { params }: Params) {
   const { token } = await params;
   try {
-    // Try school invitation accept first; fall back to tutoring if not found.
-    try {
-      await tryAccept(`/schools/invitations/${token}/accept`);
-    } catch (schoolErr) {
-      if (schoolErr instanceof AppError && schoolErr.code === 'not_found') {
-        await tryAccept(`/tutoring/invitations/${token}/accept`);
-      } else {
-        throw schoolErr;
-      }
-    }
+    // A tutor's invitation is a school invitation of their workspace (plan 91, 1.8-50).
+    await serverFetch({
+      service: 'organization',
+      path: `/schools/invitations/${token}/accept`,
+      method: 'POST',
+    });
     return new NextResponse(null, { status: 204 });
   } catch (e) {
     if (e instanceof AppError && e.code === 'unauthenticated') {

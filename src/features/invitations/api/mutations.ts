@@ -73,19 +73,7 @@ export async function acceptInvitation(token: string): Promise<AcceptInvitationR
     }
     return { ok: true, alreadyMember: false };
   } catch (schoolErr) {
-    if (schoolErr instanceof AppError && schoolErr.code === 'not_found') {
-      // Fallback: tutoring invitation
-      try {
-        await serverFetch({
-          service: 'organization',
-          path: `/tutoring/invitations/${token}/accept`,
-          method: 'POST',
-        });
-        return { ok: true, alreadyMember: false };
-      } catch (tutoringErr) {
-        return mapAcceptError(tutoringErr);
-      }
-    }
+    // A tutor's invitation is a school invitation of their workspace (plan 91, 1.8-50).
     if (schoolErr instanceof AppError && schoolErr.code === 'conflict') {
       return { ok: true, alreadyMember: true };
     }
