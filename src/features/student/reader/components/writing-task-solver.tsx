@@ -108,7 +108,7 @@ export function WritingTaskSolver({
   // The rehearsal with a model (plan 84): offered where the school allows it, and only while
   // the work is still a draft. Nothing is handed in by it.
   const precheckOn = usePrecheckAvailability();
-  const precheck = usePrecheckRun(exerciseId, attemptId);
+  const precheck = usePrecheckRun(exerciseId, attemptId, !schoolLearner);
 
   const [value, setValue] = useState<WritingTaskValue>({ text: '', ticked: [] });
   const [phase, setPhase] = useState<WritingTaskPhase>('draft');

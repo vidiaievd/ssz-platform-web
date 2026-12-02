@@ -279,6 +279,30 @@ describe('GET /api/student/submissions', () => {
     });
   });
 
+  it('asks the engine for the self-check tab and carries the learner’s own rating (plan 96, П-15)', async () => {
+    upstream({
+      items: [
+        { ...PENDING, attemptId: 'att-s1', schoolId: null, status: 'self', selfRating: 'HARD' },
+        { ...PENDING, attemptId: 'att-s2', schoolId: null, status: 'self', selfRating: null },
+        // A rating on a row that is not self-checked never reaches the screen.
+        { ...PENDING, attemptId: 'att-3', selfRating: 'GOOD' },
+      ],
+    });
+
+    const body = await (await GET(request('?status=self'))).json();
+
+    expect(vi.mocked(serverFetch).mock.calls[0]![0]).toMatchObject({
+      query: expect.objectContaining({ status: 'self' }),
+    });
+    expect(body.items.map((item: { selfRating: string | null }) => item.selfRating)).toEqual([
+      'HARD',
+      null,
+      null,
+    ]);
+    // Self-checked work waits for nobody: no date is owed on it.
+    expect(body.items[0].expectedResponseBy).toBeNull();
+  });
+
   it('falls back to the whole list when asked for a status that is not one', async () => {
     upstream();
 

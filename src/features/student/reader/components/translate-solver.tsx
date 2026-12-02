@@ -96,7 +96,7 @@ export function TranslateSolver({
   // Where the school allows a rehearsal with a model (plan 84), one «Check» does both: the
   // engine reads the key first and asks the model only for what the key cannot settle.
   const precheckOn = usePrecheckAvailability();
-  const precheck = usePrecheckRun(exerciseId, attemptId);
+  const precheck = usePrecheckRun(exerciseId, attemptId, !schoolLearner);
   /**
    * On one's own nobody reads the hand-in, so the rehearsal is the review there is: «Check»
    * comes first and filled, the hand-in second (plan 91, phase 1a, point 2).

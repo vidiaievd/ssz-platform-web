@@ -12,6 +12,13 @@
       "title": "You're all caught up",
       "subtitle": "Come back tomorrow.",
       "studyNew": "Study new words manually"
+    },
+    "noWords": "No words are due right now.",
+    "exercises": {
+      "title": "{count, plural, one {# exercise to repeat} other {# exercises to repeat}}",
+      "hint": "An exercise is repeated as a whole: open it and do it again — the next review date follows from how it goes.",
+      "untitled": "Untitled exercise",
+      "due": "Due {when}"
     }
   },
   "card": {

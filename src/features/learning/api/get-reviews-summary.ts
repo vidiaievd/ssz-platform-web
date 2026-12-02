@@ -7,12 +7,9 @@ import type { StudentCourse } from '@/features/student/types';
 import { serverFetch } from '@/lib/api/server-fetcher';
 import { env } from '@/lib/env';
 
-import type {
-  ReviewCourseBreakdown,
-  ReviewKind,
-  ReviewsSummary,
-  UpcomingReview,
-} from '../types';
+import { exerciseIdOf, openableDue, splitDue } from '../lib/due-split';
+
+import type { ReviewCourseBreakdown, ReviewKind, ReviewsSummary, UpcomingReview } from '../types';
 
 /**
  * Cards pulled from the due queue in one go — learning-service's own ceiling on
@@ -70,10 +67,15 @@ async function safe<T>(fn: () => Promise<T>, fallback: T): Promise<T> {
   }
 }
 
-/** `SrsContentType` → the UI's closed `ReviewKind`. Unknown types stay unmapped. */
+/**
+ * `SrsContentType` → the UI's closed `ReviewKind`. Unknown types stay unmapped. A gap card
+ * (`EXERCISE_GAP`, a `read_aloud` prompt say) is its exercise's — a line of the course, not
+ * something «outside every course» (plan 96, П-17; 1.8-29).
+ */
 function toKind(contentType: string): ReviewKind | null {
   switch (contentType.toUpperCase()) {
     case 'EXERCISE':
+    case 'EXERCISE_GAP':
       return 'exercise';
     case 'VOCABULARY_WORD':
       return 'vocabulary_word';
@@ -95,6 +97,36 @@ function leafItems(courseId: string): Promise<unknown> {
     headers: { 'x-internal-token': env.INTERNAL_SERVICE_TOKEN ?? '' },
     anonymous: true,
   });
+}
+
+/** The id the content index knows a card by: its exercise for exercise and gap cards. */
+function indexKey(card: DueCard): string {
+  return exerciseIdOf(card) ?? card.contentId;
+}
+
+/**
+ * The cards as the learner opens them: one per word, one per exercise (its gaps folded in,
+ * earliest due date kept). Every count on the Reviews and Training screens is over these.
+ */
+function openableCards(cards: DueCard[]): DueCard[] {
+  const seen = new Map<string, DueCard>();
+  const out: DueCard[] = [];
+  for (const card of cards) {
+    const exerciseId = exerciseIdOf(card);
+    if (exerciseId === null) {
+      out.push(card);
+      continue;
+    }
+    const known = seen.get(exerciseId);
+    if (known === undefined) {
+      const folded = { ...card, contentType: 'EXERCISE', contentId: exerciseId };
+      seen.set(exerciseId, folded);
+      out.push(folded);
+    } else if (card.dueAt < known.dueAt) {
+      known.dueAt = card.dueAt;
+    }
+  }
+  return out;
 }
 
 /**
@@ -186,7 +218,7 @@ function buildBreakdown(
 
   for (const card of cards) {
     const kind = toKind(card.contentType);
-    const course = courses.get(index.get(card.contentId) ?? '');
+    const course = courses.get(index.get(indexKey(card)) ?? '');
     if (!kind || !course) {
       unattributedDue += 1;
       continue;
@@ -220,7 +252,7 @@ function buildUpcoming(
     const dueAt = Date.parse(card.dueAt);
     if (!Number.isFinite(dueAt) || dueAt <= now.getTime()) continue;
 
-    const course = courses.get(index.get(card.contentId) ?? '');
+    const course = courses.get(index.get(indexKey(card)) ?? '');
     if (!course) continue;
 
     const day = new Date(dueAt).toISOString().slice(0, 10);
@@ -263,10 +295,17 @@ export async function getReviewsSummary(myUserId: string): Promise<ReviewsSummar
     safe(() => getMyCourses(myUserId), [] as StudentCourse[]),
   ]);
 
-  const cards = RawDueEnvelope.safeParse(rawDue).data?.cards ?? [];
-  if (!cards.length) return EMPTY;
+  const sample = RawDueEnvelope.safeParse(rawDue).data?.cards ?? [];
+  if (!sample.length) return EMPTY;
   // The sample is at most DUE_CARD_LIMIT cards; the rest of the backlog is known by count only.
-  const totalDue = Math.max(cards.length, RawSrsStats.safeParse(rawStats).data?.dueNowCount ?? 0);
+  const totalCards = Math.max(
+    sample.length,
+    RawSrsStats.safeParse(rawStats).data?.dueNowCount ?? 0,
+  );
+  // Counted as they open (plan 96, П-17): an exercise and its gaps once, kinds the web cannot
+  // open (none today — the queue serves no shadow cards) not at all.
+  const cards = openableCards(sample).filter((card) => toKind(card.contentType) !== null);
+  const totalDue = openableDue(splitDue(sample), sample.length, totalCards);
 
   const byKind: Record<ReviewKind, number> = { exercise: 0, vocabulary_word: 0 };
   const kinds = new Set<ReviewKind>();

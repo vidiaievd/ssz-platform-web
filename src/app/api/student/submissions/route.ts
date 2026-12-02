@@ -9,6 +9,7 @@ import type { ProvisionalVerdict } from '@/features/student/exercises/types/atte
 import type {
   MySubmission,
   MySubmissionsFilter,
+  MySubmissionSelfRating,
   MySubmissionsResponse,
   MySubmissionStatus,
 } from '@/features/student/submissions/types';
@@ -39,6 +40,8 @@ interface EngineSubmission {
   /** OQ-110: the model reads this work first; absent from older engines. */
   aiFirst?: boolean;
   canResubmit: boolean;
+  /** Plan 96, П-15: the learner's own rating of a `self` row; absent from older engines. */
+  selfRating?: MySubmissionSelfRating | null;
 }
 
 interface EngineList {
@@ -46,7 +49,8 @@ interface EngineList {
   nextCursor: string | null;
 }
 
-const FILTERS: readonly MySubmissionsFilter[] = ['all', 'pending', 'returned', 'approved'];
+const FILTERS: readonly MySubmissionsFilter[] = ['all', 'pending', 'returned', 'approved', 'self'];
+const SELF_RATINGS: readonly MySubmissionSelfRating[] = ['GOOD', 'HARD', 'AGAIN'];
 
 const DEFAULT_LIMIT = 50;
 const MAX_LIMIT = 100;
@@ -54,7 +58,8 @@ const MAX_LIMIT = 100;
 const HOUR_MS = 60 * 60 * 1000;
 
 /**
- * Everything one learner has handed in to a person, and what became of it.
+ * Everything one learner has handed in to a person (or, without a school, to a model or to
+ * their own rating — `self`, plan 96 П-15), and what became of it.
  *
  * Three services answer three parts of one screen, and the split is the same as the
  * teacher's queue beside it. The engine holds what happened and authorises nothing — so
@@ -154,6 +159,10 @@ export async function GET(request: NextRequest) {
         : null,
     aiFirst: item.status === 'pending' && item.aiFirst === true,
     canResubmit: item.canResubmit,
+    selfRating:
+      item.status === 'self' && SELF_RATINGS.includes(item.selfRating as MySubmissionSelfRating)
+        ? (item.selfRating as MySubmissionSelfRating)
+        : null,
   }));
 
   const body: MySubmissionsResponse = {

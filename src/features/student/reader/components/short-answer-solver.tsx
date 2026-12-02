@@ -533,8 +533,8 @@ function QuestionPrecheck({
   text: string;
   disabled: boolean;
 }) {
-  const run = usePrecheckRun(exerciseId, attemptId);
   const schoolLearner = useSchoolLearner();
+  const run = usePrecheckRun(exerciseId, attemptId, !schoolLearner);
   const trimmed = text.trim();
   return (
     <div className="mt-3">

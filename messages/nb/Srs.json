@@ -12,6 +12,13 @@
       "title": "Du er à jour",
       "subtitle": "Kom tilbake i morgen.",
       "studyNew": "Øv på nye ord manuelt"
+    },
+    "noWords": "Ingen ord skal repeteres nå.",
+    "exercises": {
+      "title": "{count, plural, one {# oppgave å repetere} other {# oppgaver å repetere}}",
+      "hint": "En oppgave repeteres i sin helhet: åpne den og gjør den på nytt — neste frist settes etter resultatet.",
+      "untitled": "Oppgave uten tittel",
+      "due": "Frist {when}"
     }
   },
   "card": {

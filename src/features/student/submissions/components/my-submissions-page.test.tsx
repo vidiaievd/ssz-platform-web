@@ -13,6 +13,8 @@ vi.mock('next/navigation', () => ({
   useRouter: () => ({ replace }),
   usePathname: () => '/en/student/submissions',
   useSearchParams: () => search,
+  // «My work» sits outside any course: `useSchoolLearner` reads no `courseId` here.
+  useParams: () => ({}),
 }));
 
 // A returned card carries a link into the runner, and the localised `Link` behind it
@@ -57,6 +59,7 @@ function submission(overrides: Partial<MySubmission> = {}): MySubmission {
     provisional: null,
     aiFirst: false,
     canResubmit: false,
+    selfRating: null,
     ...overrides,
   };
 }
@@ -96,9 +99,17 @@ function mockApi(
     items?: MySubmission[];
     summary?: { pending: number; returned: number; partial: boolean } | null;
     fails?: boolean;
+    /** `/api/enrollment` rows — none by default, read as a school's learner. */
+    enrollment?: unknown[];
   } = {},
 ) {
-  return vi.fn(async (_url: RequestInfo | URL) => {
+  return vi.fn(async (url: RequestInfo | URL) => {
+    if (String(url) === '/api/enrollment') {
+      return new Response(JSON.stringify(body.enrollment ?? []), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      });
+    }
     if (body.fails) return new Response(JSON.stringify({ error: 'nope' }), { status: 502 });
     return new Response(
       JSON.stringify({
@@ -252,5 +263,84 @@ describe('MySubmissionsPage', () => {
     renderPage(mockApi({ items: [], summary: null }));
 
     expect(await screen.findByText('Nothing here')).toBeInTheDocument();
+  });
+
+  describe('self-checked work (plan 96, step 7)', () => {
+    /** A learner whose only course is their own — no school, no teacher anywhere. */
+    const SOLO = [{ containerId: 'course-1', schoolId: null, status: 'ACTIVE' }];
+
+    const UNRATED = submission({
+      id: 'att-s1',
+      exerciseId: 'ex-9',
+      status: 'self',
+      reader: 'ai',
+      expectedResponseBy: null,
+    });
+    const RATED = submission({
+      id: 'att-s2',
+      exerciseId: 'ex-8',
+      exerciseTitle: 'Skriv om helgen',
+      status: 'self',
+      reader: 'ai',
+      expectedResponseBy: null,
+      selfRating: 'HARD',
+    });
+
+    it('opens an unrated one with the way to rate it on the exercise', async () => {
+      renderPage(mockApi({ items: [UNRATED], enrollment: SOLO }));
+
+      const rate = await screen.findByRole('link', { name: 'Rate it' });
+      expect(rate).toHaveAttribute('href', '/student/exercises/ex-9');
+      // Said as the learner's own, never as a model's verdict or a teacher's queue.
+      expect(screen.getByText('Not rated')).toBeInTheDocument();
+      expect(screen.queryByText(/Reviewed by AI/)).not.toBeInTheDocument();
+      expect(screen.queryByText(/teacher/i)).not.toBeInTheDocument();
+    });
+
+    it('shows the rating on the row and keeps a rated one closed', async () => {
+      renderPage(mockApi({ items: [RATED], enrollment: SOLO }));
+
+      expect(await screen.findByText('With difficulty')).toBeInTheDocument();
+      expect(screen.queryByRole('link', { name: 'Rate it' })).not.toBeInTheDocument();
+
+      await userEvent.click(screen.getByRole('button', { expanded: false }));
+
+      expect(screen.getByRole('link', { name: 'Open the exercise' })).toHaveAttribute(
+        'href',
+        '/student/exercises/ex-8',
+      );
+    });
+
+    it('promises no teacher to a learner without a school', async () => {
+      renderPage(mockApi({ items: [], enrollment: SOLO }));
+
+      expect(await screen.findByText('Nothing handed in yet')).toBeInTheDocument();
+      expect(
+        await screen.findByText(
+          'Work you hand in will appear here: AI reviews and your own self-checks.',
+        ),
+      ).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: 'Your handed-in work' })).toBeInTheDocument();
+      expect(screen.queryByText(/waiting on a teacher/)).not.toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Self-check' })).toBeInTheDocument();
+    });
+
+    it('has no self-check tab for a school’s learner without such work', async () => {
+      renderPage(mockApi());
+
+      await screen.findByText(/Answer expected/);
+      expect(screen.queryByRole('button', { name: 'Self-check' })).not.toBeInTheDocument();
+    });
+
+    it('asks the server for the self-check tab', async () => {
+      search = new URLSearchParams('status=self');
+      const fetchMock = mockApi({ items: [UNRATED], summary: null, enrollment: SOLO });
+      renderPage(fetchMock);
+
+      await screen.findByRole('link', { name: 'Rate it' });
+      expect(fetchMock.mock.calls.map((call) => String(call[0]))).toContain(
+        '/api/student/submissions?status=self',
+      );
+    });
   });
 });

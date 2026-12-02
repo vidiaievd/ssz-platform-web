@@ -551,16 +551,20 @@
     "title": "Levert til retting",
     "subtitle": "{pending, plural, =0 {Ingenting venter på læreren} one {# arbeid venter på læreren} other {# arbeider venter på læreren}}, {returned, plural, =0 {ingenting kom tilbake} one {# kom tilbake til ny runde} other {# kom tilbake til ny runde}}.",
     "subtitlePartial": "Talt over det som er lastet så langt — det er mer lenger ned.",
+    "titleSolo": "Innleverte arbeider",
+    "subtitleSolo": "Uten skole leses arbeidet av KI — eller av deg, mot forfatterens svar.",
     "tabs": {
       "all": "Alle",
       "pending": "Venter",
       "returned": "Ny runde",
-      "approved": "Rettet"
+      "approved": "Rettet",
+      "self": "Egenvurdering"
     },
     "status": {
       "pending": "Venter på retting",
       "returned": "Tilbake til ny runde",
-      "approved": "Rettet"
+      "approved": "Rettet",
+      "self": "Egenvurdering"
     },
     "row": {
       "attempt": "Forsøk {n}",
@@ -600,7 +604,8 @@
       "title": "Ingenting levert ennå",
       "body": "Arbeid som læreren leser dukker opp her — sammen med det de sa om det.",
       "filteredTitle": "Ingenting her",
-      "filteredBody": "Du har ingenting i denne tilstanden nå."
+      "filteredBody": "Du har ingenting i denne tilstanden nå.",
+      "bodySolo": "Her kommer arbeidene du leverer: KI-gjennomganger og din egen vurdering."
     },
     "failed": "Kunne ikke laste arbeidet ditt",
     "retry": "Prøv igjen",
@@ -624,6 +629,13 @@
         "delivered": "Den nådde læreren din likevel. Ingenting mer å gjøre.",
         "unconfirmed": "Kunne ikke bekrefte om den gikk gjennom. Teksten er tatt vare på — sjekk «Arbeidet mitt» før du sender på nytt."
       }
+    },
+    "self": {
+      "unrated": "Ikke vurdert",
+      "bodyUnrated": "Levert {when}. Ingen vurderer dette arbeidet: sammenlign svaret ditt med forfatterens og vurder det selv — vurderingen avgjør når oppgaven kommer tilbake til repetisjon.",
+      "bodyRated": "Levert {when}. Din vurdering: {rating}. Oppgaven kommer tilbake til repetisjon når det er tid.",
+      "rate": "Vurder",
+      "open": "Åpne oppgaven"
     }
   },
   "readAloud": {

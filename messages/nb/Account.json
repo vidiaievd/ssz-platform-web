@@ -59,6 +59,26 @@
     "sessionsComingSoon": "Kommer snart",
     "copyEmail": "Kopier e-postadresse",
     "passwordResetCooldown": "Du kan sende på nytt om {seconds}s",
+    "dataExport": {
+      "title": "Last ned dataene mine",
+      "body": "Et arkiv med det plattformen lagrer om deg: konto, profil, fremgang, svar, opptak og mer. Det tar opptil et minutt å samle det; vi sender deg også en e-post når det er klart.",
+      "request": "Last ned dataene mine",
+      "preparing": "Vi gjør klar arkivet …",
+      "download": "Last ned arkivet",
+      "availableUntil": "tilgjengelig til {date}",
+      "filesNote": "{count, plural, one {# opptak eller fil er lenket} other {# opptak og filer er lenket}} fra files.json i arkivet; lenkene virker så lenge arkivet er tilgjengelig.",
+      "nextAllowed": "Neste nedlasting — fra {date}. Trenger du den før? Kontakt kundestøtte.",
+      "failed": "Forrige forsøk mislyktes. Du kan prøve igjen nå.",
+      "loadError": "Kunne ikke hente status for nedlastingen. Prøv igjen senere.",
+      "requestError": "Kunne ikke starte nedlastingen. Prøv igjen.",
+      "linkProblem": {
+        "expired": "Dette arkivet er ikke lenger tilgjengelig — arkiver lagres i 7 dager.",
+        "not_ready": "Dette arkivet er ikke klart ennå.",
+        "not_found": "Det finnes ikke noe slikt arkiv på kontoen din.",
+        "file_gone": "Denne filen er slettet etter at arkivet ble laget.",
+        "unavailable": "Kunne ikke åpne lenken. Prøv igjen senere."
+      }
+    },
     "deleteAccount": {
       "title": "Slett konto",
       "body": "Kontoen, ordene og fremgangen din blir slettet. I 30 dager kan du angre: logger du inn igjen, avbrytes slettingen.",

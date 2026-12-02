@@ -551,16 +551,20 @@
     "title": "Handed in for marking",
     "subtitle": "{pending, plural, =0 {Nothing is waiting on a teacher} one {# piece of work is waiting on a teacher} other {# pieces of work are waiting on a teacher}}, {returned, plural, =0 {nothing came back} one {# came back for another go} other {# came back for another go}}.",
     "subtitlePartial": "Counted over what is loaded so far — scroll on for the rest.",
+    "titleSolo": "Your handed-in work",
+    "subtitleSolo": "Without a school, work is read by AI — or by you, against the author's answer.",
     "tabs": {
       "all": "All",
       "pending": "Waiting",
       "returned": "Another go",
-      "approved": "Marked"
+      "approved": "Marked",
+      "self": "Self-check"
     },
     "status": {
       "pending": "Waiting to be marked",
       "returned": "Back for another go",
-      "approved": "Marked"
+      "approved": "Marked",
+      "self": "Self-check"
     },
     "row": {
       "attempt": "Attempt {n}",
@@ -600,7 +604,8 @@
       "title": "Nothing handed in yet",
       "body": "Work your teacher reads shows up here — with what they said about it.",
       "filteredTitle": "Nothing here",
-      "filteredBody": "Nothing of yours is in this state right now."
+      "filteredBody": "Nothing of yours is in this state right now.",
+      "bodySolo": "Work you hand in will appear here: AI reviews and your own self-checks."
     },
     "failed": "Could not load your work",
     "retry": "Try again",
@@ -624,6 +629,13 @@
         "delivered": "It reached your teacher after all. Nothing more to do.",
         "unconfirmed": "Could not confirm whether it went through. Your text is kept — check \"My work\" before sending again."
       }
+    },
+    "self": {
+      "unrated": "Not rated",
+      "bodyUnrated": "Handed in {when}. Nobody reviews this work: compare your answer with the author's and rate it yourself — your rating decides when the exercise comes back for review.",
+      "bodyRated": "Handed in {when}. Your rating: {rating}. The exercise will come back for review when it is due.",
+      "rate": "Rate it",
+      "open": "Open the exercise"
     }
   },
   "readAloud": {

@@ -64,6 +64,22 @@ describe('parsePrecheckResult', () => {
     expect(refused?.feedback).toBeNull();
   });
 
+  it('keeps when a spent pool renews, and drops a date it cannot read (plan 96, step 5)', () => {
+    const until = '2026-12-15T00:00:00.000Z';
+    expect(
+      parsePrecheckResult({
+        ...ANSWER,
+        ai: { status: 'refused', reason: 'pool_empty', periodEnd: until },
+      })?.ai,
+    ).toEqual({ status: 'refused', reason: 'pool_empty', periodEnd: until });
+    expect(
+      parsePrecheckResult({
+        ...ANSWER,
+        ai: { status: 'refused', reason: 'pool_empty', periodEnd: 'soon' },
+      })?.ai,
+    ).toEqual({ status: 'refused', reason: 'pool_empty' });
+  });
+
   it('reads the share of each passage heard', () => {
     const result = parsePrecheckResult({
       ...ANSWER,
@@ -85,12 +101,30 @@ describe('parsePrecheckResult', () => {
   });
 
   it('reads a rule only when all of it is readable', () => {
-    const rule = { atomType: 'grammar_rule_atom', atomId: 'a1', status: 'in_queue', ruleTitle: 'Inversjon', title: 'V2' };
-    const item = (atomRef: unknown) => ({ kind: 'grammar', explanation: 'x', severity: 'minor', atomRef });
+    const rule = {
+      atomType: 'grammar_rule_atom',
+      atomId: 'a1',
+      status: 'in_queue',
+      ruleTitle: 'Inversjon',
+      title: 'V2',
+    };
+    const item = (atomRef: unknown) => ({
+      kind: 'grammar',
+      explanation: 'x',
+      severity: 'minor',
+      atomRef,
+    });
     const result = parsePrecheckResult({
       ai: { status: 'ok' },
       courseId: 'c-1',
-      feedback: { summary: 's', items: [item(rule), item({ ...rule, status: 'weird' }), item({ atomType: 'grammar_rule_atom', atomId: 'a2' })] },
+      feedback: {
+        summary: 's',
+        items: [
+          item(rule),
+          item({ ...rule, status: 'weird' }),
+          item({ atomType: 'grammar_rule_atom', atomId: 'a2' }),
+        ],
+      },
     });
     expect(result?.courseId).toBe('c-1');
     expect(result?.feedback?.items.map((i) => i.atom)).toEqual([
