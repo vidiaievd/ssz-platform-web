@@ -26,7 +26,11 @@ function MethodNote() {
 
   return (
     <div className="mt-7 flex items-start gap-3 rounded-md bg-(--ssz-bg-subtle) px-4.5 py-4">
-      <Repeat size={18} className="mt-0.5 shrink-0 text-(--ssz-text-secondary)" aria-hidden="true" />
+      <Repeat
+        size={18}
+        className="mt-0.5 shrink-0 text-(--ssz-text-secondary)"
+        aria-hidden="true"
+      />
       <p className="text-[13px] leading-relaxed text-(--ssz-text-secondary)">{t('methodNote')}</p>
     </div>
   );
@@ -62,9 +66,17 @@ export function TrainingView() {
 
   const totalReady = data.totalDue;
   const goToSrs = () => router.push('/student/srs');
+  // Each kind opens where it is done (plan 96, П-17): words in the session, exercises in the
+  // list beside it — every tile led to the word session before (1.8-29).
+  const goToKind = (kind: ReviewKind) =>
+    router.push(kind === 'exercise' ? '/student/srs#exercises' : '/student/srs');
 
   const recommendedKind: ReviewKind | null =
-    totalReady === 0 ? null : data.byKind.vocabulary_word > data.byKind.exercise ? 'vocabulary_word' : 'exercise';
+    totalReady === 0
+      ? null
+      : data.byKind.vocabulary_word > data.byKind.exercise
+        ? 'vocabulary_word'
+        : 'exercise';
 
   const featuredTiles: TrainingTileData[] = [
     {
@@ -104,7 +116,7 @@ export function TrainingView() {
           count={data.byKind[recommendedKind]}
           icon={TYPE_ICON[recommendedKind]}
           hue={TYPE_HUE[recommendedKind]}
-          onStart={goToSrs}
+          onStart={() => goToKind(recommendedKind)}
         />
       )}
 
@@ -117,7 +129,7 @@ export function TrainingView() {
       <HSection icon={Target} title={t('byType.title')} sub={t('byType.subtitle')} />
       <div className="grid gap-3.5 sm:grid-cols-2">
         {typeTiles.map((tile) => (
-          <TrainingTile key={tile.id} tile={tile} onOpen={goToSrs} />
+          <TrainingTile key={tile.id} tile={tile} onOpen={() => goToKind(tile.id as ReviewKind)} />
         ))}
       </div>
 

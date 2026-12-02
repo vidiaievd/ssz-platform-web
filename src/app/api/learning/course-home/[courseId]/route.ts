@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from 'next/server';
 
 import { serverFetch } from '@/lib/api/server-fetcher';
+import { openableDue, splitDue } from '@/features/learning/lib/due-split';
 import { isAppError } from '@/lib/errors';
 import type { School } from '@/features/school/types';
 import { schoolNotActiveStatus } from '@/features/school-lifecycle/lib/lifecycle-errors';
@@ -55,7 +56,9 @@ interface RawCourseMastery {
 }
 
 interface RawSrsCard {
-  contentType: 'EXERCISE' | 'VOCABULARY_WORD';
+  contentType: string;
+  contentId: string;
+  dueAt: string;
 }
 
 interface RawSrsDue {
@@ -158,6 +161,8 @@ export async function GET(
       serverFetch<RawSrsDue>({
         service: 'progress',
         path: '/srs/due',
+        // The full page (plan 96, П-17): the split below is read off this sample.
+        query: { limit: 100 },
       }),
       serverFetch<RawSrsStats>({
         service: 'progress',
@@ -289,9 +294,11 @@ export async function GET(
     // the real count is /srs/stats/me's dueNowCount. There's no per-type due
     // count endpoint, so the vocab/exercise split is estimated from the
     // sample's contentType distribution.
-    const srsDueCount = rawSrsStats.dueNowCount;
-    const srsVocabDue = rawSrsDue.cards.filter((c) => c.contentType === 'VOCABULARY_WORD').length;
-    const srsExerciseDue = rawSrsDue.cards.filter((c) => c.contentType === 'EXERCISE').length;
+    // Counted as they open (plan 96, П-17): a word per card, an exercise once with its gaps.
+    const srsSplit = splitDue(rawSrsDue.cards);
+    const srsDueCount = openableDue(srsSplit, rawSrsDue.cards.length, rawSrsStats.dueNowCount);
+    const srsVocabDue = srsSplit.words;
+    const srsExerciseDue = srsSplit.exercises.length;
 
     // The school behind the course, so the screen can say it is read only. Best effort: a
     // failed read must not hide the course, and an older service sends no status.

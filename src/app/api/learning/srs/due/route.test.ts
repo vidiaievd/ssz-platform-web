@@ -82,17 +82,23 @@ function makeRequest(query = '') {
 beforeEach(() => vi.mocked(serverFetch).mockReset());
 
 describe('GET /api/learning/srs/due', () => {
-  it('takes the due count from /srs/stats/me, not from the card sample', async () => {
+  it('counts what lies beyond the sample by /srs/stats/me', async () => {
     mockUpstream();
 
     const res = await GET(makeRequest());
 
     expect(res.status).toBe(200);
-    // One card in the sample, 42 actually due — the sample is bounded by `limit`.
-    expect(await res.json()).toEqual({ ...MOCK_UPSTREAM, dueCount: 42 });
+    // One word in the sample, 42 actually due — the other 41 are known by count only.
+    expect(await res.json()).toEqual({
+      ...MOCK_UPSTREAM,
+      dueCount: 42,
+      wordsDue: 1,
+      exercises: [],
+    });
   });
 
-  it('requests the queue with the default limit and language', async () => {
+  // Plan 96, П-17 (1.8-29): with 20 the 21st card fell off the session.
+  it('requests the queue with the full page of 100 and the language', async () => {
     mockUpstream();
 
     await GET(makeRequest());
@@ -100,8 +106,63 @@ describe('GET /api/learning/srs/due', () => {
     expect(serverFetch).toHaveBeenCalledWith({
       service: 'progress',
       path: '/srs/due',
-      query: { limit: 20, language: 'en', includeExamples: true },
+      query: { limit: 100, language: 'en', includeExamples: true },
     });
+  });
+
+  it('counts an exercise once, its gaps folded in, and a word only with its text', async () => {
+    const exercise = { ...MOCK_CARD, contentType: 'EXERCISE' as const, front: null, back: null };
+    mockUpstream({
+      due: {
+        ...MOCK_UPSTREAM,
+        cards: [
+          MOCK_CARD,
+          { ...MOCK_CARD, id: 'w-2', contentId: 'item-2', front: null },
+          { ...exercise, id: 'e-1', contentId: 'ex-1', dueAt: '2026-07-27T09:00:00.000Z' },
+          { ...exercise, id: 'g-1', contentType: 'EXERCISE_GAP', contentId: 'ex-1#p1' },
+          { ...exercise, id: 'g-2', contentType: 'EXERCISE_GAP', contentId: 'ex-2#p1' },
+        ],
+      },
+      stats: { ...MOCK_STATS, dueNowCount: 5 },
+    });
+
+    const body = await (await GET(makeRequest())).json();
+
+    expect(body).toMatchObject({
+      dueCount: 3,
+      wordsDue: 1,
+      exercises: [
+        { exerciseId: 'ex-1', title: null, dueAt: '2026-07-27T08:00:00.000Z' },
+        { exerciseId: 'ex-2', title: null, dueAt: '2026-07-27T08:00:00.000Z' },
+      ],
+    });
+    // No titles asked for — no content reads.
+    expect(
+      vi.mocked(serverFetch).mock.calls.some(([o]) => o?.path?.startsWith('/exercises/')),
+    ).toBe(false);
+  });
+
+  it('names the exercises when asked, and a title it cannot read costs only the name', async () => {
+    const exercise = { ...MOCK_CARD, contentType: 'EXERCISE' as const, front: null, back: null };
+    vi.mocked(serverFetch).mockImplementation(async (opts) => {
+      if (opts?.path === '/srs/stats/me') return { ...MOCK_STATS, dueNowCount: 2 };
+      if (opts?.path === '/exercises/ex-1') return { title: 'Familien' };
+      if (opts?.path === '/exercises/ex-2') throw new Error('403');
+      return {
+        ...MOCK_UPSTREAM,
+        cards: [
+          { ...exercise, contentId: 'ex-1' },
+          { ...exercise, contentType: 'EXERCISE_GAP', contentId: 'ex-2#p1' },
+        ],
+      };
+    });
+
+    const body = await (await GET(makeRequest('?titles=1'))).json();
+
+    expect(body.exercises.map((e: { title: string | null }) => e.title)).toEqual([
+      'Familien',
+      null,
+    ]);
   });
 
   it('forwards the requested language and caps the limit at the server maximum', async () => {
@@ -129,7 +190,9 @@ describe('GET /api/learning/srs/due', () => {
 
   it('returns 401 on unauthenticated error', async () => {
     mockUpstream();
-    vi.mocked(serverFetch).mockRejectedValueOnce(new AppError('unauthenticated', 'Not authenticated'));
+    vi.mocked(serverFetch).mockRejectedValueOnce(
+      new AppError('unauthenticated', 'Not authenticated'),
+    );
     const res = await GET(makeRequest());
     expect(res.status).toBe(401);
   });

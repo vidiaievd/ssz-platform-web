@@ -60,16 +60,18 @@ function SrsError({ onRetry }: SrsErrorProps) {
 
 /* ── Main SRS page ──────────────────────────────────────────────────── */
 export function SrsPage() {
-  const { data, isLoading, isError, refetch } = useSrsDue();
+  // The exercises to repeat are listed by name here (plan 96, П-17).
+  const { data, isLoading, isError, refetch } = useSrsDue({ withTitles: true });
   const { phase, seed, startSession } = useSrsSessionStore();
 
   /* Seed the store once data arrives */
   useEffect(() => {
     if (!data) return;
     seed({
-      // The due queue is the user's global one and mixes EXERCISE cards in
+      // The due queue is the user's global one and mixes exercise and gap cards in
       // (`/srs/due` has no content-type filter); only vocabulary cards whose
-      // content the server resolved can be rendered as a word card.
+      // content the server resolved can be rendered as a word card. Exercises are
+      // listed beside the session (`data.exercises`), each opening on its own page.
       cards: data.cards.filter((c) => c.contentType === 'VOCABULARY_WORD' && !!c.front),
       dailyLimit: data.dailyLimit,
     });
@@ -92,7 +94,8 @@ export function SrsPage() {
       <div className="w-full max-w-[34rem]">
         {phase === 'entry' && (
           <SrsEntry
-            dueCount={data.dueCount}
+            wordsDue={data.wordsDue}
+            exercises={data.exercises}
             reviewedToday={data.reviewedToday}
             dailyLimit={data.dailyLimit}
             onStart={(options) => startSession(options)}

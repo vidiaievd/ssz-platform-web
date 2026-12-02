@@ -82,9 +82,12 @@ const RAW_MASTERY = {
 
 const RAW_SRS_DUE = {
   cards: [
-    { contentType: 'VOCABULARY_WORD' as const },
-    { contentType: 'VOCABULARY_WORD' as const },
-    { contentType: 'EXERCISE' as const },
+    { contentType: 'VOCABULARY_WORD', contentId: 'w-1', dueAt: '2026-07-27T08:00:00.000Z' },
+    { contentType: 'VOCABULARY_WORD', contentId: 'w-2', dueAt: '2026-07-27T08:00:00.000Z' },
+    { contentType: 'EXERCISE', contentId: 'ex-1', dueAt: '2026-07-27T08:00:00.000Z' },
+    // Gaps of exercises (plan 96, П-17): ex-1's folds into ex-1, ex-2 is one more exercise.
+    { contentType: 'EXERCISE_GAP', contentId: 'ex-1#p1', dueAt: '2026-07-27T08:00:00.000Z' },
+    { contentType: 'EXERCISE_GAP', contentId: 'ex-2#p1', dueAt: '2026-07-27T08:00:00.000Z' },
   ],
   reviewedToday: 3,
   dailyLimit: 20,
@@ -195,11 +198,11 @@ describe('GET /api/learning/course-home/[courseId]', () => {
     );
 
     expect(body.srsReviewedToday).toBe(3);
-    // Total due count comes from /srs/stats/me; vocab/exercise split is estimated
-    // from the /srs/due sample's contentType distribution.
-    expect(body.srsDueCount).toBe(12);
+    // Counted as they open (plan 96, П-17): 2 words + 2 exercises in the sample of 5, and the
+    // 7 cards /srs/stats/me knows beyond it.
+    expect(body.srsDueCount).toBe(11);
     expect(body.srsVocabDue).toBe(2);
-    expect(body.srsExerciseDue).toBe(1);
+    expect(body.srsExerciseDue).toBe(2);
 
     // No hydrated can-do endpoint yet — degrades to empty rather than fabricating data.
     expect(body.canDo).toEqual({ items: [] });

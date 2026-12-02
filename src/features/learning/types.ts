@@ -12,7 +12,8 @@ export const REVIEW_RATINGS = ['AGAIN', 'HARD', 'GOOD', 'EASY'] as const;
 /** FSRS grade. A string enum server-side, not 1..4. */
 export type ReviewRating = (typeof REVIEW_RATINGS)[number];
 
-export type SrsContentType = 'EXERCISE' | 'VOCABULARY_WORD';
+/** What the due queue serves; `EXERCISE_GAP` is one gap of an exercise, contentId `<exerciseId>#<gapKey>`. */
+export type SrsContentType = 'EXERCISE' | 'EXERCISE_GAP' | 'VOCABULARY_WORD';
 
 export type SrsCardState = 'NEW' | 'LEARNING' | 'REVIEW' | 'RELEARNING' | 'SUSPENDED';
 
@@ -83,10 +84,24 @@ export interface SrsDueResponse {
   dailyLimit: number;
   streakDays: number;
   /**
-   * Added by the BFF from `/srs/stats/me` — `cards` is a bounded sample
-   * (`limit`), never the true backlog, so its length must not be used here.
+   * What there is to open (plan 96, П-17): word cards the session can show, plus exercises
+   * to repeat (an exercise and its gaps count once), plus what lies beyond the sample —
+   * whose size only `/srs/stats/me` knows.
    */
   dueCount: number;
+  /** Word cards of the sample the session can show. */
+  wordsDue: number;
+  /** Exercises to repeat, earliest due first; `title` only when asked for (`titles=1`). */
+  exercises: SrsDueExercise[];
+}
+
+/** One exercise to repeat — its whole card and its gap cards folded together. */
+export interface SrsDueExercise {
+  exerciseId: string;
+  /** The author's title; null when it has none, could not be read, or was not asked for. */
+  title: string | null;
+  /** ISO 8601 — the earliest due date among its cards. */
+  dueAt: string;
 }
 
 /** One card's state from `POST /srs/cards/states`. Content ids with no card are simply absent — treat them as `NEW`. */

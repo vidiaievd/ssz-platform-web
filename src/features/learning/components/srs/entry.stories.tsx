@@ -11,7 +11,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Due: Story = {
-  args: { dueCount: 12, reviewedToday: 8, dailyLimit: 200, onStart: () => {} },
+  args: { wordsDue: 12, exercises: [], reviewedToday: 8, dailyLimit: 200, onStart: () => {} },
 };
 
 /**
@@ -20,9 +20,23 @@ export const Due: Story = {
  * which the disabled button this replaced was not.
  */
 export const QuotaMet: Story = {
-  args: { dueCount: 12, reviewedToday: 200, dailyLimit: 200, onStart: () => {} },
+  args: { wordsDue: 12, exercises: [], reviewedToday: 200, dailyLimit: 200, onStart: () => {} },
 };
 
 export const CaughtUp: Story = {
-  args: { dueCount: 0, reviewedToday: 40, dailyLimit: 200, onStart: () => {} },
+  args: { wordsDue: 0, exercises: [], reviewedToday: 40, dailyLimit: 200, onStart: () => {} },
+};
+
+/** Only exercises are due (plan 96, П-17): no session to start, the list beside it. */
+export const ExercisesOnly: Story = {
+  args: {
+    wordsDue: 0,
+    exercises: [
+      { exerciseId: 'ex-1', title: 'Familien', dueAt: '2026-12-01T08:00:00.000Z' },
+      { exerciseId: 'ex-2', title: null, dueAt: '2026-12-02T08:00:00.000Z' },
+    ],
+    reviewedToday: 0,
+    dailyLimit: 200,
+    onStart: () => {},
+  },
 };

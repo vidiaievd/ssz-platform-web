@@ -83,7 +83,9 @@ describe('getReviewsSummary', () => {
     expect(summary.totalDue).toBe(0);
     expect(summary.breakdown).toEqual([]);
     // No backlog means no reason to walk the course structure at all.
-    const paths = vi.mocked(serverFetch).mock.calls.map(([opts]) => (opts as { path: string }).path);
+    const paths = vi
+      .mocked(serverFetch)
+      .mock.calls.map(([opts]) => (opts as { path: string }).path);
     expect(paths.sort()).toEqual(['/srs/due', '/srs/stats/me']);
   });
 
@@ -133,7 +135,7 @@ describe('getReviewsSummary', () => {
     ]);
   });
 
-  it('counts cards it cannot place instead of dropping them', async () => {
+  it('counts what it cannot place in a course instead of dropping it', async () => {
     vi.mocked(getMyCourses).mockResolvedValue([course()]);
     mockUpstream({
       due: {
@@ -148,9 +150,38 @@ describe('getReviewsSummary', () => {
 
     const summary = await getReviewsSummary(USER_ID);
 
-    expect(summary.totalDue).toBe(3);
-    expect(summary.unattributedDue).toBe(2);
-    expect(summary.breakdown.reduce((n, r) => n + r.dueCount, 0) + summary.unattributedDue).toBe(3);
+    // A kind the web cannot open is not promised at all (plan 96, П-17); an exercise outside
+    // the learner's courses still opens on its own page, so it is counted, unplaced.
+    expect(summary.totalDue).toBe(2);
+    expect(summary.unattributedDue).toBe(1);
+    expect(summary.breakdown.reduce((n, r) => n + r.dueCount, 0) + summary.unattributedDue).toBe(2);
+  });
+
+  it('places gap cards with their exercise and counts the exercise once (plan 96, П-17)', async () => {
+    vi.mocked(getMyCourses).mockResolvedValue([course()]);
+    mockUpstream({
+      due: {
+        cards: [
+          card('EXERCISE', 'ex-1', '2026-07-20T08:00:00.000Z'),
+          card('EXERCISE_GAP', 'ex-1#p1', '2026-07-20T08:00:00.000Z'),
+          card('EXERCISE_GAP', 'ex-2#p1', '2026-07-20T08:00:00.000Z'),
+          card('EXERCISE_GAP', 'ex-2#p2', '2026-07-20T08:00:00.000Z'),
+        ],
+      },
+      leafItems: {
+        'course-nb': [
+          { type: 'EXERCISE', id: 'ex-1' },
+          { type: 'EXERCISE', id: 'ex-2' },
+        ],
+      },
+    });
+
+    const summary = await getReviewsSummary(USER_ID);
+
+    expect(summary.totalDue).toBe(2);
+    expect(summary.byKind).toEqual({ exercise: 2, vocabulary_word: 0 });
+    expect(summary.unattributedDue).toBe(0);
+    expect(summary.breakdown).toEqual([expect.objectContaining({ kind: 'exercise', dueCount: 2 })]);
   });
 
   // learning-service refuses `limit` above 100 with a 400, which emptied the screen.
@@ -160,8 +191,9 @@ describe('getReviewsSummary', () => {
 
     await getReviewsSummary(USER_ID);
 
-    const due = vi.mocked(serverFetch).mock.calls
-      .map(([opts]) => opts as { path: string; query?: { limit?: string } })
+    const due = vi
+      .mocked(serverFetch)
+      .mock.calls.map(([opts]) => opts as { path: string; query?: { limit?: string } })
       .find((opts) => opts.path === '/srs/due');
     expect(Number(due?.query?.limit)).toBeLessThanOrEqual(100);
   });
@@ -178,7 +210,9 @@ describe('getReviewsSummary', () => {
 
     expect(summary.totalDue).toBe(140);
     expect(summary.unattributedDue).toBe(139);
-    expect(summary.breakdown.reduce((n, r) => n + r.dueCount, 0) + summary.unattributedDue).toBe(140);
+    expect(summary.breakdown.reduce((n, r) => n + r.dueCount, 0) + summary.unattributedDue).toBe(
+      140,
+    );
   });
 
   it('keeps the sample size when the stats are unreachable', async () => {
@@ -230,7 +264,9 @@ describe('getReviewsSummary', () => {
 
     await getReviewsSummary(USER_ID);
 
-    const paths = vi.mocked(serverFetch).mock.calls.map(([opts]) => (opts as { path: string }).path);
+    const paths = vi
+      .mocked(serverFetch)
+      .mock.calls.map(([opts]) => (opts as { path: string }).path);
     expect(paths).not.toContain('/vocabulary-lists/list-1/items');
   });
 
