@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlignJustify,
   AlignLeft,
@@ -85,6 +85,7 @@ import {
   type ListeningComprehensionItem,
   type ListeningGapFillItem,
 } from '../lib/parse-listening-exercise';
+import { narrationParagraph } from '../lib/narration-progress';
 
 export interface TextLessonPageProps {
   lessonId: string;
@@ -102,6 +103,14 @@ export interface TextLessonPageProps {
    */
   courseId?: string;
   unitId?: string;
+}
+
+/** The frame every paragraph has; only the one the narration is on shows it (OQ-130 б). */
+function narrationFrame(current: boolean): string {
+  return cn(
+    '-mx-3 rounded-xl border-l-[3px] px-3 transition-colors',
+    current ? 'border-l-(--ssz-color-primary-500) bg-(--ssz-bg-accent)' : 'border-l-transparent',
+  );
 }
 
 function formatMinutesSeconds(totalSeconds: number): string {
@@ -285,6 +294,8 @@ interface ModeProps {
   spansHidden: boolean;
   /** The pronunciation layer per paragraph index, once a switch is on and it has arrived (plan 86). */
   prosody?: { view: ProsodyView; byParagraph: ReadonlyMap<number, PromptProsody> };
+  /** Index (in the variant's split) of the paragraph the narration is on; null when none is. */
+  narratedParagraph?: number | null;
 }
 
 /**
@@ -310,6 +321,7 @@ function ImmersiveMode({
   authoredVocabulary,
   spansHidden,
   prosody,
+  narratedParagraph = null,
 }: ModeProps) {
   const t = useTranslations('Learning.reader.text.page');
   const [showTranslation, setShowTranslation] = useState(false);
@@ -318,7 +330,11 @@ function ImmersiveMode({
     <div>
       <div className="flex flex-col gap-6">
         {paragraphs.map((p) => (
-          <div key={p.index}>
+          <div
+            key={p.index}
+            className={cn(narrationFrame(p.index === narratedParagraph), 'py-1.5')}
+            aria-current={p.index === narratedParagraph ? 'location' : undefined}
+          >
             <LessonProse
               text={p.target}
               glossary={glossary}
@@ -380,6 +396,7 @@ function BilingualMode({
   authoredVocabulary,
   spansHidden,
   prosody,
+  narratedParagraph = null,
 }: ModeProps) {
   const t = useTranslations('Learning.reader.text.page');
 
@@ -396,9 +413,12 @@ function BilingualMode({
       {paragraphs.map((p, i) => (
         <div
           key={p.index}
+          aria-current={p.index === narratedParagraph ? 'location' : undefined}
           className={cn(
             'grid grid-cols-2 gap-x-7 py-3.5',
             i < paragraphs.length - 1 && 'border-b border-(--ssz-border-default)',
+            narrationFrame(p.index === narratedParagraph),
+            'rounded-none',
           )}
         >
           <LessonProse
@@ -436,9 +456,18 @@ function FocusMode({
   authoredVocabulary,
   spansHidden,
   prosody,
+  narratedParagraph = null,
 }: ModeProps) {
   const t = useTranslations('Learning.reader.text.page');
   const [active, setActive] = useState(0);
+  // The focused paragraph follows the narration as it moves on; the reader can still
+  // click elsewhere, and the narration takes the focus back at its next paragraph.
+  const narratedAt = paragraphs.findIndex((p) => p.index === narratedParagraph);
+  const [followedAt, setFollowedAt] = useState(-1);
+  if (narratedAt !== followedAt) {
+    setFollowedAt(narratedAt);
+    if (narratedAt >= 0) setActive(narratedAt);
+  }
   const clampedActive = Math.min(active, Math.max(paragraphs.length - 1, 0));
 
   return (
@@ -464,7 +493,9 @@ function FocusMode({
                 on
                   ? 'border-(--ssz-color-primary-300) bg-surface shadow-(--ssz-shadow-sm) opacity-100'
                   : 'border-transparent opacity-40',
+                i === narratedAt && 'border-l-[3px] border-l-(--ssz-color-primary-500)',
               )}
+              aria-current={i === narratedAt ? 'location' : undefined}
             >
               <LessonProse
                 text={p.target}
@@ -627,6 +658,16 @@ export function TextLessonPage({
   );
   const heroAsset = useMediaAsset(heroImage?.mediaId);
   const narrationAsset = useMediaAsset(narration?.mediaId);
+  const [narrationProgress, setNarrationProgress] = useState({
+    started: false,
+    position: 0,
+    duration: 0,
+  });
+  const onNarrationProgress = useCallback(
+    ({ playing, current, duration }: { playing: boolean; current: number; duration: number }) =>
+      setNarrationProgress({ started: playing || current > 0, position: current, duration }),
+    [],
+  );
 
   const glossary = useMemo(() => {
     const markedIds = new Set((marksQuery.data ?? []).map((m) => m.vocabularyItemId));
@@ -725,6 +766,13 @@ export function TextLessonPage({
   );
 
   const wordCount = useMemo(() => countWords(proseParagraphs), [proseParagraphs]);
+  const narratedParagraph = useMemo(() => {
+    const at = narrationParagraph(
+      proseParagraphs.map((p) => p.target.length),
+      narrationProgress,
+    );
+    return at === null ? null : (proseParagraphs[at]?.index ?? null);
+  }, [proseParagraphs, narrationProgress]);
   const wpm = elapsedSeconds > 0 ? Math.round(wordCount / (elapsedSeconds / 60)) : 0;
 
   const spansByParagraph = useMemo(() => {
@@ -976,6 +1024,7 @@ export function TextLessonPage({
                       src={narrationAsset.data?.url}
                       label={variant.data.displayTitle || lesson.data.title}
                       interactive={!!narrationAsset.data?.url}
+                      onProgress={onNarrationProgress}
                     />
                   </section>
                 )}
@@ -1054,6 +1103,7 @@ export function TextLessonPage({
                 src={narrationAsset.data?.url}
                 label={variant.data.displayTitle || lesson.data.title}
                 interactive={!!narrationAsset.data?.url}
+                onProgress={onNarrationProgress}
               />
             </div>
           )}
@@ -1086,6 +1136,7 @@ export function TextLessonPage({
                       spansByParagraph={spansByParagraph}
                       authoredVocabulary={authoredVocabulary}
                       spansHidden={glossVisibility === 'off'}
+                      narratedParagraph={narratedParagraph}
                       {...(prosodyQuery.data
                         ? { prosody: { view: prosodyView, byParagraph: prosodyQuery.data } }
                         : {})}
