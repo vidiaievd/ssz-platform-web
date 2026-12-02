@@ -14,6 +14,7 @@ import {
   aiFirstFromSubmit,
   type AiFirstTarget,
 } from '@/features/student/ai-review';
+import { WorkOutcome } from '@/features/student/self-review';
 import {
   AttemptRequestError,
   fetchDraft,
@@ -118,6 +119,7 @@ export function ReadAloudSolver({
   createPort = createBrowserRecorder,
 }: ReadAloudSolverProps) {
   const display = useExerciseForRunner(exerciseId);
+  const schoolLearner = useSchoolLearner();
   const [stage, setStage] = useState<'deciding' | 'card' | 'run'>('deciding');
 
   const asked = useRef(false);
@@ -161,6 +163,7 @@ export function ReadAloudSolver({
       {...(title === undefined ? {} : { title })}
       {...(instruction === undefined ? {} : { instruction })}
       onStart={() => setStage('run')}
+      ownWork={!schoolLearner}
       accent={GRADED_ACCENT}
     />
   );
@@ -715,6 +718,24 @@ function ReadAloudSession({
         sourceOf={sourceOf}
         submitted={submitted}
         graded={graded}
+        outcome={
+          stage === 'graded' && verdict !== null ? (
+            <WorkOutcome
+              exerciseId={exerciseId}
+              attemptId={verdict.id}
+              revision={verdict.status}
+              showKey={projection.mode !== 'read'}
+            />
+          ) : stage === 'sent' && unread ? (
+            <WorkOutcome
+              exerciseId={exerciseId}
+              attemptId={handedInId}
+              revision={dropped ? 'dropped' : 'unread'}
+              // A passage read aloud is its own example: the text is on the screen already.
+              showKey={projection.mode !== 'read'}
+            />
+          ) : undefined
+        }
         {...(aiFirst !== null && !byAi && !unread
           ? {
               aiFirst: (
@@ -724,7 +745,9 @@ function ReadAloudSession({
                   templateCode={TEMPLATE_CODE}
                   initial={aiFirst.initial}
                   promptLabel={labelOf}
-                  passageOf={(itemId) => projection.prompts.find((p) => p.id === itemId)?.text ?? null}
+                  passageOf={(itemId) =>
+                    projection.prompts.find((p) => p.id === itemId)?.text ?? null
+                  }
                 />
               ),
             }
@@ -763,6 +786,7 @@ function ReadAloudSession({
           // Every passage, the passed ones too: a word is shown as the text writes it.
           prompts={projection.prompts.map((p) => ({ id: p.id, text: p.text ?? '' }))}
           createPort={createPort}
+          ownPlan={!schoolLearner}
           onClose={() => setTrainerOpen(false)}
         />
       )}

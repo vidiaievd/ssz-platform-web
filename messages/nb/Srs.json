@@ -26,7 +26,7 @@
     "hard": "Vanskelig",
     "good": "Bra",
     "easy": "Lett",
-    "intervalIn": "om {label}",
+    "intervalIn": "{unit, select, lessDay {senere i dag} day {om {count, plural, one {# dag} other {# dager}}} week {om {count, plural, one {# uke} other {# uker}}} month {om {count, plural, one {# måned} other {# måneder}}} other {om {count, plural, one {# år} other {# år}}}}",
     "ariaAgain": "Igjen — neste øvelse {interval}",
     "ariaHard": "Vanskelig — neste øvelse {interval}",
     "ariaGood": "Bra — neste øvelse {interval}",

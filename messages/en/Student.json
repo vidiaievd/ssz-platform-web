@@ -126,7 +126,7 @@
       "paid": "Subscription"
     },
     "courseProgressCard": {
-      "lessonsProgress": "{done} / {total} lessons",
+      "lessonsProgress": "{done} of {total} done",
       "wordsLearned": "{count} words learned",
       "inProgress": "In progress",
       "upNext": "Up next · {unit}",

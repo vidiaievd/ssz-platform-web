@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { passwordSchema } from './register';
 
 export const forgotPasswordSchema = z.object({
-  email: z.string().email(),
+  email: z.string().email('emailInvalid'),
 });
 
 export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>;
@@ -15,7 +15,7 @@ export const resetPasswordSchema = z
     passwordConfirm: z.string(),
   })
   .refine((data) => data.password === data.passwordConfirm, {
-    message: 'Passwords do not match',
+    message: 'passwordsMismatch',
     path: ['passwordConfirm'],
   });
 

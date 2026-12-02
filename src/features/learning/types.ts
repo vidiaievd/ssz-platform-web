@@ -301,6 +301,8 @@ export interface UnitSummary {
   position: number;
   title: string;
   status: UnitStatus;
+  /** Anything in it was opened or done. An open unit nobody touched is not "in progress". */
+  started?: boolean;
   completedLessons: number;
   totalLessons: number;
 }

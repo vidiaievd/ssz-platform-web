@@ -76,6 +76,41 @@ describe('notification-registry', () => {
     expect(entry.getLink(data, { workspaceKind: 'student' })).toBe('/student/dashboard#school-s1');
   });
 
+  /**
+   * Plan 91, 1.8-49: a tutor's learner applied for nothing, waits for no placement, and the
+   * workspace's name ("My students") is not something to show them.
+   */
+  describe('a tutor\'s workspace (SOLO)', () => {
+    const solo = { membershipId: 'm1', schoolId: 's1', schoolName: 'My students', occurredAt: '', schoolKind: 'SOLO' as const };
+
+    it('ENROLLMENT_APPROVED names the tutor, not an application or a school', () => {
+      const entry = getNotificationEntry('ENROLLMENT_APPROVED');
+      const data = { ...solo, tutorName: 'Kari Nordmann' };
+
+      expect(entry.resolveTitle(data, t)).toBe(t('types.ENROLLMENT_APPROVED.soloTitle'));
+      expect(entry.resolveBody(data, t)).toContain('Kari Nordmann');
+      expect(entry.resolveBody(data, t)).not.toContain('My students');
+    });
+
+    it('ENROLLMENT_APPROVED without the tutor\'s name still does not name the workspace', () => {
+      const entry = getNotificationEntry('ENROLLMENT_APPROVED');
+
+      expect(entry.resolveBody({ ...solo, tutorName: null }, t)).toBe(t('types.ENROLLMENT_APPROVED.soloBodyFallback'));
+    });
+
+    it('GROUP_ASSIGNED names the group and the tutor, not the workspace', () => {
+      const entry = getNotificationEntry('GROUP_ASSIGNED');
+      const data = { ...solo, groupId: 'g1', groupName: 'Probe 91', tutorName: 'Kari Nordmann' };
+
+      expect(entry.resolveTitle(data, t)).toContain('Probe 91');
+      const body = entry.resolveBody(data, t);
+      expect(body).toContain('Probe 91');
+      expect(body).toContain('Kari Nordmann');
+      expect(body).not.toContain('My students');
+      expect(entry.resolveBody({ ...data, tutorName: null }, t)).not.toContain('My students');
+    });
+  });
+
   it('routes PLACEMENT_REVIEW_READY to the admin placement queue, not a student page', () => {
     const entry = getNotificationEntry('PLACEMENT_REVIEW_READY');
 

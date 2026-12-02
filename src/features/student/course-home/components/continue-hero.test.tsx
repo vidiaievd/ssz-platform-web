@@ -11,6 +11,23 @@ const modules = [
 ] as Parameters<typeof deriveContinueScenario>[0]['modules'];
 
 describe('deriveContinueScenario', () => {
+  // Plan 91, finding 1.8-8: a fresh course was greeted as "you finished the previous unit".
+  it('begins a course nothing of which was touched', () => {
+    const fresh = [
+      { moduleId: 'm1', status: 'not_started', completedLessons: 0, totalLessons: 3 },
+      { moduleId: 'm2', status: 'not_started', completedLessons: 0, totalLessons: 2 },
+    ] as Parameters<typeof deriveContinueScenario>[0]['modules'];
+    expect(deriveContinueScenario({ overdueAssignmentCount: 0, srsDueCount: 0, modules: fresh })).toBe('begin');
+  });
+
+  it('starts the next unit once one is done', () => {
+    const halfway = [
+      { moduleId: 'm1', status: 'completed', completedLessons: 3, totalLessons: 3 },
+      { moduleId: 'm2', status: 'not_started', completedLessons: 0, totalLessons: 2 },
+    ] as Parameters<typeof deriveContinueScenario>[0]['modules'];
+    expect(deriveContinueScenario({ overdueAssignmentCount: 0, srsDueCount: 0, modules: halfway })).toBe('start');
+  });
+
   it('asks a learner to go on in a course they are studying', () => {
     expect(deriveContinueScenario({ overdueAssignmentCount: 0, srsDueCount: 0, modules })).toBe('resume');
   });

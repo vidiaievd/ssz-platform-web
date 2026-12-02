@@ -49,6 +49,16 @@ interface RowState {
   attempt: number;
   result: StudentResult | null;
   phase: SentenceSchemaPhase;
+  /**
+   * Solved in an earlier sitting. A resumed row has no marks (`result` is null), and without
+   * this the tally read every closed row as shown (plan 91, finding 1.8-13).
+   */
+  solvedBefore?: boolean;
+}
+
+/** Solved now or in an earlier sitting — the one rule for the tally and the hand-in. */
+function isSolved(row: RowState | undefined): boolean {
+  return row?.result?.solved === true || row?.solvedBefore === true;
 }
 
 /**
@@ -138,6 +148,7 @@ export function SentenceSchemaSolver({
         attempt: Math.max(1, was?.attempts ?? 1),
         result: null,
         phase: was?.solved === true || was?.revealed === true ? 'closed' : 'placing',
+        solvedBefore: was?.solved === true,
       };
     }
     setRows(state);
@@ -148,7 +159,65 @@ export function SentenceSchemaSolver({
     const open = set.rows.findIndex((row) => state[row.id]?.phase !== 'closed');
     setIndex(open === -1 ? Math.max(0, set.rows.length - 1) : open);
     setDone(open === -1 && checked.length > 0);
+    return { state, allClosed: open === -1 && checked.length > 0 };
   }, []);
+
+  const submitMutate = submit.mutate;
+  /**
+   * Close the set: every board at once, none of the verdicts along with them.
+   *
+   * The validator regrades all of them from the boards and the current key, which is what
+   * makes the score independent of anything this browser decided — and the reveals are
+   * taken from the attempt rather than from what is sent, which is what makes it
+   * independent of anything this browser could claim.
+   */
+  const closeSet = useCallback(
+    (state: Record<string, RowState>, set: StudentProjection, openAttemptId: string | null) => {
+      if (openAttemptId === null || closing.current) return;
+      closing.current = true;
+      setDone(true);
+
+      submitMutate(
+        {
+          submittedAnswer: {
+            rows: set.rows.map((row) => ({
+              rowId: row.id,
+              placement: state[row.id]?.placement ?? {},
+              revealed: state[row.id]?.phase === 'closed' && !isSolved(state[row.id]),
+            })),
+          },
+          timeSpentSeconds: Math.max(0, Math.round((Date.now() - openedAt.current) / 1000)),
+        },
+        {
+          onSuccess: (data) => onChecked?.(data.requiresReview ? null : submitPassed(data)),
+          onError: async () => {
+            // The work may well have landed: the engine accepts a submission before it
+            // scores it, so a lost response is not a lost set.
+            const resolution = await resolveSubmitFailure(exerciseId, openAttemptId);
+            if (resolution === 'delivered') onChecked?.(null);
+            else setError(t('sentenceSchema.closeFailed'));
+          },
+        },
+      );
+    },
+    [exerciseId, onChecked, submitMutate, t],
+  );
+
+  /**
+   * A set found fully closed on resume, waiting to be handed in. Handed in from an effect,
+   * once `attemptId` is in state: the submit mutation is bound to it (plan 91, 1.8-13).
+   * `resumeTick` wakes the effect even when the resumed attempt keeps the same id.
+   */
+  const pendingClose = useRef<{ state: Record<string, RowState>; set: StudentProjection } | null>(
+    null,
+  );
+  const [resumeTick, setResumeTick] = useState(0);
+  useEffect(() => {
+    const pending = pendingClose.current;
+    if (pending === null || attemptId === null) return;
+    pendingClose.current = null;
+    closeSet(pending.state, pending.set, attemptId);
+  }, [resumeTick, attemptId, closeSet]);
 
   const startMutate = start.mutate;
   const begin = useCallback(() => {
@@ -168,7 +237,14 @@ export function SentenceSchemaSolver({
           setTranscript(null);
           openedAt.current = Date.now();
           closing.current = false;
-          resume(set, data.checkedRows ?? []);
+          const resumed = resume(set, data.checkedRows ?? []);
+          // Every sentence was closed in an earlier sitting but the set was never handed in
+          // (the tab closed before «Finish»): hand it in now. Waiting for a button would leave
+          // the attempt open for good — «Again» resumes that same attempt (plan 91, 1.8-13).
+          if (resumed.allClosed) {
+            pendingClose.current = { state: resumed.state, set };
+            setResumeTick((tick) => tick + 1);
+          }
         },
       },
     );
@@ -189,48 +265,6 @@ export function SentenceSchemaSolver({
     setUnusable(false);
     begin();
   }, [begin]);
-
-  const submitMutate = submit.mutate;
-  /**
-   * Close the set: every board at once, none of the verdicts along with them.
-   *
-   * The validator regrades all of them from the boards and the current key, which is what
-   * makes the score independent of anything this browser decided — and the reveals are
-   * taken from the attempt rather than from what is sent, which is what makes it
-   * independent of anything this browser could claim.
-   */
-  const closeSet = useCallback(
-    (state: Record<string, RowState>, set: StudentProjection) => {
-      if (attemptId === null || closing.current) return;
-      closing.current = true;
-      const openAttemptId = attemptId;
-      setDone(true);
-
-      submitMutate(
-        {
-          submittedAnswer: {
-            rows: set.rows.map((row) => ({
-              rowId: row.id,
-              placement: state[row.id]?.placement ?? {},
-              revealed: state[row.id]?.phase === 'closed' && state[row.id]?.result?.solved !== true,
-            })),
-          },
-          timeSpentSeconds: Math.max(0, Math.round((Date.now() - openedAt.current) / 1000)),
-        },
-        {
-          onSuccess: (data) => onChecked?.(data.requiresReview ? null : submitPassed(data)),
-          onError: async () => {
-            // The work may well have landed: the engine accepts a submission before it
-            // scores it, so a lost response is not a lost set.
-            const resolution = await resolveSubmitFailure(exerciseId, openAttemptId);
-            if (resolution === 'delivered') onChecked?.(null);
-            else setError(t('sentenceSchema.closeFailed'));
-          },
-        },
-      );
-    },
-    [attemptId, exerciseId, onChecked, submitMutate, t],
-  );
 
   if (!unusable && (start.isPending || (start.isSuccess && projection === null))) {
     return <LearningSkeleton variant="list" rows={4} />;
@@ -258,10 +292,9 @@ export function SentenceSchemaSolver({
   };
 
   const tally = {
-    solved: set.rows.filter((r) => rows[r.id]?.result?.solved === true).length,
-    revealed: set.rows.filter(
-      (r) => rows[r.id]?.phase === 'closed' && rows[r.id]?.result?.solved !== true,
-    ).length,
+    solved: set.rows.filter((r) => isSolved(rows[r.id])).length,
+    revealed: set.rows.filter((r) => rows[r.id]?.phase === 'closed' && !isSolved(rows[r.id]))
+      .length,
     // Never closed and never answered: the ones walked away from. Counted from the set
     // rather than from the queue, which is empty by the time the set ends.
     skipped: set.rows.filter((r) => rows[r.id]?.phase !== 'closed' && everDeferred.includes(r.id))
@@ -329,7 +362,7 @@ export function SentenceSchemaSolver({
   function move(step: SetStep) {
     setDeferred(step.deferred);
     if (step.index === null) {
-      closeSet(rows, set);
+      closeSet(rows, set, attemptId);
       return;
     }
     setIndex(step.index);

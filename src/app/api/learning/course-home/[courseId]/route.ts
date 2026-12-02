@@ -72,6 +72,8 @@ interface UnitRollup {
   total: number;
   completed: number;
   isComplete: boolean;
+  /** Some leaf left NOT_STARTED (plan 91, finding 1.8-8). */
+  started: boolean;
 }
 
 /**
@@ -106,6 +108,7 @@ function rollUpByUnit(items: RawCourseProgressItem[]): Map<string, UnitRollup> {
       total: unitItems.length,
       completed: unitItems.filter((i) => i.status === 'COMPLETED').length,
       isComplete: gating.every((i) => i.status === 'COMPLETED' || i.status === 'SUBMITTED'),
+      started: unitItems.some((i) => i.status !== 'NOT_STARTED'),
     });
   }
   return rollups;
@@ -203,9 +206,12 @@ export async function GET(
           const rollup = rollups.get(item.itemId);
           return {
             id: item.itemId,
-            position: item.position,
+            // Shown to the learner («Раздел 1», the tile «1»): the version's item positions start at 0
+            // (plan 91, finding 1.8-12). Order is taken from `unitItems`, already sorted.
+            position: i + 1,
             title: item.title ?? `Unit ${item.position}`,
             status: statuses[i] ?? 'locked',
+            started: rollup?.started ?? false,
             completedLessons: rollup?.completed ?? 0,
             totalLessons: rollup?.total ?? 0,
           };
@@ -242,7 +248,9 @@ export async function GET(
 
     const modules: ModuleProgress[] = units.map((u) => ({
       moduleId: u.id,
-      status: u.status === 'done' ? 'completed' : u.status === 'locked' ? 'not_started' : 'in_progress',
+      // An open unit is in progress only once something in it was touched — else a fresh course
+      // greets the learner with "you are in the middle of a unit".
+      status: u.status === 'done' ? 'completed' : u.status === 'active' && u.started ? 'in_progress' : 'not_started',
       completedLessons: u.completedLessons,
       totalLessons: u.totalLessons,
     }));

@@ -115,6 +115,26 @@ const SELF_CHECK = {
   ],
 };
 
+// Plan 91, 1a.4: with nobody to check it, the author's answer and the learner's own rating.
+const NO_REVIEWER_KEY = {
+  status: 'NO_REVIEWER',
+  templateCode: 'translate_to_target',
+  key: {
+    templateCode: 'translate_to_target',
+    items: [
+      {
+        id: 'i1',
+        source: 'I have lived in Tromsø for three years.',
+        target: 'Jeg har bodd i Tromsø i tre år.',
+        alternatives: [],
+        why: null,
+      },
+    ],
+  },
+  selfRating: null,
+  selfRatedAt: null,
+};
+
 function mockApi(
   responses: {
     submit?: unknown;
@@ -129,6 +149,8 @@ function mockApi(
     attemptStatusFails?: boolean;
     /** What `GET .../ai-review` answers; 404 without one. */
     aiReview?: unknown;
+    /** What `GET .../attempts/<id>/key` answers (plan 91, 1a.4). */
+    key?: unknown;
   } = {},
 ) {
   return vi.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
@@ -141,6 +163,21 @@ function mockApi(
             status: 200,
             headers: { 'content-type': 'application/json' },
           });
+    }
+
+    if (path.endsWith('/key')) {
+      return new Response(
+        JSON.stringify(
+          responses.key ?? {
+            status: 'IN_PROGRESS',
+            templateCode: 'translate_to_target',
+            key: null,
+            selfRating: null,
+            selfRatedAt: null,
+          },
+        ),
+        { status: 200, headers: { 'content-type': 'application/json' } },
+      );
     }
 
     if (path.endsWith('/self-check')) {
@@ -158,10 +195,10 @@ function mockApi(
         if (responses.attemptStatusFails) {
           return new Response(JSON.stringify({ error: 'nope' }), { status: 502 });
         }
-        return new Response(
-          JSON.stringify(responses.attemptStatus ?? { status: 'IN_PROGRESS' }),
-          { status: 200, headers: { 'content-type': 'application/json' } },
-        );
+        return new Response(JSON.stringify(responses.attemptStatus ?? { status: 'IN_PROGRESS' }), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        });
       }
       return new Response(JSON.stringify(responses.last ?? { attempt: null }), {
         status: 200,
@@ -310,22 +347,29 @@ describe('TranslateSolver', () => {
 
   // Plan 79, step 2.1c: self-study with no AI review closes the attempt as NO_REVIEWER.
   it('says nobody will check it when the engine has no reviewer for the work', async () => {
-    renderSolver(mockApi({ submit: { ...ROUTED, reviewer: 'none' } }));
+    renderSolver(mockApi({ submit: { ...ROUTED, reviewer: 'none' }, key: NO_REVIEWER_KEY }));
 
     await answer('Jeg bor i Tromsø i tre år.');
     await userEvent.click(screen.getByRole('button', { name: 'Hand in for review' }));
 
-    expect(await screen.findByText('Handed in. Nobody will check it.')).toBeInTheDocument();
+    expect(await screen.findByText('Done.')).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'I managed' })).toBeInTheDocument();
+    expect(screen.getAllByText('Jeg har bodd i Tromsø i tre år.').length).toBeGreaterThan(0);
     expect(screen.queryByText(/Your teacher/)).not.toBeInTheDocument();
     expect(screen.queryByText('Waiting for a teacher')).not.toBeInTheDocument();
   });
 
   it('puts back work nobody could check, and says so rather than «handed in to the teacher»', async () => {
     renderSolver(
-      mockApi({ last: { attempt: { ...LAST_ATTEMPT.attempt, status: 'NO_REVIEWER' } } }),
+      mockApi({
+        last: { attempt: { ...LAST_ATTEMPT.attempt, status: 'NO_REVIEWER' } },
+        key: NO_REVIEWER_KEY,
+      }),
     );
 
-    expect(await screen.findByText('Handed in. Nobody will check it.')).toBeInTheDocument();
+    expect(await screen.findByText('Done.')).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'I managed' })).toBeInTheDocument();
+    expect(screen.getAllByText('Jeg har bodd i Tromsø i tre år.').length).toBeGreaterThan(0);
     expect(await screen.findByRole('textbox')).toHaveValue('Jeg bor i Tromsø i tre år.');
   });
 
@@ -601,9 +645,7 @@ describe('TranslateSolver', () => {
 
   describe('when submit fails', () => {
     it('shows "handed in" — not an error — when the attempt already reached the teacher', async () => {
-      renderSolver(
-        mockApi({ submitFails: true, attemptStatus: { status: 'ROUTED_FOR_REVIEW' } }),
-      );
+      renderSolver(mockApi({ submitFails: true, attemptStatus: { status: 'ROUTED_FOR_REVIEW' } }));
 
       await answer('Jeg har bodd i Tromsø i tre år.');
       await userEvent.click(screen.getByRole('button', { name: 'Hand in for review' }));

@@ -1,16 +1,12 @@
 import 'server-only';
 
 import { serverFetch } from '@/lib/api/server-fetcher';
-import { AppError } from '@/lib/errors/app-error';
 import type { Invitation, InvitePreview } from '@/features/invitations/types';
 import type { InvitationsProvider, ResendResult } from './provider';
 
 // DTOs as returned by org-service / tutoring endpoints
 
 type PreviewDto = InvitePreview;
-
-/** The tutoring endpoint carries no school fields at all — say so explicitly. */
-type TutoringPreviewDto = Omit<InvitePreview, 'schoolName' | 'schoolSlug'>;
 
 type SchoolInvitationDto = Omit<Invitation, 'token'>;
 
@@ -34,29 +30,12 @@ type ResendResponseDto = {
 
 export const realProvider: InvitationsProvider = {
   async preview(token): Promise<InvitePreview> {
-    // Try school invitation first; if not found try tutoring invitation.
-    try {
-      return await serverFetch<PreviewDto>({
-        service: 'organization',
-        path: `/schools/invitations/${token}`,
-        anonymous: true,
-      });
-    } catch (schoolErr) {
-      if (schoolErr instanceof AppError && schoolErr.code === 'not_found') {
-        try {
-          const tutoring = await serverFetch<TutoringPreviewDto>({
-            service: 'organization',
-            path: `/tutoring/invitations/${token}`,
-            anonymous: true,
-          });
-          return { ...tutoring, schoolName: null, schoolSlug: null };
-        } catch (tutoringErr) {
-          // Propagate tutoring error (not_found / gone)
-          throw tutoringErr;
-        }
-      }
-      throw schoolErr;
-    }
+    // A tutor's invitation is a school invitation of their workspace (plan 91, 1.8-50).
+    return serverFetch<PreviewDto>({
+      service: 'organization',
+      path: `/schools/invitations/${token}`,
+      anonymous: true,
+    });
   },
 
   async list(schoolId, filter) {

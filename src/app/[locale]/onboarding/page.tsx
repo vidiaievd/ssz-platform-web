@@ -7,6 +7,7 @@ import { getStudentProfile } from '@/features/profile/api/get-student-profile';
 import { getTutorProfile } from '@/features/profile/api/get-tutor-profile';
 import { OnboardingShell } from '@/features/profile/components/onboarding/shell';
 import type { OnboardingRole } from '@/features/profile/stores/onboarding-store';
+import { onboardingLocale } from '@/features/profile/lib/onboarding-defaults';
 
 export default async function OnboardingPage() {
   const [user, locale] = await Promise.all([requireVerifiedUser(), getLocale()]);
@@ -36,7 +37,7 @@ export default async function OnboardingPage() {
         firstName: undefined,
         lastName: undefined,
         timezone: profile?.timezone || detectedTimezone,
-        uiLocale: (profile?.uiLocale as 'en' | 'nb' | 'uk' | 'ru') ?? (locale as 'en' | 'nb' | 'uk' | 'ru') ?? 'en',
+        uiLocale: onboardingLocale(locale),
         bio: profile?.bio ?? undefined,
       }}
     />

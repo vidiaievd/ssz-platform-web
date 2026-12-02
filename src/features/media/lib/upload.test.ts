@@ -2,7 +2,7 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { uploadAsset, uploadToPresignedUrl } from './upload';
+import { uploadAsset, uploadToPresignedUrl, waitUntilProcessed } from './upload';
 
 // ── XHR stub ──────────────────────────────────────────────────────────────────
 // Must be a real class so `new XMLHttpRequest()` works.
@@ -225,5 +225,36 @@ describe('uploadAsset', () => {
     xhr._triggerLoad();
 
     await expect(promise).rejects.toThrow('404');
+  });
+});
+
+describe('waitUntilProcessed', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  const asset = (status: string) => new Response(JSON.stringify({ id: 'r1', status, durationMs: 1200 }));
+
+  it('polls until media-service settles the asset and returns it', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(asset('PROCESSING'))
+      .mockResolvedValueOnce(asset('READY'));
+    vi.stubGlobal('fetch', fetchMock);
+    const wait = vi.fn(async () => {});
+    const settled = await waitUntilProcessed('r1', wait);
+    expect(fetchMock).toHaveBeenCalledWith('/api/media/assets/r1');
+    expect(wait).toHaveBeenCalledTimes(1);
+    expect(settled?.status).toBe('READY');
+  });
+
+  it('gives up without throwing when the asset cannot be read', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(null, { status: 502 })));
+    await expect(waitUntilProcessed('r1', async () => {})).resolves.toBeNull();
+  });
+
+  it('gives up after about 20 s of processing', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockImplementation(async () => asset('PROCESSING')));
+    const wait = vi.fn(async () => {});
+    await expect(waitUntilProcessed('r1', wait)).resolves.toBeNull();
+    expect(wait).toHaveBeenCalledTimes(30);
   });
 });

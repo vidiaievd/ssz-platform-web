@@ -98,7 +98,8 @@
       "removed": "Удалено {language}",
       "duplicate": {
         "error": "Этот язык уже добавлен"
-      }
+      },
+      "placeholder": "Выберите язык"
     }
   },
   "targets": {

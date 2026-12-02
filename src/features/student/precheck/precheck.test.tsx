@@ -30,20 +30,20 @@ const OK = {
   remaining: { exercise: 2, learnerChecksApprox: 7 },
 };
 
-function Harness({ draft }: { draft: unknown }) {
+function Harness({ draft, ownPlan }: { draft: unknown; ownPlan?: boolean }) {
   const run = usePrecheckRun('ex-1', 'att-1');
   return (
     <>
       <PrecheckButton run={run} draft={draft} />
-      <PrecheckResultPanel run={run} />
+      <PrecheckResultPanel run={run} {...(ownPlan === undefined ? {} : { ownPlan })} />
     </>
   );
 }
 
-const mount = (draft: unknown = { text: 'Jeg har gå.' }) =>
+const mount = (draft: unknown = { text: 'Jeg har gå.' }, ownPlan?: boolean) =>
   render(
     <NextIntlClientProvider locale="en" messages={enMessages}>
-      <Harness draft={draft} />
+      <Harness draft={draft} {...(ownPlan === undefined ? {} : { ownPlan })} />
     </NextIntlClientProvider>,
   );
 
@@ -62,8 +62,8 @@ describe('«Check» before hand-in', () => {
 
     expect(await screen.findByText('Two small slips.')).toBeInTheDocument();
     expect(screen.getByText(/har gå\s+→\s+har gått/)).toBeInTheDocument();
-    expect(screen.getByText(/your teacher sets the grade/i)).toBeInTheDocument();
-    expect(screen.getByText('About 2 checks left')).toBeInTheDocument();
+    expect(screen.getByText(/nothing is graded/i)).toBeInTheDocument();
+    expect(screen.getByText('2 checks left')).toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalledWith(
       '/api/exercises/ex-1/attempts/att-1/check',
       expect.objectContaining({
@@ -71,6 +71,51 @@ describe('«Check» before hand-in', () => {
         body: JSON.stringify({ draftAnswer: { text: 'Jeg har gå.' } }),
       }),
     );
+  });
+
+  // Plan 91, finding 1.8-15: a 25-second check showed only a spinning icon.
+  it('links a sound remark to the sound’s card in a new tab, and a rule remark to nothing', async () => {
+    vi.stubGlobal(
+      'fetch',
+      reply(200, {
+        ...OK,
+        feedback: {
+          summary: '',
+          items: [
+            {
+              kind: 'pronunciation',
+              original: 'uskrevne',
+              explanation: 'Keep the tongue in the middle.',
+              severity: 'major',
+              atomRef: { atomType: 'sound', atomId: 'nb:uu', title: 'Norwegian u' },
+            },
+            OK.feedback.items[0],
+          ],
+          words: [],
+        },
+      }),
+    );
+    mount();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+
+    const link = await screen.findByRole('link', { name: 'How to make this sound' });
+    expect(link).toHaveAttribute('href', '/en/student/pronunciation/sound/nb%3Auu');
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(screen.getAllByRole('link')).toHaveLength(1);
+  });
+
+  it('says the model is reading while the check runs, and stops saying it when it is back', async () => {
+    let answer: (r: Response) => void = () => {};
+    vi.stubGlobal('fetch', vi.fn(() => new Promise<Response>((resolve) => { answer = resolve; })));
+    mount();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    expect(await screen.findByText(/about half a minute/)).toBeInTheDocument();
+
+    answer(new Response(JSON.stringify(OK), { status: 200 }));
+    expect(await screen.findByText('Two small slips.')).toBeInTheDocument();
+    expect(screen.queryByText(/about half a minute/)).not.toBeInTheDocument();
   });
 
   it('has nothing to check while the draft is empty', () => {
@@ -180,7 +225,62 @@ describe('«Check» before hand-in', () => {
       await userEvent.click(screen.getByRole('button', { name: 'Check' }));
       await userEvent.click(await screen.findByRole('button', { name: 'Add to review' }));
 
-      await waitFor(() => expect(screen.queryByRole('button', { name: 'Add to review' })).toBeNull());
+      await waitFor(() =>
+        expect(screen.queryByRole('button', { name: 'Add to review' })).toBeNull(),
+      );
     });
+  });
+});
+
+describe('a month of checks spent (plan 91, phase 1a, point 7)', () => {
+  afterEach(() => window.localStorage.clear());
+
+  const SPENT = {
+    ...OK,
+    ai: { status: 'refused', reason: 'learner_limit' },
+    feedback: null,
+    remaining: { exercise: 2, learnerChecksApprox: 0 },
+  };
+
+  it('is told once, at the refusal — the next exercise draws no button', async () => {
+    vi.stubGlobal('fetch', reply(200, SPENT));
+    const first = mount();
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    expect(
+      await screen.findByText("You have used this month's checks. They come back next month."),
+    ).toBeInTheDocument();
+    first.unmount();
+
+    mount();
+    expect(screen.queryByRole('button', { name: 'Check' })).toBeNull();
+  });
+
+  it('a mark from an earlier month does not hide the button', () => {
+    window.localStorage.setItem('ssz:precheck:spent-month', '2000-01');
+    mount();
+    expect(screen.getByRole('button', { name: 'Check' })).toBeInTheDocument();
+  });
+});
+
+// Plan 91, 1.8-25: a learner without a school was told the school's checks were spent and to
+// send the work to a teacher — when it was their own plan's credits, and there is no teacher.
+describe('the pool spent', () => {
+  const EMPTY = { ...OK, ai: { status: 'refused', reason: 'pool_empty' }, feedback: null };
+
+  it('on one’s own plan names the plan, not a school or a teacher', async () => {
+    vi.stubGlobal('fetch', reply(200, EMPTY));
+    mount(undefined, true);
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    expect(
+      await screen.findByText("Your plan's AI checks have run out for this period. You can still finish the work."),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/teacher|school/i)).toBeNull();
+  });
+
+  it('at a school still names the school’s checks', async () => {
+    vi.stubGlobal('fetch', reply(200, EMPTY));
+    mount();
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    expect(await screen.findByText(/Your school's checks have run out/)).toBeInTheDocument();
   });
 });

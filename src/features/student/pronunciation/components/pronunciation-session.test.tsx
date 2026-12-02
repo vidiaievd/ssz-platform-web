@@ -3,9 +3,10 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import messages from '../../../../../messages/en/Pronunciation.json';
+import { markSessionOpen } from '../open-session-mark';
 import { PronunciationSession } from './pronunciation-session';
 
 vi.mock('@/lib/i18n/navigation', () => ({
@@ -19,6 +20,7 @@ vi.mock('@/lib/i18n/navigation', () => ({
 const SESSION = {
   attemptId: 'a1',
   resumed: false,
+  expiresAt: '2099-01-01T00:00:00.000Z',
   language: 'nb',
   basis: 'chosen',
   phase: 'drill',
@@ -40,15 +42,26 @@ const SESSION = {
   },
 };
 
-function renderScreen() {
+function renderScreen(atomId?: string) {
   return render(
     <NextIntlClientProvider locale="en" messages={{ Pronunciation: messages }}>
-      <PronunciationSession />
+      <PronunciationSession atomId={atomId} />
     </NextIntlClientProvider>,
   );
 }
 
 describe('PronunciationSession', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+  });
+
+  it('after a reload with a session left open, offers to continue it (1.8-38)', async () => {
+    markSessionOpen('a1', '2099-01-01T00:00:00.000Z');
+    renderScreen();
+    expect(await screen.findByRole('button', { name: 'Continue the session' })).toBeTruthy();
+    expect(screen.queryByText(messages.start.hint)).toBeNull();
+  });
+
   it('starts, shows the word in its frame with the base’s instruction, and warns about a low allowance', async () => {
     // The real parsers read the BFF's JSON, so go through them.
     vi.stubGlobal(
@@ -77,6 +90,71 @@ describe('PronunciationSession', () => {
     expect(screen.getByText('Tongue behind the teeth')).toBeTruthy();
     expect(screen.getByRole('note').textContent).toContain('3 of about 15');
     expect(screen.getByRole('button', { name: 'Record' })).toBeTruthy();
+    // The started session is remembered: a reload offers to continue it.
+    expect(window.localStorage.getItem('ssz:sound-session:open')).toContain('a1');
+  });
+
+  it('once the session is done, counts the takes made, not a next one (1.8-40)', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () =>
+        Response.json({ ...SESSION, phase: 'done', doneReason: 'finished', takes: 3, takeIndex: 3, step: null, budget: null }),
+      ),
+    );
+    renderScreen();
+    await userEvent.click(screen.getByRole('button', { name: 'Start a session' }));
+    expect((await screen.findByRole('status')).textContent).toBe(messages.progress.takes.replace('{n}', '3').replace('{max}', '10'));
+  });
+
+  it('the result names the diagnostic’s weak sounds by family, not by atom id', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) =>
+        url.includes('/submit')
+          ? Response.json({
+              attemptId: 'a1',
+              score: 100,
+              doneReason: 'finished',
+              sounds: [{ atomId: 'nb:kj', passes: 3, fails: 0, rating: 'GOOD' }],
+              diagnosticWeak: ['nb:kj'],
+              flagged: [],
+            })
+          : Response.json({ ...SESSION, phase: 'done', doneReason: 'finished', takes: 3, takeIndex: 3, step: null, budget: null }),
+      ),
+    );
+    renderScreen();
+    await userEvent.click(screen.getByRole('button', { name: 'Start a session' }));
+    await userEvent.click(await screen.findByRole('button', { name: messages.ending.finish }));
+    expect(await screen.findByText(`${messages.result.weak}: [kj]`)).toBeTruthy();
+  });
+
+  it('a sound chosen with a session open: no promise to continue; once the day is spent, continue the open one', async () => {
+    markSessionOpen('a1', '2099-01-01T00:00:00.000Z');
+    const fetchMock = vi.fn(async (_url: string, init?: RequestInit) =>
+      JSON.parse(String(init?.body)).atomId === 'nb:sj'
+        ? Response.json({ error: 'Refused', code: 'SESSION_LIMIT' }, { status: 422 })
+        : Response.json({ ...SESSION, resumed: true, budget: null }),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    renderScreen('nb:sj');
+    await userEvent.click(await screen.findByRole('button', { name: 'Train sound [sj]' }));
+    expect((await screen.findByRole('alert')).textContent).toContain("today's sessions");
+    // Asking for [sj] again would only repeat the refusal: the open session is what is left.
+    expect(screen.queryByRole('button', { name: messages.refused.retry })).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: 'Continue the session' }));
+    const starts = fetchMock.mock.calls.filter(([url]) => url === '/api/sound-sessions');
+    expect(starts.map(([, init]) => JSON.parse(String(init?.body)))).toEqual([{ language: 'nb', atomId: 'nb:sj' }, { language: 'nb' }]);
+  });
+
+  it('the day spent and no session open: the refusal, and no button that repeats it', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => Response.json({ error: 'Refused', code: 'SESSION_LIMIT' }, { status: 422 })),
+    );
+    renderScreen();
+    await userEvent.click(screen.getByRole('button', { name: 'Start a session' }));
+    expect((await screen.findByRole('alert')).textContent).toContain("today's sessions");
+    expect(screen.queryByRole('button')).toBeNull();
   });
 
   it('says why the door was closed', async () => {

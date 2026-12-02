@@ -26,7 +26,7 @@
     "hard": "Hard",
     "good": "Good",
     "easy": "Easy",
-    "intervalIn": "in {label}",
+    "intervalIn": "{unit, select, lessDay {later today} day {in {count, plural, one {# day} other {# days}}} week {in {count, plural, one {# week} other {# weeks}}} month {in {count, plural, one {# month} other {# months}}} other {in {count, plural, one {# year} other {# years}}}}",
     "ariaAgain": "Again — next review {interval}",
     "ariaHard": "Hard — next review {interval}",
     "ariaGood": "Good — next review {interval}",

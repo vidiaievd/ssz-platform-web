@@ -77,6 +77,12 @@ export interface ShortAnswerBodyProps {
    * looking through your answers».
    */
   handedIn?: HandedIn;
+  /**
+   * The learner's own work: no school, so no teacher. The per-question «sent to the teacher»
+   * line goes and the last button is «Done» — the author's `teacherReview` is a school's
+   * setting, untrue on one's own (plan 91, finding 1.8-18).
+   */
+  ownWork?: boolean;
   /** The model is taking longer than the screen waits for; its verdict goes to «My work». */
   aiSlow?: boolean;
   /** False in a preview: everything renders, nothing accepts input. */
@@ -237,6 +243,7 @@ export function ShortAnswerBody({
   sending = false,
   error = null,
   handedIn = 'review',
+  ownWork = false,
   aiSlow = false,
   interactive = true,
   audio,
@@ -251,6 +258,7 @@ export function ShortAnswerBody({
   accent,
 }: ShortAnswerBodyProps) {
   const t = useTranslations('ExerciseRunner');
+  const finishLabel = ownWork ? t('shortAnswer.finishOwn') : t('shortAnswer.finish');
   /** «Send with gaps?» is open — asked before a set with unanswered questions goes. */
   const [confirming, setConfirming] = useState(false);
   /**
@@ -336,7 +344,7 @@ export function ShortAnswerBody({
         className="rounded-xl border px-5 py-2.5 text-[14px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--ssz-border-focus)"
         style={{ borderColor: 'var(--ssz-border-default)', color: 'var(--ssz-text-secondary)' }}
       >
-        {t('shortAnswer.finish')}
+        {finishLabel}
       </button>
     </div>
   );
@@ -630,7 +638,7 @@ export function ShortAnswerBody({
             </p>
           )}
 
-          {s.teacherReview !== 'none' && (
+          {s.teacherReview !== 'none' && !ownWork && (
             <div
               className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-[12px]"
               style={{
@@ -667,7 +675,7 @@ export function ShortAnswerBody({
               className="rounded-xl px-5 py-2.5 text-[14px] font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--ssz-border-focus)"
               style={{ background: accent }}
             >
-              {last ? t('shortAnswer.finish') : t('shortAnswer.next')}
+              {last ? finishLabel : t('shortAnswer.next')}
             </button>
           ) : (
             <>

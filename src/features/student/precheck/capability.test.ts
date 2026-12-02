@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   accuracyBand,
   checksLeft,
+  checksLeftOf,
   mayAskAgain,
   noticeOf,
   precheckCapable,
@@ -63,6 +64,8 @@ describe('noticeOf', () => {
     expect(noticeOf(refused('exercise_limit'))).toEqual({ kind: 'line', key: 'exerciseLimit' });
     expect(noticeOf(refused('learner_limit'))).toEqual({ kind: 'line', key: 'learnerLimit' });
     expect(noticeOf(refused('pool_empty'))).toEqual({ kind: 'line', key: 'poolEmpty' });
+    // Plan 91, 1.8-25: on one's own plan the spent pool is the plan's — no school, no teacher.
+    expect(noticeOf(refused('pool_empty'), true)).toEqual({ kind: 'line', key: 'planEmpty' });
     expect(noticeOf(refused('unaskable'))).toEqual({ kind: 'line', key: 'emptyAnswer' });
     expect(noticeOf(refused('anything_else'))).toEqual({ kind: 'line', key: 'failed' });
   });
@@ -99,8 +102,15 @@ describe('limits', () => {
   it('promises the smaller of the two counts, and nothing when neither is limited', () => {
     expect(checksLeft(null)).toBeNull();
     expect(checksLeft({ exercise: null, learnerChecksApprox: null })).toBeNull();
-    expect(checksLeft({ exercise: 3, learnerChecksApprox: 8 })).toBe(3);
-    expect(checksLeft({ exercise: null, learnerChecksApprox: 5 })).toBe(5);
+    expect(checksLeft({ exercise: 3, learnerChecksApprox: 8 })).toEqual({ count: 3, approx: false });
+    expect(checksLeft({ exercise: null, learnerChecksApprox: 5 })).toEqual({ count: 5, approx: true });
+    expect(checksLeft({ exercise: 4, learnerChecksApprox: 2 })).toEqual({ count: 2, approx: true });
+  });
+
+  // Plan 91, 1.2.6: «about 0 checks left» under an exercise whose three checks are counted exactly.
+  it('calls the exercise’s count exact, also when no month is limited', () => {
+    expect(checksLeft({ exercise: 0, learnerChecksApprox: null })).toEqual({ count: 0, approx: false });
+    expect(checksLeft({ exercise: 2, learnerChecksApprox: 2 })).toEqual({ count: 2, approx: false });
   });
 });
 
@@ -137,10 +147,24 @@ describe('rulesToRevisit', () => {
     explanation: 'x',
     severity: 'minor' as const,
     atom: atomId === null ? null : { atomId, status: 'covered' as const, ruleTitle: 'R', title: 't' },
+    soundAtomId: null,
   });
 
   it('lists each rule once, in the order first named', () => {
     const feedback = { summary: 's', words: [], items: [item('b'), item(null), item('a'), item('b')] };
     expect(rulesToRevisit(feedback).map((r) => r.atomId)).toEqual(['b', 'a']);
+  });
+});
+
+// Plan 91, 1.8-53: "Осталось проверок: 3" stood under "the plan's checks are over".
+describe('checksLeftOf', () => {
+  const remaining = { exercise: 3, learnerCredits: null, learnerChecksApprox: null };
+
+  it.each(['pool_empty', 'learner_limit', 'exercise_limit'] as const)('a %s refusal promises no count', (reason) => {
+    expect(checksLeftOf({ ...base, ai: { status: 'refused', reason, detail: null }, remaining } as PrecheckResult)).toBeNull();
+  });
+
+  it('a result with remarks still says how many are left', () => {
+    expect(checksLeftOf({ ...base, remaining } as PrecheckResult)).toEqual({ count: 3, approx: false });
   });
 });

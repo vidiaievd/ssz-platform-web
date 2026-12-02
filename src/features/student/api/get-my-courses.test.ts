@@ -64,7 +64,13 @@ function mockUpstreams(opts: {
   groups?: Record<string, { courseId?: string; materials?: Array<{ courseId: string }> }>;
 }) {
   vi.mocked(serverFetch).mockImplementation(async (o) => {
-    if (o.service === 'progress') return opts.progress ?? [];
+    if (o.service === 'progress') {
+      // `progress/course/:id`; a course never opened still has an overlay of NOT_STARTED rows.
+      const id = o.path.split('/').pop()!;
+      const found = (opts.progress as Record<string, unknown> | undefined)?.[id];
+      if (!found) throw new Error('no overlay');
+      return found;
+    }
     if (o.service === 'enrollment') return opts.enrollments ?? [];
     if (o.service === 'organization') {
       if (o.path.endsWith('/memberships')) return opts.groupMemberships ?? [];
@@ -93,7 +99,6 @@ describe('getMyCourses', () => {
   it("returns a school course the student has never opened", async () => {
     vi.mocked(getStudentSchools).mockResolvedValue([school()]);
     mockUpstreams({
-      progress: [],
       enrollments: [],
       groupMemberships: [GROUP_1],
       groups: { 'group-1': { courseId: 'course-b1' } },
@@ -110,7 +115,7 @@ describe('getMyCourses', () => {
       started: false,
       progressPercent: 0,
       completedItems: 0,
-      // No progress row, so the container's own lesson count stands in.
+      // No overlay, so the container's own lesson count stands in.
       totalItems: 10,
       nextItemId: null,
     });
@@ -200,17 +205,19 @@ describe('getMyCourses', () => {
   it('overlays progress on a course that has been started', async () => {
     vi.mocked(getStudentSchools).mockResolvedValue([school()]);
     mockUpstreams({
-      progress: [
-        {
+      progress: {
+        'course-b1': {
           containerId: 'course-b1',
-          completedItems: 3,
           totalItems: 12,
-          progressPercent: 25,
-          lastAccessedAt: '2026-07-19T10:00:00.000Z',
-          nextItemId: 'lesson-4',
-          nextItemTitle: 'Leksjon 4',
+          completedItems: 3,
+          completionRatio: 0.25,
+          items: [
+            { status: 'COMPLETED' },
+            { status: 'IN_PROGRESS' },
+            { status: 'NOT_STARTED' },
+          ],
         },
-      ],
+      },
       groupMemberships: [GROUP_1],
       groups: { 'group-1': { courseId: 'course-b1' } },
       containers: { 'course-b1': container('course-b1', 'Norsk B1') },
@@ -222,10 +229,59 @@ describe('getMyCourses', () => {
       started: true,
       progressPercent: 25,
       completedItems: 3,
-      // The progress row's own total wins over the container's lesson count.
+      // The overlay's own total wins over the container's lesson count.
       totalItems: 12,
-      nextItemId: 'lesson-4',
     });
+  });
+
+  it('reads the per-course overlay, not the per-item progress list', async () => {
+    vi.mocked(getStudentSchools).mockResolvedValue([]);
+    mockUpstreams({
+      enrollments: [{ containerId: 'course-solo', status: 'ACTIVE' }],
+      containers: { 'course-solo': container('course-solo', 'Norsk på jobb — IT') },
+      progress: {
+        'course-solo': {
+          containerId: 'course-solo',
+          totalItems: 119,
+          completedItems: 10,
+          completionRatio: 10 / 119,
+          items: [{ status: 'SUBMITTED' }, { status: 'NOT_STARTED' }],
+        },
+      },
+    });
+
+    const courses = await getMyCourses(STUDENT_ID);
+
+    expect(vi.mocked(serverFetch)).toHaveBeenCalledWith(
+      expect.objectContaining({ service: 'progress', path: '/progress/course/course-solo' }),
+    );
+    expect(courses[0]).toMatchObject({
+      started: true,
+      progressPercent: 8,
+      completedItems: 10,
+      totalItems: 119,
+    });
+  });
+
+  it('keeps an enrolled course nobody has opened at not started', async () => {
+    vi.mocked(getStudentSchools).mockResolvedValue([]);
+    mockUpstreams({
+      enrollments: [{ containerId: 'course-solo', status: 'ACTIVE' }],
+      containers: { 'course-solo': container('course-solo', 'Norsk på jobb — IT') },
+      progress: {
+        'course-solo': {
+          containerId: 'course-solo',
+          totalItems: 119,
+          completedItems: 0,
+          completionRatio: 0,
+          items: [{ status: 'NOT_STARTED' }],
+        },
+      },
+    });
+
+    const courses = await getMyCourses(STUDENT_ID);
+
+    expect(courses[0]).toMatchObject({ started: false, progressPercent: 0, totalItems: 119 });
   });
 
   it('marks self-enrolled courses as self-study', async () => {

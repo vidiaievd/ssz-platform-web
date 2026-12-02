@@ -212,7 +212,7 @@ describe('GET /api/learning/course-home/[courseId]', () => {
     expect(body.units[0]).toMatchObject({
       id: 'mod-1',
       title: 'Everyday routines',
-      position: 0,
+      position: 1,
       status: 'done',
       completedLessons: 2,
       totalLessons: 2,
@@ -220,7 +220,7 @@ describe('GET /api/learning/course-home/[courseId]', () => {
     expect(body.units[1]).toMatchObject({
       id: 'mod-2',
       title: 'At the doctor',
-      position: 1,
+      position: 2,
       status: 'active',
       completedLessons: 0,
       totalLessons: 1,
@@ -259,6 +259,42 @@ describe('GET /api/learning/course-home/[courseId]', () => {
     const res = await GET(makeRequest(), PARAMS);
     const body = await res.json();
     expect(body.units.map((u: { status: string }) => u.status)).toEqual(['active', 'active']);
+  });
+
+  // Plan 91, finding 1.8-12: the first unit was «Раздел 0».
+  it('numbers units from one, in course order', async () => {
+    mockUpstreams({ progress: NOTHING_DONE });
+
+    const res = await GET(makeRequest(), PARAMS);
+    const body = await res.json();
+    expect(body.units.map((u: { position: number }) => u.position)).toEqual([1, 2]);
+  });
+
+  // Plan 91, finding 1.8-8: a fresh course said "you are in the middle of a unit" and every unit "in progress".
+  it('calls an open unit nobody touched not started', async () => {
+    mockUpstreams({ progress: NOTHING_DONE });
+
+    const res = await GET(makeRequest(), PARAMS);
+    const body = await res.json();
+    expect(body.units.map((u: { started: boolean }) => u.started)).toEqual([false, false]);
+    expect(body.progress.modules.map((m: { status: string }) => m.status)).toEqual(['not_started', 'not_started']);
+  });
+
+  it('calls a unit in progress once something in it was opened', async () => {
+    mockUpstreams({
+      progress: {
+        ...NOTHING_DONE,
+        items: [
+          leaf('lesson-1', 'mod-1', 'IN_PROGRESS'),
+          leaf('exercise-1', 'mod-1', 'NOT_STARTED'),
+          leaf('vocab-1', 'mod-2', 'NOT_STARTED'),
+        ],
+      },
+    });
+
+    const res = await GET(makeRequest(), PARAMS);
+    const body = await res.json();
+    expect(body.progress.modules.map((m: { status: string }) => m.status)).toEqual(['in_progress', 'not_started']);
   });
 
   it('unlocks the next unit once the previous one is complete (sequential)', async () => {

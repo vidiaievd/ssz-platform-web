@@ -33,6 +33,8 @@ export type DoneReason = 'finished' | 'take_limit' | 'stopped' | 'pool_empty' | 
 export interface SoundSession {
   attemptId: string;
   resumed: boolean;
+  /** When the engine closes the session unfinished (ISO); null when it did not say. */
+  expiresAt: string | null;
   language: string;
   basis: 'chosen' | 'record' | 'diagnostic';
   phase: 'diagnostic' | 'drill' | 'done';

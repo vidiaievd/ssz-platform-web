@@ -48,6 +48,8 @@ import {
   usePrecheckAvailability,
   usePrecheckRun,
 } from '@/features/student/precheck';
+import { WorkOutcome } from '@/features/student/self-review';
+import { useSchoolLearner } from '@/features/student/exercises/api/use-school-learner';
 import { submitPassed } from '@/features/student/exercises/lib/submit-passed';
 
 export interface ShortAnswerSolverProps {
@@ -141,10 +143,16 @@ export function ShortAnswerSolver({
   const [review, setReview] = useState<AttemptReview | null>(null);
   /** Who reads the set once it is in — a teacher, a model, nobody (plan 79, 2.1d and 2.3c2). */
   const [handedIn, setHandedIn] = useState<HandedIn>('review');
+  const schoolLearner = useSchoolLearner();
   /** The hand-in a model reads before the teacher (plan 80; OQ-110), shown under «sent». */
   const [aiFirst, setAiFirst] = useState<AiFirstTarget | null>(null);
   /** The handed-in attempt a model is reading, while this screen waits for its verdict. */
   const [awaited, setAwaited] = useState<string | null>(null);
+  /**
+   * A set nobody reviews, closed earlier and not rated yet (plan 91, 1a.4): the screen opens on a
+   * fresh attempt, so the rating of the closed one is asked above it.
+   */
+  const [unrated, setUnrated] = useState<string | null>(null);
 
   /** Every answer handed in, in order — the aggregate `submit` closes the attempt with. */
   const answers = useRef<Array<{ questionId: string; text: string }>>([]);
@@ -233,6 +241,8 @@ export function ShortAnswerSolver({
           // predates review carries no such field at all.
           if (saved !== null && typeof saved.reviewedAt === 'string') {
             setReview(readReview(saved));
+          } else if (saved !== null && saved.status === 'NO_REVIEWER' && saved.selfRating == null) {
+            setUnrated(saved.id);
           }
         },
       },
@@ -432,12 +442,18 @@ export function ShortAnswerSolver({
     setHandedIn('review');
     setAiFirst(null);
     setAwaited(null);
+    setUnrated(null);
     answers.current = [];
     begin();
   }
 
   return (
     <div>
+      {unrated !== null && phase === 'writing' && review === null && (
+        <div className="mb-4">
+          <WorkOutcome exerciseId={exerciseId} attemptId={unrated} revision="unread" />
+        </div>
+      )}
       {review !== null ? (
         <ShortAnswerReviewRecap
           exerciseId={exerciseId}
@@ -457,6 +473,7 @@ export function ShortAnswerSolver({
           sending={answer.isPending}
           error={error}
           handedIn={handedIn}
+          ownWork={!schoolLearner}
           aiSlow={aiWait === 'slow'}
           audio={audio}
           audioTranscript={transcript}
@@ -470,6 +487,13 @@ export function ShortAnswerSolver({
           accent={PRACTICE_ACCENT}
         />
       )}
+      {/* Nobody reviews the set (plan 91, 1a.4): the model answers once more and the rating. */}
+      {review === null &&
+        phase === 'done' &&
+        (handedIn === 'unread' || handedIn === 'dropped') &&
+        attemptId !== null && (
+          <WorkOutcome exerciseId={exerciseId} attemptId={attemptId} revision={handedIn} />
+        )}
       {review === null && phase === 'done' && handedIn === 'review' && aiFirst !== null && (
         <div className="mt-3">
           <AiFirstPanel
@@ -510,6 +534,7 @@ function QuestionPrecheck({
   disabled: boolean;
 }) {
   const run = usePrecheckRun(exerciseId, attemptId);
+  const schoolLearner = useSchoolLearner();
   const trimmed = text.trim();
   return (
     <div className="mt-3">
@@ -518,7 +543,7 @@ function QuestionPrecheck({
         draft={trimmed === '' ? null : { answers: [{ questionId, text: trimmed }] }}
         disabled={disabled}
       />
-      <PrecheckResultPanel run={run} />
+      <PrecheckResultPanel run={run} ownPlan={!schoolLearner} />
     </div>
   );
 }

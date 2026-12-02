@@ -7,8 +7,9 @@ import { AppError } from '@/lib/errors';
 
 const EnrollmentItem = z.object({
   id: z.string(),
-  containerId: z.string().optional(),
-  schoolId: z.string().optional(),
+  // A self-study enrolment answers `schoolId: null` (plan 91, finding 1.8-7).
+  containerId: z.string().nullish(),
+  schoolId: z.string().nullish(),
   status: z.string(),
 });
 

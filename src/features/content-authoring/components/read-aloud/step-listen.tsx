@@ -12,6 +12,7 @@ import { Callout, Field, StepHead } from '../highlight-in-text/parts';
 import {
   removeFocus,
   setFocusNote,
+  setModel,
   setNote,
   toggleFocusWord,
   type ReadAloudDocument,
@@ -30,7 +31,8 @@ export interface StepListenProps {
  * the note that says what a good recording is on that prompt.
  *
  * Nothing here reaches the student before the verdict (the kernel keeps all of it in
- * `expected_answers`), and the note is a blocker: a recording that comes back «3 av 12» with no
+ * `expected_answers`). The example answer of a `monologue` / `dialogue` prompt is the one field
+ * written for the student — shown after the verdict (plan 91, 1a.3b). The note is a blocker: a recording that comes back «3 av 12» with no
  * reason costs the student the lesson (README idea 2).
  */
 export function StepListen({ exercise, onChange }: StepListenProps) {
@@ -185,6 +187,24 @@ function PromptCard({
             onChange={(event) => onChange(setNote(exercise, prompt.id, event.target.value))}
           />
         </Field>
+
+        {/* The learner's example (plan 91, 1a.3b): `read` has the passage itself, so only the
+            two modes the student answers in their own words get one. A warning, never a block. */}
+        {exercise.mode !== 'read' && (
+          <Field
+            label={t('step2.modelLabel')}
+            htmlFor={`ra-model-${prompt.id}`}
+            message={{ tone: 'hint', text: t('step2.modelHelp'), id: `ra-model-${prompt.id}-help` }}
+          >
+            <Textarea
+              id={`ra-model-${prompt.id}`}
+              aria-describedby={`ra-model-${prompt.id}-help`}
+              value={prompt.model}
+              placeholder={t('step2.modelPlaceholder')}
+              onChange={(event) => onChange(setModel(exercise, prompt.id, event.target.value))}
+            />
+          </Field>
+        )}
       </div>
     </section>
   );

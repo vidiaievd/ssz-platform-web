@@ -89,8 +89,11 @@ const initial: SrsSessionState = {
 export const useSrsSessionStore = create<SrsSessionState & SrsSessionActions>()((set, get) => ({
   ...initial,
 
+  // The due query refetches after every review (and on window focus). A running session
+  // keeps the queue it started with: the refetched one has lost the cards just rated, so
+  // swapping it in under the current index would skip a card.
   seed: ({ cards, dailyLimit }) =>
-    set({ queue: cards, dailyLimit }),
+    set(get().phase === 'entry' ? { queue: cards, dailyLimit } : { dailyLimit }),
 
   startSession: (options) =>
     set({

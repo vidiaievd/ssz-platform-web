@@ -12,9 +12,6 @@ import { RetryBar } from './retry-bar';
 import { ReviewCard } from './review-card';
 import { SessionProgress } from './session-progress';
 
-/** Advancing overlay (no white flash while next card loads from buffer). */
-const ADVANCE_DELAY_MS = 200;
-
 export function SrsSession() {
   const t = useTranslations('Srs');
   const {
@@ -75,13 +72,10 @@ export function SrsSession() {
       // The answer is dated when it was given, not when it reached the server.
       const reviewedAt = new Date().toISOString();
 
-      // Show the advancing overlay immediately — no white flash.
+      // Show the advancing overlay at once; the next card comes when the server has the
+      // rating. Advancing before that (a timer used to) moved the queue twice whenever the
+      // answer took longer than the timer, and an error then marked the wrong card.
       setCardState('advancing');
-
-      // After the visual gate, advance optimistically from the local buffer.
-      const advanceTimer = setTimeout(() => {
-        advanceAfterRating(rating);
-      }, ADVANCE_DELAY_MS);
 
       submitReview(
         // Carried on every review of a session the learner chose to continue — the
@@ -89,11 +83,9 @@ export function SrsSession() {
         { rating, reviewedAt, idempotencyKey, ...(carryOnPastLimit ? { carryOnPastLimit } : {}) },
         {
           onSuccess: () => {
-            clearTimeout(advanceTimer);
             advanceAfterRating(rating);
           },
           onError: (err) => {
-            clearTimeout(advanceTimer);
             if (err.message === 'rate_limited') {
               setLimitHit();
             } else {

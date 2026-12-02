@@ -82,6 +82,7 @@ interface HarnessProps {
   showProgressBar?: boolean;
   audio?: ExerciseAudioEngine;
   audioTranscript?: { transcript: string; translation: string } | null;
+  ownWork?: boolean;
 }
 
 /** The body owns nothing but the text; the harness plays the solver around it. */
@@ -98,6 +99,7 @@ function Harness({
   showProgressBar = true,
   audio,
   audioTranscript = null,
+  ownWork = false,
 }: HarnessProps) {
   const [value, setValue] = useState('');
   return (
@@ -117,6 +119,7 @@ function Harness({
       audioTranscript={audioTranscript}
       {...(onRestart === undefined ? {} : { onRestart })}
       showProgressBar={showProgressBar}
+      ownWork={ownWork}
       accent="var(--ssz-runner-practice)"
     />
   );
@@ -170,6 +173,16 @@ describe('ShortAnswerBody', () => {
     expect(screen.getByRole('status')).toHaveTextContent(
       'Sent to the teacher for review if anything is unclear',
     );
+  });
+
+  // Plan 91, finding 1.8-18: a learner with no school read «Sent to the teacher for review».
+  it('says nothing about a teacher on one’s own work, whatever the author set, and ends on «Done»', () => {
+    render(
+      wrap(<Harness phase="submitted" result={makeResult()} ownWork index={1} />),
+    );
+
+    expect(screen.getByRole('status')).not.toHaveTextContent(/teacher/i);
+    expect(screen.getByRole('button', { name: 'Done' })).toBeInTheDocument();
   });
 
   it('says nothing about a teacher when no one is in the loop', () => {

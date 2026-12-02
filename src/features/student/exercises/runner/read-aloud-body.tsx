@@ -117,6 +117,11 @@ export interface ReadAloudBodyProps {
    * verdict, or that it is coming — drawn under the «with the teacher» card.
    */
   aiFirst?: ReactNode;
+  /**
+   * The author's answer and, for work nobody reviews, the learner's own rating (platform plan 91,
+   * 1a.4) — drawn under the `unread` card and under the verdict.
+   */
+  outcome?: ReactNode;
   onSubmit: () => void;
   onRetryUpload: (itemId: string, n: number) => void;
   submitting?: boolean;
@@ -182,6 +187,7 @@ export function ReadAloudBody({
   submitted = [],
   graded,
   aiFirst,
+  outcome,
   onSubmit,
   onRetryUpload,
   submitting = false,
@@ -216,6 +222,9 @@ export function ReadAloudBody({
     );
   }
 
+  // A dialogue or monologue prompt has no `text`, and a prompt with no layer would match it:
+  // `undefined === undefined` let the layer of nothing through and the screen fell over.
+  const promptLayer = prosody?.layers[prompt.id];
   const recorded = recordedCount(state, config);
 
   return (
@@ -275,11 +284,13 @@ export function ReadAloudBody({
             mode={projection.mode}
             prompt={prompt}
             language={projection.language}
-            {...(prosody !== undefined && prosody.layers[prompt.id]?.text === prompt.text
+            {...(prosody !== undefined &&
+            promptLayer !== undefined &&
+            promptLayer.text === prompt.text
               ? {
                   prosody: {
-                    layer: prosody.layers[prompt.id]!.layer,
-                    sounds: prosody.layers[prompt.id]!.sounds,
+                    layer: promptLayer.layer,
+                    sounds: promptLayer.sounds,
                     view: wholeTextView(prosody.settings),
                   },
                 }
@@ -361,8 +372,8 @@ export function ReadAloudBody({
               <p className="m-0">
                 {unread ? (
                   <>
-                    <b>{t('sent.unreadTitle')}</b>{' '}
-                    {dropped ? t('sent.droppedBody') : t('sent.unreadBody')}
+                    <b>{t('sent.unreadTitle')}</b>
+                    {dropped && <> {t('sent.droppedBody')}</>}
                   </>
                 ) : byAi ? (
                   <>
@@ -388,7 +399,9 @@ export function ReadAloudBody({
             </div>
           )}
           {stage === 'sent' && aiFirst}
+          {stage === 'sent' && unread && outcome}
           {stage === 'graded' && graded}
+          {stage === 'graded' && outcome}
         </>
       )}
     </div>

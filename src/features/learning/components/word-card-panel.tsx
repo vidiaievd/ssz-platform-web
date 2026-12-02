@@ -15,6 +15,7 @@ import { AddToMyWordsButton } from '@/features/my-words/components/add-to-my-wor
 import { WordForms } from './word-forms';
 import { WordParadigmTable } from './word-paradigm-table';
 import { toGlossaryTag } from '../lib/pos-tag';
+import { usePosLabel } from '../lib/use-pos-label';
 
 export interface WordCardPanelProps {
   /** BCP-47 tag of the text's language — picks the voice and the dictionary. */
@@ -59,6 +60,7 @@ function Card({
       : (translation?.translation ?? item.lemma);
 
   const pos = toGlossaryTag(item.partOfSpeech);
+  const posLabel = usePosLabel();
   const { bg, fg } = POS_STYLES[pos];
 
   return (
@@ -78,7 +80,7 @@ function Card({
             className="mb-1.5 inline-block rounded-full px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase"
             style={{ background: bg, color: fg }}
           >
-            {pos}
+            {posLabel(pos)}
           </span>
           <p
             className="font-reading text-xl leading-tight font-semibold break-words text-(--ssz-text-primary)"

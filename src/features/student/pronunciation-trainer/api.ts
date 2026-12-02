@@ -1,4 +1,5 @@
-import { uploadRecording, type AssetResponse } from '@/features/media';
+import { uploadRecording } from '@/features/media';
+import { waitUntilProcessed } from '@/features/media/lib/upload';
 import type { Capture } from '@/features/student/exercises/recorder';
 import { answerOf, type SentenceAnswer } from '@/features/student/prosody';
 
@@ -157,11 +158,6 @@ export async function fetchTrainerReference(
 
 /* ── A try ─────────────────────────────────────────────────────────── */
 
-/** media-service makes the speech variant after finalize; the model hears nothing before it. */
-const READY_POLL_MS = 700;
-const READY_POLLS = 30;
-const SETTLED = new Set(['READY', 'FAILED', 'DELETED']);
-
 /** What a try of one word gave: how it was heard, and the server's waveform of it if it came. */
 export interface TrySaid {
   /** `line` `closed` — the attempt can no longer be checked (403 / 409): stop offering. */
@@ -191,20 +187,8 @@ async function untilProcessed(
   assetId: string,
   wait: (ms: number) => Promise<void>,
 ): Promise<Pick<TrySaid, 'peaks' | 'durationMs'>> {
-  for (let i = 0; i < READY_POLLS; i++) {
-    try {
-      const res = await fetch(`/api/media/assets/${assetId}`);
-      if (!res.ok) break;
-      const asset = (await res.json()) as AssetResponse;
-      if (asset.status === undefined || SETTLED.has(asset.status)) {
-        return { peaks: asset.peaks ?? null, durationMs: asset.durationMs ?? null };
-      }
-    } catch {
-      break;
-    }
-    await wait(READY_POLL_MS);
-  }
-  return { peaks: null, durationMs: null };
+  const asset = await waitUntilProcessed(assetId, wait);
+  return { peaks: asset?.peaks ?? null, durationMs: asset?.durationMs ?? null };
 }
 
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));

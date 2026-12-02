@@ -17,16 +17,17 @@ import { registerAction } from "../actions/register";
 import { passwordSchema } from "../schemas";
 import { track } from "@/lib/analytics/track";
 import { useErrorMessage } from '@/lib/errors/use-error-message';
+import { useValidationMessage } from '@/features/auth/lib/validation-message';
 
 const schoolSchema = z
   .object({
-    email: z.string().email(),
+    email: z.string().email("emailInvalid"),
     password: passwordSchema,
     passwordConfirm: z.string(),
-    acceptedTerms: z.literal(true, { message: "You must accept the terms" }),
+    acceptedTerms: z.literal(true, { message: "termsRequired" }),
   })
   .refine((d) => d.password === d.passwordConfirm, {
-    message: "Passwords do not match",
+    message: "passwordsMismatch",
     path: ["passwordConfirm"],
   });
 
@@ -45,6 +46,7 @@ type Props = {
 export function UserRegisterForm({ role, prefillEmail, next, inviteToken }: Props) {
   const t = useTranslations("Auth.Register");
   const tErrors = useErrorMessage();
+  const tv = useValidationMessage();
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [serverError, setServerError] = useState<string | null>(null);
@@ -91,7 +93,7 @@ export function UserRegisterForm({ role, prefillEmail, next, inviteToken }: Prop
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-4">
-      <Field label={t("email")} htmlFor="email" error={errors.email?.message} required>
+      <Field label={t("email")} htmlFor="email" error={tv(errors.email?.message)} required>
         <Input
           id="email"
           type="email"
@@ -103,7 +105,7 @@ export function UserRegisterForm({ role, prefillEmail, next, inviteToken }: Prop
         />
       </Field>
 
-      <Field label={t("password")} htmlFor="password" error={errors.password?.message} required>
+      <Field label={t("password")} htmlFor="password" error={tv(errors.password?.message)} required>
         <Input
           id="password"
           type="password"
@@ -117,7 +119,7 @@ export function UserRegisterForm({ role, prefillEmail, next, inviteToken }: Prop
       <Field
         label={t("passwordConfirm")}
         htmlFor="passwordConfirm"
-        error={errors.passwordConfirm?.message}
+        error={tv(errors.passwordConfirm?.message)}
         required
       >
         <Input
@@ -130,7 +132,7 @@ export function UserRegisterForm({ role, prefillEmail, next, inviteToken }: Prop
         />
       </Field>
 
-      <Field error={errors.acceptedTerms?.message}>
+      <Field error={tv(errors.acceptedTerms?.message)}>
         <Controller
           control={control}
           name="acceptedTerms"

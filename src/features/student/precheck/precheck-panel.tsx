@@ -2,11 +2,11 @@
 
 import { Sparkles } from 'lucide-react';
 import { useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 import {
   accuracyBand,
-  checksLeft,
+  checksLeftOf,
   noticeOf,
   rulesToRevisit,
   wordsByPassage,
@@ -31,6 +31,8 @@ export interface PrecheckPanelProps {
    * recorded yet would read as «0%» — which is not what was heard, so only these are drawn.
    */
   heardItemIds?: ReadonlySet<string>;
+  /** The learner's own plan pays, not a school's: a spent pool is theirs (plan 91, 1.8-25). */
+  ownPlan?: boolean;
 }
 
 /**
@@ -46,12 +48,13 @@ export function PrecheckPanel({
   passageLabel,
   itemLabel,
   heardItemIds,
+  ownPlan = false,
 }: PrecheckPanelProps) {
   const t = useTranslations('ExerciseRunner.precheck');
-  const notice = noticeOf(result);
+  const notice = noticeOf(result, ownPlan);
   if (notice.kind === 'none') return null;
 
-  const left = checksLeft(result.remaining);
+  const left = checksLeftOf(result);
   const readings = (result.reading?.prompts ?? []).filter(
     (prompt) => heardItemIds === undefined || heardItemIds.has(prompt.itemId),
   );
@@ -100,7 +103,9 @@ export function PrecheckPanel({
       )}
 
       {left !== null && (
-        <p className="text-[12px] text-(--ssz-text-muted)">{t('left', { count: left })}</p>
+        <p className="text-[12px] text-(--ssz-text-muted)">
+          {t(left.approx ? 'left' : 'leftExact', { count: left.count })}
+        </p>
       )}
     </section>
   );
@@ -245,6 +250,7 @@ function RevisitRule({ rule, courseId }: { rule: FeedbackAtom; courseId: string 
 
 function Remark({ item }: { item: FeedbackItem }) {
   const t = useTranslations('ExerciseRunner.precheck');
+  const locale = useLocale();
   return (
     <div
       className={`flex flex-col gap-0.5 border-l-[3px] pl-2.5 ${
@@ -260,6 +266,18 @@ function Remark({ item }: { item: FeedbackItem }) {
         </p>
       )}
       <p className="text-[13.5px] leading-snug text-(--ssz-text-secondary)">{item.explanation}</p>
+      {/* The sound's card, as on the hand-in review: a new tab, so the work stays where it was.
+          A plain <a> with the locale by hand — the i18n router breaks the solvers' tests. */}
+      {item.soundAtomId !== null && (
+        <a
+          href={`/${locale}/student/pronunciation/sound/${encodeURIComponent(item.soundAtomId)}`}
+          target="_blank"
+          rel="noopener"
+          className="self-start text-[12.5px] text-(--ssz-text-accent) underline"
+        >
+          {t('soundHowTo')}
+        </a>
+      )}
     </div>
   );
 }

@@ -196,8 +196,6 @@
     "approved": "Alle setningene traff fasiten — godkjent automatisk",
     "withTeacher": "Levert. Læreren ser på svaret ditt.",
     "withTeacherWhen": "Vanligvis innen 48 timer.",
-    "unread": "Levert, men ingen kan rette det.",
-    "unreadWhy": "Du lærer uten lærer, og KI-retting er ikke med i abonnementet ditt – ingen retter dette svaret.",
     "withTeacherSplit": "{approved} av {total} setninger ble godkjent automatisk. Læreren gir tilbakemelding på resten, vanligvis innen 48 timer.",
     "again": "Rett opp og lever på nytt",
     "selfCheck": {
@@ -280,7 +278,7 @@
       "title": "Levert",
       "tally": "{pass} godkjent · {partial} delvis · {fail} ikke godkjent",
       "teacher": "Læreren ser over svarene dine.",
-      "unread": "Ingen retter svarene videre: du lærer uten lærer, og KI-retting er ikke med i abonnementet ditt.",
+      "unread": "Ingen vurderer disse svarene — sammenlign dem med modellsvarene nedenfor og vurder hvordan det gikk.",
       "again": "Gjør på nytt",
       "skipped": "Ikke besvart: {count}",
       "ai": "KI leser svarene dine."
@@ -304,7 +302,8 @@
       "confirm": "{count, plural, one {# spørsmål er ikke besvart — det teller som feil.} other {# spørsmål er ikke besvart — de teller som feil.}} Sende likevel?",
       "confirmSend": "Send",
       "cancel": "Avbryt"
-    }
+    },
+    "finishOwn": "Ferdig"
   },
   "writing": {
     "defaultInstruction": "Skriv teksten din",
@@ -343,9 +342,8 @@
     "sendUnconfirmed": "Vi fikk ikke bekreftet leveringen. Sjekk «Mine innleveringer» før du leverer på nytt.",
     "delivered": "Levert.",
     "deliveredWhen": "Læreren gir tilbakemelding innen 48 timer.",
-    "unread": "Levert, men ingen kan lese den.",
-    "unreadWhy": "Du lærer uten lærer, og KI-retting er ikke med i abonnementet ditt – ingen leser denne teksten.",
     "rewrite": "Skriv om og lever på nytt (innlevering {n})",
+    "rewriteUnread": "Skriv på nytt og lever",
     "points": "{score} / {max} poeng",
     "percent": "{score} %",
     "mark": "{mark}/3",
@@ -441,8 +439,6 @@
     "approved": "Alt riktig — godkjent automatisk",
     "withTeacher": "Levert. Læreren ser på det.",
     "withTeacherWhen": "Vanligvis innen 48 timer.",
-    "unread": "Levert, men ingen kan rette det.",
-    "unreadWhy": "Du lærer uten lærer, og KI-retting er ikke med i abonnementet ditt – ingen retter dette svaret.",
     "itemCounted": "teller",
     "itemNotCounted": "teller ikke",
     "itemNotCountedPlain": "Denne ble ikke godtatt.",
@@ -765,7 +761,6 @@
       "title": "Levert.",
       "body": "Læreren hører gjennom opptaket og svarer innen 48 timer. Du får varsel.",
       "unreadTitle": "Lagret.",
-      "unreadBody": "Du lærer uten lærer, og KI-retting er ikke med i abonnementet ditt – ingen hører på opptaket.",
       "aiTitle": "Levert.",
       "aiBody": "Maskinen lytter til opptaket og sammenligner det med teksten. Resultatet kommer her.",
       "aiSlow": "Det tar lengre tid enn vanlig. Resultatet kommer i «Mitt arbeid» når det er klart.",
@@ -804,7 +799,10 @@
       },
       "rules": "{n} opptak per oppgave · svar innen 48 timer",
       "rulesListen": "{n} opptak per oppgave, du kan høre deg selv først · svar innen 48 timer",
-      "start": "Start"
+      "start": "Start",
+      "factsOwn": "{mode} · {n} opptak · du vurderer selv",
+      "rulesOwn": "{n} opptak per oppgave",
+      "rulesListenOwn": "{n} opptak per oppgave, du kan høre deg selv først"
     },
     "trainer": {
       "open": "Øv på ord",
@@ -830,7 +828,7 @@
       "retry": "Prøv igjen",
       "noRefTone": "Ikke noe forbilde for dette ordet: den syntetiske stemmen bommer på tonen, og et feil forbilde er verre enn ingen.",
       "noRefLexicon": "Ikke noe forbilde for dette ordet: det står ikke i uttaleordboka.",
-      "noRefAmbiguous": "Ikke noe forbilde: ordet uttales forskjellig etter hva det betyr.",
+      "noRefAmbiguous": "Ikke noe forbilde: ordet har mer enn én riktig uttale.",
       "noRef": "Ikke noe forbilde for dette ordet.",
       "noRefHint": "Du kan likevel si det og få det hørt.",
       "score": "Hørt: {score} av 100",
@@ -973,9 +971,10 @@
     "button": "Sjekk",
     "failed": "Kunne ikke sjekke akkurat nå — prøv igjen om litt",
     "title": "KI-tips",
-    "subtitle": "Et tips før du leverer. Ingenting sendes og ingenting vurderes — læreren din setter karakteren.",
+    "subtitle": "Et tips før du leverer. Ingenting sendes og ingenting vurderes.",
     "noScores": "Ingen uttalepoeng for dette språket — bare ordene som ble hørt.",
     "noRemarks": "Ingen merknader — det leser godt.",
+    "soundHowTo": "Slik lager du denne lyden",
     "revisit": {
       "title": "Verdt å repetere",
       "marked": "Regelen er merket for repetisjon",
@@ -984,11 +983,13 @@
       "failed": "Kunne ikke legge til – prøv igjen senere"
     },
     "left": "Omtrent {count} sjekker igjen",
+    "leftExact": "{count} sjekker igjen",
     "line": {
       "keySettles": "Alt stemmer med fasiten. Ingenting å rette.",
-      "exerciseLimit": "Du har brukt alle sjekkene for denne oppgaven. Du kan fortsatt sende den til læreren.",
-      "learnerLimit": "Du har brukt sjekkene dine for denne måneden. Du kan fortsatt sende den til læreren.",
+      "exerciseLimit": "Du har brukt alle sjekkene for denne oppgaven. Du kan fortsatt levere den.",
+      "learnerLimit": "Du har brukt opp månedens sjekker. De kommer tilbake neste måned.",
       "poolEmpty": "Skolens sjekker er brukt opp for nå. Du kan fortsatt sende den til læreren.",
+      "planEmpty": "KI-sjekkene i abonnementet ditt er brukt opp for denne perioden. Du kan fortsatt gjøre ferdig arbeidet.",
       "emptyAnswer": "Skriv eller ta opp noe først, og sjekk deretter.",
       "notReady": "Opptaket er ikke klart ennå — vent litt og sjekk på nytt.",
       "failed": "Sjekken fungerte ikke denne gangen. Prøv igjen."
@@ -1000,7 +1001,8 @@
       "pronunciation": "Uttale",
       "fluency": "Flyt",
       "content": "Innhold"
-    }
+    },
+    "busy": "KI-en leser svaret ditt — det tar vanligvis rundt et halvt minutt."
   },
   "prosody": {
     "group": "Uttale",
@@ -1033,5 +1035,25 @@
     "drillPrev": "Forrige",
     "drillNext": "Neste",
     "drillList": "Alle setninger"
+  },
+  "selfReview": {
+    "done": "Ferdig.",
+    "keyTitle": "Forfatterens svar",
+    "points": "Dette bør svaret dekke",
+    "required": "(obligatorisk)",
+    "alsoRight": "Også riktig:",
+    "rubric": "Slik vurderes arbeidet",
+    "askWithKey": "Sammenlign svaret ditt med forfatterens. Hvordan gikk det?",
+    "askWithoutKey": "Hvordan gikk det?",
+    "askWhy": "Vurderingen din avgjør når oppgaven kommer tilbake til repetisjon.",
+    "ratingGood": "Jeg klarte det",
+    "ratingHard": "Med strev",
+    "ratingAgain": "Jeg klarte det ikke",
+    "ratedAs": "Din vurdering: {rating}.",
+    "ratedWhy": "Oppgaven kommer tilbake til repetisjon når det er tid.",
+    "rateFailed": "Vurderingen ble ikke lagret. Prøv igjen.",
+    "rateClosed": "Dette arbeidet kan ikke vurderes her lenger.",
+    "plusHint": "Flere KI-gjennomganger følger med Plus.",
+    "plusHintClose": "Skjul"
   }
 }

@@ -7,6 +7,7 @@ import { assertAdult } from '@/lib/enrollment/assert-adult';
 import { studentRegisterSchema } from '../schemas/register';
 import type { StudentRegisterInput } from '../schemas/register';
 import type { EntryIntent } from '@/lib/enrollment/intent';
+import { postRegisterPath } from '../lib/post-register-path';
 
 export interface StudentRegisterResult {
   /** Where to redirect after registration. */
@@ -39,18 +40,6 @@ export async function studentRegisterAction(
       throw new AppError(authResult.error.code, authResult.error.message, authResult.error.details);
     }
 
-    // After registration the user must log in before membership can be created.
-    // Redirect them to the appropriate starting point; the membership creation happens
-    // via the apply CTA on the school page once they are authenticated.
-    if (intent.kind === 'join_school') {
-      return { redirectTo: `/s/${intent.schoolSlug}?registered=true` };
-    }
-
-    if (intent.kind === 'invited') {
-      return { redirectTo: '/student' };
-    }
-
-    // explore — free student, no membership
-    return { redirectTo: '/student' };
+    return { redirectTo: postRegisterPath(intent) };
   });
 }

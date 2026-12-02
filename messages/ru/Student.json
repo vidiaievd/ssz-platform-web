@@ -126,7 +126,7 @@
       "paid": "Подписка"
     },
     "courseProgressCard": {
-      "lessonsProgress": "{done} / {total} уроков",
+      "lessonsProgress": "Пройдено {done} из {total}",
       "wordsLearned": "{count} слов изучено",
       "inProgress": "В процессе",
       "upNext": "Далее · {unit}",

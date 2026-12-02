@@ -73,9 +73,10 @@ export function SrsPage() {
       cards: data.cards.filter((c) => c.contentType === 'VOCABULARY_WORD' && !!c.front),
       dailyLimit: data.dailyLimit,
     });
-    // Only re-seed when the due data changes (window focus refetch)
+    // Re-seed when the due data changes (refetch after a review, window focus) and when
+    // the page returns to the entry screen; the store ignores it during a session.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data]);
+  }, [data, phase]);
 
   if (isLoading) return <SrsLoadingSkeleton />;
   if (isError || !data) return <SrsError onRetry={() => void refetch()} />;

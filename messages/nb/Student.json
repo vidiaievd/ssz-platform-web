@@ -126,7 +126,7 @@
       "paid": "Abonnement"
     },
     "courseProgressCard": {
-      "lessonsProgress": "{done} / {total} leksjoner",
+      "lessonsProgress": "{done} av {total} fullført",
       "wordsLearned": "{count} ord lært",
       "inProgress": "Pågår",
       "upNext": "Neste · {unit}",

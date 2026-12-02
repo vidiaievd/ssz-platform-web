@@ -11,6 +11,8 @@ import { Alert } from '@/components/ui/alert';
 import { useCurrentUser } from '@/features/auth/api/use-current-user';
 import { forgotPasswordAction } from '@/features/auth/actions/forgot-password';
 
+import { DeleteAccountSection } from './delete-account-section';
+
 const RESET_COOLDOWN_SECONDS = 45;
 
 type TwoFaSetupData = {
@@ -40,6 +42,7 @@ export function SecurityScreen() {
       <PasswordSection email={currentUser?.email} />
       <TwoFactorSection />
       <SessionsSection />
+      <DeleteAccountSection />
     </div>
   );
 }

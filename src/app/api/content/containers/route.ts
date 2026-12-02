@@ -56,6 +56,11 @@ export async function GET(request: NextRequest) {
     // filters by `visibility` instead.
     delete query.scope;
     query.visibility = 'public';
+    // The catalogue lists courses: a public module is always a part of a public course and is
+    // reached through it (plan 91, finding 1.8-7). A caller asking for a type keeps its choice.
+    if (!query.type && !query.containerType) {
+      query.containerType = 'course';
+    }
   } else {
     // 'enrolled' | 'all' (or unset): the backend query DTO whitelists its
     // fields strictly and 400s on an unrecognized `scope` key, so it must not

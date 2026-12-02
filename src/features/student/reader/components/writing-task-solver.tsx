@@ -47,6 +47,7 @@ import {
   usePrecheckAvailability,
   usePrecheckRun,
 } from '@/features/student/precheck';
+import { WorkOutcome } from '@/features/student/self-review';
 
 export interface WritingTaskSolverProps {
   exerciseId: string;
@@ -124,6 +125,11 @@ export function WritingTaskSolver({
   const [verdict, setVerdict] = useState<AttemptRecord | null>(null);
   /** The handed-in attempt a model is reading, while this screen waits for its verdict. */
   const [awaited, setAwaited] = useState<string | null>(null);
+  /**
+   * The attempt that was handed in — the one whose key and self-rating the result card reads
+   * (plan 91, 1a.4). Not `attemptId`: coming back opens a fresh attempt beside the finished one.
+   */
+  const [closedId, setClosedId] = useState<string | null>(null);
   const [sendFailure, setSendFailure] = useState<SubmitFailureResolution | null>(null);
   const [confirmingDelivery, setConfirmingDelivery] = useState(false);
   /**
@@ -175,6 +181,7 @@ export function WritingTaskSolver({
             if (submitted !== null) {
               setValue(submitted);
               setVerdict(last);
+              setClosedId(last.id);
               const reader = handedInFromStatus(last.status, last.schoolId);
               setPhase(reader === 'passed' ? 'graded' : 'sent');
               setHandedIn(reader);
@@ -267,7 +274,9 @@ export function WritingTaskSolver({
   if (lockedBy !== null && phase === 'draft') {
     return (
       <SchoolTaskLocked
-        line={instruction === undefined || instruction === '' ? projection.instruction : instruction}
+        line={
+          instruction === undefined || instruction === '' ? projection.instruction : instruction
+        }
         draft={value.text}
         status={lockedBy}
       />
@@ -291,6 +300,7 @@ export function WritingTaskSolver({
       {
         onSuccess: (data) => {
           setPhase('sent');
+          setClosedId(data.attemptId);
           const reader = handedInFromSubmit(data);
           setHandedIn(reader);
           setAiFirst(aiFirstFromSubmit(data));
@@ -312,6 +322,7 @@ export function WritingTaskSolver({
           setConfirmingDelivery(false);
           if (resolution === 'delivered') {
             setPhase('sent');
+            setClosedId(attemptId);
             onChecked?.(null);
           } else {
             setSendFailure(resolution);
@@ -335,6 +346,19 @@ export function WritingTaskSolver({
   // A hand-in that cannot be made yet is not drawn (OPEN-QUESTIONS П-9, as on the phone): the
   // note says what is left instead of a dimmed button.
   const sending = submit.isPending || confirmingDelivery;
+  /**
+   * On one's own nobody reads the hand-in, so the rehearsal is the review there is: «Check»
+   * comes first and filled, the hand-in second (plan 91, phase 1a, point 2).
+   */
+  const precheckFirst = precheckOn && !schoolLearner;
+  const precheckButton = (
+    <PrecheckButton
+      run={precheck}
+      draft={value.text.trim() === '' ? null : { text: value.text, ticked: value.ticked }}
+      disabled={sending}
+      primary={precheckFirst}
+    />
+  );
 
   /**
    * Every edit, and the "saving" line that goes with it.
@@ -362,6 +386,7 @@ export function WritingTaskSolver({
     setHandedIn('review');
     setAiFirst(null);
     setAwaited(null);
+    setClosedId(null);
     setAttemptNo((n) => n + 1);
     setVerdict(null);
     setSaveState('idle');
@@ -385,13 +410,20 @@ export function WritingTaskSolver({
       {phase === 'draft' ? (
         <>
           <div className="mt-4 flex flex-wrap items-center gap-3">
+            {precheckFirst && precheckButton}
             {(gate.canSubmit || sending) && (
               <button
                 type="button"
                 disabled={sending}
                 onClick={send}
-                className="rounded-xl px-5 py-2.5 text-[14px] font-bold text-white disabled:opacity-60"
-                style={{ background: GRADED_ACCENT }}
+                className={`rounded-xl border-[1.5px] px-5 py-2.5 text-[14px] font-bold disabled:opacity-60 ${
+                  precheckFirst ? 'bg-transparent' : 'text-white'
+                }`}
+                style={
+                  precheckFirst
+                    ? { borderColor: GRADED_ACCENT, color: GRADED_ACCENT }
+                    : { borderColor: GRADED_ACCENT, background: GRADED_ACCENT }
+                }
               >
                 {sending
                   ? t('writingTask.sending')
@@ -400,13 +432,7 @@ export function WritingTaskSolver({
                     : t('handInDone')}
               </button>
             )}
-            {precheckOn && (
-              <PrecheckButton
-                run={precheck}
-                draft={value.text.trim() === '' ? null : { text: value.text, ticked: value.ticked }}
-                disabled={submit.isPending || confirmingDelivery}
-              />
-            )}
+            {precheckOn && !precheckFirst && precheckButton}
             {note !== null && <span className="text-[12.5px] text-(--ssz-text-muted)">{note}</span>}
 
             {/* 47.0.B: what a failed send actually did, resolved against the server first. */}
@@ -421,7 +447,7 @@ export function WritingTaskSolver({
               </span>
             )}
           </div>
-          {precheckOn && <PrecheckResultPanel run={precheck} />}
+          {precheckOn && <PrecheckResultPanel run={precheck} ownPlan={!schoolLearner} />}
         </>
       ) : phase === 'sent' ? (
         <div
@@ -433,7 +459,7 @@ export function WritingTaskSolver({
         >
           <p className="text-[14px] font-semibold text-(--ssz-text-primary)">
             {handedIn === 'unread'
-              ? t('writingTask.unread')
+              ? t('selfReview.done')
               : handedIn === 'ai'
                 ? t('aiReview.reading')
                 : handedIn === 'dropped'
@@ -449,13 +475,27 @@ export function WritingTaskSolver({
               {aiWait === 'slow' ? t('aiReview.slow') : t('aiReview.readingWhen')}
             </p>
           ) : (
-            handedIn !== 'dropped' && (
+            handedIn === 'review' && (
               <p className="mt-1 text-[12.5px] text-(--ssz-text-secondary)">
-                {handedIn === 'unread'
-                  ? t('writingTask.unreadWhy')
-                  : t('writingTask.deliveredWhen')}
+                {t('writingTask.deliveredWhen')}
               </p>
             )
+          )}
+          {/* Nobody reads it (plan 91, 1a.4): the author's answer and the learner's own rating. */}
+          {(handedIn === 'unread' || handedIn === 'dropped') && closedId !== null && (
+            <WorkOutcome exerciseId={exerciseId} attemptId={closedId} revision={handedIn} />
+          )}
+          {/* Nobody will ask for a rewrite, so the learner may start one (plan 91, 1.8-56),
+            as the self-checked read_aloud, short_answer and error_correction already allow. */}
+          {(handedIn === 'unread' || handedIn === 'dropped') && (
+            <button
+              type="button"
+              onClick={rewrite}
+              className="mt-3 text-[12.5px] font-semibold underline underline-offset-2"
+              style={{ color: GRADED_ACCENT }}
+            >
+              {t('writingTask.rewriteUnread')}
+            </button>
           )}
           {handedIn === 'review' && aiFirst !== null && (
             <div className="mt-3">
@@ -481,6 +521,10 @@ export function WritingTaskSolver({
             onRewrite={rewrite}
             nextAttemptNo={attemptNo + 1}
           />
+          {/* The author's answer beside the verdict (plan 91, 1a.3a): `showModel: afterGraded`. */}
+          {verdict !== null && (
+            <WorkOutcome exerciseId={exerciseId} attemptId={verdict.id} revision={verdict.status} />
+          )}
           {/* A model's marks: its remarks under the label that says whose they are. Its
             summary is the comment on the card above already. */}
           {verdict?.reviewedBy === 'ai' && (

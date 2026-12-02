@@ -387,6 +387,26 @@ describe('SentenceSchemaSolver', () => {
     expect(screen.getByLabelText('Sentence 2 of 2')).toBeInTheDocument();
   });
 
+  // Plan 91, finding 1.8-13: a set solved to the end but never handed in came back as
+  // «solved 0 · shown 4», and «Again» resumed that same open attempt for good.
+  it('hands in a set every sentence of which was closed in an earlier sitting, counted as solved', async () => {
+    const fetchMock = mockApi({
+      checkedRows: [
+        { rowId: 'r1', attempts: 1, placement: { 'f-sub': ['c1'], 'f-v': ['c2'] }, solved: true, revealed: false },
+        { rowId: 'r2', attempts: 2, placement: { 'f-sub': ['d1'] }, solved: true, revealed: false },
+      ],
+    });
+    const onChecked = vi.fn();
+    renderSolver(fetchMock, onChecked);
+
+    await waitFor(() => expect(fetchMock.mock.calls.map(([u]) => String(u)).join(' ')).toContain('/submit'));
+    const call = fetchMock.mock.calls.find(([url]) => String(url).endsWith('/submit'));
+    const submitted = bodyOf(call)['submittedAnswer'] as { rows: Array<Record<string, unknown>> };
+    expect(submitted.rows.map((r) => r['revealed'])).toEqual([false, false]);
+    expect(screen.getByText('All 2 sentences done')).toBeInTheDocument();
+    expect(screen.queryByText(/shown 2/)).not.toBeInTheDocument();
+  });
+
   it('refuses a set that arrived with its answer key on it', async () => {
     // Stripping the key here would leave a runner that works, an exercise that is
     // pointless, and nothing on any screen to say the answers were ever sent.

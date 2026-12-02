@@ -3,14 +3,14 @@ import { passwordSchema } from '@/features/auth/schemas';
 
 export const studentRegisterSchema = z
   .object({
-    email: z.string().email(),
+    email: z.string().email('emailInvalid'),
     password: passwordSchema,
     passwordConfirm: z.string(),
     dateOfBirth: z.string().optional(),
-    acceptedTerms: z.literal(true, { message: 'You must accept the terms' }),
+    acceptedTerms: z.literal(true, { message: 'termsRequired' }),
   })
   .refine((d) => d.password === d.passwordConfirm, {
-    message: 'Passwords do not match',
+    message: 'passwordsMismatch',
     path: ['passwordConfirm'],
   });
 

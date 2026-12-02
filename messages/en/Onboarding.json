@@ -98,7 +98,8 @@
       "removed": "Removed {language}",
       "duplicate": {
         "error": "You have already added this language"
-      }
+      },
+      "placeholder": "Choose a language"
     }
   },
   "targets": {

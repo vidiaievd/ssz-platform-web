@@ -100,4 +100,11 @@ describe('GET /api/content/vocabulary-lists/[listId]/items', () => {
     const res = await GET(makeGetRequest(), PARAMS);
     expect(res.status).toBe(502);
   });
+
+  // Plan 91, 1.8-22: a list the reader may not open is a refusal, not an outage.
+  it('returns 403 when content refuses the reader', async () => {
+    vi.mocked(serverFetch).mockRejectedValueOnce(new AppError('forbidden', 'No access'));
+    const res = await GET(makeGetRequest(), PARAMS);
+    expect(res.status).toBe(403);
+  });
 });

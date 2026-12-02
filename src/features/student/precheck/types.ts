@@ -33,6 +33,8 @@ export interface FeedbackItem {
   explanation: string;
   severity: 'minor' | 'major';
   atom: FeedbackAtom | null;
+  /** The sound a pronunciation remark is about (`nb:uu`) — its card says how it is made. */
+  soundAtomId: string | null;
 }
 
 /** One sound of a heard word (platform plan 95, step 3): its time is on the recording's clock. */

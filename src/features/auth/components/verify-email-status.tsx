@@ -20,7 +20,7 @@ type VerifyEmailStatusProps = {
 export function VerifyEmailStatus({ token, next }: VerifyEmailStatusProps) {
   const t = useTranslations('Auth.VerifyEmail');
   const router = useRouter();
-  const [status, setStatus] = useState<'verifying' | 'success' | 'error'>('verifying');
+  const [status, setStatus] = useState<'verifying' | 'success' | 'signIn' | 'error'>('verifying');
   const [errorCode, setErrorCode] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const [resendDone, setResendDone] = useState(false);
@@ -36,6 +36,10 @@ export function VerifyEmailStatus({ token, next }: VerifyEmailStatusProps) {
         track({ name: 'verify_failed', code: result.error.code });
         setStatus('error');
         setErrorCode(result.error.code);
+        return;
+      }
+      if (result.value.signInRequired) {
+        setStatus('signIn');
         return;
       }
       track({ name: 'verify_succeeded' });
@@ -75,6 +79,18 @@ export function VerifyEmailStatus({ token, next }: VerifyEmailStatusProps) {
       <div className="flex flex-col items-center gap-3 text-center">
         <p className="font-semibold text-(--ssz-text-primary)">{t('successTitle')}</p>
         <p className="text-sm text-(--ssz-text-muted)">{t('successDescription')}</p>
+      </div>
+    );
+  }
+
+  if (status === 'signIn') {
+    return (
+      <div className="flex flex-col items-center gap-3 text-center">
+        <p className="font-semibold text-(--ssz-text-primary)">{t('signInRequiredTitle')}</p>
+        <p className="text-sm text-(--ssz-text-muted)">{t('signInRequiredDescription')}</p>
+        <Button asChild size="sm">
+          <Link href="/login">{t('signInRequiredAction')}</Link>
+        </Button>
       </div>
     );
   }

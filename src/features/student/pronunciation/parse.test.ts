@@ -5,6 +5,7 @@ import { parseItems, parseResult, parseSession, parseStart, parseTake } from './
 const SESSION = {
   attemptId: 'a1',
   resumed: false,
+  expiresAt: '2099-01-01T00:00:00.000Z',
   language: 'nb',
   basis: 'chosen',
   phase: 'drill',

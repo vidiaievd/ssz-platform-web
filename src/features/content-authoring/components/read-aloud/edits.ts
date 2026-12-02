@@ -14,6 +14,7 @@ import {
   setInstruction as setInstructionOf,
   setLevel as setLevelOf,
   setMode as setModeOf,
+  setModel as setModelOf,
   setNote as setNoteOf,
   setPassScore as setPassScoreOf,
   setPointText as setPointTextOf,
@@ -76,6 +77,7 @@ export const toggleFocusWord = lift(toggleFocusWordOf);
 export const setFocusNote = lift(setFocusNoteOf);
 export const removeFocus = lift(removeFocusFrom);
 export const setNote = lift(setNoteOf);
+export const setModel = lift(setModelOf);
 
 export const addCriterion = lift(addCriterionTo);
 export const removeCriterion = lift(removeCriterionFrom);

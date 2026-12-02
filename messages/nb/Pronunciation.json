@@ -49,6 +49,7 @@
     "stop": "Stopp",
     "recording": "Tar opp…",
     "hearing": "Lytter til deg…",
+    "hearingLong": "Lytter … Hvis noe ikke stemmer, lages en forklaring — det kan ta opptil 20 sekunder.",
     "mic": {
       "denied": "Mikrofonen er blokkert. Tillat den i nettleseren og prøv igjen.",
       "noDevice": "Fant ingen mikrofon."

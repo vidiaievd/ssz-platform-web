@@ -25,6 +25,7 @@ const STEP = {
 const session = (over: Partial<SoundSession> = {}): SoundSession => ({
   attemptId: 'a1',
   resumed: false,
+  expiresAt: '2099-01-01T00:00:00.000Z',
   language: 'nb',
   basis: 'chosen',
   phase: 'drill',
@@ -59,14 +60,19 @@ const capture: Capture = { blob: new Blob(['x']), mimeType: 'audio/webm', second
 
 let api: { [K in keyof SoundSessionApi]: ReturnType<typeof vi.fn> };
 const upload = vi.fn(async () => ({ assetId: 'r1' }));
+const settle = vi.fn(async () => null);
 
 function setup() {
-  return renderHook(() => useSoundSession({ language: 'nb', api: api as unknown as SoundSessionApi, upload }));
+  return renderHook(() =>
+    useSoundSession({ language: 'nb', api: api as unknown as SoundSessionApi, upload, settle }),
+  );
 }
 
 beforeEach(() => {
+  window.localStorage.clear();
   vi.stubGlobal('fetch', vi.fn(async () => new Response(null, { status: 204 })));
   upload.mockClear();
+  settle.mockClear();
   api = { start: vi.fn(), items: vi.fn(), take: vi.fn(), submit: vi.fn() };
   api.start.mockResolvedValue({ ok: true, data: { session: session(), budget: null } });
   api.items.mockResolvedValue({ ok: true, data: items(session()) });
@@ -96,10 +102,30 @@ describe('useSoundSession', () => {
     await act(() => result.current.sendTake(capture));
     expect(api.take).toHaveBeenCalledWith('a1', { recordingAssetId: 'r1', takeIndex: 0, explanationLanguage: 'ru' });
     expect(result.current.phase).toBe('verdict');
+    // The verdict is about the step the take was said on, not the next one (1.8-40).
+    expect(result.current.heardOn?.takeIndex).toBe(0);
     api.items.mockResolvedValue({ ok: true, data: items(session({ takeIndex: 1 })) });
     await act(() => result.current.next());
     expect(result.current.phase).toBe('step');
     expect(result.current.take).toBeNull();
+    expect(result.current.heardOn).toBeNull();
+  });
+
+  it('a take is heard only after media-service has processed it (1.8-35)', async () => {
+    const order: string[] = [];
+    settle.mockImplementationOnce(async () => {
+      order.push('settle');
+      return null;
+    });
+    api.take.mockImplementationOnce(async () => {
+      order.push('take');
+      return { ok: true, data: take({}) };
+    });
+    const { result } = setup();
+    await act(() => result.current.start());
+    await act(() => result.current.sendTake(capture));
+    expect(settle).toHaveBeenCalledWith('r1');
+    expect(order).toEqual(['settle', 'take']);
   });
 
   it('a retry is not a take: the same step stays, with a notice', async () => {
@@ -128,6 +154,7 @@ describe('useSoundSession', () => {
     await act(() => result.current.start());
     await act(() => result.current.sendTake(capture));
     expect(api.take).not.toHaveBeenCalled();
+    expect(settle).not.toHaveBeenCalled();
     expect(result.current.notice).toBe('uploadFailed');
     expect(result.current.phase).toBe('step');
   });
@@ -146,6 +173,9 @@ describe('useSoundSession', () => {
     await act(() => result.current.finish());
     expect(api.submit).toHaveBeenCalledWith('a1', 'ru');
     expect(result.current.phase).toBe('result');
+    // Handed in: nothing left to continue after a reload (1.8-38).
+    expect(window.localStorage.getItem('ssz:sound-session:open')).toBeNull();
+    expect(result.current.resumable).toBe(false);
   });
 
   it('a session that is already done opens at the hand-in', async () => {

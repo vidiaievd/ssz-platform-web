@@ -50,6 +50,7 @@ import {
   usePrecheckAvailability,
   usePrecheckRun,
 } from '@/features/student/precheck';
+import { WorkOutcome } from '@/features/student/self-review';
 import { submitPassed } from '@/features/student/exercises/lib/submit-passed';
 
 export interface TranslateSolverProps {
@@ -96,6 +97,11 @@ export function TranslateSolver({
   // engine reads the key first and asks the model only for what the key cannot settle.
   const precheckOn = usePrecheckAvailability();
   const precheck = usePrecheckRun(exerciseId, attemptId);
+  /**
+   * On one's own nobody reads the hand-in, so the rehearsal is the review there is: «Check»
+   * comes first and filled, the hand-in second (plan 91, phase 1a, point 2).
+   */
+  const precheckFirst = precheckOn && !schoolLearner;
 
   const [value, setValue] = useState<TranslateValue>({});
   /** The last self-check the server answered, cleared the moment the work changes. */
@@ -116,6 +122,8 @@ export function TranslateSolver({
   const [review, setReview] = useState<AttemptReview | null>(null);
   /** The handed-in attempt a model is reading, while this screen waits for its verdict. */
   const [awaited, setAwaited] = useState<string | null>(null);
+  /** The handed-in attempt, whose key and self-rating the result card reads (plan 91, 1a.4). */
+  const [closedId, setClosedId] = useState<string | null>(null);
   const [submissions, setSubmissions] = useState(0);
   /**
    * How a failed `submit` actually left things (47.0.B) — `null` while nothing has
@@ -172,6 +180,7 @@ export function TranslateSolver({
           // and no sign they ever sent them.
           const handedIn = handedInFromStatus(saved.status, saved.schoolId);
           setSent(handedIn);
+          setClosedId(saved.id);
           setAiFirst(aiFirstFromAttempt(saved));
           // Back within the seconds a model takes: wait for it here, as after a hand-in.
           if (handedIn === 'ai') setAwaited(saved.id);
@@ -245,6 +254,7 @@ export function TranslateSolver({
           clearAnswerDraft(exerciseId);
           const handedIn = handedInFromSubmit(data);
           setSent(handedIn);
+          setClosedId(data.attemptId);
           setAiFirst(aiFirstFromSubmit(data));
           if (handedIn === 'ai') setAwaited(data.attemptId);
           setRouting(readRouting(data.details));
@@ -263,6 +273,7 @@ export function TranslateSolver({
             // owed here — a second "send" would try to hand in what is already there.
             clearAnswerDraft(exerciseId);
             setSent('review');
+            setClosedId(attemptId);
             if (submissions === 0) onChecked?.(null);
             setSubmissions((n) => n + 1);
           } else {
@@ -327,6 +338,7 @@ export function TranslateSolver({
     setRouting(null);
     setReview(null);
     setAwaited(null);
+    setClosedId(null);
     setSubmissions(0);
     setSendFailure(null);
     begin();
@@ -368,6 +380,7 @@ export function TranslateSolver({
                 draft={emptyCount === items.length ? null : { answers: toSubmission(items, value) }}
                 disabled={submit.isPending || confirmingDelivery}
                 onResult={takeSelfCheck}
+                primary={precheckFirst}
               />
             ) : (
               projection.flow.selfCheck > 0 && (
@@ -413,8 +426,14 @@ export function TranslateSolver({
               type="button"
               disabled={submit.isPending || confirmingDelivery}
               onClick={allWritten ? send : showEmpty}
-              className="rounded-xl px-5 py-2.5 text-[14px] font-bold text-white disabled:opacity-60"
-              style={{ background: PRACTICE_ACCENT }}
+              className={`rounded-xl border-[1.5px] px-5 py-2.5 text-[14px] font-bold disabled:opacity-60 ${
+                precheckFirst ? 'bg-transparent' : 'text-white'
+              }`}
+              style={
+                precheckFirst
+                  ? { borderColor: PRACTICE_ACCENT, color: PRACTICE_ACCENT }
+                  : { borderColor: PRACTICE_ACCENT, background: PRACTICE_ACCENT }
+              }
             >
               {submit.isPending || confirmingDelivery
                 ? t('translate.sending')
@@ -452,7 +471,7 @@ export function TranslateSolver({
               </span>
             )}
           </div>
-          {precheckOn && <PrecheckResultPanel run={precheck} />}
+          {precheckOn && <PrecheckResultPanel run={precheck} ownPlan={!schoolLearner} />}
         </>
       ) : (
         <div
@@ -518,7 +537,7 @@ export function TranslateSolver({
                 {sent === 'passed'
                   ? t('translate.approved')
                   : sent === 'unread'
-                    ? t('translate.unread')
+                    ? t('selfReview.done')
                     : sent === 'ai'
                       ? t('aiReview.reading')
                       : sent === 'dropped'
@@ -552,12 +571,16 @@ export function TranslateSolver({
                   />
                 </div>
               )}
-              {sent === 'unread' && (
-                <p className="mt-1 text-[12.5px] text-(--ssz-text-secondary)">
-                  {t('translate.unreadWhy')}
-                </p>
-              )}
             </>
+          )}
+          {/* The accepted translations, by the author's `showRefs`; with nobody to review the
+              work, the learner's own rating too (plan 91, 1a.4). */}
+          {closedId !== null && sent !== 'ai' && (
+            <WorkOutcome
+              exerciseId={exerciseId}
+              attemptId={closedId}
+              revision={review?.status ?? sent}
+            />
           )}
           {projection.flow.attempts === 'free' && (
             <button

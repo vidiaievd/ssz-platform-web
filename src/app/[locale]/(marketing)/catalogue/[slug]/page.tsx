@@ -9,6 +9,7 @@ import { Link } from '@/lib/i18n/navigation';
 import { getTranslations } from 'next-intl/server';
 import type { Container, ContainerItem } from '@/features/content/types';
 import { CourseDetailView } from '@/features/student/components/course-detail-view';
+import { getEnrollmentStatus } from '@/features/enrollment/api/get-enrollment-status';
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>;
@@ -55,7 +56,7 @@ export default async function CatalogueContainerPage({ params }: Props) {
     try {
       items = await serverFetch<ContainerItem[]>({
         service: 'content',
-        path: `/containers/${container.id}/items?versionId=${container.currentPublishedVersionId}`,
+        path: `/containers/${container.id}/versions/${container.currentPublishedVersionId}/items`,
         anonymous: !isAuthenticated,
       });
     } catch {
@@ -63,11 +64,14 @@ export default async function CatalogueContainerPage({ params }: Props) {
     }
   }
 
+  // An enrolled learner is offered to continue, not to enrol a second time.
+  const isEnrolled = isAuthenticated && (await getEnrollmentStatus()).includes(container.id);
+
   return (
     <CourseDetailView
       container={container}
       items={items}
-      isEnrolled={false}
+      isEnrolled={isEnrolled}
       gatedMode="preview"
     />
   );

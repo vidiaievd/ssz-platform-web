@@ -239,6 +239,29 @@ describe('parseMarkdownBlocks source map', () => {
     expect(spans).toEqual(['har fagbrev', 'har erfaring']);
   });
 
+  // Plan 91, finding 1.8-9: a wrapped item of the 1A job ad fell apart into an item and a paragraph.
+  it('keeps an indented continuation line in its list item, inside a quote too', () => {
+    const chunk =
+      '> **Vi ønsker at du:**\n> - kjenner Azure — det er fint om du\n>   har vært borti det\n> - trives i team';
+    const [quote] = parseMarkdownBlocks(chunk);
+    if (quote?.kind !== 'quote') throw new Error('expected a quote');
+    const list = quote.blocks.find((b) => b.kind === 'list');
+    if (list?.kind !== 'list') throw new Error('expected a list');
+    expect(list.items.map((item) => item.text)).toEqual([
+      'kjenner Azure — det er fint om du har vært borti det',
+      'trives i team',
+    ]);
+    expect(quote.blocks.filter((b) => b.kind === 'paragraph')).toHaveLength(1);
+    const first = list.items[0]!;
+    const at = first.text.indexOf('har vært');
+    expect(chunk.slice(first.sourceIndexOf[at]!, first.sourceIndexOf[at + 'har vært'.length]!)).toBe('har vært');
+  });
+
+  it('ends an item at an unindented line', () => {
+    const [, paragraph] = parseMarkdownBlocks('- har fagbrev\nHan søker.');
+    expect(paragraph).toMatchObject({ kind: 'paragraph', text: 'Han søker.' });
+  });
+
   it('projects a soft-wrapped paragraph across the line break', () => {
     const chunk =
       'Bartek har jobbet som elektriker i det samme firmaet i tre år. Han\ntrives med kollegaene.';

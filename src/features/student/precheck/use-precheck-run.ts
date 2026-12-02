@@ -19,6 +19,35 @@ export interface PrecheckRun {
   run: (draftAnswer: unknown) => Promise<PrecheckResult | null>;
 }
 
+/** localStorage: the UTC month (`YYYY-MM`) in which this browser was told the month's checks are spent. */
+export const SPENT_MONTH_KEY = 'ssz:precheck:spent-month';
+
+const monthOf = (now: Date) => now.toISOString().slice(0, 7);
+
+/**
+ * Whether this month's checks were already reported spent (platform plan 91, phase 1a, point 7:
+ * an exhausted monthly limit is told once, at the refusal, and not again until the next period).
+ * The learner's limit — the school's per learner, the own plan's credits — runs by UTC month, so
+ * the month is the period; a browser that refuses storage simply asks the engine again.
+ */
+export function monthSpent(now: Date = new Date()): boolean {
+  try {
+    return (
+      typeof window !== 'undefined' && window.localStorage.getItem(SPENT_MONTH_KEY) === monthOf(now)
+    );
+  } catch {
+    return false;
+  }
+}
+
+function markMonthSpent(now: Date = new Date()): void {
+  try {
+    window.localStorage.setItem(SPENT_MONTH_KEY, monthOf(now));
+  } catch {
+    /* nothing to keep it in: the next exercise hears the refusal from the engine */
+  }
+}
+
 /**
  * One solver's «Check» before hand-in: asks the engine about the attempt that is open and
  * keeps the last answer for the panel (platform plan 84, web step 8). A rehearsal leaves the
@@ -33,7 +62,8 @@ export function usePrecheckRun(exerciseId: string, attemptId: string | null): Pr
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<PrecheckResult | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [closed, setClosed] = useState(false);
+  // A month already reported spent draws no button at all — not a button that is refused.
+  const [closed, setClosed] = useState(() => monthSpent());
   const inFlight = useRef(false);
 
   const run = useCallback(
@@ -59,6 +89,9 @@ export function usePrecheckRun(exerciseId: string, attemptId: string | null): Pr
           return null;
         }
         setResult(parsed);
+        // Told once, here: the line stays under this exercise, the next ones draw no button.
+        if (parsed.ai.status === 'refused' && parsed.ai.reason === 'learner_limit')
+          markMonthSpent();
         return parsed;
       } catch {
         setError(t('failed'));

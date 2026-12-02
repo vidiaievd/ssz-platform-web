@@ -16,6 +16,7 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
+import { usePosLabel } from '../lib/use-pos-label';
 
 export type PartOfSpeech = 'noun' | 'verb' | 'adj' | 'adv' | 'prep' | 'conj' | 'other';
 
@@ -142,6 +143,7 @@ function MiniPreview({
   audioMediaId?: string;
 }) {
   const t = useTranslations('Learning.glossary');
+  const posLabel = usePosLabel();
   const { play, playing, pending } = useWordAudio(word, audioMediaId, lang);
 
   return (
@@ -150,7 +152,7 @@ function MiniPreview({
         className="shrink-0 rounded-full px-1.5 py-0.5 text-[9.5px] font-bold tracking-wider uppercase"
         style={{ background: bg, color: fg }}
       >
-        {pos}
+        {posLabel(pos)}
       </span>
       <span className="min-w-0 text-[13px] font-semibold text-(--ssz-text-primary)">{translation}</span>
       <button
@@ -196,6 +198,7 @@ export function GlossaryPopover({
   children,
 }: GlossaryPopoverProps) {
   const t = useTranslations('Learning.glossary');
+  const posLabel = usePosLabel();
   const [open, setOpen] = useState(false);
   const [level, setLevel] = useState<GlossaryLevel>('preview');
   const [ctxOpen, setCtxOpen] = useState(false);
@@ -326,7 +329,7 @@ export function GlossaryPopover({
                 className="mb-1.5 inline-block rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider"
                 style={{ background: bg, color: fg }}
               >
-                {pos}
+                {posLabel(pos)}
               </span>
               <p
                 className="font-reading text-xl font-semibold leading-tight text-(--ssz-text-primary)"

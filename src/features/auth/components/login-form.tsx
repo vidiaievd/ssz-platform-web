@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
+import { toast } from "sonner";
 
 import { Link, useRouter } from "@/lib/i18n/navigation";
 import { Button } from "@/components/ui/button";
@@ -61,6 +62,8 @@ export function LoginForm({ redirect }: LoginFormProps) {
         router.push("/verify-email");
         return;
       }
+      // Signing in within the grace period withdrew the account deletion — say so once.
+      if (result.value.deletionCancelled) toast.success(t("deletionCancelled"));
       router.push(resolvePostLoginPath(result.value, redirect));
     });
   }

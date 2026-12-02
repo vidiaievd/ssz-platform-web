@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
 import type { ReviewRating, SrsCard } from "../../types";
+import { intervalUnit } from "./interval-unit";
 
 interface RatingConfig {
   rating: ReviewRating;
@@ -73,7 +74,10 @@ export function RatingBar({
 
   // `predicted` is an array keyed by rating, and it is empty on any card that
   // did not come from `/srs/due` — the interval line is then omitted.
-  const intervals = new Map(card.predicted.map((p) => [p.rating, p.label]));
+  // The server's `label` is English only, so the phrase is built from the days.
+  const intervals = new Map(
+    card.predicted.map((p) => [p.rating, t("intervalIn", intervalUnit(p.scheduledDays))]),
+  );
 
   return (
     <div
@@ -100,7 +104,7 @@ export function RatingBar({
               </span>
               {interval && (
                 <span className="text-xs font-medium text-[var(--ssz-text-muted)]">
-                  {t("intervalIn", { label: interval })}
+                  {interval}
                 </span>
               )}
               <span className="flex items-center gap-1 text-sm font-bold">

@@ -104,6 +104,7 @@ export function parseSession(raw: unknown): SoundSession | null {
   return {
     attemptId,
     resumed: raw.resumed === true,
+    expiresAt: str(raw.expiresAt) ?? null,
     language,
     basis,
     phase: raw.phase,

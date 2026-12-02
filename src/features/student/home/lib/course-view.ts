@@ -73,8 +73,11 @@ export function toCourseCardData(
     progressPercent: course.progressPercent,
     completedItems: course.completedItems,
     totalItems: course.totalItems,
-    nextUnitLabel: labels.lessonNumber(course.completedItems + 1),
-    nextItemTitle: course.nextItemTitle ?? labels.notStarted,
+    // Only a known next item gets the "up next" line. Without one, a number guessed from
+    // the completed count named a lesson that does not exist ("Урок 11" of a course whose
+    // items are exercises and word lists), and "not started" sat on a started course.
+    nextUnitLabel: course.nextItemTitle ? labels.lessonNumber(course.completedItems + 1) : undefined,
+    nextItemTitle: course.nextItemTitle ?? (course.started ? '' : labels.notStarted),
     lastActiveLabel: course.lastAccessedAt
       ? formatRelativeTime(new Date(course.lastAccessedAt))
       : undefined,

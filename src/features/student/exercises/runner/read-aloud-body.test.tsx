@@ -261,6 +261,14 @@ describe('ReadAloudBody', () => {
     expect(screen.getByText('Hva vil du ha?')).toBeInTheDocument();
     expect(screen.queryByText('Jeg søkte', { exact: false })).toBeNull();
   });
+
+  it('draws a dialogue turn with the pronunciation layer on and no layer for it (plan 91, 1.8-19)', () => {
+    const ex = quick();
+    ex.mode = 'dialogue';
+    ex.prompts[0]!.turn = { situation: 'På telefonen.', partner: 'Hva tenker du om lønnen?' };
+    render(wrap(<Harness ex={ex} port={port} onTrainer={() => undefined} />));
+    expect(screen.getByText('Hva tenker du om lønnen?')).toBeInTheDocument();
+  });
 });
 
 describe('ReadAloudGraded', () => {
@@ -339,6 +347,18 @@ describe('ReadAloudGraded', () => {
 });
 
 describe('ReadAloudReaderCard', () => {
+  // Plan 91, finding 1.8-18: a learner with no school read «graded by a teacher · answer within 48 hours».
+  it('on one’s own names no teacher and promises no answer', () => {
+    render(
+      wrap(
+        <ReadAloudReaderCard projection={deal(sampleDocument())} onStart={() => {}} ownWork accent="#333" />,
+      ),
+    );
+    expect(screen.getByText(/2 recordings · you check yourself/)).toBeInTheDocument();
+    expect(screen.queryByText(/teacher/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/48/)).not.toBeInTheDocument();
+  });
+
   it('names the mode, the count and the rules, and starts on a press (RA-R15)', async () => {
     const onStart = vi.fn();
     render(

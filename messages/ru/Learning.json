@@ -196,7 +196,11 @@
       "historyLabel": "ТОЛЬКО ПРОСМОТР",
       "historyTitle": "Курс остался для просмотра",
       "historyMeta": "Уроки можно перечитать, но начать новые упражнения нельзя.",
-      "historyCta": "Просмотреть уроки"
+      "historyCta": "Просмотреть уроки",
+      "beginLabel": "ПЕРВЫЙ БЛОК",
+      "beginTitle": "Начните курс",
+      "beginMeta": "Начните с первого блока — читайте, слушайте, упражняйтесь.",
+      "beginCta": "Начать"
     },
     "viewToggle": {
       "units": "Блоки",
@@ -207,7 +211,8 @@
       "statusActive": "В процессе",
       "statusLocked": "Заблокировано",
       "lessons": "{done} из {total} уроков",
-      "continueUnit": "Продолжить"
+      "continueUnit": "Продолжить",
+      "statusNotStarted": "Не начат"
     },
     "levelAccordion": {
       "units": "{done} из {total} блоков"

@@ -31,6 +31,9 @@ export const KNOWN_RULE_CODES = new Set([
   'NO_GRAMMAR',
   'EXERCISE_COUNT_LOW',
   'LOCALE_INCOMPLETE',
+  // A free-form exercise in a public course with no answer for a learner without a
+  // school to compare with (plan 91, step 1a.3d).
+  'SELF_STUDY_NO_KEY',
   // word_bank_gap_fill carries its own editorial rules, run by the same engine
   // the builder shows the author (plan 35, step 2.3). One code per exercise, not
   // per gap — the version report is not the place to list sixty missing notes.

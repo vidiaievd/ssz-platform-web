@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
@@ -17,6 +17,7 @@ import { studentRegisterSchema, type StudentRegisterInput } from '../schemas/reg
 import { studentRegisterAction } from '../actions/register';
 import type { EntryIntent } from '@/lib/enrollment/intent';
 import { useErrorMessage } from '@/lib/errors/use-error-message';
+import { useValidationMessage } from '@/features/auth/lib/validation-message';
 
 type Props = {
   intent: EntryIntent;
@@ -28,12 +29,14 @@ type Props = {
 export function EnrollmentRegisterForm({ intent, prefillEmail, schoolName }: Props) {
   const t = useTranslations('Auth.Register');
   const tErrors = useErrorMessage();
+  const tv = useValidationMessage();
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [serverError, setServerError] = useState<string | null>(null);
 
   const {
     register,
+    control,
     handleSubmit,
     setError,
     formState: { errors },
@@ -97,7 +100,7 @@ export function EnrollmentRegisterForm({ intent, prefillEmail, schoolName }: Pro
         />
         {errors.email && (
           <p className="text-sm text-destructive" role="alert">
-            {errors.email.message}
+            {tv(errors.email.message)}
           </p>
         )}
       </Field>
@@ -112,7 +115,7 @@ export function EnrollmentRegisterForm({ intent, prefillEmail, schoolName }: Pro
         />
         {errors.password && (
           <p className="text-sm text-destructive" role="alert">
-            {errors.password.message}
+            {tv(errors.password.message)}
           </p>
         )}
       </Field>
@@ -127,7 +130,7 @@ export function EnrollmentRegisterForm({ intent, prefillEmail, schoolName }: Pro
         />
         {errors.passwordConfirm && (
           <p className="text-sm text-destructive" role="alert">
-            {errors.passwordConfirm.message}
+            {tv(errors.passwordConfirm.message)}
           </p>
         )}
       </Field>
@@ -142,20 +145,32 @@ export function EnrollmentRegisterForm({ intent, prefillEmail, schoolName }: Pro
         />
         {errors.dateOfBirth && (
           <p className="text-sm text-destructive" role="alert">
-            {errors.dateOfBirth.message}
+            {tv(errors.dateOfBirth.message)}
           </p>
         )}
       </Field>
 
       <div className="flex items-start gap-2">
-        <Checkbox id="acceptedTerms" {...register('acceptedTerms')} />
+        {/* Radix renders a button: `register()`'s onChange never fires on it, so the value goes through Controller. */}
+        <Controller
+          control={control}
+          name="acceptedTerms"
+          render={({ field }) => (
+            <Checkbox
+              id="acceptedTerms"
+              checked={field.value === true}
+              onCheckedChange={(val) => field.onChange(val === true)}
+              onBlur={field.onBlur}
+            />
+          )}
+        />
         <Label htmlFor="acceptedTerms" className="leading-snug">
           {t('acceptedTerms')}
         </Label>
       </div>
       {errors.acceptedTerms && (
         <p className="text-sm text-destructive" role="alert">
-          {errors.acceptedTerms.message}
+          {tv(errors.acceptedTerms.message)}
         </p>
       )}
 

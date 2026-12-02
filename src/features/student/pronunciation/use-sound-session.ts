@@ -4,8 +4,10 @@ import { useCallback, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 
 import type { Capture } from '@/features/student/exercises/recorder';
-import { uploadRecording } from '@/features/media/lib/upload';
+import { uploadRecording, waitUntilProcessed } from '@/features/media/lib/upload';
+import { useMounted } from '@/hooks/use-mounted';
 
+import { clearSessionOpen, hasOpenSession, markSessionOpen } from './open-session-mark';
 import { soundSessionApi, type Refusal, type SoundSessionApi } from './session-api';
 import type {
   ReferenceClip,
@@ -55,6 +57,8 @@ export interface SoundSessionState {
   instruction: SoundInstruction | null;
   /** The take the verdict screen is about. */
   take: TakeResult | null;
+  /** The session as it was when that take was said: the verdict counts the step it is about. */
+  heardOn: SoundSession | null;
   /** A take that did not count; the same step is still in front of the learner. */
   notice: TakeNotice | null;
   refusal: Refusal | null;
@@ -68,6 +72,7 @@ const INITIAL: SoundSessionState = {
   clips: [],
   instruction: null,
   take: null,
+  heardOn: null,
   notice: null,
   refusal: null,
   result: null,
@@ -89,12 +94,21 @@ export interface UseSoundSessionOptions {
   api?: SoundSessionApi;
   /** Uploads a take as a recording of the attempt; returns its asset id. */
   upload?: (input: { capture: Capture; attemptId: string; filename: string }) => Promise<{ assetId: string }>;
+  /** Waits until media-service has made the take's speech variant; never throws. */
+  settle?: (assetId: string) => Promise<unknown>;
 }
 
-export function useSoundSession({ language, api = soundSessionApi, upload }: UseSoundSessionOptions) {
+export function useSoundSession({
+  language,
+  api = soundSessionApi,
+  upload,
+  settle = waitUntilProcessed,
+}: UseSoundSessionOptions) {
   const locale = useLocale();
   const [state, setState] = useState<SoundSessionState>(INITIAL);
   const busy = useRef(false);
+  /** This browser left a session open: «start» will resume it (read after mount — no storage on the server). */
+  const resumable = useMounted() && hasOpenSession();
 
   const patch = useCallback((p: Partial<SoundSessionState>) => setState((s) => ({ ...s, ...p })), []);
 
@@ -132,6 +146,7 @@ export function useSoundSession({ language, api = soundSessionApi, upload }: Use
         }
         const { session, budget } = res.data;
         patch({ session, budget });
+        markSessionOpen(session.attemptId, session.expiresAt);
         if (session.phase === 'done') {
           patch({ phase: 'ending' });
           return;
@@ -172,6 +187,9 @@ export function useSoundSession({ language, api = soundSessionApi, upload }: Use
           patch({ phase: 'step', notice: 'uploadFailed' });
           return;
         }
+        // Heard before media-service has made its speech variant, a take comes back «not ready»
+        // and the learner says it again for nothing (plan 91, 1.8-35).
+        await settle(assetId);
 
         const res = await api.take(session.attemptId, {
           recordingAssetId: assetId,
@@ -206,6 +224,7 @@ export function useSoundSession({ language, api = soundSessionApi, upload }: Use
         patch({
           session: take.session,
           take,
+          heardOn: session,
           phase: 'verdict',
           // `stopped`: the payer cannot go on; what was measured is handed in from the verdict screen.
         });
@@ -213,7 +232,7 @@ export function useSoundSession({ language, api = soundSessionApi, upload }: Use
         busy.current = false;
       }
     },
-    [api, locale, patch, showStep, state.phase, state.session, upload],
+    [api, locale, patch, settle, showStep, state.phase, state.session, upload],
   );
 
   /** From the verdict to the next step, or to the end. */
@@ -221,12 +240,12 @@ export function useSoundSession({ language, api = soundSessionApi, upload }: Use
     const session = state.session;
     if (busy.current || session === null || state.phase !== 'verdict') return;
     if (session.phase === 'done' || state.take?.outcome === 'stopped') {
-      patch({ phase: 'ending', take: null });
+      patch({ phase: 'ending', take: null, heardOn: null });
       return;
     }
     busy.current = true;
     try {
-      await showStep(session.attemptId, { take: null });
+      await showStep(session.attemptId, { take: null, heardOn: null });
     } finally {
       busy.current = false;
     }
@@ -242,9 +261,11 @@ export function useSoundSession({ language, api = soundSessionApi, upload }: Use
       const res = await api.submit(session.attemptId, locale);
       if (!res.ok) {
         // 409: already handed in elsewhere — nothing more to do for this session.
+        if (res.refusal.status === 409) clearSessionOpen();
         patch({ phase: 'ending', refusal: res.refusal });
         return;
       }
+      clearSessionOpen();
       patch({ phase: 'result', result: res.data, refusal: null });
     } finally {
       busy.current = false;
@@ -265,5 +286,5 @@ export function useSoundSession({ language, api = soundSessionApi, upload }: Use
 
   const reset = useCallback(() => setState(INITIAL), []);
 
-  return { ...state, start, sendTake, next, finish, reload, reset };
+  return { ...state, resumable, start, sendTake, next, finish, reload, reset };
 }

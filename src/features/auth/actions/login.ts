@@ -17,6 +17,8 @@ export type LoginActionResult =
       hasStudentProfile: boolean;
       hasTutorProfile: boolean;
       emailVerified?: boolean;
+      /** This sign-in withdrew a pending account deletion (plan 91, 1.8-54). */
+      deletionCancelled?: boolean;
     }
   | { stage: 'mfa'; mfaChallengeToken: string }
   | { stage: 'email_not_verified' };
@@ -121,5 +123,15 @@ async function finishLogin(tokens: AuthTokensResponse): Promise<LoginActionResul
   const hasTutorProfile =
     profileResult.status === 'fulfilled' ? profileResult.value.hasTutorProfile : false;
 
-  return { stage: 'authenticated', roles, hasStudentProfile, hasTutorProfile, emailVerified };
+  // auth-service answers it on every sign-in; the generated type predates it.
+  const deletionCancelled = (tokens as { deletionCancelled?: boolean }).deletionCancelled === true;
+
+  return {
+    stage: 'authenticated',
+    roles,
+    hasStudentProfile,
+    hasTutorProfile,
+    emailVerified,
+    ...(deletionCancelled && { deletionCancelled }),
+  };
 }

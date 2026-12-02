@@ -10,7 +10,7 @@
   "all": "Усі",
   "level": "Рівень",
   "language": "Мова",
-  "results": "{count, plural, one {# курс} few {# курси} many {# курсів} other {# курсів}}",
+  "results": "{count, plural, one {<b>#</b> курс} few {<b>#</b> курси} many {<b>#</b> курсів} other {<b>#</b> курсів}}",
   "tabs": {
     "all": "Усі курси",
     "free": "Безкоштовно",
@@ -59,5 +59,12 @@
   "teaserMore": "Ще {count} модулів",
   "enrolledToast": "Зараховано — починаємо перший модуль",
   "requestedToast": "Заявку надіслано — викладач незабаром зарахує вас",
-  "purchaseToast": "Перехід до оплати…"
+  "purchaseToast": "Перехід до оплати…",
+  "enrollFailed": "Не вдалося записатися — спробуйте ще раз трохи згодом.",
+  "sections": {
+    "read": "Читання / слухання",
+    "vocab": "Слова",
+    "grammar": "Граматика",
+    "practice": "Практика"
+  }
 }

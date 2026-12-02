@@ -47,6 +47,8 @@ const PROJECTION = (() => {
 })();
 
 interface ApiOptions {
+  /** What `GET .../attempts/<id>/key` answers (plan 91, 1a.4). */
+  key?: unknown;
   last?: unknown;
   draft?: unknown;
   assets?: Record<string, unknown>;
@@ -105,6 +107,17 @@ function mockApi(options: ApiOptions = {}) {
         return json({ savedAt: '2026-10-06T10:00:00Z' });
       }
       return json({ draftAnswer: options.draft ?? null, draftSavedAt: null });
+    }
+    if (path.endsWith('/key')) {
+      return json(
+        options.key ?? {
+          status: 'IN_PROGRESS',
+          templateCode: 'read_aloud',
+          key: null,
+          selfRating: null,
+          selfRatedAt: null,
+        },
+      );
     }
     if (path.endsWith('/ai-review')) {
       return options.aiReview === undefined
@@ -357,9 +370,19 @@ describe('ReadAloudSolver', () => {
         },
       },
       assets: { a1: { id: 'a1', url: 'https://m/a1', entityId: 'att-0', status: 'READY' } },
+      key: {
+        status: 'NO_REVIEWER',
+        templateCode: 'read_aloud',
+        key: null,
+        selfRating: null,
+        selfRatedAt: null,
+      },
     });
     renderSolver(api);
     await screen.findByText('Saved.');
+    // Plan 91, 1a.4: the learner rates the reading themselves, on the attempt handed in.
+    expect(await screen.findByRole('button', { name: 'I managed' })).toBeInTheDocument();
+    expect(api.mock.calls.some(([u]) => String(u).endsWith('/attempts/att-0/key'))).toBe(true);
     expect(screen.queryByText('with the teacher')).toBeNull();
     expect(screen.queryByRole('button', { name: 'Start recording' })).toBeNull();
     await act(async () => undefined);

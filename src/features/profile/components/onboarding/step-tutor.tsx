@@ -145,7 +145,7 @@ export function StepTutor({ headingRef, onBack, onDone }: StepTutorProps) {
                   <LanguageCombobox
                     value={row.code}
                     onChange={(code) => updateCode(idx, code)}
-                    placeholder={t('prefs.native.placeholder')}
+                    placeholder={t('prefs.targets.placeholder')}
                     exclude={excludeForRow(idx)}
                     disabled={isLoading}
                   />

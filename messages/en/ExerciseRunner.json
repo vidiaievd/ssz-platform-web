@@ -196,8 +196,6 @@
     "approved": "Every sentence matched — approved automatically",
     "withTeacher": "Handed in. Your teacher will look at it.",
     "withTeacherWhen": "Usually within 48 hours.",
-    "unread": "Handed in. Nobody will check it.",
-    "unreadWhy": "You're studying without a teacher, and AI review isn't part of your plan, so nobody will check this answer.",
     "withTeacherSplit": "{approved} of {total} sentences were approved automatically. Your teacher reads the rest, usually within 48 hours.",
     "again": "Correct it and hand in again",
     "selfCheck": {
@@ -280,7 +278,7 @@
       "title": "Handed in",
       "tally": "{pass} passed · {partial} partly · {fail} not passed",
       "teacher": "Your teacher is looking through your answers.",
-      "unread": "Nobody will check them further: you're studying without a teacher, and AI review isn't part of your plan.",
+      "unread": "Nobody reviews these answers — compare them with the model answers below and rate how it went.",
       "again": "Do it again",
       "skipped": "No answer: {count}",
       "ai": "The AI is reading your answers."
@@ -304,7 +302,8 @@
       "confirm": "{count, plural, one {# question has no answer — it will count as wrong.} other {# questions have no answer — they will count as wrong.}} Send anyway?",
       "confirmSend": "Send",
       "cancel": "Cancel"
-    }
+    },
+    "finishOwn": "Done"
   },
   "writing": {
     "defaultInstruction": "Write your text",
@@ -343,9 +342,8 @@
     "sendUnconfirmed": "We could not confirm the delivery. Check “My submissions” before handing in again.",
     "delivered": "Handed in.",
     "deliveredWhen": "Your teacher responds within 48 hours.",
-    "unread": "Handed in. Nobody will read it.",
-    "unreadWhy": "You're studying without a teacher, and AI review isn't part of your plan, so nobody will read this text.",
     "rewrite": "Rewrite and hand in again (submission {n})",
+    "rewriteUnread": "Write again and hand in",
     "points": "{score} / {max} points",
     "percent": "{score}%",
     "mark": "{mark}/3",
@@ -441,8 +439,6 @@
     "approved": "Everything correct — approved automatically",
     "withTeacher": "Handed in. Your teacher will look at it.",
     "withTeacherWhen": "Usually within 48 hours.",
-    "unread": "Handed in. Nobody will check it.",
-    "unreadWhy": "You're studying without a teacher, and AI review isn't part of your plan, so nobody will check this answer.",
     "itemCounted": "counted",
     "itemNotCounted": "not counted",
     "itemNotCountedPlain": "This one was not counted.",
@@ -765,7 +761,6 @@
       "title": "Handed in.",
       "body": "The teacher listens to the recording and answers within 48 hours. You'll be notified.",
       "unreadTitle": "Saved.",
-      "unreadBody": "You're studying without a teacher, and AI review isn't part of your plan, so nobody will listen to this recording.",
       "aiTitle": "Handed in.",
       "aiBody": "The machine is listening to the recording and comparing it with the text. The result will appear here.",
       "aiSlow": "Listening is taking longer than usual. The result will appear in “My work” once it is ready.",
@@ -804,7 +799,10 @@
       },
       "rules": "{n, plural, one {# recording} other {# recordings}} per task · answer within 48 hours",
       "rulesListen": "{n, plural, one {# recording} other {# recordings}} per task, you can hear yourself first · answer within 48 hours",
-      "start": "Start"
+      "start": "Start",
+      "factsOwn": "{mode} · {n, plural, one {# recording} other {# recordings}} · you check yourself",
+      "rulesOwn": "{n, plural, one {# recording} other {# recordings}} per task",
+      "rulesListenOwn": "{n, plural, one {# recording} other {# recordings}} per task, you can hear yourself first"
     },
     "trainer": {
       "open": "Practice words",
@@ -830,7 +828,7 @@
       "retry": "Try again",
       "noRefTone": "No reference for this word: the synthetic voice gets its tone wrong, and a wrong model is worse than none.",
       "noRefLexicon": "No reference for this word: it is not in the pronunciation dictionary.",
-      "noRefAmbiguous": "No reference: this word is said differently depending on its meaning.",
+      "noRefAmbiguous": "No reference: this word has more than one right pronunciation.",
       "noRef": "No reference for this word.",
       "noRefHint": "You can still say it and have it heard.",
       "score": "Heard: {score} of 100",
@@ -973,9 +971,10 @@
     "button": "Check",
     "failed": "Couldn't check just now — try again in a moment",
     "title": "AI hint",
-    "subtitle": "A hint before you hand in. Nothing is sent and nothing is graded — your teacher sets the grade.",
+    "subtitle": "A hint before you hand in. Nothing is sent and nothing is graded.",
     "noScores": "No pronunciation scores for this language — only the words heard.",
     "noRemarks": "No remarks — it reads well.",
+    "soundHowTo": "How to make this sound",
     "revisit": {
       "title": "Worth revisiting",
       "marked": "Marked for review",
@@ -984,11 +983,13 @@
       "failed": "Couldn't add it — try again later"
     },
     "left": "About {count} checks left",
+    "leftExact": "{count, plural, one {# check} other {# checks}} left",
     "line": {
       "keySettles": "Everything matches the key. Nothing to correct.",
-      "exerciseLimit": "You have used all the checks for this exercise. You can still send it to your teacher.",
-      "learnerLimit": "You have used your checks for this month. You can still send it to your teacher.",
+      "exerciseLimit": "You have used all the checks for this exercise. You can still hand it in.",
+      "learnerLimit": "You have used this month's checks. They come back next month.",
       "poolEmpty": "Your school's checks have run out for now. You can still send it to your teacher.",
+      "planEmpty": "Your plan's AI checks have run out for this period. You can still finish the work.",
       "emptyAnswer": "Write or record something first, then check.",
       "notReady": "The recording is not ready yet — wait a moment and check again.",
       "failed": "The check didn't work this time. Try again."
@@ -1000,7 +1001,8 @@
       "pronunciation": "Pronunciation",
       "fluency": "Fluency",
       "content": "Content"
-    }
+    },
+    "busy": "The AI is reading your answer — this usually takes about half a minute."
   },
   "prosody": {
     "group": "Pronunciation",
@@ -1033,5 +1035,25 @@
     "drillPrev": "Previous",
     "drillNext": "Next",
     "drillList": "All sentences"
+  },
+  "selfReview": {
+    "done": "Done.",
+    "keyTitle": "The author's answer",
+    "points": "What the answer should cover",
+    "required": "(required)",
+    "alsoRight": "Also right:",
+    "rubric": "How the work is judged",
+    "askWithKey": "Compare your answer with the author's. How did it go?",
+    "askWithoutKey": "How did it go?",
+    "askWhy": "Your rating decides when this exercise comes back for review.",
+    "ratingGood": "I managed",
+    "ratingHard": "With difficulty",
+    "ratingAgain": "I didn't manage",
+    "ratedAs": "Your rating: {rating}.",
+    "ratedWhy": "The exercise will come back for review when it is due.",
+    "rateFailed": "The rating was not saved. Try again.",
+    "rateClosed": "This work can no longer be rated here.",
+    "plusHint": "More AI checks come with the Plus plan.",
+    "plusHintClose": "Hide"
   }
 }
