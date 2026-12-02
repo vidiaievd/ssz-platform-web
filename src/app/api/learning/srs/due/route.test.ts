@@ -146,8 +146,8 @@ describe('GET /api/learning/srs/due', () => {
     const exercise = { ...MOCK_CARD, contentType: 'EXERCISE' as const, front: null, back: null };
     vi.mocked(serverFetch).mockImplementation(async (opts) => {
       if (opts?.path === '/srs/stats/me') return { ...MOCK_STATS, dueNowCount: 2 };
-      if (opts?.path === '/exercises/ex-1') return { title: 'Familien' };
-      if (opts?.path === '/exercises/ex-2') throw new Error('403');
+      if (opts?.path === '/exercises/ex-1/display') return { title: 'Familien' };
+      if (opts?.path === '/exercises/ex-2/display') throw new Error('403');
       return {
         ...MOCK_UPSTREAM,
         cards: [
@@ -157,12 +157,44 @@ describe('GET /api/learning/srs/due', () => {
       };
     });
 
-    const body = await (await GET(makeRequest('?titles=1'))).json();
+    const body = await (await GET(makeRequest('?titles=1&language=ru'))).json();
 
     expect(body.exercises.map((e: { title: string | null }) => e.title)).toEqual([
       'Familien',
       null,
     ]);
+    // The display read: the instruction in the learner's language, no answers.
+    expect(serverFetch).toHaveBeenCalledWith(
+      expect.objectContaining({ path: '/exercises/ex-1/display', query: { lang: 'ru' } }),
+    );
+  });
+
+  it('names an untitled exercise by the first line of its instruction', async () => {
+    const exercise = { ...MOCK_CARD, contentType: 'EXERCISE' as const, front: null, back: null };
+    const long = `Выберите ${'очень '.repeat(30)}правильный союз.`;
+    vi.mocked(serverFetch).mockImplementation(async (opts) => {
+      if (opts?.path === '/srs/stats/me') return { ...MOCK_STATS, dueNowCount: 3 };
+      if (opts?.path === '/exercises/ex-1/display')
+        return {
+          title: null,
+          instructions: [{ instructionText: '  «da» или «når»?\nОбратите внимание на время.' }],
+        };
+      if (opts?.path === '/exercises/ex-2/display')
+        return { title: '', instructions: [{ instructionText: long }] };
+      if (opts?.path === '/exercises/ex-3/display') return { title: null, instructions: [] };
+      return {
+        ...MOCK_UPSTREAM,
+        cards: ['ex-1', 'ex-2', 'ex-3'].map((contentId) => ({ ...exercise, contentId })),
+      };
+    });
+
+    const body = await (await GET(makeRequest('?titles=1'))).json();
+    const [first, second, third] = body.exercises.map((e: { title: string | null }) => e.title);
+
+    expect(first).toBe('«da» или «når»?');
+    expect(second).toHaveLength(120);
+    expect(second.endsWith('…')).toBe(true);
+    expect(third).toBeNull();
   });
 
   it('forwards the requested language and caps the limit at the server maximum', async () => {

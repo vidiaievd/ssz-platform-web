@@ -46,7 +46,10 @@ export async function GET(request: NextRequest) {
     // A word opens in the session only with its text resolved; an exercise opens on its page.
     const split = splitDue(upstream.cards, (card) => !!card.front);
     const titles = withTitles
-      ? await exerciseTitles(split.exercises.map((e) => e.exerciseId))
+      ? await exerciseTitles(
+          split.exercises.map((e) => e.exerciseId),
+          language,
+        )
       : new Map<string, string>();
     const exercises: SrsDueExercise[] = split.exercises.map((e) => ({
       exerciseId: e.exerciseId,
@@ -72,23 +75,46 @@ export async function GET(request: NextRequest) {
   }
 }
 
+/** As long as content-service's own name for an exercise in «My work» (`TITLE_MAX`). */
+const TITLE_MAX = 120;
+
+interface DisplayedExercise {
+  title?: string | null;
+  instructions?: { instructionText?: string | null }[] | null;
+}
+
 /**
- * The author's titles, read with the learner's session — the same `view` check the exercise
- * page itself passes. A title that cannot be read costs the name, never the row.
+ * The name a learner knows an exercise by: the author's title, else the first line of the
+ * instruction in the learner's language — seeded exercises have no title at all, and «My work»
+ * names them the same way (content-service, exercise placement).
  */
-async function exerciseTitles(ids: string[]): Promise<Map<string, string>> {
+function exerciseName(exercise: DisplayedExercise): string {
+  const title = exercise.title?.trim();
+  if (title) return title;
+  const text = exercise.instructions?.[0]?.instructionText?.trim() ?? '';
+  const line = (text.split('\n')[0] ?? '').replace(/\s+/g, ' ').trim();
+  return line.length > TITLE_MAX ? `${line.slice(0, TITLE_MAX - 1).trimEnd()}…` : line;
+}
+
+/**
+ * The exercises' names, read with the learner's session — the same `view` check the exercise
+ * page itself passes. The display read carries the instruction and leaves the answers out. A
+ * name that cannot be read costs the name, never the row.
+ */
+async function exerciseTitles(ids: string[], language: string): Promise<Map<string, string>> {
   const read = await Promise.all(
     ids.map(async (id) => {
       try {
-        const exercise = await serverFetch<{ title?: string | null }>({
+        const exercise = await serverFetch<DisplayedExercise>({
           service: 'content',
-          path: `/exercises/${id}`,
+          path: `/exercises/${id}/display`,
+          query: { lang: language },
         });
-        return [id, exercise.title ?? ''] as const;
+        return [id, exerciseName(exercise)] as const;
       } catch {
         return [id, ''] as const;
       }
     }),
   );
-  return new Map(read.filter(([, title]) => title.trim() !== ''));
+  return new Map(read.filter(([, title]) => title !== ''));
 }
