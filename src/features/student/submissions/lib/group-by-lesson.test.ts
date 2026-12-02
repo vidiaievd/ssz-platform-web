@@ -24,6 +24,7 @@ function submission(overrides: Partial<MySubmission> = {}): MySubmission {
     provisional: null,
     aiFirst: false,
     canResubmit: false,
+    selfRating: null,
     ...overrides,
   };
 }

@@ -2,7 +2,7 @@
 
 import { useId } from 'react';
 import { useFormatter, useNow, useTranslations } from 'next-intl';
-import { Check, ChevronRight, Clock, Undo2 } from 'lucide-react';
+import { Check, ChevronRight, Clock, Undo2, UserCheck } from 'lucide-react';
 
 import { Link } from '@/lib/i18n/navigation';
 
@@ -10,24 +10,26 @@ import { AiReviewPanel, ProvisionalVerdictCard } from '@/features/student/ai-rev
 import { cn } from '@/lib/utils';
 
 import { resubmitModeFor, runnerHref } from '../lib/resubmit-route';
-import type { MySubmission, MySubmissionStatus } from '../types';
+import type { MySubmission, MySubmissionSelfRating, MySubmissionStatus } from '../types';
 
 import { ResubmitPanel } from './resubmit-panel';
 
 /**
- * The three states a learner's submission can be in, and the colour each carries.
+ * The states a learner's submission can be in, and the colour each carries.
  *
  * Blue for waiting, amber for back, green for done — the same three the teacher's side
  * uses, so that one subsystem does not change its mind about what amber means halfway
- * between two screens (COMPONENTS §E).
+ * between two screens (COMPONENTS §E). Violet for work the learner closes themselves
+ * (plan 96, П-15): no reviewer's colour, since nobody reviewed it.
  */
 const STATUS_TONE: Record<MySubmissionStatus, string> = {
   pending: 'oklch(0.60 0.12 235)',
   returned: 'oklch(0.62 0.11 82)',
   approved: 'oklch(0.55 0.12 145)',
+  self: 'oklch(0.56 0.12 300)',
 };
 
-const STATUS_ICON = { pending: Clock, returned: Undo2, approved: Check } as const;
+const STATUS_ICON = { pending: Clock, returned: Undo2, approved: Check, self: UserCheck } as const;
 
 const MINUTE_MS = 60_000;
 
@@ -57,6 +59,7 @@ export interface MyRowProps {
  */
 export function MyRow({ submission, open, onToggle, showPath = true }: MyRowProps) {
   const t = useTranslations('Review.student');
+  const tRating = useTranslations('ExerciseRunner.selfReview');
   const format = useFormatter();
 
   const tone = STATUS_TONE[submission.status];
@@ -65,8 +68,12 @@ export function MyRow({ submission, open, onToggle, showPath = true }: MyRowProp
   const bodyId = useId();
 
   const teacher = submission.decision?.teacherName ?? null;
+  /** Closed on the learner's own rating (plan 96, П-15): no reviewer, no verdict, no due date. */
+  const self = submission.status === 'self';
+  const selfRating =
+    self && submission.selfRating !== null ? ratingLabel(tRating, submission.selfRating) : null;
   /** A model's verdict (plan 79, 2.3c): labelled as such on the row and in full when open. */
-  const byAi = submission.reader === 'ai';
+  const byAi = submission.reader === 'ai' && !self;
   const decidedAt = submission.decision
     ? format.relativeTime(new Date(submission.decision.at))
     : null;
@@ -77,7 +84,8 @@ export function MyRow({ submission, open, onToggle, showPath = true }: MyRowProp
   const handedIn = format.relativeTime(
     new Date(Math.min(new Date(submission.submittedAt).getTime(), now - MINUTE_MS)),
   );
-  const dueAt = submission.expectedResponseBy === null ? null : new Date(submission.expectedResponseBy);
+  const dueAt =
+    submission.expectedResponseBy === null ? null : new Date(submission.expectedResponseBy);
 
   return (
     <div
@@ -127,19 +135,21 @@ export function MyRow({ submission, open, onToggle, showPath = true }: MyRowProp
             {t(`status.${submission.status}`)}
           </span>
           <span className="mt-px block text-[11.5px] text-(--ssz-text-muted)">
-            {submission.status === 'pending'
-              ? byAi
-                ? t('due.ai')
-                : dueAt === null
-                  ? t('due.unknown')
-                  : t(dueAt.getTime() < now ? 'due.overdue' : 'due.expected', {
-                      when: format.relativeTime(dueAt),
-                    })
-              : byAi
-                ? t('row.ai', { when: decidedAt ?? '' })
-                : teacher === null
-                  ? t('row.unsigned', { when: decidedAt ?? '' })
-                  : t('row.signed', { teacher, when: decidedAt ?? '' })}
+            {self
+              ? (selfRating ?? t('self.unrated'))
+              : submission.status === 'pending'
+                ? byAi
+                  ? t('due.ai')
+                  : dueAt === null
+                    ? t('due.unknown')
+                    : t(dueAt.getTime() < now ? 'due.overdue' : 'due.expected', {
+                        when: format.relativeTime(dueAt),
+                      })
+                : byAi
+                  ? t('row.ai', { when: decidedAt ?? '' })
+                  : teacher === null
+                    ? t('row.unsigned', { when: decidedAt ?? '' })
+                    : t('row.signed', { teacher, when: decidedAt ?? '' })}
           </span>
         </span>
 
@@ -155,6 +165,30 @@ export function MyRow({ submission, open, onToggle, showPath = true }: MyRowProp
 
       {open && (
         <div id={bodyId} className="flex flex-col gap-3 pb-4 pl-[63px] pr-4">
+          {/*
+            Nobody reviews this work: the learner rates it on the exercise, beside the author's
+            answer — the row only says whether that is done and leads there.
+          */}
+          {self && (
+            <div className="flex flex-col gap-2">
+              <p className="text-[13px] leading-relaxed text-(--ssz-text-secondary)">
+                {selfRating === null
+                  ? t('self.bodyUnrated', { when: handedIn })
+                  : t('self.bodyRated', { when: handedIn, rating: selfRating })}
+              </p>
+              <Link
+                href={`/student/exercises/${submission.exerciseId}`}
+                className={cn(
+                  'inline-flex items-center self-start rounded-[10px] px-4 py-2 text-[13px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--ssz-border-focus)',
+                  selfRating === null
+                    ? 'bg-(--ssz-color-primary-500) text-white hover:bg-(--ssz-color-primary-600)'
+                    : 'border-[1.5px] border-(--ssz-border-default) text-(--ssz-text-primary) hover:bg-(--ssz-bg-subtle)',
+                )}
+              >
+                {selfRating === null ? t('self.rate') : t('self.open')}
+              </Link>
+            </div>
+          )}
           {submission.status === 'pending' && byAi && (
             <p className="text-[13px] leading-relaxed text-(--ssz-text-secondary)">
               {t('pending.ai', { when: handedIn })}
@@ -265,4 +299,14 @@ export function MyRow({ submission, open, onToggle, showPath = true }: MyRowProp
       )}
     </div>
   );
+}
+
+/** Spelled out per value: a template-literal key into this namespace sinks the type checker. */
+function ratingLabel(
+  t: ReturnType<typeof useTranslations<'ExerciseRunner.selfReview'>>,
+  rating: MySubmissionSelfRating,
+): string {
+  if (rating === 'GOOD') return t('ratingGood');
+  if (rating === 'HARD') return t('ratingHard');
+  return t('ratingAgain');
 }

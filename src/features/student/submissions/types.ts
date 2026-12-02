@@ -11,7 +11,14 @@ import type { ProvisionalVerdict } from '@/features/student/exercises/types/atte
 
 import type { AttemptStatus } from '@/features/student/exercises/types/attempts';
 
-export type MySubmissionStatus = 'pending' | 'returned' | 'approved';
+/**
+ * `self` — free-form work nobody reviews (a learner without a school): the learner closes it
+ * with their own rating beside the author's answer (platform plan 91, 1a.3c; plan 96, П-15).
+ */
+export type MySubmissionStatus = 'pending' | 'returned' | 'approved' | 'self';
+
+/** The learner's own rating of a `self` row, as the engine stores it. */
+export type MySubmissionSelfRating = 'GOOD' | 'HARD' | 'AGAIN';
 
 /** Which slice of the list the screen is asking for. */
 export type MySubmissionsFilter = 'all' | MySubmissionStatus;
@@ -77,6 +84,8 @@ export interface MySubmission {
   aiFirst: boolean;
   /** Whether "hand in again" would resume *this* row rather than a later one (47.1). */
   canResubmit: boolean;
+  /** The learner's own rating of a `self` row; `null` — not rated yet, and on every other status. */
+  selfRating: MySubmissionSelfRating | null;
 }
 
 /**

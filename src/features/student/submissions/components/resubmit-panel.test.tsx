@@ -34,6 +34,7 @@ const SUBMISSION: MySubmission = {
   provisional: null,
   aiFirst: false,
   canResubmit: true,
+  selfRating: null,
 };
 
 interface Reply {

@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Chip } from '@/features/review/components/primitives';
+import { useSchoolLearner } from '@/features/student/exercises/api/use-school-learner';
 
 import { useMySubmissions } from '../api/use-my-submissions';
 import { groupByLesson } from '../lib/group-by-lesson';
@@ -14,7 +15,7 @@ import type { MySubmission, MySubmissionsFilter } from '../types';
 
 import { MyRow } from './my-row';
 
-const TABS: readonly MySubmissionsFilter[] = ['all', 'pending', 'returned', 'approved'];
+const TABS: readonly MySubmissionsFilter[] = ['all', 'pending', 'returned', 'approved', 'self'];
 
 /**
  * "Мои работы" — what the learner handed in, and what came back (plan 47.2, screen E).
@@ -40,6 +41,9 @@ export function MySubmissionsPage() {
     : 'all';
 
   const { data, isPending, isError, refetch } = useMySubmissions(status);
+  // A learner with no school has no teacher anywhere: the header and the empty state must not
+  // promise one (plan 96, П-15), and their free-form work closes on their own rating.
+  const schoolLearner = useSchoolLearner();
 
   // Which cards are open, over and above the returned ones that open themselves. Keyed by
   // submission so that switching tabs and coming back does not close what was being read.
@@ -64,6 +68,15 @@ export function MySubmissionsPage() {
 
   const items = data?.items ?? [];
   const summary = data?.summary ?? null;
+  // «Самопроверка» is a tab of the learner who has such work: one without a school, or anyone
+  // whose list already holds a self-checked row (work from before they joined a school).
+  const tabs = TABS.filter(
+    (tab) =>
+      tab !== 'self' ||
+      !schoolLearner ||
+      status === 'self' ||
+      items.some((item) => item.status === 'self'),
+  );
 
   return (
     <div className="mx-auto flex w-full max-w-[760px] flex-col gap-4 px-6 pb-14 pt-6 sm:px-8">
@@ -71,8 +84,13 @@ export function MySubmissionsPage() {
         <div className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-(--ssz-text-muted)">
           {t('eyebrow')}
         </div>
-        <h1 className="text-2xl font-bold tracking-tight">{t('title')}</h1>
-        {summary !== null && (
+        <h1 className="text-2xl font-bold tracking-tight">
+          {schoolLearner ? t('title') : t('titleSolo')}
+        </h1>
+        {!schoolLearner && (
+          <p className="mt-1 text-[13.5px] text-(--ssz-text-secondary)">{t('subtitleSolo')}</p>
+        )}
+        {schoolLearner && summary !== null && (
           <p className="mt-1 text-[13.5px] text-(--ssz-text-secondary)">
             {t('subtitle', { pending: summary.pending, returned: summary.returned })}
             {/*
@@ -87,7 +105,7 @@ export function MySubmissionsPage() {
       </header>
 
       <div className="flex flex-wrap gap-2">
-        {TABS.map((tab) => (
+        {tabs.map((tab) => (
           <Chip key={tab} active={status === tab} onClick={() => pick(tab)}>
             {t(`tabs.${tab}`)}
           </Chip>
@@ -113,7 +131,11 @@ export function MySubmissionsPage() {
             {status === 'all' ? t('empty.title') : t('empty.filteredTitle')}
           </p>
           <p className="mx-auto mt-1.5 max-w-[46ch] text-[13px] text-(--ssz-text-secondary)">
-            {status === 'all' ? t('empty.body') : t('empty.filteredBody')}
+            {status !== 'all'
+              ? t('empty.filteredBody')
+              : schoolLearner
+                ? t('empty.body')
+                : t('empty.bodySolo')}
           </p>
         </div>
       ) : (
@@ -161,8 +183,8 @@ export function MySubmissionsPage() {
 }
 
 /**
- * Returned work opens itself, so does the card a notification pointed at, and everything
- * else opens when asked.
+ * Returned work opens itself, so does unrated self-checked work and the card a notification
+ * pointed at, and everything else opens when asked.
  *
  * The default is per row rather than per screen, and it is the whole reason the state map
  * holds explicit `false`: a learner who closed a returned card has closed it, and a screen
@@ -173,7 +195,13 @@ function isOpen(
   toggled: Record<string, boolean>,
   focused: string | null,
 ): boolean {
-  return toggled[submission.id] ?? (submission.status === 'returned' || submission.id === focused);
+  return (
+    toggled[submission.id] ??
+    (submission.status === 'returned' ||
+      // Self-checked work not rated yet: the way to rate it is in the card, so it shows at once.
+      (submission.status === 'self' && submission.selfRating === null) ||
+      submission.id === focused)
+  );
 }
 
 function flip(
