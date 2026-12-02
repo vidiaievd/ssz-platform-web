@@ -59,6 +59,26 @@
     "sessionsComingSoon": "Coming soon",
     "copyEmail": "Copy email address",
     "passwordResetCooldown": "You can resend in {seconds}s",
+    "dataExport": {
+      "title": "Download my data",
+      "body": "An archive of what the platform keeps about you: account, profile, progress, answers, recordings and more. Collecting it takes up to a minute; we'll also email you when it's ready.",
+      "request": "Download my data",
+      "preparing": "Preparing your archive…",
+      "download": "Download the archive",
+      "availableUntil": "available until {date}",
+      "filesNote": "{count, plural, one {# recording or file is} other {# recordings and files are}} linked from files.json inside the archive; the links open while the archive is available.",
+      "nextAllowed": "Next export — from {date}. Need it sooner? Contact support.",
+      "failed": "The last attempt failed. You can try again now.",
+      "loadError": "Couldn't load the state of your data export. Try again later.",
+      "requestError": "Couldn't start the export. Try again.",
+      "linkProblem": {
+        "expired": "That archive is no longer available — archives are kept for 7 days.",
+        "not_ready": "That archive isn't ready yet.",
+        "not_found": "There is no such archive in your account.",
+        "file_gone": "That file has been deleted since the archive was made.",
+        "unavailable": "Couldn't open the link. Try again later."
+      }
+    },
     "deleteAccount": {
       "title": "Delete account",
       "body": "Your account, words and progress will be deleted. For 30 days you can change your mind: signing in again cancels the deletion.",

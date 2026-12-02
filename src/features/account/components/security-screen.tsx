@@ -11,6 +11,8 @@ import { Alert } from '@/components/ui/alert';
 import { useCurrentUser } from '@/features/auth/api/use-current-user';
 import { forgotPasswordAction } from '@/features/auth/actions/forgot-password';
 
+import type { DataExportLinkProblem } from '../types/data-export';
+import { DataExportSection } from './data-export-section';
 import { DeleteAccountSection } from './delete-account-section';
 
 const RESET_COOLDOWN_SECONDS = 45;
@@ -27,7 +29,7 @@ type TwoFaVerifyData = {
   warning: string;
 };
 
-export function SecurityScreen() {
+export function SecurityScreen({ dataExportProblem = null }: { dataExportProblem?: DataExportLinkProblem | null } = {}) {
   const t = useTranslations('Account.security');
   const { data: currentUser } = useCurrentUser();
 
@@ -42,6 +44,7 @@ export function SecurityScreen() {
       <PasswordSection email={currentUser?.email} />
       <TwoFactorSection />
       <SessionsSection />
+      <DataExportSection linkProblem={dataExportProblem} />
       <DeleteAccountSection />
     </div>
   );
