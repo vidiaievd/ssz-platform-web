@@ -991,6 +991,7 @@
       "poolEmpty": "Skolens sjekker er brukt opp for nå. Du kan fortsatt sende den til læreren.",
       "planEmpty": "KI-sjekkene i abonnementet ditt er brukt opp for denne perioden. Du kan fortsatt gjøre ferdig arbeidet.",
       "emptyAnswer": "Skriv eller ta opp noe først, og sjekk deretter.",
+      "aiOff": "Forfatteren har ikke slått på KI-sjekk for denne oppgaven.",
       "notReady": "Opptaket er ikke klart ennå — vent litt og sjekk på nytt.",
       "failed": "Sjekken fungerte ikke denne gangen. Prøv igjen."
     },

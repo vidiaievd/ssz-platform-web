@@ -112,6 +112,7 @@ function parseAi(raw: unknown): PrecheckAi | null {
       return {
         status: 'refused',
         reason: typeof raw.reason === 'string' ? raw.reason : 'unknown',
+        ...(typeof raw.detail === 'string' ? { detail: raw.detail } : {}),
         ...(typeof raw.periodEnd === 'string' && !Number.isNaN(Date.parse(raw.periodEnd))
           ? { periodEnd: raw.periodEnd }
           : {}),

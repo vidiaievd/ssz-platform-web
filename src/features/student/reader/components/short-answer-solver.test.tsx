@@ -17,6 +17,12 @@ vi.mock('@/features/learning', () => ({
   LearningSkeleton: () => <div>loading</div>,
 }));
 
+// Whether the learner may rehearse with a model is read elsewhere; the solver only needs the answer.
+const precheck = vi.hoisted(() => ({ available: false }));
+vi.mock('@/features/student/precheck/use-precheck-availability', () => ({
+  usePrecheckAvailability: () => precheck.available,
+}));
+
 import { ShortAnswerSolver } from './short-answer-solver';
 
 /** The set as the server projects it: prompts and passages, no elements, no model. */
@@ -189,9 +195,28 @@ async function handIn(text: string) {
   await userEvent.click(screen.getByRole('button', { name: /hand in answer/i }));
 }
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  precheck.available = false;
+});
 
 describe('ShortAnswerSolver', () => {
+  // Plan 91, 1.8-62: a set has no key to read before hand-in, so with the author's AI off
+  // «Check» had nothing to do and answered «write something first» to a written answer.
+  it('draws «Check» only when the author switched AI on', async () => {
+    precheck.available = true;
+    const { unmount } = renderSolver(mockApi());
+    await screen.findByRole('textbox');
+    expect(screen.queryByRole('button', { name: 'Check' })).toBeNull();
+    unmount();
+
+    renderSolver(
+      mockApi({ content: { ...PROJECTION, settings: { ...PROJECTION.settings, aiStage: true } } }),
+    );
+    await screen.findByRole('textbox');
+    expect(screen.getByRole('button', { name: 'Check' })).toBeInTheDocument();
+  });
+
   it('opens an attempt and shows the first question', async () => {
     renderSolver(mockApi());
 

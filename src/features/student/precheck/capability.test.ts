@@ -70,6 +70,18 @@ describe('noticeOf', () => {
     expect(noticeOf(refused('anything_else'))).toEqual({ kind: 'line', key: 'failed' });
   });
 
+  it('blames a blank draft on the learner and an exercise without AI on the author (1.8-62)', () => {
+    const unaskable = (detail: string): PrecheckResult => ({
+      ...base,
+      ai: { status: 'refused', reason: 'unaskable', detail },
+      feedback: null,
+    });
+    expect(noticeOf(unaskable('empty_answer'))).toEqual({ kind: 'line', key: 'emptyAnswer' });
+    expect(noticeOf(unaskable('ai_off'))).toEqual({ kind: 'line', key: 'aiOff' });
+    expect(noticeOf(unaskable('no_checks'))).toEqual({ kind: 'line', key: 'aiOff' });
+    expect(noticeOf(unaskable('machine_cannot_check'))).toEqual({ kind: 'line', key: 'aiOff' });
+  });
+
   it('tells a recording that is not ready from a failure', () => {
     const failed = (errorCode: string): PrecheckResult => ({
       ...base,
@@ -161,7 +173,7 @@ describe('checksLeftOf', () => {
   const remaining = { exercise: 3, learnerCredits: null, learnerChecksApprox: null };
 
   it.each(['pool_empty', 'learner_limit', 'exercise_limit'] as const)('a %s refusal promises no count', (reason) => {
-    expect(checksLeftOf({ ...base, ai: { status: 'refused', reason, detail: null }, remaining } as PrecheckResult)).toBeNull();
+    expect(checksLeftOf({ ...base, ai: { status: 'refused', reason }, remaining } as PrecheckResult)).toBeNull();
   });
 
   it('a result with remarks still says how many are left', () => {
