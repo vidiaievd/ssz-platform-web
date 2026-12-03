@@ -7,9 +7,12 @@ import { redirect } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
 
 import { requireVerifiedUser } from '@/lib/auth/protect';
-import { getStudentProfile } from '@/features/profile/api/get-student-profile';
-import { OnboardingShell } from '@/features/profile/components/onboarding/shell';
+import { acceptSchoolInvitation } from '@/features/profile/actions/submit-intake';
 import { getMyProfile } from '@/features/profile/api/get-my-profile';
+import { getStudentIntake } from '@/features/profile/api/get-student-intake';
+import { getCatalogLanguages } from '@/features/profile/api/get-catalog-languages';
+import { StudentOnboarding } from '@/features/profile/components/intake/student-onboarding';
+import { draftFromIntake } from '@/features/profile/lib/intake-rules';
 import { onboardingLocale } from '@/features/profile/lib/onboarding-defaults';
 
 type Props = {
@@ -18,45 +21,29 @@ type Props = {
 
 export default async function OnboardStudentPage({ searchParams }: Props) {
   const { token } = await searchParams;
-  await requireVerifiedUser();
-  const [locale, t] = await Promise.all([
-    getLocale(),
-    getTranslations('Students'),
-  ]);
+  const user = await requireVerifiedUser();
+  const [locale, t] = await Promise.all([getLocale(), getTranslations('Students')]);
 
-  // If already a student with a profile, accept token and redirect
-  const existingProfile = await getStudentProfile();
-  if (existingProfile && token) {
-    await fetch(`/api/schools/invitations/${token}/accept`, { method: 'POST' });
+  // Already through the questionnaire: accept the invitation and go on.
+  const intake = await getStudentIntake();
+  if (intake?.onboardingCompletedAt) {
+    if (token) await acceptSchoolInvitation(token).catch(() => undefined);
     redirect(`/${locale}/student/dashboard`);
   }
 
-  if (existingProfile) {
-    redirect(`/${locale}/student/dashboard`);
-  }
-
-  const profile = await getMyProfile();
-  const detectedTimezone =
-    typeof Intl !== 'undefined'
-      ? Intl.DateTimeFormat().resolvedOptions().timeZone
-      : 'UTC';
+  const [profile, catalog] = await Promise.all([getMyProfile(), getCatalogLanguages()]);
 
   return (
-    <div className="space-y-4">
-      {token && (
-        <div className="rounded-lg border bg-sky-50 px-4 py-3 text-sm text-sky-800 dark:bg-sky-900/30 dark:text-sky-300">
-          {t('onboard.invitationBanner')}
-        </div>
-      )}
-      {/* invitationToken acceptance is handled server-side in the onboarding completion action */}
-      <OnboardingShell
-        role="student"
-        initialProfileValues={{
-          displayName: profile?.displayName ?? '',
-          timezone: profile?.timezone || detectedTimezone,
-          uiLocale: onboardingLocale(locale),
-        }}
-      />
-    </div>
+    <StudentOnboarding
+      userId={user.userId ?? ''}
+      initialDraft={draftFromIntake(intake, {
+        displayName: profile?.displayName ?? '',
+        uiLocale: onboardingLocale(locale),
+      })}
+      catalog={catalog}
+      savedTimezone={profile?.timezone ?? null}
+      banner={token ? t('onboard.invitationBanner') : undefined}
+      inviteToken={token}
+    />
   );
 }

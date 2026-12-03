@@ -10,7 +10,8 @@
     "progress": "What students see",
     "recipe": "Lesson recipe",
     "new": "New",
-    "danger": "Danger zone"
+    "danger": "Danger zone",
+    "intake": "Questionnaire"
   },
   "progress": {
     "eyebrow": "School",
@@ -279,5 +280,9 @@
       "website": "Enter a full address starting with https://",
       "email": "Enter a valid email address."
     }
+  },
+  "intake": {
+    "title": "Questionnaire",
+    "subtitle": "Your languages, goals and rhythm — the same questions as at the start."
   }
 }

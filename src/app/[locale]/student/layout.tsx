@@ -6,7 +6,7 @@ import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { requireRole } from '@/lib/auth/protect';
 import { getQueryClient } from '@/lib/query/client';
 import { getMyProfile } from '@/features/profile/api/get-my-profile';
-import { getStudentProfile } from '@/features/profile/api/get-student-profile';
+import { getStudentIntake } from '@/features/profile/api/get-student-intake';
 import { profileKeys } from '@/features/profile/api/keys';
 import { AppShell } from '@/components/shared/app-shell';
 import { getEntitlements } from '@/features/entitlements/api/get-entitlements';
@@ -19,8 +19,10 @@ export default async function StudentLayout({ children }: { children: React.Reac
   const user = await requireRole('student');
   const [locale, messages] = await Promise.all([getLocale(), getMessages()]);
 
-  const studentProfile = await getStudentProfile();
-  if (!studentProfile) redirect(`/${locale}/onboarding`);
+  // Onboarding is owed until the questionnaire is saved (plan 97): a student row alone proves nothing —
+  // a setting saved from VoxOrd creates an empty one. An unreadable questionnaire lets the learner in.
+  const intake = await getStudentIntake();
+  if (intake && !intake.onboardingCompletedAt) redirect(`/${locale}/onboarding`);
 
   const queryClient = getQueryClient();
   // The learner's own rights — what they get without a school paying (plan 78 §7).

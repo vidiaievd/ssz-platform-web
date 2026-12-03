@@ -2,33 +2,30 @@
 
 import { useRef, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { LogOut } from 'lucide-react';
 
 import { useRouter } from '@/lib/i18n/navigation';
 import { generateSlug } from '@/lib/utils/slug';
 import { track } from '@/lib/analytics/track';
-import { LogoutButton } from '@/features/auth/components/logout-button';
-import { LanguageSwitcher } from '@/components/shared/language-switcher';
-import { ThemeToggle } from '@/components/shared/theme-toggle';
-import type { OnboardingRole } from '../../stores/onboarding-store';
 import { useOnboardingStore } from '../../stores/onboarding-store';
 import type { OnboardingProfileValues } from '../../schemas/onboarding';
 import type { OnboardingStep } from './step-indicator';
 import { StepIndicator } from './step-indicator';
+import { OnboardingHeader } from './onboarding-header';
 import { StepProfile } from './step-profile';
-import { StepPrefs } from './step-prefs';
 import { StepTutor } from './step-tutor';
 
 const STEP_ORDER: OnboardingStep[] = ['profile', 'prefs'];
 
 type OnboardingShellProps = {
-  role: OnboardingRole;
   initialProfileValues: OnboardingProfileValues;
 };
 
-export function OnboardingShell({ role, initialProfileValues }: OnboardingShellProps) {
+/**
+ * The tutor's onboarding: profile, then teaching details. The learner has the questionnaire of
+ * plan 97 instead (`components/intake`).
+ */
+export function OnboardingShell({ initialProfileValues }: OnboardingShellProps) {
   const t = useTranslations('Onboarding');
-  const tUser = useTranslations('UserMenu');
   const router = useRouter();
   const [currentStep, setCurrentStep] = useState<OnboardingStep>('profile');
   const currentIdx = STEP_ORDER.indexOf(currentStep);
@@ -36,8 +33,8 @@ export function OnboardingShell({ role, initialProfileValues }: OnboardingShellP
   const profileDraft = useOnboardingStore((s) => s.profileDraft);
 
   useEffect(() => {
-    track({ name: 'onboarding_started', role });
-  }, [role]);
+    track({ name: 'onboarding_started', role: 'tutor' });
+  }, []);
 
   useEffect(() => {
     headingRef.current?.focus();
@@ -45,7 +42,7 @@ export function OnboardingShell({ role, initialProfileValues }: OnboardingShellP
 
   const stepNames = [
     t('shell.step.profile'),
-    role === 'tutor' ? t('shell.step.tutor') : t('shell.step.prefs'),
+    t('shell.step.tutor'),
   ];
 
   const progressLabel = t('progress.label', { current: currentIdx + 1, total: STEP_ORDER.length });
@@ -59,23 +56,11 @@ export function OnboardingShell({ role, initialProfileValues }: OnboardingShellP
     setCurrentStep('profile');
   }
 
-  function handleDoneStudent() {
-    track({ name: 'onboarding_finished', role: 'student' });
-    router.replace('/student/dashboard');
-  }
-
   function handleDoneTutor() {
     track({ name: 'onboarding_finished', role: 'tutor' });
     const slug = generateSlug(profileDraft.displayName);
     router.replace(slug ? `/tutor/${slug}/dashboard` : '/tutor');
   }
-
-  const prefsStep =
-    role === 'tutor' ? (
-      <StepTutor headingRef={headingRef} onBack={goToProfile} onDone={handleDoneTutor} />
-    ) : (
-      <StepPrefs headingRef={headingRef} onBack={goToProfile} onDone={handleDoneStudent} />
-    );
 
   return (
     <>
@@ -87,18 +72,7 @@ export function OnboardingShell({ role, initialProfileValues }: OnboardingShellP
         {t('skipToForm')}
       </a>
 
-      {/* Page header */}
-      <header className="flex items-center justify-between px-4 py-3 border-b border-(--ssz-border-base)">
-        <span className="text-sm font-semibold text-(--ssz-text-primary) md:hidden">SSZ</span>
-        <span className="hidden md:block text-sm font-semibold text-(--ssz-text-primary) mx-auto">SSZ</span>
-        <div className="flex items-center gap-1 md:absolute md:right-4 md:top-3">
-          <LanguageSwitcher />
-          <ThemeToggle />
-          <LogoutButton variant="ghost" size="icon" aria-label={tUser('signOut')}>
-            <LogOut className="size-4" />
-          </LogoutButton>
-        </div>
-      </header>
+      <OnboardingHeader />
 
       <div className="flex flex-col flex-1 md:block md:max-w-2xl md:mx-auto md:my-12">
         <div className="flex flex-col flex-1 md:flex-none md:rounded-(--ssz-radius-xl) md:border md:bg-surface md:shadow-(--ssz-shadow-md)">
@@ -113,7 +87,9 @@ export function OnboardingShell({ role, initialProfileValues }: OnboardingShellP
             {currentStep === 'profile' && (
               <StepProfile initialValues={initialProfileValues} headingRef={headingRef} onNext={goToPrefs} />
             )}
-            {currentStep === 'prefs' && prefsStep}
+            {currentStep === 'prefs' && (
+              <StepTutor headingRef={headingRef} onBack={goToProfile} onDone={handleDoneTutor} />
+            )}
           </div>
         </div>
       </div>
