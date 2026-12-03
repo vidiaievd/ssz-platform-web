@@ -4,7 +4,8 @@ import { z } from 'zod';
 
 export const passwordSchema = z
   .string()
-  .min(8, 'passwordMinLength')
+  .min(12, 'passwordMinLength')
+  .max(128, 'passwordMaxLength')
   .regex(/[A-Z]/, 'passwordUppercase')
   .regex(/[a-z]/, 'passwordLowercase')
   .regex(/[0-9]/, 'passwordDigit')

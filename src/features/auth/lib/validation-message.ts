@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 export const VALIDATION_KEYS = [
   'emailInvalid',
   'passwordMinLength',
+  'passwordMaxLength',
   'passwordUppercase',
   'passwordLowercase',
   'passwordDigit',

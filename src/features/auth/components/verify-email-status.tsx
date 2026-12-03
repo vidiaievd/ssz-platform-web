@@ -15,13 +15,20 @@ type VerifyEmailStatusProps = {
   token: string;
   /** Post-verification redirect (e.g. /invite/{inviteToken}). */
   next?: string;
+  /**
+   * The letter was asked for in the VoxOrd app (`client=mobile` on the link, plan 97, §3): the
+   * learner opened it on the phone and belongs back in the app — say so instead of taking them
+   * into the web cabinet. The browser session still opens; «continue in the browser» uses it.
+   */
+  fromApp?: boolean;
 };
 
-export function VerifyEmailStatus({ token, next }: VerifyEmailStatusProps) {
+export function VerifyEmailStatus({ token, next, fromApp = false }: VerifyEmailStatusProps) {
   const t = useTranslations('Auth.VerifyEmail');
   const router = useRouter();
   const [status, setStatus] = useState<'verifying' | 'success' | 'signIn' | 'error'>('verifying');
   const [errorCode, setErrorCode] = useState<string | null>(null);
+  const [destination, setDestination] = useState<string | null>(null);
   const calledRef = useRef(false);
 
   useEffect(() => {
@@ -50,14 +57,29 @@ export function VerifyEmailStatus({ token, next }: VerifyEmailStatusProps) {
         localStorage.getItem(POST_VERIFY_NEXT_KEY) ??
         resolvePostLoginPath({ roles: result.value.roles, hasStudentProfile: false, hasTutorProfile: false });
       localStorage.removeItem(POST_VERIFY_NEXT_KEY);
-      router.replace(destination);
+      if (fromApp) setDestination(destination);
+      else router.replace(destination);
     });
-  }, [token, router, next]);
+  }, [token, router, next, fromApp]);
 
   if (status === 'verifying') {
     return (
       <div>
         <p className="text-center text-sm text-(--ssz-text-muted)">{t('verifying')}</p>
+      </div>
+    );
+  }
+
+  if (status === 'success' && fromApp) {
+    return (
+      <div className="flex flex-col items-center gap-3 text-center">
+        <p className="font-semibold text-(--ssz-text-primary)">{t('appTitle')}</p>
+        <p className="text-sm text-(--ssz-text-muted)">{t('appDescription')}</p>
+        {destination && (
+          <Link href={destination} className="text-sm text-(--ssz-text-link) hover:underline">
+            {t('continueInBrowser')}
+          </Link>
+        )}
       </div>
     );
   }
@@ -75,9 +97,11 @@ export function VerifyEmailStatus({ token, next }: VerifyEmailStatusProps) {
     return (
       <div className="flex flex-col items-center gap-3 text-center">
         <p className="font-semibold text-(--ssz-text-primary)">{t('signInRequiredTitle')}</p>
-        <p className="text-sm text-(--ssz-text-muted)">{t('signInRequiredDescription')}</p>
-        <Button asChild size="sm">
-          <Link href="/login">{t('signInRequiredAction')}</Link>
+        <p className="text-sm text-(--ssz-text-muted)">
+          {fromApp ? t('appSignInRequired') : t('signInRequiredDescription')}
+        </p>
+        <Button asChild size="sm" variant={fromApp ? 'outline' : undefined}>
+          <Link href="/login">{fromApp ? t('continueInBrowser') : t('signInRequiredAction')}</Link>
         </Button>
       </div>
     );

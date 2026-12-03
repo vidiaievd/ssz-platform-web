@@ -47,7 +47,7 @@ describe('mfaChallengeSchema', () => {
 describe('registerSchema', () => {
   const valid = {
     email: 'user@example.com',
-    password: 'ValidPass1!',
+    password: 'ValidPass12!',
     acceptedTerms: true as const,
     ageConfirmed: true as const,
   };
@@ -67,7 +67,8 @@ describe('registerSchema', () => {
     expect(registerSchema.safeParse({ ...valid, role: 'teacher' }).success).toBe(false);
   });
 
-  it.each(['Ab1!', 'nouppercase1!', 'NoDigitsHere!', 'NoSpecial1A'])('rejects a weak password %s', (password) => {
+  // auth's rule (RegisterUserCommandValidator, PasswordRules): 12–128 characters. The form let 8 through.
+  it.each(['Ab1!', 'Short1!pass', 'nouppercase1!', 'NoDigitsHere!', 'NoSpecial1A', `Aa1!${'x'.repeat(125)}`])('rejects a weak password %s', (password) => {
     expect(registerSchema.safeParse({ ...valid, password }).success).toBe(false);
   });
 
@@ -93,7 +94,7 @@ describe('forgotPasswordSchema', () => {
 });
 
 describe('resetPasswordSchema', () => {
-  const valid = { token: 'reset-token', password: 'NewPass1!', passwordConfirm: 'NewPass1!' };
+  const valid = { token: 'reset-token', password: 'NewPassword1!', passwordConfirm: 'NewPassword1!' };
 
   it('accepts valid reset data', () => {
     expect(resetPasswordSchema.safeParse(valid).success).toBe(true);

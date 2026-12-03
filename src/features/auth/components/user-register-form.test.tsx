@@ -105,6 +105,6 @@ describe('UserRegisterForm', () => {
     await userEvent.type(document.getElementById('password')!, 'short');
     await userEvent.click(screen.getByRole('button', { name: ruAuth.Register.submit }));
 
-    expect(await screen.findByText('Не меньше 8 символов')).toBeInTheDocument();
+    expect(await screen.findByText('Не меньше 12 символов')).toBeInTheDocument();
   });
 });

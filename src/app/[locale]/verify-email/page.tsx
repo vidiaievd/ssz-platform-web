@@ -7,12 +7,15 @@ import { VerifyEmailStatus } from '@/features/auth/components/verify-email-statu
 import { readPendingVerifyEmail } from '@/lib/auth/cookies';
 
 type VerifyEmailPageProps = {
-  /** `sent=1` — a letter went out just now (registration), the resend button waits its minute. */
-  searchParams: Promise<{ token?: string; next?: string; sent?: string }>;
+  /**
+   * `sent=1` — a letter went out just now (registration), the resend button waits its minute.
+   * `client=mobile` — the letter was asked for in the VoxOrd app (auth adds it to the link).
+   */
+  searchParams: Promise<{ token?: string; next?: string; sent?: string; client?: string }>;
 };
 
 export default async function VerifyEmailPage({ searchParams }: VerifyEmailPageProps) {
-  const { token, next, sent } = await searchParams;
+  const { token, next, sent, client } = await searchParams;
   // The address waiting for its code (plan 97, step 11) — never in the URL.
   const email = token ? undefined : await readPendingVerifyEmail();
 
@@ -34,7 +37,7 @@ export default async function VerifyEmailPage({ searchParams }: VerifyEmailPageP
                 <p className="text-center text-sm text-(--ssz-text-muted)">…</p>
               }
             >
-              <VerifyEmailStatus token={token} next={next} />
+              <VerifyEmailStatus token={token} next={next} fromApp={client === 'mobile'} />
             </Suspense>
           ) : (
             <CheckEmailScreen next={next} email={email} justSent={sent === '1'} />
