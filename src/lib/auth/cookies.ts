@@ -130,3 +130,27 @@ export async function clearPendingInvite(): Promise<void> {
   const store = await cookies();
   store.delete(PENDING_INVITE);
 }
+
+/*
+  The address waiting for its code (plan 97, step 11). Registration and a sign-in refused for an
+  unconfirmed address set it, so the "check your email" screen can ask for the code — and send
+  the letter again — without the address in the URL. No session exists yet, so it is the only
+  thing tying the screen to the account. Cleared once a session opens.
+*/
+const PENDING_VERIFY_EMAIL = 'ssz_pending_verify';
+const ONE_DAY = 60 * 60 * 24;
+
+export async function readPendingVerifyEmail(): Promise<string | undefined> {
+  const store = await cookies();
+  return store.get(PENDING_VERIFY_EMAIL)?.value;
+}
+
+export async function writePendingVerifyEmail(email: string): Promise<void> {
+  const store = await cookies();
+  store.set(PENDING_VERIFY_EMAIL, email, { ...baseOptions, maxAge: ONE_DAY });
+}
+
+export async function clearPendingVerifyEmail(): Promise<void> {
+  const store = await cookies();
+  store.delete(PENDING_VERIFY_EMAIL);
+}

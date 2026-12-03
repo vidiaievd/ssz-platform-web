@@ -48,54 +48,37 @@ describe('registerSchema', () => {
   const valid = {
     email: 'user@example.com',
     password: 'ValidPass1!',
-    passwordConfirm: 'ValidPass1!',
     acceptedTerms: true as const,
+    ageConfirmed: true as const,
   };
 
   it('accepts valid registration data', () => {
     expect(registerSchema.safeParse(valid).success).toBe(true);
   });
 
-  it('accepts an optional role', () => {
-    expect(registerSchema.safeParse({ ...valid, role: 'student' }).success).toBe(true);
+  it('accepts the self-assignable roles', () => {
+    for (const role of ['student', 'tutor', 'school_admin']) {
+      expect(registerSchema.safeParse({ ...valid, role }).success).toBe(true);
+    }
   });
 
-  it('rejects mismatched passwords', () => {
-    expect(registerSchema.safeParse({ ...valid, passwordConfirm: 'different' }).success).toBe(
-      false,
-    );
+  // Plan 97, Р7: `teacher` comes only from accepting a school's invitation.
+  it('refuses teacher as a self-chosen role', () => {
+    expect(registerSchema.safeParse({ ...valid, role: 'teacher' }).success).toBe(false);
   });
 
-  it('rejects a password shorter than 8 characters', () => {
-    const short = 'Ab1!';
-    expect(
-      registerSchema.safeParse({ ...valid, password: short, passwordConfirm: short }).success,
-    ).toBe(false);
-  });
-
-  it('rejects a password without an uppercase letter', () => {
-    const pw = 'nouppercase1!';
-    expect(
-      registerSchema.safeParse({ ...valid, password: pw, passwordConfirm: pw }).success,
-    ).toBe(false);
-  });
-
-  it('rejects a password without a digit', () => {
-    const pw = 'NoDigitsHere!';
-    expect(
-      registerSchema.safeParse({ ...valid, password: pw, passwordConfirm: pw }).success,
-    ).toBe(false);
-  });
-
-  it('rejects a password without a special character', () => {
-    const pw = 'NoSpecial1A';
-    expect(
-      registerSchema.safeParse({ ...valid, password: pw, passwordConfirm: pw }).success,
-    ).toBe(false);
+  it.each(['Ab1!', 'nouppercase1!', 'NoDigitsHere!', 'NoSpecial1A'])('rejects a weak password %s', (password) => {
+    expect(registerSchema.safeParse({ ...valid, password }).success).toBe(false);
   });
 
   it('rejects unaccepted terms', () => {
     expect(registerSchema.safeParse({ ...valid, acceptedTerms: false }).success).toBe(false);
+  });
+
+  it('rejects a registration without the age confirmation', () => {
+    const result = registerSchema.safeParse({ ...valid, ageConfirmed: false });
+    expect(result.success).toBe(false);
+    expect(result.error?.issues[0]?.message).toBe('ageRequired');
   });
 });
 

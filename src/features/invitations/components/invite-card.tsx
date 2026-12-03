@@ -27,9 +27,12 @@ const LANG_NAMES: Record<string, string> = {
   ar: "العربية",
 };
 
-function inviteRoleToAuthRole(role: InvitationRole): 'school_admin' | 'teacher' | 'tutor' | 'student' {
-  if (role === 'TEACHER') return 'teacher';
-  if (role === 'STUDENT') return 'student';
+/**
+ * The role the invitee registers with. A teacher registers as a learner: `teacher` is never
+ * self-assigned (plan 97, Р7) — accepting the invitation gives it.
+ */
+function inviteRoleToAuthRole(role: InvitationRole): 'school_admin' | 'student' {
+  if (role === 'TEACHER' || role === 'STUDENT') return 'student';
   return 'school_admin';
 }
 

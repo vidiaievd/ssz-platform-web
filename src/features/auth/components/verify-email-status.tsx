@@ -1,12 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState, useTransition } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 
 import { Link, useRouter } from '@/lib/i18n/navigation';
 import { Button } from '@/components/ui/button';
 
-import { verifyEmailConfirmAction, resendVerificationAction } from '../actions/verify-email';
+import { verifyEmailConfirmAction } from '../actions/verify-email';
 import { resolvePostLoginPath } from '../utils/resolve-post-login-path';
 import { POST_VERIFY_NEXT_KEY } from './check-email-screen';
 import { track } from '@/lib/analytics/track';
@@ -22,8 +22,6 @@ export function VerifyEmailStatus({ token, next }: VerifyEmailStatusProps) {
   const router = useRouter();
   const [status, setStatus] = useState<'verifying' | 'success' | 'signIn' | 'error'>('verifying');
   const [errorCode, setErrorCode] = useState<string | null>(null);
-  const [isPending, startTransition] = useTransition();
-  const [resendDone, setResendDone] = useState(false);
   const calledRef = useRef(false);
 
   useEffect(() => {
@@ -55,16 +53,6 @@ export function VerifyEmailStatus({ token, next }: VerifyEmailStatusProps) {
       router.replace(destination);
     });
   }, [token, router, next]);
-
-  function handleResend() {
-    startTransition(async () => {
-      const result = await resendVerificationAction();
-      if (result.ok) {
-        track({ name: 'verify_resent' });
-        setResendDone(true);
-      }
-    });
-  }
 
   if (status === 'verifying') {
     return (
@@ -101,13 +89,10 @@ export function VerifyEmailStatus({ token, next }: VerifyEmailStatusProps) {
       <p className="text-sm text-(--ssz-text-muted)">
         {errorCode === 'not_found' ? t('errorExpired') : t('errorDescription')}
       </p>
-      {resendDone ? (
-        <p className="text-sm text-(--ssz-text-muted)">{t('resendSuccess')}</p>
-      ) : (
-        <Button variant="outline" size="sm" onClick={handleResend} loading={isPending}>
-          {t('resend')}
-        </Button>
-      )}
+      {/* The code screen asks for the address when it does not know it, and sends a new letter. */}
+      <Button asChild variant="outline" size="sm">
+        <Link href="/verify-email">{t('resend')}</Link>
+      </Button>
       <Link href="/login" className="text-sm text-(--ssz-text-link) hover:underline">
         {t('signIn')}
       </Link>

@@ -13,6 +13,7 @@ export const VALIDATION_KEYS = [
   'passwordSpecial',
   'passwordsMismatch',
   'termsRequired',
+  'ageRequired',
 ] as const;
 
 export type ValidationKey = (typeof VALIDATION_KEYS)[number];

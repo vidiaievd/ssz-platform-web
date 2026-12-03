@@ -56,7 +56,7 @@ export async function MarketingNav() {
                   <Link href="/login">{tNav('signIn')}</Link>
                 </Button>
                 <Button variant="outline" size="sm" asChild className="hidden sm:inline-flex">
-                  <Link href="/register?step=org">{tNav('forSchools')}</Link>
+                  <Link href="/register/tutor">{tNav('forSchools')}</Link>
                 </Button>
                 <Button variant="primary" size="sm" asChild>
                   <Link href="/register/student">{tNav('startLearning')}</Link>
