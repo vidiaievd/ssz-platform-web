@@ -216,6 +216,8 @@ export const STUDENT_NAMESPACES = [
   'Settings',
   'WorkspaceSwitcher',
   'SchoolLifecycle',
+  // Settings → «Questionnaire» shows the onboarding screens again (plan 97, step 13).
+  'Onboarding',
 ] as const satisfies readonly Namespace[];
 
 export const SCHOOL_NAMESPACES = [

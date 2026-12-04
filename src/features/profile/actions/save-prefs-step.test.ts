@@ -14,7 +14,7 @@ vi.mock('next/headers', () => ({
   headers: async () => new Headers(),
 }));
 
-const { saveTutorStepAction, savePrefsStepAction, skipPrefsStepAction } =
+const { saveTutorStepAction } =
   await import('./save-prefs-step');
 
 const VALID_TUTOR_INPUT = {
@@ -100,61 +100,5 @@ describe('saveTutorStepAction', () => {
     expect(result.ok).toBe(false);
     if (result.ok) return;
     expect(result.error.code).toBe('validation');
-  });
-});
-
-describe('savePrefsStepAction', () => {
-  beforeEach(() => vi.clearAllMocks());
-
-  it('POSTs to create the student profile', async () => {
-    let method = '';
-    server.use(
-      http.post('http://profile.test/api/v1/profiles/me/student', ({ request }) => {
-        method = request.method;
-        return HttpResponse.json({}, { status: 201 });
-      }),
-    );
-
-    const result = await savePrefsStepAction({
-      nativeLanguage: 'en',
-      targetLanguages: [{ code: 'nb', level: 'A1' }],
-    });
-
-    expect(result.ok).toBe(true);
-    expect(method).toBe('POST');
-  });
-
-  it('treats 409 from student profile as success (profile already exists)', async () => {
-    server.use(
-      http.post('http://profile.test/api/v1/profiles/me/student', () =>
-        HttpResponse.json({ title: 'Conflict' }, { status: 409 }),
-      ),
-    );
-
-    const result = await savePrefsStepAction({
-      nativeLanguage: 'en',
-      targetLanguages: [],
-    });
-
-    expect(result.ok).toBe(true);
-  });
-});
-
-describe('skipPrefsStepAction', () => {
-  beforeEach(() => vi.clearAllMocks());
-
-  it('POSTs empty preferences to create student profile', async () => {
-    let body: unknown;
-    server.use(
-      http.post('http://profile.test/api/v1/profiles/me/student', async ({ request }) => {
-        body = await request.json();
-        return HttpResponse.json({}, { status: 201 });
-      }),
-    );
-
-    const result = await skipPrefsStepAction();
-
-    expect(result.ok).toBe(true);
-    expect(body).toMatchObject({ nativeLanguage: null, targetLanguages: [] });
   });
 });

@@ -3,7 +3,8 @@ import { Check } from 'lucide-react';
 
 import { resolveIntent } from '@/lib/enrollment/intent';
 import { decodeStudentInvite } from '@/features/enrollment/lib/decode-invite';
-import { EnrollmentRegisterForm } from '@/features/enrollment/components/register-form';
+import { postVerifyNext } from '@/features/enrollment/lib/post-register-path';
+import { UserRegisterForm } from '@/features/auth/components/user-register-form';
 
 type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -11,6 +12,7 @@ type Props = {
 
 export default async function RegisterStudentPage({ searchParams }: Props) {
   const t = await getTranslations('Auth.RegisterStudent');
+  const tRegister = await getTranslations('Auth.Register');
   const params = await searchParams;
 
   // Build URLSearchParams from the plain object Next.js provides
@@ -60,10 +62,12 @@ export default async function RegisterStudentPage({ searchParams }: Props) {
         </ul>
       )}
 
-      <EnrollmentRegisterForm
-        intent={intent}
+      <UserRegisterForm
+        role="student"
         prefillEmail={prefillEmail}
-        schoolName={schoolName}
+        next={postVerifyNext(intent)}
+        inviteToken={intent.kind === 'invited' ? intent.token : undefined}
+        notice={intent.kind === 'join_school' && schoolName ? tRegister('joiningSchool', { school: schoolName }) : undefined}
       />
     </div>
   );

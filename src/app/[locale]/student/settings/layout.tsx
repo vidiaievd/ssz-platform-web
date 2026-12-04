@@ -6,6 +6,7 @@ export default async function StudentSettingsLayout({ children }: { children: Re
   const t = await getTranslations('Settings');
   const nav = [
     { href: '/student/settings/profile', label: t('nav.profile') },
+    { href: '/student/settings/intake', label: t('nav.intake') },
     { href: '/student/settings/account', label: t('nav.account') },
     { href: '/student/settings/notifications', label: t('nav.notifications') },
   ];

@@ -2,7 +2,7 @@
 
 import { AppError, isAppError } from '@/lib/errors';
 import { serverFetch } from '@/lib/api/server-fetcher';
-import { writeAuthCookies } from '@/lib/auth/cookies';
+import { writeAuthCookies, writePendingVerifyEmail } from '@/lib/auth/cookies';
 import { decodeJwtPayload } from '@/lib/auth/decode-jwt';
 import { tryAction } from '@/lib/result';
 import type { AuthTokensResponse } from '@/lib/api/generated/schemas';
@@ -54,6 +54,8 @@ export async function loginAction(input: LoginInput) {
       // Only this 403 means "confirm your email"; a blocked account (403 ACCOUNT_BLOCKED) and a
       // lockout (423 ACCOUNT_LOCKED) go back to the form as errors it names itself.
       if (isAppError(e) && authRefusalOf(e)?.kind === 'email_not_verified') {
+        // The "check your email" screen asks for the code for this address (plan 97, step 11).
+        await writePendingVerifyEmail(parsed.data.email);
         return { stage: 'email_not_verified' };
       }
       throw e;

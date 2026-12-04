@@ -5,5 +5,17 @@
   "getStarted": "Get started",
   "startLearning": "Start learning",
   "forSchools": "For schools",
-  "goToDashboard": "My dashboard"
+  "goToDashboard": "My dashboard",
+  "Legal": {
+    "version": "Version {version}",
+    "draft": "This is a draft. The full text is being prepared and will replace this page before the public launch.",
+    "terms": {
+      "title": "Terms of use",
+      "summary": "You use the service to learn languages; you keep your account details safe and do not misuse the materials of schools and tutors."
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "summary": "We keep only what learning needs: your email, the answers of the onboarding questionnaire and your progress. You can download your data or delete your account in the account settings."
+    }
+  }
 }

@@ -57,7 +57,7 @@ export default async function HomePage() {
                   <Link href="/register/student">{t('ctaStudent')}</Link>
                 </Button>
                 <Button variant="outline" size="lg" asChild>
-                  <Link href="/register?step=org">{t('ctaSchool')}</Link>
+                  <Link href="/register/tutor">{t('ctaSchool')}</Link>
                 </Button>
               </>
             )}
@@ -114,7 +114,7 @@ export default async function HomePage() {
             </p>
             <div className="mt-6">
               <Button variant="outline" size="sm" asChild>
-                <Link href="/register?step=org">{t('ctaSchool')}</Link>
+                <Link href="/register/tutor">{t('ctaSchool')}</Link>
               </Button>
             </div>
           </div>

@@ -150,5 +150,171 @@
       "counter": "{count}/400"
     },
     "reassurance": "Du kan oppdatere alt dette — og legge til bilde, sertifikater og tilgjengelighet — fra tutorprofilen din."
+  },
+  "intake": {
+    "progress": "Spørsmål {current} av {total}",
+    "back": "Tilbake",
+    "next": "Neste",
+    "later": "Senere",
+    "finish": "Ferdig",
+    "save": "Lagre",
+    "saved": "Lagret",
+    "saveFailed": "Kunne ikke lagre — prøv igjen",
+    "about": {
+      "title": "Om deg",
+      "subtitle": "Så vi vet hva vi skal kalle deg og hvilket språk vi forklarer på.",
+      "displayName": "Hva skal vi kalle deg?",
+      "displayNamePlaceholder": "Navnet ditt",
+      "uiLocale": "Språk i appen",
+      "explanationLanguage": "Forklar regler og feil på",
+      "explanationHint": "KI-hjelperen og hintene bruker dette språket. En skole kan velge sitt eget.",
+      "nativeLanguage": "Morsmål",
+      "nativeHint": "Hjelper oss å forklare det som er vanskelig for dem som snakker språket ditt.",
+      "languagePlaceholder": "Velg et språk"
+    },
+    "languages": {
+      "title": "Hva vil du lære?",
+      "subtitle": "Velg ett eller flere — disse språkene har allerede kurs.",
+      "studyLabel": "Språk du vil lære",
+      "catalogUnavailable": "Vi kunne ikke laste kurslisten. Velg språket ditt:",
+      "pickLanguage": "Velg et språk",
+      "otherTitle": "Et annet språk?",
+      "otherHint": "Det finnes ikke noe kurs ennå. Si fra — vi gir beskjed når det kommer.",
+      "addOther": "Legg til et språk",
+      "removeOther": "Fjern {language}"
+    },
+    "level": {
+      "title": "Hvor godt kan du {language}?",
+      "subtitle": "Ditt eget anslag holder — en nivåtest kan justere det senere.",
+      "label": "Nivå",
+      "options": {
+        "A0": {
+          "title": "Fra null",
+          "description": "Jeg kan ikke språket ennå."
+        },
+        "A1": {
+          "title": "Noen ord",
+          "description": "Jeg kan hilse, presentere meg og forstå enkle setninger."
+        },
+        "A2": {
+          "title": "Hverdagsbasis",
+          "description": "Jeg klarer meg i butikken eller hos legen med korte setninger."
+        },
+        "B1": {
+          "title": "Jeg klarer meg",
+          "description": "Jeg kan snakke om kjente ting og følge med når folk snakker rolig."
+        },
+        "B2": {
+          "title": "Trygg",
+          "description": "Jeg følger nyhetene og diskuterer jobbtemaer uten store problemer."
+        },
+        "C1": {
+          "title": "Flytende",
+          "description": "Jeg leser og snakker fritt og finpusser nyanser og stil."
+        }
+      },
+      "unknown": {
+        "title": "Vet ikke",
+        "description": "Vi finner det ut mens du lærer."
+      }
+    },
+    "goal": {
+      "title": "Hvorfor lærer du {language}?",
+      "subtitle": "Hovedgrunnen — vi velger kurs og temaer etter den.",
+      "label": "Mål",
+      "options": {
+        "exam": "En prøve",
+        "work": "Jobb",
+        "life": "Livet i landet",
+        "study": "Studier",
+        "personal": "For meg selv"
+      },
+      "exams": {
+        "label": "Hvilken prøve?",
+        "otherPlaceholder": "Navnet på prøven",
+        "options": {
+          "norskproven_a2_b1": "Norskprøven A2–B1",
+          "norskproven_b1_b2": "Norskprøven B1–B2",
+          "norskproven_c1": "Norskprøven C1 (høyere akademisk nivå)",
+          "bergenstesten": "Bergenstesten",
+          "ielts": "IELTS",
+          "cambridge_b2_first": "Cambridge B2 First",
+          "cambridge_c1_advanced": "Cambridge C1 Advanced",
+          "other": "En annen prøve"
+        }
+      },
+      "fields": {
+        "label": "Innen hvilket felt?",
+        "otherPlaceholder": "Feltet ditt",
+        "options": {
+          "it": "IT",
+          "health": "Helse",
+          "construction": "Bygg og anlegg",
+          "care": "Omsorg",
+          "other": "Noe annet"
+        }
+      },
+      "deadline": {
+        "label": "Innen når? (valgfritt)",
+        "hint": "La feltet stå tomt hvis det ikke er noen frist.",
+        "clear": "Ingen frist"
+      }
+    },
+    "interests": {
+      "title": "Hva liker du å snakke om?",
+      "subtitle": "Opptil fem temaer — tekster og samtaler bygger på dem.",
+      "label": "Interesser",
+      "counter": "{used} av {max} valgt",
+      "options": {
+        "work": "Jobb",
+        "family": "Familie og hjem",
+        "travel": "Reise",
+        "news": "Nyheter",
+        "sport": "Sport",
+        "technology": "Teknologi",
+        "cooking": "Matlaging",
+        "culture": "Kultur og film",
+        "nature": "Natur",
+        "books": "Bøker"
+      },
+      "own": "Eget tema",
+      "ownPlaceholder": "F.eks. sjakk"
+    },
+    "rhythm": {
+      "title": "Hvor mye tid om dagen?",
+      "subtitle": "Litt hver dag virker bedre enn mye én gang i uka.",
+      "label": "Minutter om dagen",
+      "option": "{minutes} min",
+      "optionPlus": "{minutes}+ min",
+      "hint": "Du kan endre det når som helst i innstillingene."
+    },
+    "done": {
+      "title": "Alt klart, {name}!",
+      "body": "Vi har lagret svarene dine. Du kan endre dem i innstillingene når som helst.",
+      "cta": "Begynn å lære"
+    },
+    "problem": {
+      "DISPLAY_NAME_REQUIRED": "Si hva vi skal kalle deg",
+      "DISPLAY_NAME_TOO_LONG": "Høyst 40 tegn",
+      "EXPLANATION_LANGUAGE_REQUIRED": "Velg et språk",
+      "NATIVE_LANGUAGE_REQUIRED": "Velg morsmålet ditt",
+      "LANGUAGES_REQUIRED": "Velg minst ett språk",
+      "LANGUAGE_REPEATED": "Hvert språk bare én gang",
+      "LEVEL_REQUIRED": "Velg et nivå — eller «Vet ikke»",
+      "LEVEL_UNKNOWN": "Velg et nivå fra listen",
+      "GOAL_REQUIRED": "Velg et mål",
+      "GOAL_UNKNOWN": "Velg et mål fra listen",
+      "GOAL_DETAIL_REQUIRED": "Velg ett av alternativene",
+      "GOAL_DETAIL_NOT_ALLOWED": "Dette målet trenger ingen detaljer",
+      "GOAL_DETAIL_UNKNOWN": "Velg ett av alternativene",
+      "GOAL_NOTE_REQUIRED": "Skriv noen ord",
+      "GOAL_NOTE_NOT_ALLOWED": "Her trengs ingen tekst",
+      "GOAL_NOTE_TOO_LONG": "Høyst 60 tegn",
+      "DEADLINE_INVALID": "Velg en dato i kalenderen",
+      "INTERESTS_UNKNOWN": "Velg temaer fra listen",
+      "INTERESTS_TOO_MANY": "Høyst fem temaer, ditt eget medregnet",
+      "INTEREST_NOTE_TOO_LONG": "Høyst 40 tegn",
+      "DAILY_GOAL_REQUIRED": "Velg hvor mye tid om dagen"
+    }
   }
 }

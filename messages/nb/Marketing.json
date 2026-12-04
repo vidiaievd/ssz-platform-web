@@ -5,5 +5,17 @@
   "getStarted": "Kom i gang",
   "startLearning": "Begynn å lære",
   "forSchools": "For skoler",
-  "goToDashboard": "Min oversikt"
+  "goToDashboard": "Min oversikt",
+  "Legal": {
+    "version": "Versjon {version}",
+    "draft": "Dette er et utkast. Den fullstendige teksten er under arbeid og erstatter denne siden før lanseringen.",
+    "terms": {
+      "title": "Bruksvilkår",
+      "summary": "Du bruker tjenesten til å lære språk, holder innloggingen din trygg og misbruker ikke materiellet til skoler og lærere."
+    },
+    "privacy": {
+      "title": "Personvernerklæring",
+      "summary": "Vi lagrer bare det læringen trenger: e-posten din, svarene i spørreskjemaet og fremgangen din. Du kan laste ned dataene dine eller slette kontoen i kontoinnstillingene."
+    }
+  }
 }

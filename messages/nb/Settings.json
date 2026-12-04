@@ -10,7 +10,8 @@
     "progress": "Hva elevene ser",
     "recipe": "Timeoppskrift",
     "new": "Ny",
-    "danger": "Faresone"
+    "danger": "Faresone",
+    "intake": "Spørreskjema"
   },
   "progress": {
     "eyebrow": "Skole",
@@ -279,5 +280,9 @@
       "website": "Skriv inn en full adresse som begynner med https://",
       "email": "Skriv inn en gyldig e-postadresse."
     }
+  },
+  "intake": {
+    "title": "Spørreskjema",
+    "subtitle": "Språkene, målene og rytmen din — de samme spørsmålene som i starten."
   }
 }

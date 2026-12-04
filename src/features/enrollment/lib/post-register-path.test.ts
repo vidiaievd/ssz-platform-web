@@ -1,20 +1,18 @@
 import { describe, expect, it } from 'vitest';
 
-import { postRegisterPath } from './post-register-path';
+import { postVerifyNext } from './post-register-path';
 
 // Plan 91, finding 1.8-4: the learner was sent to /student, a signed-in page, and landed on the login form.
-describe('postRegisterPath', () => {
-  it('sends a self-study learner to the check-your-email screen', () => {
-    expect(postRegisterPath({ kind: 'explore' })).toBe('/verify-email');
+describe('postVerifyNext', () => {
+  it('a self-study learner goes to the role’s own start', () => {
+    expect(postVerifyNext({ kind: 'explore' })).toBeUndefined();
   });
 
-  it('sends an invited learner there too', () => {
-    expect(postRegisterPath({ kind: 'invited', token: 't' })).toBe('/verify-email');
+  it('an invited learner follows the accepted invite', () => {
+    expect(postVerifyNext({ kind: 'invited', token: 't' })).toBeUndefined();
   });
 
   it('keeps the school page as the place to land after confirming', () => {
-    expect(postRegisterPath({ kind: 'join_school', schoolSlug: 'nordick' })).toBe(
-      '/verify-email?next=%2Fs%2Fnordick%3Fregistered%3Dtrue',
-    );
+    expect(postVerifyNext({ kind: 'join_school', schoolSlug: 'nordick' })).toBe('/s/nordick?registered=true');
   });
 });

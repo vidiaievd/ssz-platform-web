@@ -4,13 +4,20 @@ import { LanguageSwitcher } from '@/components/shared/language-switcher';
 import { ThemeToggle } from '@/components/shared/theme-toggle';
 import { CheckEmailScreen } from '@/features/auth/components/check-email-screen';
 import { VerifyEmailStatus } from '@/features/auth/components/verify-email-status';
+import { readPendingVerifyEmail } from '@/lib/auth/cookies';
 
 type VerifyEmailPageProps = {
-  searchParams: Promise<{ token?: string; next?: string }>;
+  /**
+   * `sent=1` — a letter went out just now (registration), the resend button waits its minute.
+   * `client=mobile` — the letter was asked for in the VoxOrd app (auth adds it to the link).
+   */
+  searchParams: Promise<{ token?: string; next?: string; sent?: string; client?: string }>;
 };
 
 export default async function VerifyEmailPage({ searchParams }: VerifyEmailPageProps) {
-  const { token, next } = await searchParams;
+  const { token, next, sent, client } = await searchParams;
+  // The address waiting for its code (plan 97, step 11) — never in the URL.
+  const email = token ? undefined : await readPendingVerifyEmail();
 
   return (
     <div className="flex min-h-screen flex-col bg-(--ssz-bg-base)">
@@ -30,10 +37,10 @@ export default async function VerifyEmailPage({ searchParams }: VerifyEmailPageP
                 <p className="text-center text-sm text-(--ssz-text-muted)">…</p>
               }
             >
-              <VerifyEmailStatus token={token} next={next} />
+              <VerifyEmailStatus token={token} next={next} fromApp={client === 'mobile'} />
             </Suspense>
           ) : (
-            <CheckEmailScreen next={next} />
+            <CheckEmailScreen next={next} email={email} justSent={sent === '1'} />
           )}
         </div>
       </main>
