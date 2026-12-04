@@ -779,6 +779,32 @@ describe('TextLessonPage — rail placement', () => {
     expect(screen.getAllByRole('region', { name: 'En vanlig arbeidsdag' })).toHaveLength(1);
   });
 
+  it('marks the paragraph the narration is on, by the paragraphs’ length (OQ-130 б)', () => {
+    mockHappyPath();
+    useBestLessonVariant.mockReturnValue({ isLoading: false, isError: false, data: NARRATED, refetch: vi.fn() });
+    useMediaAsset.mockReturnValue({ data: { id: 'media-1', url: 'https://cdn.test/n.mp3' } });
+    setViewportWide(false);
+
+    const { container } = renderInShell();
+    const marked = () =>
+      [...container.querySelectorAll('[aria-current="location"]')].map((el) => el.textContent);
+    expect(marked()).toEqual([]);
+
+    // 20 + 24 characters over a 44-second clip: second 25 is in the second paragraph.
+    const audio = container.querySelector('audio')!;
+    Object.defineProperty(audio, 'duration', { configurable: true, value: 44 });
+    act(() => {
+      fireEvent(audio, new Event('loadedmetadata'));
+    });
+    audio.currentTime = 25;
+    act(() => {
+      fireEvent(audio, new Event('timeupdate'));
+    });
+
+    expect(marked()).toHaveLength(1);
+    expect(marked()[0]).toContain('Hun jobber på sykehuset.');
+  });
+
   it('keeps the word card in the rail even with no audio and no coverage', () => {
     mockHappyPath();
     setViewportWide(true);

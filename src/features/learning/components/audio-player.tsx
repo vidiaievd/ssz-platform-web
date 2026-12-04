@@ -2,7 +2,7 @@
 
 import { Pause, Play, RotateCcw, RotateCw, Volume2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 import { cn } from '@/lib/utils';
 
@@ -15,6 +15,8 @@ export interface AudioPlayerProps {
   interactive?: boolean;
   compact?: boolean;
   className?: string;
+  /** Told the playback state whenever it changes — a reader follows the narration by it. */
+  onProgress?: (progress: { playing: boolean; current: number; duration: number }) => void;
 }
 
 export function AudioPlayer({
@@ -23,12 +25,17 @@ export function AudioPlayer({
   interactive = true,
   compact = false,
   className,
+  onProgress,
 }: AudioPlayerProps) {
   const t = useTranslations('Learning.audio');
   const audioRef = useRef<HTMLAudioElement>(null);
   const hasAudio = interactive && !!src;
   const { playing, duration, current, speed, loading, error, togglePlay, seek, scrubTo, cycleSpeed } =
     useMediaPlayer(audioRef, hasAudio, { persistKey: hasAudio ? src : undefined });
+
+  useEffect(() => {
+    onProgress?.({ playing, current, duration });
+  }, [onProgress, playing, current, duration]);
 
   function onScrub(e: React.ChangeEvent<HTMLInputElement>) {
     scrubTo(parseFloat(e.target.value));

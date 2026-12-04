@@ -504,17 +504,23 @@ export function ShortAnswerSolver({
           />
         </div>
       )}
-      {precheckOn && question !== undefined && phase === 'writing' && review === null && (
-        // Remounted per question, so a panel never outlives the text it was about.
-        <QuestionPrecheck
-          key={question.id}
-          exerciseId={exerciseId}
-          attemptId={attemptId}
-          questionId={question.id}
-          text={value}
-          disabled={answer.isPending}
-        />
-      )}
+      {precheckOn &&
+        projection.settings.aiStage &&
+        question !== undefined &&
+        phase === 'writing' &&
+        review === null && (
+          // Remounted per question, so a panel never outlives the text it was about. A set has no
+          // key to read before hand-in, so with the author's AI off there is nothing to check
+          // (plan 91, 1.8-62).
+          <QuestionPrecheck
+            key={question.id}
+            exerciseId={exerciseId}
+            attemptId={attemptId}
+            questionId={question.id}
+            text={value}
+            disabled={answer.isPending}
+          />
+        )}
     </div>
   );
 }

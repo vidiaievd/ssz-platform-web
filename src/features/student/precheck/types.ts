@@ -76,8 +76,10 @@ export type PrecheckAi =
   /**
    * `exercise_limit`, `learner_limit`, `pool_empty`, `unaskable`, `not_available`, … `periodEnd`
    * (ISO) on `pool_empty` when the server knew it: when the payer's credits renew (plan 96, step 5).
+   * `detail` — what an `unaskable` lacked: `empty_answer`, or `ai_off` / `no_checks` /
+   * `machine_cannot_check`, the author left a model nothing to read (plan 91, 1.8-62).
    */
-  | { status: 'refused'; reason: string; periodEnd?: string }
+  | { status: 'refused'; reason: string; detail?: string; periodEnd?: string }
   | { status: 'failed'; errorCode: string }
   /** `key_settles`, or why this school's learner cannot ask a model. */
   | { status: 'not_asked'; reason: string };
