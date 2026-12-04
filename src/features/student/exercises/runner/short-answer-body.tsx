@@ -29,6 +29,7 @@ import type { HandedIn } from '../api/use-attempt';
 
 import { Instr } from './instr';
 import { nextUnreached, unansweredCount, type ShortAnswerWalk } from './short-answer-walk';
+import { PassageMarkdown } from './passage-markdown';
 
 /**
  * Where the runner is in one question — README "Screen 2", state machine.
@@ -530,9 +531,10 @@ export function ShortAnswerBody({
 
       {/* `reading` only. A `listening` transcript is the author's own and the projection
           never sends it; an `opinion` question has no passage to send. */}
+      {/* The passage is the lesson's Markdown — quotes, lists, bold (plan 91, 1.8-64). */}
       {question.passage?.trim() && (
         <div
-          className="mb-3 px-3.5 py-3 whitespace-pre-wrap"
+          className="mb-3 px-3.5 py-3"
           style={{
             borderLeft: '2px solid var(--ssz-border-strong)',
             background: 'var(--ssz-bg-subtle)',
@@ -543,7 +545,7 @@ export function ShortAnswerBody({
             color: 'var(--ssz-text-secondary)',
           }}
         >
-          {question.passage}
+          <PassageMarkdown text={question.passage} />
         </div>
       )}
 
