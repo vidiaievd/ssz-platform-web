@@ -3,7 +3,7 @@ import { type NextRequest, NextResponse } from 'next/server';
 import { serverFetch } from '@/lib/api/server-fetcher';
 import { openableDue, splitDue } from '@/features/learning/lib/due-split';
 import { isAppError } from '@/lib/errors';
-import type { School } from '@/features/school/types';
+import type { SchoolLifecycleStatus } from '@/features/school-lifecycle/types';
 import { schoolNotActiveStatus } from '@/features/school-lifecycle/lib/lifecycle-errors';
 import type { Container, ContainerItem, ContainerSection } from '@/features/content/types';
 import type {
@@ -18,6 +18,13 @@ import type {
   UnitStatus,
   UnitSummary,
 } from '@/features/learning/types';
+
+/** `GET schools/:id/status` of organization — the lifecycle alone (plan 91, OQ-139). */
+interface SchoolLifecycle {
+  status?: SchoolLifecycleStatus;
+  closesAt?: string | null;
+  purgeAt?: string | null;
+}
 
 /* ── Raw upstream shapes (learning-service, post course-redesign) ──────
  * These no longer match the BFF-facing types in @/features/learning/types
@@ -301,17 +308,18 @@ export async function GET(
     const srsExerciseDue = srsSplit.exercises.length;
 
     // The school behind the course, so the screen can say it is read only. Best effort: a
-    // failed read must not hide the course, and an older service sends no status.
-    let school: School | null = null;
-    let closedByNotFound = false;
+    // failed read must not hide the course. Read through the status slice (plan 91, OQ-139): a
+    // learner without a school is not on the publisher's roster, and `GET schools/:id` answers
+    // them 403 — every status, `closed` included, comes back here.
+    let school: SchoolLifecycle | null = null;
     if (container.ownerSchoolId) {
       try {
-        school = await serverFetch<School>({ service: 'organization', path: `/schools/${container.ownerSchoolId}` });
-      } catch (e) {
+        school = await serverFetch<SchoolLifecycle>({
+          service: 'organization',
+          path: `/schools/${container.ownerSchoolId}/status`,
+        });
+      } catch {
         school = null;
-        // Organization answers 404 to a learner for a closed school (plan 90, Q13): the course
-        // is still readable as history, and the screen must say the school is closed.
-        if (isAppError(e) && e.code === 'not_found') closedByNotFound = true;
       }
     }
 
@@ -322,7 +330,7 @@ export async function GET(
       targetLanguage: container.targetLanguage,
       maintenanceStatus: container.maintenanceStatus,
       maintenanceSource: container.maintenanceSource ?? null,
-      schoolStatus: school?.status ?? (closedByNotFound ? 'closed' : undefined),
+      schoolStatus: school?.status,
       schoolClosesAt: school?.closesAt ?? null,
     };
 

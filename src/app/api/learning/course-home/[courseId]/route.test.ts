@@ -439,7 +439,21 @@ describe('GET /api/learning/course-home/[courseId]', () => {
     expect(body.courseInfo.schoolStatus).toBeUndefined();
   });
 
-  it('reads a 404 for the owning school as closed (plan 90, Q13)', async () => {
+  it('reads the owning school through its status slice, closed included (plan 91, OQ-139)', async () => {
+    mockUpstreams({ container: { ...MOCK_CONTAINER, ownerSchoolId: 'school-1' } as Container });
+    vi.mocked(serverFetch).mockResolvedValueOnce({ schoolId: 'school-1', status: 'closed', closesAt: null, purgeAt: '2027-06-01T00:00:00Z' });
+
+    const res = await GET(makeRequest(), PARAMS);
+
+    expect(res.status).toBe(200);
+    expect(vi.mocked(serverFetch)).toHaveBeenCalledWith(
+      expect.objectContaining({ service: 'organization', path: '/schools/school-1/status' }),
+    );
+    const body = (await res.json()) as { courseInfo: { schoolStatus?: string } };
+    expect(body.courseInfo.schoolStatus).toBe('closed');
+  });
+
+  it('shows no school status when the school is unknown', async () => {
     mockUpstreams({ container: { ...MOCK_CONTAINER, ownerSchoolId: 'school-1' } as Container });
     vi.mocked(serverFetch).mockRejectedValueOnce(new AppError('not_found', 'Not found'));
 
@@ -447,7 +461,7 @@ describe('GET /api/learning/course-home/[courseId]', () => {
 
     expect(res.status).toBe(200);
     const body = (await res.json()) as { courseInfo: { schoolStatus?: string } };
-    expect(body.courseInfo.schoolStatus).toBe('closed');
+    expect(body.courseInfo.schoolStatus).toBeUndefined();
   });
 
   it('says 409 SCHOOL_NOT_ACTIVE when the owning school is closed', async () => {
