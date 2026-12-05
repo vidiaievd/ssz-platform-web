@@ -182,10 +182,10 @@
     "types": {
       "multiple_choice": "Множественный выбор",
       "multiple_choice_group": "Блок вопросов с выбором",
-      "fill_in_blank": "Заполните пропуск",
+      "fill_in_blank": "Заполнение пропуска",
       "translate_to_target": "Перевод на целевой язык",
       "translate_from_target": "Перевод с целевого языка",
-      "match_pairs": "Сопоставьте пары",
+      "match_pairs": "Сопоставление пар",
       "short_answer": "Краткий ответ",
       "writing_task": "Письменное задание",
       "sentence_schema": "Схема предложения",
