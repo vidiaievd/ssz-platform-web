@@ -61,7 +61,8 @@ export function ClipButtons({
               className={buttonClass}
             >
               <Volume2 aria-hidden className="h-4 w-4" />
-              {playing === clip.word ? t('playing') : clip.word}
+              {/* One clip is the step's carrier frame — «Listen»; a pair names its words (as VoxOrd). */}
+              {playing === clip.word ? t('playing') : clips.length === 1 ? t('listen') : clip.word}
             </button>
             {alone !== undefined && (
               <button
