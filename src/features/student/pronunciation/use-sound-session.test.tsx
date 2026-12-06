@@ -45,6 +45,7 @@ const take = (over: Partial<TakeResult>): TakeResult => ({
   reason: null,
   verdict: { measured: true, passed: true, key: null },
   feedback: null,
+  envelope: null,
   toneme: null,
   events: [],
   session: session({ takeIndex: 1, takes: 1 }),

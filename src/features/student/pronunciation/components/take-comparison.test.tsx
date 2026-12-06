@@ -39,7 +39,7 @@ const words = [
   },
 ] as unknown as FeedbackWord[];
 
-function setup() {
+function setup(envelope: { stepMs: number; levels: number[] } | null = null) {
   const el = {
     src: '',
     currentTime: 0,
@@ -71,6 +71,7 @@ function setup() {
         }}
         reference={reference}
         words={words}
+        envelope={envelope}
         playerDeps={{
           createAudio: () => el as unknown as HTMLAudioElement,
           frame: (cb) => frames.push(cb),
@@ -103,5 +104,17 @@ describe('TakeComparison (plan 91, П-24)', () => {
       await Promise.resolve();
     });
     expect(played).toEqual(['https://media/kyss.wav@0.04', 'blob:take@1.14']);
+  });
+
+  it('draws the take from the verdict envelope when there is one, finer than media peaks (1.8-107)', () => {
+    const bars = () => screen.getByTestId('wave-try').querySelectorAll('rect[opacity="0.85"]').length;
+    setup();
+    // 24 peaks over 2.4 s: the word's ~0.8 s is a handful of bars.
+    const coarse = bars();
+    expect(coarse).toBeLessThan(10);
+    document.body.innerHTML = '';
+    setup({ stepMs: 20, levels: new Array(120).fill(0.5) });
+    // The same span in 20 ms frames: five times as many.
+    expect(bars()).toBeGreaterThanOrEqual(coarse * 4);
   });
 });

@@ -13,6 +13,7 @@ import type {
   SoundSession,
   SoundStatus,
   StepEvent,
+  TakeEnvelope,
   TakeResult,
 } from './types';
 
@@ -205,6 +206,18 @@ function parseMelody(raw: unknown): Melody | null {
   return { stepMs, learner, reference };
 }
 
+function parseEnvelope(raw: unknown): TakeEnvelope | null {
+  if (!isRec(raw)) return null;
+  const stepMs = num(raw.stepMs);
+  if (stepMs === null || stepMs <= 0 || !Array.isArray(raw.levels) || raw.levels.length === 0) return null;
+  const levels: number[] = [];
+  for (const l of raw.levels) {
+    if (typeof l !== 'number' || !Number.isFinite(l)) return null;
+    levels.push(l);
+  }
+  return { stepMs, levels };
+}
+
 export function parseTake(raw: unknown): TakeResult | null {
   if (!isRec(raw)) return null;
   if (raw.outcome !== 'judged' && raw.outcome !== 'stopped' && raw.outcome !== 'retry') return null;
@@ -227,6 +240,7 @@ export function parseTake(raw: unknown): TakeResult | null {
             key: str(v.key),
           },
     feedback,
+    envelope: parseEnvelope(raw.envelope),
     toneme:
       t !== null && melody !== null && (t.tone === 1 || t.tone === 2) && typeof t.verdict === 'string'
         ? { tone: t.tone, verdict: t.verdict, melody }

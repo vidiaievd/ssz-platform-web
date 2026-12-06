@@ -127,6 +127,15 @@ describe('parseTake', () => {
     expect(r?.feedback?.summary).toBe('Close');
   });
 
+  it('reads the take envelope, and drops one of another shape (1.8-107)', () => {
+    expect(parseTake(take({ envelope: { stepMs: 20, levels: [0, 0.5, 1] } }))?.envelope).toEqual({
+      stepMs: 20,
+      levels: [0, 0.5, 1],
+    });
+    expect(parseTake(take({ envelope: { stepMs: 20, levels: [0, 'x'] } }))?.envelope).toBeNull();
+    expect(parseTake(take({}))?.envelope).toBeNull();
+  });
+
   it('refuses an unknown outcome', () => {
     expect(parseTake(take({ outcome: 'maybe' }))).toBeNull();
   });

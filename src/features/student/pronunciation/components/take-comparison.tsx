@@ -19,6 +19,7 @@ import {
   type SoundMark,
 } from '@/features/student/pronunciation-trainer/waves';
 
+import type { TakeEnvelope } from '../types';
 import type { TakeRecording } from '../use-sound-session';
 import type { WordReference } from '../use-word-clips';
 
@@ -30,6 +31,10 @@ import type { WordReference } from '../use-word-clips';
  * carrier frame — `heardWord` finds the word in what Azure timed), its sounds named and the weak
  * ones banded. A click on a wave plays it; a click on a sound plays that sound in the word alone,
  * then in the take. The toneme is not drawn here: its verdict has the two melodies.
+ *
+ * The take's wave is the verdict's envelope (20 ms frames, 1.8-107) when the engine sent one: media's
+ * 100 peaks of a 4–5 s take leave the word a dozen bars against the word alone's hundred. Both are
+ * on the axis of the whole recording, so the word is cut out of either by the same span.
  */
 
 export interface TakeComparisonProps {
@@ -38,11 +43,13 @@ export interface TakeComparisonProps {
   reference: WordReference | null;
   /** What the take's review timed. */
   words: readonly FeedbackWord[];
+  /** The verdict's loudness of the take; null or absent — media's peaks. */
+  envelope?: TakeEnvelope | null;
   /** For tests. */
   playerDeps?: WavePlayerDeps;
 }
 
-export function TakeComparison({ recording, reference, words, playerDeps }: TakeComparisonProps) {
+export function TakeComparison({ recording, reference, words, envelope = null, playerDeps }: TakeComparisonProps) {
   const t = useTranslations('Pronunciation.compare');
   const player = useWavePlayer(playerDeps);
 
@@ -71,7 +78,10 @@ export function TakeComparison({ recording, reference, words, playerDeps }: Take
       : {
           key: 'try',
           label: t('yours'),
-          peaks: slicePeaks(mine.peaks, mine.totalMs, span),
+          peaks:
+            envelope !== null
+              ? slicePeaks(envelope.levels, envelope.levels.length * envelope.stepMs, span)
+              : slicePeaks(mine.peaks, mine.totalMs, span),
           lengthMs: span.toMs - span.fromMs,
           marks: tryMarks,
         };

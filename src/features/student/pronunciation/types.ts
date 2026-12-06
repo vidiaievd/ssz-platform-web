@@ -98,11 +98,22 @@ export interface TakeVerdict {
   key: string | null;
 }
 
+/**
+ * The take's loudness, one value 0..1 per `stepMs` (20) from the start of the recording — the axis
+ * of the feedback's times (plan 91, 1.8-107). Finer than media's 100 peaks of the whole take.
+ */
+export interface TakeEnvelope {
+  stepMs: number;
+  levels: number[];
+}
+
 export interface TakeResult {
   outcome: 'judged' | 'stopped' | 'retry';
   reason: string | null;
   verdict: TakeVerdict | null;
   feedback: Feedback | null;
+  /** A sounds take's envelope; null for a toneme take or an engine before 1.8-107. */
+  envelope: TakeEnvelope | null;
   toneme: { tone: 1 | 2; verdict: string; melody: Melody } | null;
   events: StepEvent[];
   session: SoundSession;

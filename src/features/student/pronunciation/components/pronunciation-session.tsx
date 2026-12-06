@@ -357,7 +357,12 @@ function VerdictCard({
       {toneKey !== null && <p className="text-sm text-(--ssz-text-secondary)">{t(`tone.${toneKey}`)}</p>}
       {take.toneme !== null && <MelodyChart melody={take.toneme.melody} />}
       {word !== null && (
-        <TakeComparison recording={recording} reference={reference} words={take.feedback?.words ?? []} />
+        <TakeComparison
+          recording={recording}
+          reference={reference}
+          words={take.feedback?.words ?? []}
+          envelope={take.envelope ?? null}
+        />
       )}
       {take.feedback !== null && (take.feedback.summary !== '' || take.feedback.items.length > 0) && (
         <div className="flex flex-col gap-2 text-sm text-(--ssz-text-secondary)">
