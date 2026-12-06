@@ -94,8 +94,8 @@
     "targets": {
       "heading": "Мови, які ви хочете вивчати",
       "add": "Додати ще одну мову",
-      "remove": "Видалити {language}",
-      "removed": "Видалено {language}",
+      "remove": "Видалити: {language}",
+      "removed": "Видалено: {language}",
       "duplicate": {
         "error": "Ви вже додали цю мову"
       },
@@ -181,10 +181,10 @@
       "otherTitle": "Інша мова?",
       "otherHint": "Курсу з неї поки немає. Скажіть нам — повідомимо, коли з’явиться.",
       "addOther": "Додати мову",
-      "removeOther": "Прибрати {language}"
+      "removeOther": "Прибрати: {language}"
     },
     "level": {
-      "title": "Як добре ви знаєте {language}?",
+      "title": "Ваша {language} — на якому рівні?",
       "subtitle": "Досить вашої оцінки — пізніше її уточнить тест рівня.",
       "label": "Рівень",
       "options": {
@@ -219,7 +219,7 @@
       }
     },
     "goal": {
-      "title": "Навіщо ви вивчаєте {language}?",
+      "title": "Навіщо вам {language}?",
       "subtitle": "Можна обрати кілька. Перша — головна: під неї доберемо курс.",
       "label": "Мета",
       "main": "головна",
