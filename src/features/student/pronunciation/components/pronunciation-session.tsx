@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/lib/i18n/navigation';
 import { cn } from '@/lib/utils';
 
+import { useSoundNames } from '../use-sound-names';
 import { useSoundSession, type TakeNotice } from '../use-sound-session';
 import type { SessionBudget, SessionStep, SoundSession, StepEvent, TakeResult } from '../types';
 import { ClipButtons } from './clip-buttons';
@@ -20,9 +21,6 @@ const ghostClass =
   'inline-flex items-center justify-center rounded-full border border-(--ssz-border-strong) px-4 py-2 text-sm font-medium text-(--ssz-text-primary) hover:bg-(--ssz-bg-hover)';
 const cardClass =
   'flex flex-col gap-4 rounded-(--ssz-radius-md) border border-(--ssz-border-default) bg-(--ssz-bg-subtle) p-5';
-
-/** `nb:kj` → `kj`. */
-const familyOf = (atomId: string) => atomId.split(':')[1] ?? atomId;
 
 function lowBudget(b: SessionBudget | null): b is SessionBudget {
   return (
@@ -40,6 +38,7 @@ export function PronunciationSession({ atomId }: { atomId?: string }) {
   const t = useTranslations('Pronunciation');
   const s = useSoundSession({ language: LANGUAGE });
   const { session } = s;
+  const soundName = useSoundNames(atomId === undefined ? [] : [atomId]);
 
   if (s.phase === 'idle' || s.phase === 'starting' || s.phase === 'refused') {
     const refusedCode = s.refusal?.code;
@@ -52,7 +51,7 @@ export function PronunciationSession({ atomId }: { atomId?: string }) {
       <section className={cardClass}>
         {!continuing && <p className="text-sm text-(--ssz-text-secondary)">{t('start.hint')}</p>}
         {chosen && !continuing && (
-          <p className="text-sm font-medium text-(--ssz-text-primary)">{t('start.chosen', { family: familyOf(atomId) })}</p>
+          <p className="text-sm font-medium text-(--ssz-text-primary)">{t('start.chosen', { sound: soundName(atomId) })}</p>
         )}
         {s.phase === 'refused' && (
           <p role="alert" className="text-sm font-medium text-(--ssz-text-primary)">
@@ -77,7 +76,7 @@ export function PronunciationSession({ atomId }: { atomId?: string }) {
                   : s.phase === 'refused'
                     ? t('refused.retry')
                     : chosen
-                      ? t('start.trainSound', { family: familyOf(atomId) })
+                      ? t('start.trainSound', { sound: soundName(atomId) })
                       : t('start.begin')}
             </button>
           </div>
@@ -172,6 +171,7 @@ export function PronunciationSession({ atomId }: { atomId?: string }) {
 function Progress({ session, counted }: { session: SoundSession; counted: SoundSession }) {
   const t = useTranslations('Pronunciation.progress');
   const ts = useTranslations('Pronunciation.status');
+  const soundName = useSoundNames(session.sounds.map((s) => s.atomId));
   const step = counted.step;
   const line =
     step?.phase === 'diagnostic'
@@ -201,7 +201,7 @@ function Progress({ session, counted }: { session: SoundSession; counted: SoundS
                 sound.status === 'pending' && 'border-(--ssz-border-default) text-(--ssz-text-muted)',
               )}
             >
-              [{sound.family}] · {ts(sound.status)}
+              {soundName(sound.atomId)} · {ts(sound.status)}
             </li>
           ))}
         </ul>
@@ -349,6 +349,7 @@ function VerdictCard({ take, onNext, last }: { take: TakeResult; onNext: () => v
 
 function ResultCard({ result, onAgain }: { result: NonNullable<ReturnType<typeof useSoundSession>['result']>; onAgain: () => void }) {
   const t = useTranslations('Pronunciation.result');
+  const soundName = useSoundNames([...result.sounds.map((s) => s.atomId), ...result.diagnosticWeak]);
   return (
     <section className={cardClass}>
       <h2 className="text-lg font-semibold text-(--ssz-text-primary)">{t('title')}</h2>
@@ -364,7 +365,7 @@ function ResultCard({ result, onAgain }: { result: NonNullable<ReturnType<typeof
                   href={`/student/pronunciation/sound/${encodeURIComponent(s.atomId)}`}
                   className="font-semibold underline-offset-2 hover:underline"
                 >
-                  [{familyOf(s.atomId)}]
+                  {soundName(s.atomId)}
                 </Link>
                 <span className="text-(--ssz-text-muted)">
                   {t('passes', { n: s.passes })} · {t('fails', { n: s.fails })}
@@ -378,7 +379,7 @@ function ResultCard({ result, onAgain }: { result: NonNullable<ReturnType<typeof
       )}
       {result.diagnosticWeak.length > 0 && (
         <p className="text-sm text-(--ssz-text-secondary)">
-          {t('weak')}: {result.diagnosticWeak.map((f) => `[${familyOf(f)}]`).join(' ')}
+          {t('weak')}: {result.diagnosticWeak.map(soundName).join(', ')}
         </p>
       )}
       <div>

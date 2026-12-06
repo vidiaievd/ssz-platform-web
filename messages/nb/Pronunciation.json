@@ -10,8 +10,8 @@
     "hint": "Økten velger lyder for deg: først de som skal repeteres, så de du nylig bommet på. Er du ny, starter den med en kort sjekk.",
     "lowBudget": "KI-kvoten din kan være for liten til en hel økt ({remaining} av omtrent {estimated} kreditter igjen). Du kan fortsette; økten stopper når kvoten er brukt opp.",
     "schoolPays": "Skolen din dekker denne økten.",
-    "trainSound": "Tren lyden [{family}]",
-    "chosen": "Du valgte lyden [{family}]; økten øver på den."
+    "trainSound": "Tren: {sound}",
+    "chosen": "Du valgte: {sound}; økten øver på den."
   },
   "refused": {
     "SESSION_LIMIT": "Du har gjort dagens økter. Kom tilbake i morgen.",

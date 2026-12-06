@@ -7,6 +7,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import messages from '../../../../../messages/en/Pronunciation.json';
 import { markSessionOpen } from '../open-session-mark';
+import { resetSoundNames } from '../use-sound-names';
 import { PronunciationSession } from './pronunciation-session';
 
 vi.mock('@/lib/i18n/navigation', () => ({
@@ -53,6 +54,7 @@ function renderScreen(atomId?: string) {
 describe('PronunciationSession', () => {
   beforeEach(() => {
     window.localStorage.clear();
+    resetSoundNames();
   });
 
   it('after a reload with a session left open, offers to continue it (1.8-38)', async () => {
@@ -106,38 +108,47 @@ describe('PronunciationSession', () => {
     expect((await screen.findByRole('status')).textContent).toBe(messages.progress.takes.replace('{n}', '3').replace('{max}', '10'));
   });
 
-  it('the result names the diagnostic’s weak sounds by family, not by atom id', async () => {
+  it('the result names sounds by their card — title and IPA — never by code (plan 91, 1.8-100)', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn(async (url: string) =>
-        url.includes('/submit')
-          ? Response.json({
-              attemptId: 'a1',
-              score: 100,
-              doneReason: 'finished',
-              sounds: [{ atomId: 'nb:kj', passes: 3, fails: 0, rating: 'GOOD' }],
-              diagnosticWeak: ['nb:kj'],
-              flagged: [],
-            })
-          : Response.json({ ...SESSION, phase: 'done', doneReason: 'finished', takes: 3, takeIndex: 3, step: null, budget: null }),
+        url.startsWith('/api/sound-atoms/')
+          ? url.includes('nb%3Akj')
+            ? Response.json({ atomId: 'nb:kj', family: 'kj', ipa: 'ç', title: 'kj sound' })
+            : Response.json({ error: 'Not found' }, { status: 404 })
+          : url.includes('/submit')
+            ? Response.json({
+                attemptId: 'a1',
+                score: 100,
+                doneReason: 'finished',
+                sounds: [{ atomId: 'nb:kj', status: 'passed', passes: 3, fails: 0, rating: 'GOOD' }],
+                diagnosticWeak: ['nb:kj', 'nb:oe'],
+                flagged: [],
+              })
+            : Response.json({ ...SESSION, phase: 'done', doneReason: 'finished', takes: 3, takeIndex: 3, step: null, budget: null }),
       ),
     );
     renderScreen();
     await userEvent.click(screen.getByRole('button', { name: 'Start a session' }));
     await userEvent.click(await screen.findByRole('button', { name: messages.ending.finish }));
-    expect(await screen.findByText(`${messages.result.weak}: [kj]`)).toBeTruthy();
+    // A card that does not answer leaves the family, without the code's brackets.
+    expect(await screen.findByText(`${messages.result.weak}: kj sound [ç], oe`)).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'kj sound [ç]' })).toBeTruthy();
+    expect(screen.queryByText(/\[kj\]/)).toBeNull();
   });
 
   it('a sound chosen with a session open: no promise to continue; once the day is spent, continue the open one', async () => {
     markSessionOpen('a1', '2099-01-01T00:00:00.000Z');
-    const fetchMock = vi.fn(async (_url: string, init?: RequestInit) =>
-      JSON.parse(String(init?.body)).atomId === 'nb:sj'
+    const fetchMock = vi.fn(async (url: string, init?: RequestInit) =>
+      url.startsWith('/api/sound-atoms/')
+        ? Response.json({ atomId: 'nb:sj', family: 'sj', ipa: 'ʃ', title: 'sj / skj sound' })
+        : JSON.parse(String(init?.body)).atomId === 'nb:sj'
         ? Response.json({ error: 'Refused', code: 'SESSION_LIMIT' }, { status: 422 })
         : Response.json({ ...SESSION, resumed: true, budget: null }),
     );
     vi.stubGlobal('fetch', fetchMock);
     renderScreen('nb:sj');
-    await userEvent.click(await screen.findByRole('button', { name: 'Train sound [sj]' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Train: sj / skj sound [ʃ]' }));
     expect((await screen.findByRole('alert')).textContent).toContain("today's sessions");
     // Asking for [sj] again would only repeat the refusal: the open session is what is left.
     expect(screen.queryByRole('button', { name: messages.refused.retry })).toBeNull();
