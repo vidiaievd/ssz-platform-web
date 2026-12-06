@@ -7,6 +7,7 @@ import { getMyProfile } from '@/features/profile/api/get-my-profile';
 import { getNextClass } from '@/features/student/api/get-next-class';
 import { getStudentSchools } from '@/features/student/api/get-student-schools';
 import {
+  AdvisoryConfirmCard,
   ExploreCoursesCta,
   GroupAccessNotice,
   HomeGreeting,
@@ -64,6 +65,9 @@ export default async function StudentHomePage() {
         <div className="flex flex-col gap-3.5">
           <NextClassCard nextClass={nextClass} />
           <ReviewsDueCard />
+          {/* Nothing at all until a model has checked work the learner has yet to rate
+              (plan 91, 1.8-91). */}
+          <AdvisoryConfirmCard />
         </div>
       </div>
 

@@ -9,6 +9,7 @@ import {
   fetchLastAttempt,
   handedInFromStatus,
   handedInFromSubmit,
+  ratesOwnWork,
   AttemptRequestError,
   resolveSubmitFailure,
   useAiVerdictWait,
@@ -182,7 +183,7 @@ export function WritingTaskSolver({
               setValue(submitted);
               setVerdict(last);
               setClosedId(last.id);
-              const reader = handedInFromStatus(last.status, last.schoolId);
+              const reader = handedInFromStatus(last.status, last.schoolId, last.advisory);
               setPhase(reader === 'passed' ? 'graded' : 'sent');
               setHandedIn(reader);
               setAiFirst(aiFirstFromAttempt(last));
@@ -458,7 +459,7 @@ export function WritingTaskSolver({
           }}
         >
           <p className="text-[14px] font-semibold text-(--ssz-text-primary)">
-            {handedIn === 'unread'
+            {ratesOwnWork(handedIn)
               ? t('selfReview.done')
               : handedIn === 'ai'
                 ? t('aiReview.reading')
@@ -482,12 +483,12 @@ export function WritingTaskSolver({
             )
           )}
           {/* Nobody reads it (plan 91, 1a.4): the author's answer and the learner's own rating. */}
-          {(handedIn === 'unread' || handedIn === 'dropped') && closedId !== null && (
+          {(ratesOwnWork(handedIn) || handedIn === 'dropped') && closedId !== null && (
             <WorkOutcome exerciseId={exerciseId} attemptId={closedId} revision={handedIn} />
           )}
           {/* Nobody will ask for a rewrite, so the learner may start one (plan 91, 1.8-56),
             as the self-checked read_aloud, short_answer and error_correction already allow. */}
-          {(handedIn === 'unread' || handedIn === 'dropped') && (
+          {(ratesOwnWork(handedIn) || handedIn === 'dropped') && (
             <button
               type="button"
               onClick={rewrite}

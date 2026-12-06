@@ -9,6 +9,7 @@ import {
   fetchLastAttempt,
   handedInFromStatus,
   handedInFromSubmit,
+  ratesOwnWork,
   resolveSubmitFailure,
   useAiVerdictWait,
   useSelfCheck,
@@ -212,7 +213,7 @@ export function ErrorCorrectionSolver({
           // What the teacher decided is not this screen's to say, but that the work was
           // handed over is — otherwise a learner who comes back sees their own edits and
           // no sign they ever sent them.
-          const handedIn = handedInFromStatus(saved.status, saved.schoolId);
+          const handedIn = handedInFromStatus(saved.status, saved.schoolId, saved.advisory);
           setSent(handedIn);
           setClosedId(saved.id);
           setAiFirst(aiFirstFromAttempt(saved));
@@ -565,7 +566,7 @@ export function ErrorCorrectionSolver({
               >
                 {sent === 'passed'
                   ? t('errorCorrection.approved')
-                  : sent === 'unread'
+                  : ratesOwnWork(sent)
                     ? t('selfReview.done')
                     : sent === 'ai'
                       ? t('aiReview.reading')

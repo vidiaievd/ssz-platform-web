@@ -9,6 +9,7 @@ import {
   fetchLastAttempt,
   handedInFromStatus,
   handedInFromSubmit,
+  ratesOwnWork,
   resolveSubmitFailure,
   useAiVerdictWait,
   useSelfCheck,
@@ -178,7 +179,7 @@ export function TranslateSolver({
           // What the teacher decided is not this screen's to say, but that the work was
           // handed over is — otherwise a learner who comes back sees their own sentences
           // and no sign they ever sent them.
-          const handedIn = handedInFromStatus(saved.status, saved.schoolId);
+          const handedIn = handedInFromStatus(saved.status, saved.schoolId, saved.advisory);
           setSent(handedIn);
           setClosedId(saved.id);
           setAiFirst(aiFirstFromAttempt(saved));
@@ -536,7 +537,7 @@ export function TranslateSolver({
               >
                 {sent === 'passed'
                   ? t('translate.approved')
-                  : sent === 'unread'
+                  : ratesOwnWork(sent)
                     ? t('selfReview.done')
                     : sent === 'ai'
                       ? t('aiReview.reading')
@@ -600,7 +601,7 @@ export function TranslateSolver({
 
 /** Whether no teacher will read the work, so a sentence must not say it waits for one. */
 function noTeacherBadges(sent: HandedIn): boolean {
-  return sent === 'unread' || sent === 'ai' || sent === 'dropped';
+  return ratesOwnWork(sent) || sent === 'ai' || sent === 'dropped';
 }
 
 /** The sentences the auto-check approved, without the ones it left for a reader. */

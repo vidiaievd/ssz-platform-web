@@ -635,7 +635,13 @@
       "bodyUnrated": "Levert {when}. Ingen vurderer dette arbeidet: sammenlign svaret ditt med forfatterens og vurder det selv — vurderingen avgjør når oppgaven kommer tilbake til repetisjon.",
       "bodyRated": "Levert {when}. Din vurdering: {rating}. Oppgaven kommer tilbake til repetisjon når det er tid.",
       "rate": "Vurder",
-      "open": "Åpne oppgaven"
+      "open": "Åpne oppgaven",
+      "aiReading": "KI leser …",
+      "suggested": "KI foreslår: {rating}",
+      "aiSaid": "KI: {rating}",
+      "bodyAiReading": "Levert {when}. KI leser arbeidet og foreslår en vurdering — du velger selv.",
+      "bodySuggested": "Levert {when}. KI har sjekket arbeidet og foreslår «{rating}» — åpne gjennomgangen og bekreft vurderingen eller velg en annen.",
+      "confirm": "Bekreft vurderingen"
     }
   },
   "readAloud": {

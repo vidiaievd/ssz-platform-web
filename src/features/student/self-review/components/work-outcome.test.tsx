@@ -176,3 +176,126 @@ describe('the quiet line about Plus', () => {
     expect(screen.queryByText('More AI checks come with the Plus plan.')).toBeNull();
   });
 });
+
+describe('a model’s advisory review (plan 91, 1.8-91)', () => {
+  const READY = {
+    status: 'ready',
+    suggestedRating: 'HARD',
+    comment: 'A good letter; the past tense slips twice.',
+    remarks: [
+      {
+        itemId: 'text',
+        sentenceIndex: 0,
+        aspect: 'grammar',
+        fragment: 'har gå',
+        comment: 'After «har» the verb takes the past participle.',
+        suggestion: 'har gått',
+      },
+    ],
+    marks: [
+      { criterionId: 'c1', criterionName: 'Content', mark: 2, reason: 'The closing is missing.' },
+    ],
+  };
+
+  it('ready: the review, AI’s label, and its suggestion highlighted among the three buttons', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => json(200, attempt({ advisory: READY }))),
+    );
+    mount(PAID);
+
+    expect(await screen.findByText('A good letter; the past tense slips twice.')).toBeTruthy();
+    expect(screen.getByRole('region', { name: 'AI review' })).toBeTruthy();
+    expect(screen.getByText('har gått')).toBeTruthy();
+    expect(screen.getByText('The closing is missing.')).toBeTruthy();
+    expect(screen.getByText('Checked by AI — confirm the rating')).toBeTruthy();
+
+    const suggested = screen.getByRole('button', { name: /With difficulty.*suggested by AI/ });
+    expect(suggested.getAttribute('data-suggested')).toBe('true');
+    // Nothing is chosen for the learner: every button is there and none is marked pressed.
+    expect(
+      screen.getByRole('button', { name: 'I managed' }).getAttribute('data-suggested'),
+    ).toBeNull();
+    expect(screen.getByRole('button', { name: "I didn't manage" })).toBeTruthy();
+  });
+
+  it('a rating other than the suggestion says what AI suggested', async () => {
+    const fetchMock = vi.fn(async (url: string) =>
+      url.endsWith('/self-rating')
+        ? json(200, { attemptId: 'att-1', rating: 'GOOD', ratedAt: '2026-12-06T12:00:00Z' })
+        : json(200, attempt({ advisory: READY })),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    mount(PAID);
+
+    await userEvent.click(await screen.findByRole('button', { name: 'I managed' }));
+    expect(await screen.findByText(/AI suggested “With difficulty”\./)).toBeTruthy();
+  });
+
+  it('pending: «AI is reading», the learner may rate meanwhile, and the review lands on its own', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      let reads = 0;
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async () => {
+          reads += 1;
+          return json(
+            200,
+            attempt({
+              advisory:
+                reads === 1
+                  ? {
+                      status: 'pending',
+                      suggestedRating: null,
+                      comment: null,
+                      remarks: [],
+                      marks: null,
+                    }
+                  : READY,
+            }),
+          );
+        }),
+      );
+      mount(PAID);
+
+      expect(await screen.findByText(/AI is reading your work/)).toBeTruthy();
+      expect(screen.getByRole('button', { name: 'With difficulty' })).toBeTruthy();
+
+      await vi.advanceTimersByTimeAsync(3_000);
+      expect(await screen.findByText('A good letter; the past tense slips twice.')).toBeTruthy();
+      expect(reads).toBe(2);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('unavailable: one line, then the plain rating', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () =>
+        json(
+          200,
+          attempt({
+            advisory: {
+              status: 'unavailable',
+              suggestedRating: null,
+              comment: null,
+              remarks: [],
+              marks: null,
+            },
+          }),
+        ),
+      ),
+    );
+    mount(FREE);
+
+    expect(
+      await screen.findByText('The AI review did not come — rate the work yourself.'),
+    ).toBeTruthy();
+    expect(screen.queryByRole('region', { name: 'AI review' })).toBeNull();
+    expect(screen.getByText("Compare your answer with the author's. How did it go?")).toBeTruthy();
+    // The advisory key is a paid one: no line about Plus beside its review.
+    expect(screen.queryByText(/Plus/)).toBeNull();
+  });
+});

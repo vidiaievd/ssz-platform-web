@@ -8,6 +8,7 @@ import {
   fetchLastAttempt,
   handedInFromStatus,
   handedInFromSubmit,
+  ratesOwnWork,
   resolveSubmitFailure,
   useAiVerdictWait,
   useAnswerQuestion,
@@ -490,7 +491,7 @@ export function ShortAnswerSolver({
       {/* Nobody reviews the set (plan 91, 1a.4): the model answers once more and the rating. */}
       {review === null &&
         phase === 'done' &&
-        (handedIn === 'unread' || handedIn === 'dropped') &&
+        (ratesOwnWork(handedIn) || handedIn === 'dropped') &&
         attemptId !== null && (
           <WorkOutcome exerciseId={exerciseId} attemptId={attemptId} revision={handedIn} />
         )}

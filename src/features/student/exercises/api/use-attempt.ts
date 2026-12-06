@@ -165,12 +165,22 @@ export async function fetchOpenDraft(exerciseId: string): Promise<unknown | null
  * to read it, could not, and closed it — seen only by the screen that waited. The last two
  * are final and must not be told as «your teacher will look at it».
  */
-export type HandedIn = 'passed' | 'review' | 'ai' | 'unread' | 'dropped';
+export type HandedIn = 'passed' | 'review' | 'ai' | 'unread' | 'advised' | 'dropped';
+
+/**
+ * `advised` (plan 91, 1.8-91) is `unread` with a model's advisory review on the way: closed
+ * as `NO_REVIEWER`, rated by the learner, the model only suggests the rating. Every screen
+ * that offers the learner's own rating treats the two alike; only the wording differs.
+ */
+export function ratesOwnWork(handedIn: HandedIn | null): boolean {
+  return handedIn === 'unread' || handedIn === 'advised';
+}
 
 /** What the submit response says, the moment the work is in. */
 export function handedInFromSubmit(data: SubmitAnswerResponse): HandedIn {
   if (!data.requiresReview) return 'passed';
   if (data.reviewer === 'none') return 'unread';
+  if (data.reviewer === 'advisory') return 'advised';
   return data.reviewer === 'ai' ? 'ai' : 'review';
 }
 
@@ -179,9 +189,14 @@ export function handedInFromSubmit(data: SubmitAnswerResponse): HandedIn {
  * model — the engine routes it so only when one may read it (step 2.1c). A record from an
  * engine that does not send `schoolId` reads as a teacher's, as it did before the step.
  */
-export function handedInFromStatus(status: AttemptStatus, schoolId?: string | null): HandedIn {
+export function handedInFromStatus(
+  status: AttemptStatus,
+  schoolId?: string | null,
+  /** The record's `advisory` (plan 91, 1.8-91): a model was asked to read this closed work. */
+  advisory?: unknown,
+): HandedIn {
   if (status === 'ROUTED_FOR_REVIEW') return schoolId === null ? 'ai' : 'review';
-  if (status === 'NO_REVIEWER') return 'unread';
+  if (status === 'NO_REVIEWER') return advisory != null ? 'advised' : 'unread';
   return 'passed';
 }
 

@@ -14,6 +14,7 @@ export * from './group-access-notice';
 export * from './resume-panel';
 export * from './next-class-card';
 export * from './reviews-due-card';
+export * from './advisory-confirm-card';
 export * from './quick-training';
 export * from './my-courses-preview';
 export * from './study-rhythm-panel';

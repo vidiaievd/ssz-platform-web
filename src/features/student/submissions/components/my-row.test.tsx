@@ -52,6 +52,7 @@ function submission(overrides: Partial<MySubmission> = {}): MySubmission {
     aiFirst: false,
     canResubmit: true,
     selfRating: null,
+    advisory: null,
     ...overrides,
   };
 }
@@ -233,5 +234,35 @@ describe('MyRow — how long a pending work has waited, in the reader’s gramma
   it('keeps a future due date as expected', () => {
     renderRow(pending({ expectedResponseBy: new Date(Date.now() + 2 * 24 * HOUR).toISOString() }));
     expect(screen.getByText('Answer expected in 2 days')).toBeInTheDocument();
+  });
+});
+
+describe('MyRow — a model’s advisory suggestion on self-rated work (plan 91, 1.8-91)', () => {
+  const self = (over: Partial<MySubmission>) =>
+    submission({ status: 'self', reader: 'ai', decision: null, canResubmit: false, ...over });
+
+  it('unrated with a ready review: the suggestion on the row and the way to confirm it', () => {
+    renderRow(self({ advisory: { status: 'ready', suggestedRating: 'HARD' } }));
+    expect(screen.getByText('AI suggests: With difficulty')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Confirm the rating' })).toHaveAttribute(
+      'href',
+      '/student/exercises/ex-1',
+    );
+  });
+
+  it('still being read: says so', () => {
+    renderRow(self({ advisory: { status: 'pending', suggestedRating: null } }));
+    expect(screen.getByText('AI is reading…')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Rate it' })).toBeInTheDocument();
+  });
+
+  it('rated: the learner’s rating first, AI’s beside it', () => {
+    renderRow(self({ selfRating: 'GOOD', advisory: { status: 'ready', suggestedRating: 'HARD' } }));
+    expect(screen.getByText('I managed · AI: With difficulty')).toBeInTheDocument();
+  });
+
+  it('no review coming: the plain self-rated row', () => {
+    renderRow(self({ advisory: { status: 'unavailable', suggestedRating: null } }));
+    expect(screen.getByText('Not rated')).toBeInTheDocument();
   });
 });

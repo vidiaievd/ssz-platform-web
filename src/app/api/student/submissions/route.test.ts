@@ -303,6 +303,46 @@ describe('GET /api/student/submissions', () => {
     expect(body.items[0].expectedResponseBy).toBeNull();
   });
 
+  it('carries a model’s advisory suggestion on self rows only, a rating only when ready (plan 91, 1.8-91)', async () => {
+    upstream({
+      items: [
+        {
+          ...PENDING,
+          attemptId: 'a1',
+          schoolId: null,
+          status: 'self',
+          advisory: { status: 'ready', suggestedRating: 'HARD', comment: 'not for the row' },
+        },
+        {
+          ...PENDING,
+          attemptId: 'a2',
+          schoolId: null,
+          status: 'self',
+          advisory: { status: 'pending', suggestedRating: 'GOOD' },
+        },
+        {
+          ...PENDING,
+          attemptId: 'a3',
+          schoolId: null,
+          status: 'self',
+          advisory: { status: 'odd' },
+        },
+        { ...PENDING, attemptId: 'a4', schoolId: null, status: 'self' },
+        { ...PENDING, attemptId: 'a5', advisory: { status: 'ready', suggestedRating: 'GOOD' } },
+      ],
+    });
+
+    const body = await (await GET(request('?status=self'))).json();
+
+    expect(body.items.map((item: { advisory: unknown }) => item.advisory)).toEqual([
+      { status: 'ready', suggestedRating: 'HARD' },
+      { status: 'pending', suggestedRating: null },
+      null,
+      null,
+      null,
+    ]);
+  });
+
   it('falls back to the whole list when asked for a status that is not one', async () => {
     upstream();
 

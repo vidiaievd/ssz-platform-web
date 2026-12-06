@@ -1,9 +1,17 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { readLearnerKey, readSelfRating } from './parse';
-import type { AttemptKeyResponse, LearnerKey, SelfRating } from './types';
+import { readAdvisory, readLearnerKey, readSelfRating } from './parse';
+import type { AdvisoryReview, AttemptKeyResponse, LearnerKey, SelfRating } from './types';
+
+/** How often the card asks again while a model reads the work (plan 91, 1.8-91). */
+export const ADVISORY_POLL_MS = 3_000;
+/**
+ * When the card stops asking. A little past the engine's own 10 minutes, after which it reads a
+ * review still pending as `unavailable` — the last answer then says so by itself.
+ */
+export const ADVISORY_POLL_GIVE_UP_MS = 11 * 60 * 1000;
 
 export interface AttemptKeyState {
   /** True until the first answer (or failure) is in. */
@@ -11,8 +19,11 @@ export interface AttemptKeyState {
   /** The read failed; the card says nothing about a key rather than an error. */
   failed: boolean;
   status: AttemptKeyResponse['status'] | null;
+  templateCode: string | null;
   key: LearnerKey | null;
   rating: SelfRating | null;
+  /** A model's advisory review (plan 91, 1.8-91); null when none was asked for. */
+  advisory: AdvisoryReview | null;
 }
 
 /**
@@ -22,6 +33,9 @@ export interface AttemptKeyState {
  * status it knows, so a model's verdict landing while the screen waits opens the key at once.
  * Plain fetch rather than a query: the card is the only reader, and the key is not data to keep
  * in a cache shared with screens where it must not show.
+ *
+ * While a model's advisory review is `pending` the record is read again every few seconds, so
+ * «AI is reading…» turns into the review without a reload; the learner may rate meanwhile.
  */
 export function useAttemptKey(
   exerciseId: string,
@@ -32,33 +46,59 @@ export function useAttemptKey(
     loading: true,
     failed: false,
     status: null,
+    templateCode: null,
     key: null,
     rating: null,
+    advisory: null,
   });
+  const [poll, setPoll] = useState(0);
+  const pollingSince = useRef<number | null>(null);
 
   useEffect(() => {
     let alive = true;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     // A re-read keeps the previous answer on screen until the new one lands.
     fetch(`/api/exercises/${exerciseId}/attempts/${attemptId}/key`)
       .then(async (res) => {
         if (!res.ok) throw new Error(String(res.status));
         const data = (await res.json()) as Partial<AttemptKeyResponse>;
         if (!alive) return;
+        const advisory = readAdvisory(data.advisory);
         setState({
           loading: false,
           failed: false,
           status: data.status ?? null,
+          templateCode: data.templateCode ?? null,
           key: readLearnerKey(data.key),
           rating: readSelfRating(data.selfRating),
+          advisory,
         });
+        if (advisory?.status !== 'pending') {
+          pollingSince.current = null;
+          return;
+        }
+        const now = Date.now();
+        pollingSince.current ??= now;
+        if (now - pollingSince.current < ADVISORY_POLL_GIVE_UP_MS) {
+          timer = setTimeout(() => setPoll((n) => n + 1), ADVISORY_POLL_MS);
+        }
       })
       .catch(() => {
-        if (alive) setState((s) => ({ ...s, loading: false, failed: true }));
+        if (!alive) return;
+        setState((s) => ({ ...s, loading: false, failed: true }));
+        // A failed read while the model reads is «not yet», as a waiting screen reads it.
+        if (
+          pollingSince.current !== null &&
+          Date.now() - pollingSince.current < ADVISORY_POLL_GIVE_UP_MS
+        ) {
+          timer = setTimeout(() => setPoll((n) => n + 1), ADVISORY_POLL_MS);
+        }
       });
     return () => {
       alive = false;
+      if (timer !== undefined) clearTimeout(timer);
     };
-  }, [exerciseId, attemptId, revision]);
+  }, [exerciseId, attemptId, revision, poll]);
 
   const setRating = useCallback((rating: SelfRating) => {
     setState((s) => ({ ...s, rating }));

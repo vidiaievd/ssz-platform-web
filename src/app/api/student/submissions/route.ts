@@ -8,6 +8,7 @@ import { buildSlaMap } from '@/features/review/lib/sla-map';
 import type { ProvisionalVerdict } from '@/features/student/exercises/types/attempts';
 import type {
   MySubmission,
+  MySubmissionAdvisory,
   MySubmissionsFilter,
   MySubmissionSelfRating,
   MySubmissionsResponse,
@@ -42,6 +43,8 @@ interface EngineSubmission {
   canResubmit: boolean;
   /** Plan 96, П-15: the learner's own rating of a `self` row; absent from older engines. */
   selfRating?: MySubmissionSelfRating | null;
+  /** Plan 91, 1.8-91: a model's advisory suggestion on a `self` row; absent from older engines. */
+  advisory?: { status?: unknown; suggestedRating?: unknown } | null;
 }
 
 interface EngineList {
@@ -163,6 +166,7 @@ export async function GET(request: NextRequest) {
       item.status === 'self' && SELF_RATINGS.includes(item.selfRating as MySubmissionSelfRating)
         ? (item.selfRating as MySubmissionSelfRating)
         : null,
+    advisory: item.status === 'self' ? advisoryOf(item.advisory) : null,
   }));
 
   const body: MySubmissionsResponse = {
@@ -179,6 +183,24 @@ export async function GET(request: NextRequest) {
   };
 
   return NextResponse.json(body);
+}
+
+const ADVISORY_STATUSES: readonly MySubmissionAdvisory['status'][] = [
+  'pending',
+  'ready',
+  'unavailable',
+];
+
+/** The row's advisory suggestion, copied field by field; a suggestion only when ready. */
+function advisoryOf(raw: EngineSubmission['advisory']): MySubmissionAdvisory | null {
+  if (raw === null || raw === undefined) return null;
+  const status = raw.status as MySubmissionAdvisory['status'];
+  if (!ADVISORY_STATUSES.includes(status)) return null;
+  const rating = raw.suggestedRating as MySubmissionSelfRating;
+  return {
+    status,
+    suggestedRating: status === 'ready' && SELF_RATINGS.includes(rating) ? rating : null,
+  };
 }
 
 /**

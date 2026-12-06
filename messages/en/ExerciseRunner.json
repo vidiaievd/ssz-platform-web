@@ -279,6 +279,7 @@
       "tally": "{pass} passed · {partial} partly · {fail} not passed",
       "teacher": "Your teacher is looking through your answers.",
       "unread": "Nobody reviews these answers — compare them with the model answers below and rate how it went.",
+      "advised": "AI will read your answers and suggest a rating — the choice is yours.",
       "again": "Do it again",
       "skipped": "No answer: {count}",
       "ai": "The AI is reading your answers."
@@ -1055,6 +1056,16 @@
     "rateFailed": "The rating was not saved. Try again.",
     "rateClosed": "This work can no longer be rated here.",
     "plusHint": "More AI checks come with the Plus plan.",
-    "plusHintClose": "Hide"
+    "plusHintClose": "Hide",
+    "advisory": {
+      "label": "AI review",
+      "caveat": "This is AI's opinion, not a teacher's. You choose the rating for review.",
+      "reading": "AI is reading your work — usually under a minute. You can rate it yourself without waiting.",
+      "unavailable": "The AI review did not come — rate the work yourself.",
+      "ask": "Checked by AI — confirm the rating",
+      "askWhy": "AI suggests “{rating}”. Choose yourself: your rating decides when the task comes back for review.",
+      "suggested": "suggested by AI",
+      "ratedOther": "AI suggested “{rating}”."
+    }
   }
 }

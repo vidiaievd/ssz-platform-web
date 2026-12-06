@@ -115,7 +115,7 @@ export interface AiFirstTarget {
 export function aiFirstFromSubmit(data: {
   attemptId: string;
   requiresReview: boolean;
-  reviewer?: 'teacher' | 'ai' | 'none';
+  reviewer?: 'teacher' | 'ai' | 'advisory' | 'none';
   aiFirst?: boolean;
 }): AiFirstTarget | null {
   return data.requiresReview && data.reviewer === 'teacher' && data.aiFirst === true

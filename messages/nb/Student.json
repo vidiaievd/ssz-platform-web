@@ -176,6 +176,12 @@
       "cta": "Repeter {count, plural, one {# element} other {# elementer}}",
       "empty": "Ingenting å repetere nå. Elementene kommer tilbake når de forfaller."
     },
+    "advisory": {
+      "overline": "Sjekket av KI — bekreft vurderingen",
+      "waiting": "{count, plural, one {arbeid venter på vurderingen din} other {arbeider venter på vurderingen din}}",
+      "cta": "Bekreft vurderinger",
+      "untitled": "Arbeid uten tittel"
+    },
     "training": {
       "title": "Rask trening",
       "subtitle": "Hopp rett inn i målrettet øving — eller en blandet økt.",

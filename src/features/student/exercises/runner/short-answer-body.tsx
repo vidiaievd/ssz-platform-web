@@ -159,6 +159,8 @@ function doneReader(t: ReturnType<typeof useTranslations<'ExerciseRunner'>>, han
   switch (handedIn) {
     case 'unread':
       return t('shortAnswer.done.unread');
+    case 'advised':
+      return t('shortAnswer.done.advised');
     case 'ai':
       return t('shortAnswer.done.ai');
     case 'dropped':
