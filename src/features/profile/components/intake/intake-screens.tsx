@@ -14,12 +14,20 @@ import {
   INTAKE_LIMITS,
   LEARNER_GOALS,
   LEARNER_INTERESTS,
+  OWN_INTEREST,
   WORK_FIELDS,
   type IntakeLevel,
-  type LearnerGoal,
 } from '@/lib/contracts/enums/learner-intake';
 import { LanguageCombobox } from '../onboarding/language-combobox';
-import { DISPLAY_NAME_MAX, newDraftLanguage, suggestedNativeLanguage } from '../../lib/intake-rules';
+import {
+  DISPLAY_NAME_MAX,
+  newDraftLanguage,
+  suggestedNativeLanguage,
+  toggleGoal,
+  toggleInterest,
+  withInterestNote,
+} from '../../lib/intake-rules';
+import type { StudentIntakeGoal } from '../../types/intake';
 import type { DraftLanguage, IntakeProblem, StudentIntakeDraft } from '../../lib/intake-rules';
 import { ChoiceCard, Chip } from './choice';
 
@@ -254,6 +262,10 @@ export function LevelScreen({
 
 /* ── Screen 4 · why, per language ─────────────────────── */
 
+/**
+ * Several goals may be chosen (plan 91, П-22): the first chosen is the main one and carries the mark;
+ * taking it out makes the next one main. Each goal that needs a detail (exam, work) asks its own.
+ */
 export function GoalScreen({
   language,
   onChange,
@@ -265,58 +277,68 @@ export function GoalScreen({
 }) {
   const t = useTranslations('Onboarding.intake.goal');
   const tProblem = useTranslations('Onboarding.intake.problem');
-  const problemAt = (suffix: string) =>
-    problem && problem.field.endsWith(suffix) ? tProblem(problem.code) : undefined;
-
-  const details: readonly string[] =
-    language.goal === 'exam' ? examsFor(language.code) : language.goal === 'work' ? WORK_FIELDS : [];
-  const detailKey = language.goal === 'exam' ? 'exams' : 'fields';
+  const problemAt = (suffix: string) => (problem && problem.field.endsWith(suffix) ? tProblem(problem.code) : undefined);
   const today = new Date().toISOString().slice(0, 10);
+  const goals = language.goals;
 
-  function setGoal(goal: LearnerGoal) {
-    if (goal === language.goal) return;
-    onChange({ goal, goalDetail: null, goalNote: null });
+  function patchGoal(index: number, change: Partial<StudentIntakeGoal>) {
+    onChange({ goals: goals.map((g, i) => (i === index ? { ...g, ...change } : g)) });
   }
 
   return (
     <div className="space-y-6">
-      <div role="radiogroup" aria-label={t('label')} className="space-y-2">
+      <div role="group" aria-label={t('label')} className="space-y-2">
         {LEARNER_GOALS.map((goal) => (
-          <ChoiceCard key={goal} selected={language.goal === goal} onSelect={() => setGoal(goal)} title={t(`options.${goal}`)} />
+          <ChoiceCard
+            key={goal}
+            role="checkbox"
+            selected={goals.some((g) => g.goal === goal)}
+            onSelect={() => onChange({ goals: toggleGoal(goals, goal) })}
+            title={t(`options.${goal}`)}
+            badge={goals[0]?.goal === goal && goals.length > 1 ? t('main') : undefined}
+          />
         ))}
-        {problemAt('.goal') && <p className="text-xs text-error">{problemAt('.goal')}</p>}
+        {problemAt('.goals') && <p className="text-xs text-error">{problemAt('.goals')}</p>}
       </div>
 
-      {details.length > 0 && (
-        <div className="space-y-2">
-          <p className="text-sm font-medium text-(--ssz-text-primary)">{t(`${detailKey}.label`)}</p>
-          <div role="radiogroup" aria-label={t(`${detailKey}.label`)} className="flex flex-wrap gap-2">
-            {details.map((detail) => (
-              <Chip
-                key={detail}
-                role="radio"
-                selected={language.goalDetail === detail}
-                onToggle={() => onChange({ goalDetail: detail, goalNote: detail === 'other' ? language.goalNote : null })}
-                // Codes come from @ssz/contracts; every one is worded in all four locales.
-                label={t(`${detailKey}.options.${detail}` as `exams.options.other`)}
-              />
-            ))}
+      {goals.map((chosen, index) => {
+        const details: readonly string[] =
+          chosen.goal === 'exam' ? examsFor(language.code) : chosen.goal === 'work' ? WORK_FIELDS : [];
+        if (details.length === 0) return null;
+        const detailKey = chosen.goal === 'exam' ? 'exams' : 'fields';
+        const at = `.goals[${index}]`;
+        const noteId = `intake-goal-note-${chosen.goal}`;
+        return (
+          <div key={chosen.goal} className="space-y-2">
+            <p className="text-sm font-medium text-(--ssz-text-primary)">{t(`${detailKey}.label`)}</p>
+            <div role="radiogroup" aria-label={t(`${detailKey}.label`)} className="flex flex-wrap gap-2">
+              {details.map((detail) => (
+                <Chip
+                  key={detail}
+                  role="radio"
+                  selected={chosen.goalDetail === detail}
+                  onToggle={() => patchGoal(index, { goalDetail: detail, goalNote: detail === 'other' ? chosen.goalNote : null })}
+                  // Codes come from @ssz/contracts; every one is worded in all four locales.
+                  label={t(`${detailKey}.options.${detail}` as `exams.options.other`)}
+                />
+              ))}
+            </div>
+            {problemAt(`${at}.goalDetail`) && <p className="text-xs text-error">{problemAt(`${at}.goalDetail`)}</p>}
+            {chosen.goalDetail === 'other' && (
+              <Field htmlFor={noteId} error={problemAt(`${at}.goalNote`)}>
+                <Input
+                  id={noteId}
+                  maxLength={INTAKE_LIMITS.goalNote}
+                  placeholder={t(`${detailKey}.otherPlaceholder`)}
+                  value={chosen.goalNote ?? ''}
+                  onChange={(e) => patchGoal(index, { goalNote: e.target.value })}
+                  hasError={!!problemAt(`${at}.goalNote`)}
+                />
+              </Field>
+            )}
           </div>
-          {problemAt('.goalDetail') && <p className="text-xs text-error">{problemAt('.goalDetail')}</p>}
-          {language.goalDetail === 'other' && (
-            <Field htmlFor="intake-goal-note" error={problemAt('.goalNote')}>
-              <Input
-                id="intake-goal-note"
-                maxLength={INTAKE_LIMITS.goalNote}
-                placeholder={t(`${detailKey}.otherPlaceholder`)}
-                value={language.goalNote ?? ''}
-                onChange={(e) => onChange({ goalNote: e.target.value })}
-                hasError={!!problemAt('.goalNote')}
-              />
-            </Field>
-          )}
-        </div>
-      )}
+        );
+      })}
 
       <Field label={t('deadline.label')} htmlFor="intake-deadline" hint={t('deadline.hint')} error={problemAt('.deadline')}>
         <div className="flex items-center gap-2">
@@ -341,39 +363,39 @@ export function GoalScreen({
 
 /* ── Screen 5 · interests ─────────────────────────────── */
 
+/**
+ * The first three chosen topics are main, the rest «also interesting» (plan 91, П-22б) — no limit.
+ * The own topic takes its place in the order when typed. Main chips are filled, extra ones outlined.
+ */
 export function InterestsScreen({ draft, patch, problem }: { draft: StudentIntakeDraft; patch: Patch; problem: IntakeProblem | null }) {
   const t = useTranslations('Onboarding.intake.interests');
   const tProblem = useTranslations('Onboarding.intake.problem');
-  const used = draft.interests.length + (draft.interestNote.trim() ? 1 : 0);
-  const full = used >= INTAKE_LIMITS.interests;
-
-  function toggle(interest: string) {
-    patch({
-      interests: draft.interests.includes(interest)
-        ? draft.interests.filter((i) => i !== interest)
-        : [...draft.interests, interest],
-    });
-  }
+  const order = draft.interestNote.trim() ? draft.interestOrder : draft.interestOrder.filter((i) => i !== OWN_INTEREST);
+  const rank = (interest: string) => order.indexOf(interest);
+  const main = Math.min(order.length, INTAKE_LIMITS.mainInterests);
+  const ownIsExtra = rank(OWN_INTEREST) >= INTAKE_LIMITS.mainInterests;
 
   return (
     <div className="space-y-5">
       <p className="text-sm text-(--ssz-text-muted)" aria-live="polite">
-        {t('counter', { used, max: INTAKE_LIMITS.interests })}
+        {t('counter', { used: main, max: INTAKE_LIMITS.mainInterests })}
+        {order.length > INTAKE_LIMITS.mainInterests && ` · ${t('extraCounter', { count: order.length - INTAKE_LIMITS.mainInterests })}`}
       </p>
       <div role="group" aria-label={t('label')} className="flex flex-wrap gap-2">
         {LEARNER_INTERESTS.map((interest) => (
           <Chip
             key={interest}
-            selected={draft.interests.includes(interest)}
-            onToggle={() => toggle(interest)}
+            selected={rank(interest) >= 0}
+            secondary={rank(interest) >= INTAKE_LIMITS.mainInterests}
+            onToggle={() => patch({ interestOrder: toggleInterest(draft.interestOrder, interest) })}
             label={t(`options.${interest}`)}
-            disabled={full}
           />
         ))}
       </div>
       <Field
         label={t('own')}
         htmlFor="intake-interest-note"
+        hint={draft.interestNote.trim() ? (ownIsExtra ? t('ownExtra') : t('ownMain')) : undefined}
         error={problem?.field === 'interestNote' ? tProblem(problem.code) : undefined}
       >
         <Input
@@ -381,11 +403,14 @@ export function InterestsScreen({ draft, patch, problem }: { draft: StudentIntak
           maxLength={INTAKE_LIMITS.interestNote}
           placeholder={t('ownPlaceholder')}
           value={draft.interestNote}
-          disabled={full && !draft.interestNote.trim()}
-          onChange={(e) => patch({ interestNote: e.target.value })}
+          onChange={(e) =>
+            patch({ interestNote: e.target.value, interestOrder: withInterestNote(draft.interestOrder, e.target.value) })
+          }
         />
       </Field>
-      {problem && problem.field === 'interests' && <p className="text-xs text-error">{tProblem(problem.code)}</p>}
+      {problem && (problem.field === 'interests' || problem.field === 'extraInterests') && (
+        <p className="text-xs text-error">{tProblem(problem.code)}</p>
+      )}
     </div>
   );
 }

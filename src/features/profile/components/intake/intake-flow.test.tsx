@@ -102,23 +102,39 @@ describe('IntakeFlow', () => {
     expect(screen.getByText(/Choose a level/)).toBeInTheDocument();
     await user.click(screen.getByRole('radio', { name: /Everyday basics/ }));
     await next();
-    await user.click(screen.getByRole('radio', { name: 'An exam' }));
+    await next();
+    expect(screen.getByText('Choose at least one goal')).toBeInTheDocument();
+    // Several goals (plan 91, П-22): the first chosen is the main one, each asks its own detail
+    await user.click(screen.getByRole('checkbox', { name: /^An exam/ }));
+    await user.click(screen.getByRole('checkbox', { name: /^Living in the country/ }));
+    await user.click(screen.getByRole('checkbox', { name: /^Work/ }));
+    expect(screen.getByRole('checkbox', { name: /^An exam/ })).toHaveTextContent('main');
+    expect(screen.getByRole('checkbox', { name: /^Work/ })).not.toHaveTextContent('main');
     expect(screen.queryByRole('radio', { name: 'IELTS' })).not.toBeInTheDocument();
     await next();
     expect(screen.getByText('Choose one of the options')).toBeInTheDocument();
     await user.click(screen.getByRole('radio', { name: 'Norskprøven B1–B2' }));
+    await next();
+    expect(screen.getByText('Choose one of the options')).toBeInTheDocument();
+    await user.click(screen.getByRole('radio', { name: 'Healthcare' }));
     await next();
 
     // 3–4 · English: «I don't know», work in IT
     expect(screen.getByRole('heading', { name: /How well do you know English/ })).toBeInTheDocument();
     await user.click(screen.getByRole('radio', { name: /^I don't know/ }));
     await next();
-    await user.click(screen.getByRole('radio', { name: 'Work' }));
+    await user.click(screen.getByRole('checkbox', { name: /^Work/ }));
     await user.click(screen.getByRole('radio', { name: 'IT' }));
     await next();
 
-    // 5 · interests: «Later» with nothing chosen
-    await user.click(screen.getByRole('button', { name: 'Later' }));
+    // 5 · interests: nothing chosen offers «Later»; the first three chosen are main, the rest extra
+    expect(screen.getByRole('button', { name: 'Later' })).toBeInTheDocument();
+    for (const topic of ['Travel', 'News', 'Nature', 'Books']) await user.click(screen.getByRole('checkbox', { name: topic }));
+    await user.type(screen.getByLabelText('Your own topic'), 'chess');
+    expect(screen.getByText('Among your extra topics')).toBeInTheDocument();
+    await user.click(screen.getByRole('checkbox', { name: 'News' }));
+    expect(screen.getByText('Among your extra topics')).toBeInTheDocument();
+    await next();
 
     // 6 · rhythm
     await user.click(screen.getByRole('button', { name: 'Finish' }));
@@ -134,12 +150,24 @@ describe('IntakeFlow', () => {
       explanationLanguage: 'uk',
       nativeLanguage: 'uk',
       languages: [
-        { code: 'nb', level: 'A2', goal: 'exam', goalDetail: 'norskproven_b1_b2', goalNote: null, deadline: null },
-        { code: 'en', level: null, goal: 'work', goalDetail: 'it', goalNote: null, deadline: null },
+        {
+          code: 'nb',
+          level: 'A2',
+          goals: [
+            { goal: 'exam', goalDetail: 'norskproven_b1_b2', goalNote: null },
+            { goal: 'life', goalDetail: null, goalNote: null },
+            { goal: 'work', goalDetail: 'health', goalNote: null },
+          ],
+          deadline: null,
+        },
+        { code: 'en', level: null, goals: [{ goal: 'work', goalDetail: 'it', goalNote: null }], deadline: null },
       ],
       languagesOfInterest: [],
-      interests: [],
-      interestNote: null,
+      // News taken out: Books moved up among the main ones, the own topic stayed fourth — extra
+      interests: ['travel', 'nature', 'books'],
+      extraInterests: [],
+      interestNote: 'chess',
+      interestNoteExtra: true,
       dailyGoalMin: 20,
     });
     // The profile still has the service's UTC: the browser's zone goes along.
@@ -182,10 +210,14 @@ describe('IntakeFlow', () => {
           uiLocale: 'ru',
           explanationLanguage: 'uk',
           nativeLanguage: 'uk',
-          languages: [{ code: 'nb', level: 'A2', goal: 'life', goalDetail: null, goalNote: null, deadline: '2027-06-01' }],
+          languages: [
+            { code: 'nb', level: 'A2', goals: [{ goal: 'life', goalDetail: null, goalNote: null }], deadline: '2027-06-01' },
+          ],
           languagesOfInterest: [],
           interests: ['news'],
+          extraInterests: [],
           interestNote: null,
+          interestNoteExtra: false,
           dailyGoalMin: 15,
         },
         { displayName: '', uiLocale: 'en' },

@@ -220,8 +220,9 @@
     },
     "goal": {
       "title": "Hvorfor lærer du {language}?",
-      "subtitle": "Hovedgrunnen — vi velger kurs og temaer etter den.",
+      "subtitle": "Du kan velge flere. Det første er hovedmålet – kurset velges etter det.",
       "label": "Mål",
+      "main": "hovedmål",
       "options": {
         "exam": "En prøve",
         "work": "Jobb",
@@ -262,9 +263,10 @@
     },
     "interests": {
       "title": "Hva liker du å snakke om?",
-      "subtitle": "Opptil fem temaer — tekster og samtaler bygger på dem.",
+      "subtitle": "De tre første er hovedtemaene dine – tekster og samtaler bygger på dem. Kryss av flere hvis de også interesserer deg.",
       "label": "Interesser",
-      "counter": "{used} av {max} valgt",
+      "counter": "Hovedtemaer: {used} av {max}",
+      "extraCounter": "i tillegg: {count}",
       "options": {
         "work": "Jobb",
         "family": "Familie og hjem",
@@ -278,7 +280,9 @@
         "books": "Bøker"
       },
       "own": "Eget tema",
-      "ownPlaceholder": "F.eks. sjakk"
+      "ownPlaceholder": "F.eks. sjakk",
+      "ownMain": "Blant hovedtemaene",
+      "ownExtra": "Blant tilleggstemaene"
     },
     "rhythm": {
       "title": "Hvor mye tid om dagen?",
@@ -302,7 +306,8 @@
       "LANGUAGE_REPEATED": "Hvert språk bare én gang",
       "LEVEL_REQUIRED": "Velg et nivå — eller «Vet ikke»",
       "LEVEL_UNKNOWN": "Velg et nivå fra listen",
-      "GOAL_REQUIRED": "Velg et mål",
+      "GOALS_REQUIRED": "Velg minst ett mål",
+      "GOAL_REPEATED": "Hvert mål bare én gang",
       "GOAL_UNKNOWN": "Velg et mål fra listen",
       "GOAL_DETAIL_REQUIRED": "Velg ett av alternativene",
       "GOAL_DETAIL_NOT_ALLOWED": "Dette målet trenger ingen detaljer",
@@ -312,7 +317,8 @@
       "GOAL_NOTE_TOO_LONG": "Høyst 60 tegn",
       "DEADLINE_INVALID": "Velg en dato i kalenderen",
       "INTERESTS_UNKNOWN": "Velg temaer fra listen",
-      "INTERESTS_TOO_MANY": "Høyst fem temaer, ditt eget medregnet",
+      "INTEREST_REPEATED": "Hvert tema bare én gang",
+      "INTERESTS_TOO_MANY": "Høyst tre hovedtemaer",
       "INTEREST_NOTE_TOO_LONG": "Høyst 40 tegn",
       "DAILY_GOAL_REQUIRED": "Velg hvor mye tid om dagen"
     }

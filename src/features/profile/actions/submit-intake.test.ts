@@ -22,10 +22,22 @@ const input: StudentIntakeInput = {
   uiLocale: 'ru',
   explanationLanguage: 'uk',
   nativeLanguage: 'uk',
-  languages: [{ code: 'nb', level: 'A2', goal: 'exam', goalDetail: 'norskproven_a2_b1', goalNote: null, deadline: null }],
+  languages: [
+    {
+      code: 'nb',
+      level: 'A2',
+      goals: [
+        { goal: 'exam', goalDetail: 'norskproven_a2_b1', goalNote: null },
+        { goal: 'life', goalDetail: null, goalNote: null },
+      ],
+      deadline: null,
+    },
+  ],
   languagesOfInterest: [],
   interests: ['news'],
+  extraInterests: ['books'],
   interestNote: null,
+  interestNoteExtra: false,
   dailyGoalMin: 10,
 };
 
@@ -79,7 +91,10 @@ describe('submitIntakeAction', () => {
   });
 
   it('refuses a broken questionnaire without calling the service', async () => {
-    const result = await submitIntakeAction({ ...input, languages: [{ ...input.languages[0]!, goalDetail: 'ielts' }] });
+    const result = await submitIntakeAction({
+      ...input,
+      languages: [{ ...input.languages[0]!, goals: [{ goal: 'exam', goalDetail: 'ielts', goalNote: null }] }],
+    });
     expect(result.ok).toBe(false);
   });
 
