@@ -111,6 +111,47 @@ describe('useSoundSession', () => {
     expect(result.current.heardOn).toBeNull();
   });
 
+  it('left on a verdict, comes back to it — and only while the session has not moved (1.8-103)', async () => {
+    const first = setup();
+    await act(() => first.result.current.start());
+    api.take.mockResolvedValue({ ok: true, data: take({ events: [{ kind: 'element_passed', atomId: 'nb:kj' }] }) });
+    await act(() => first.result.current.sendTake(capture));
+    first.unmount();
+
+    // The engine resumes the session one take further on: the verdict of that take is shown again.
+    api.start.mockResolvedValue({ ok: true, data: { session: session({ takeIndex: 1, takes: 1, resumed: true }), budget: null } });
+    api.items.mockClear();
+    const again = setup();
+    await act(() => again.result.current.start());
+    expect(again.result.current.phase).toBe('verdict');
+    expect(again.result.current.take?.events).toEqual([{ kind: 'element_passed', atomId: 'nb:kj' }]);
+    expect(again.result.current.heardOn?.takeIndex).toBe(0);
+    expect(api.items).not.toHaveBeenCalled();
+
+    // «Next» forgets it: the next visit opens on the step.
+    api.items.mockResolvedValue({ ok: true, data: items(session({ takeIndex: 1 })) });
+    await act(() => again.result.current.next());
+    expect(again.result.current.phase).toBe('step');
+    again.unmount();
+    const third = setup();
+    await act(() => third.result.current.start());
+    expect(third.result.current.phase).toBe('step');
+  });
+
+  it('a kept verdict of a session that moved on elsewhere is not shown', async () => {
+    const first = setup();
+    await act(() => first.result.current.start());
+    api.take.mockResolvedValue({ ok: true, data: take({}) });
+    await act(() => first.result.current.sendTake(capture));
+    first.unmount();
+    // Another device said two more takes since.
+    api.start.mockResolvedValue({ ok: true, data: { session: session({ takeIndex: 3, takes: 3, resumed: true }), budget: null } });
+    const again = setup();
+    await act(() => again.result.current.start());
+    expect(again.result.current.phase).toBe('step');
+    expect(window.localStorage.getItem('ssz:sound-session:verdict')).toBeNull();
+  });
+
   it('a take is heard only after media-service has processed it (1.8-35)', async () => {
     const order: string[] = [];
     settle.mockImplementationOnce(async () => {

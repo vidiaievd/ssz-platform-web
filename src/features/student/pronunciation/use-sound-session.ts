@@ -7,6 +7,7 @@ import type { Capture } from '@/features/student/exercises/recorder';
 import { uploadRecording, waitUntilProcessed } from '@/features/media/lib/upload';
 import { useMounted } from '@/hooks/use-mounted';
 
+import { dropVerdict, keepVerdict, keptVerdict } from './kept-verdict';
 import { clearSessionOpen, hasOpenSession, markSessionOpen } from './open-session-mark';
 import { soundSessionApi, type Refusal, type SoundSessionApi } from './session-api';
 import type {
@@ -147,6 +148,12 @@ export function useSoundSession({
         const { session, budget } = res.data;
         patch({ session, budget });
         markSessionOpen(session.attemptId, session.expiresAt);
+        // Left on a verdict (1.8-103): open on it again; «Next» goes on from there.
+        const kept = keptVerdict(session);
+        if (kept !== null) {
+          patch({ phase: 'verdict', take: { ...kept.take, session }, heardOn: kept.heardOn });
+          return;
+        }
         if (session.phase === 'done') {
           patch({ phase: 'ending' });
           return;
@@ -221,6 +228,7 @@ export function useSoundSession({
           });
           return;
         }
+        keepVerdict(take, session);
         patch({
           session: take.session,
           take,
@@ -239,6 +247,7 @@ export function useSoundSession({
   const next = useCallback(async () => {
     const session = state.session;
     if (busy.current || session === null || state.phase !== 'verdict') return;
+    dropVerdict();
     if (session.phase === 'done' || state.take?.outcome === 'stopped') {
       patch({ phase: 'ending', take: null, heardOn: null });
       return;
@@ -266,6 +275,7 @@ export function useSoundSession({
         return;
       }
       clearSessionOpen();
+      dropVerdict();
       patch({ phase: 'result', result: res.data, refusal: null });
     } finally {
       busy.current = false;
