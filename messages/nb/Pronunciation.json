@@ -65,7 +65,8 @@
     "reference": "Referanse",
     "yours": "Du",
     "hint": "Klikk på en bølge for å høre den.",
-    "hintSounds": "Klikk på en bølge for å høre hele; klikk på en lyd for å høre den i referansen, så hos deg."
+    "hintSounds": "Klikk på en bølge for å høre hele; klikk på en lyd for å høre den i referansen, så hos deg.",
+    "hintSoundsMine": "Trykk på bølgen for å høre alt; trykk på en lyd for å høre den i opptaket ditt."
   },
   "notice": {
     "uploadFailed": "Opptaket ble ikke lastet opp. Prøv igjen.",

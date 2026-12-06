@@ -98,7 +98,7 @@ describe('PronunciationSession', () => {
     expect(window.localStorage.getItem('ssz:sound-session:open')).toContain('a1');
   });
 
-  it('beside the frame, «Word» plays the word alone; a word without a reference has none (plan 91, П-23)', async () => {
+  it('beside the frame, «Word» plays the word alone of the word said now; the other side has none (plan 91, П-23, 1.8-115)', async () => {
     const pair = {
       ...SESSION,
       step: { ...SESSION.step, element: { kind: 'pair', words: ['fisken', 'fiske'], judged: [0, 1] }, say: 'fisken' },
@@ -140,9 +140,9 @@ describe('PronunciationSession', () => {
     expect(played).toEqual(['https://x/alone-fisken.wav']);
     expect(screen.getByRole('button', { name: 'Listen: fiske' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'The word alone: fiske' })).toBeNull();
+    // Only the word said now is asked: the pair's other side is not said in this take (1.8-115).
     expect(fetchMock.mock.calls.filter(([u]) => String(u).includes('/words/')).map(([u]) => u)).toEqual([
       '/api/sound-sessions/a1/words/fisken/reference',
-      '/api/sound-sessions/a1/words/fiske/reference',
     ]);
   });
 

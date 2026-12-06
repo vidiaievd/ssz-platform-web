@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/lib/i18n/navigation';
 import { cn } from '@/lib/utils';
 
+import { takeWord } from '../take-word';
 import { useSoundNames } from '../use-sound-names';
 import type { Refusal } from '../session-api';
 import { useWordClips, useWordReference } from '../use-word-clips';
@@ -253,10 +254,9 @@ function StepCard({
   const tn = useTranslations('Pronunciation.notice');
   const tc = useTranslations('Pronunciation.card');
   const { key, target } = promptOf(step);
-  const wordClips = useWordClips(
-    attemptId,
-    clips.map((c) => c.word),
-  );
+  // «Слово» only for the word of this take: on a pair the other side is not said now (1.8-115).
+  const said = takeWord(step);
+  const wordClips = useWordClips(attemptId, said === null ? [] : [said]);
   const pairNow = step.phase === 'drill' && step.element.kind === 'pair' ? step.say : null;
   const framed = step.phase === 'diagnostic' || step.element.kind === 'word' || step.element.kind === 'pair';
 

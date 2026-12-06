@@ -137,7 +137,10 @@ export function TakeComparison({ recording, reference, words, envelope = null, p
         onPlay={playWave}
         onPlaySound={sounds ? playSound : undefined}
       />
-      <p className="m-0 text-xs text-(--ssz-text-muted)">{t(sounds ? 'hintSounds' : 'hint')}</p>
+      {/* A step without a word alone plays a sound in the take only: say so. */}
+      <p className="m-0 text-xs text-(--ssz-text-muted)">
+        {t(refMarks.length > 0 ? 'hintSounds' : sounds ? 'hintSoundsMine' : 'hint')}
+      </p>
     </div>
   );
 }

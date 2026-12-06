@@ -39,7 +39,10 @@ const words = [
   },
 ] as unknown as FeedbackWord[];
 
-function setup(envelope: { stepMs: number; levels: number[] } | null = null) {
+function setup(
+  envelope: { stepMs: number; levels: number[] } | null = null,
+  ref: WordReference | null = reference,
+) {
   const el = {
     src: '',
     currentTime: 0,
@@ -69,7 +72,7 @@ function setup(envelope: { stepMs: number; levels: number[] } | null = null) {
           peaks: new Array(24).fill(0.5),
           word: 'kyss',
         }}
-        reference={reference}
+        reference={ref}
         words={words}
         envelope={envelope}
         playerDeps={{
@@ -84,6 +87,11 @@ function setup(envelope: { stepMs: number; levels: number[] } | null = null) {
 }
 
 describe('TakeComparison (plan 91, П-24)', () => {
+  it('without a word alone, the hint promises a sound in the take only', () => {
+    setup(null, null);
+    expect(screen.getByText(messages.compare.hintSoundsMine)).toBeTruthy();
+  });
+
   it('draws the word alone over the take, and plays a sound in the word alone, then in the take', async () => {
     const { el, played, nextFrame } = setup();
     expect(screen.getByTestId('wave-reference')).toBeTruthy();
