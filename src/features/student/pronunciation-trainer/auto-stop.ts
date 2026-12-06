@@ -31,12 +31,39 @@ const NOISE_CAP = 0.5;
 
 export type AutoStopVerdict = 'go' | 'stop' | 'silent';
 
+/** The waits a take is judged by; the trainer's word by default. */
+export interface AutoStopTiming {
+  silenceAfterSpeechMs: number;
+  noSpeechMs: number;
+  maxTakeMs: number;
+}
+
+export const WORD_TIMING: AutoStopTiming = {
+  silenceAfterSpeechMs: SILENCE_AFTER_SPEECH_MS,
+  noSpeechMs: NO_SPEECH_MS,
+  maxTakeMs: MAX_TAKE_MS,
+};
+
+/**
+ * A take of the pronunciation session is a carrier frame («Nå sier jeg … igjen.», plan 91, П-24):
+ * the learner may pause before the word practised and the frame takes 2–3 s — a longer pause and
+ * a longer ceiling.
+ */
+export const FRAME_TIMING: AutoStopTiming = {
+  silenceAfterSpeechMs: 1600,
+  noSpeechMs: 7000,
+  maxTakeMs: 15000,
+};
+
 export interface AutoStop {
   /** One reading of the level, `atMs` since the take began. */
   feed(level: number, atMs: number): AutoStopVerdict;
+  /** Voice has been heard in this take — «listening» instead of «speak». */
+  heard(): boolean;
 }
 
-export function createAutoStop(): AutoStop {
+export function createAutoStop(timing: AutoStopTiming = WORD_TIMING): AutoStop {
+  const { silenceAfterSpeechMs, noSpeechMs, maxTakeMs } = timing;
   let noise: number | null = null;
   const calibration: number[] = [];
   let runFrom: number | null = null;
@@ -46,9 +73,10 @@ export function createAutoStop(): AutoStop {
   let metered = false;
 
   return {
+    heard: () => spoke,
     feed(level, atMs) {
       if (level > 0) metered = true;
-      if (atMs >= MAX_TAKE_MS) return spoke || !metered ? 'stop' : 'silent';
+      if (atMs >= maxTakeMs) return spoke || !metered ? 'stop' : 'silent';
       if (noise === null) {
         if (atMs < CALIBRATE_MS) {
           calibration.push(level);
@@ -65,8 +93,8 @@ export function createAutoStop(): AutoStop {
       } else {
         runFrom = null;
       }
-      if (spoke && atMs - lastVoiceAt >= SILENCE_AFTER_SPEECH_MS) return 'stop';
-      if (!spoke && metered && atMs >= NO_SPEECH_MS) return 'silent';
+      if (spoke && atMs - lastVoiceAt >= silenceAfterSpeechMs) return 'stop';
+      if (!spoke && metered && atMs >= noSpeechMs) return 'silent';
       return 'go';
     },
   };

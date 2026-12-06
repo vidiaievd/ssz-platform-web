@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   type AutoStopVerdict,
   createAutoStop,
+  FRAME_TIMING,
   MAX_TAKE_MS,
   NO_SPEECH_MS,
   SILENCE_AFTER_SPEECH_MS,
@@ -11,8 +12,7 @@ import {
 const STEP = 90;
 
 /** Feeds `segments` of a level at the screen's pace; the first verdict that is not `go`. */
-function play(segments: Array<{ ms: number; level: number }>) {
-  const auto = createAutoStop();
+function play(segments: Array<{ ms: number; level: number }>, auto = createAutoStop()) {
   let at = 0;
   for (const { ms, level } of segments) {
     const end = at + ms;
@@ -75,5 +75,44 @@ describe('createAutoStop (plan 95, step 13a)', () => {
       { ms: MAX_TAKE_MS, level: 0.8 },
     ]);
     expect(r.verdict).toBe('stop');
+  });
+});
+
+describe('createAutoStop with the session frame (plan 91, П-24)', () => {
+  it('waits out the pause before the word of a carrier frame', () => {
+    const r = play(
+      [
+        { ms: 400, level: 0.1 },
+        { ms: 700, level: 0.7 },
+        { ms: 1_100, level: 0.1 },
+        { ms: 900, level: 0.7 },
+        { ms: 1_000, level: 0.1 },
+      ],
+      createAutoStop(FRAME_TIMING),
+    );
+    expect(r.verdict).toBe('go');
+  });
+
+  it('stops once the frame is over and the room is quiet', () => {
+    const r = play(
+      [
+        { ms: 400, level: 0.1 },
+        { ms: 2_000, level: 0.7 },
+        { ms: 3_000, level: 0.1 },
+      ],
+      createAutoStop(FRAME_TIMING),
+    );
+    expect(r.verdict).toBe('stop');
+    expect(r.atMs).toBeGreaterThanOrEqual(2_400 + FRAME_TIMING.silenceAfterSpeechMs - STEP);
+  });
+
+  it('says when voice has been heard', () => {
+    const auto = createAutoStop(FRAME_TIMING);
+    play([{ ms: 600, level: 0.1 }], auto);
+    expect(auto.heard()).toBe(false);
+    auto.feed(0.8, 700);
+    auto.feed(0.8, 790);
+    auto.feed(0.8, 880);
+    expect(auto.heard()).toBe(true);
   });
 });

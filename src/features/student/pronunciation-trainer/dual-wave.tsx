@@ -14,7 +14,9 @@ import { normalise, type SoundMark } from './waves';
  * the width, so a longer sound is a longer wave (*takk* against *tak*). Sounds are marked on
  * their starts with the NB Uttale symbol; a weak sound of the try is banded. A click on a wave
  * plays it, and while it plays a cursor runs along it (`position`, ms into the wave). The SVG is
- * drawn in a fixed 1000-unit box stretched to the width, so nothing has to be measured.
+ * drawn in a fixed 1000-unit box stretched to the width, so nothing has to be measured. With
+ * `onPlaySound` a sound's symbol is a button of its own, under its wave (the pronunciation session,
+ * platform plan 91, П-24: that sound, in both waves).
  */
 
 export interface WaveTrack {
@@ -36,6 +38,8 @@ export interface DualWaveProps {
   onPlay: (key: string) => void;
   /** A wave cannot be played now (recording, checking). */
   disabled?: boolean;
+  /** A click on a sound's symbol; without it the symbols are only labels. */
+  onPlaySound?: (trackKey: string, mark: SoundMark) => void;
 }
 
 const BOX_W = 1000;
@@ -50,6 +54,7 @@ export function DualWave({
   position,
   onPlay,
   disabled = false,
+  onPlaySound,
 }: DualWaveProps) {
   const t = useTranslations('ExerciseRunner.readAloud.trainer');
   return (
@@ -63,6 +68,9 @@ export function DualWave({
             playing={playing === track.key}
             position={position}
             onPlay={() => onPlay(track.key)}
+            onPlaySound={
+              onPlaySound === undefined ? undefined : (mark) => onPlaySound(track.key, mark)
+            }
             disabled={disabled}
             tint={row === 0 ? 'var(--ssz-color-primary-500)' : 'var(--ssz-text-primary)'}
           />
@@ -81,6 +89,7 @@ function WaveRow({
   playing,
   position,
   onPlay,
+  onPlaySound,
   disabled,
   tint,
 }: {
@@ -89,6 +98,7 @@ function WaveRow({
   playing: boolean;
   position: number;
   onPlay: () => void;
+  onPlaySound?: (mark: SoundMark) => void;
   disabled: boolean;
   tint: string;
 }) {
@@ -101,7 +111,55 @@ function WaveRow({
   const grid: number[] = [];
   for (let ms = GRID_MS; ms < scaleMs; ms += GRID_MS) grid.push(x(ms));
 
-  return (
+  const symbols = track.marks.some((m) => m.symbol !== '') && (
+    <span className="relative block h-[18px] w-full" style={{ fontFamily: 'var(--ssz-font-mono)' }}>
+      {track.marks.map((m) =>
+        m.symbol === '' ? null : (
+          <span
+            key={`sym-${m.atMs}`}
+            className={cn(
+              'absolute top-0 pl-0.5 text-[13px]',
+              m.weak
+                ? 'font-bold text-(--ssz-color-warning-700) underline'
+                : 'text-(--ssz-text-secondary)',
+            )}
+            style={{ left: `min(${pct(m.atMs)}, calc(100% - 14px))` }}
+          >
+            {m.symbol}
+          </span>
+        ),
+      )}
+    </span>
+  );
+
+  const soundButtons = (
+    <span className="relative block h-[22px] w-full" style={{ fontFamily: 'var(--ssz-font-mono)' }}>
+      {track.marks.map((m) =>
+        m.symbol === '' ? null : (
+          <button
+            type="button"
+            key={`sym-${m.atMs}`}
+            aria-label={m.symbol}
+            disabled={disabled}
+            onClick={() => onPlaySound?.(m)}
+            data-testid={`sound-${track.key}-${m.atMs}`}
+            className={cn(
+              'absolute top-0 rounded-(--ssz-radius-sm) px-0.5 text-[13px] hover:bg-(--ssz-surface-muted) disabled:opacity-60',
+              'focus-visible:ring-2 focus-visible:ring-(--ssz-border-focus) focus-visible:outline-none',
+              m.weak
+                ? 'font-bold text-(--ssz-color-warning-700) underline'
+                : 'text-(--ssz-text-secondary)',
+            )}
+            style={{ left: `min(${pct(m.atMs)}, calc(100% - 14px))` }}
+          >
+            {m.symbol}
+          </button>
+        ),
+      )}
+    </span>
+  );
+
+  const wave = (
     <button
       type="button"
       aria-label={track.label}
@@ -182,29 +240,14 @@ function WaveRow({
           />
         )}
       </span>
-      {track.marks.some((m) => m.symbol !== '') && (
-        <span
-          className="relative block h-[18px] w-full"
-          style={{ fontFamily: 'var(--ssz-font-mono)' }}
-        >
-          {track.marks.map((m) =>
-            m.symbol === '' ? null : (
-              <span
-                key={`sym-${m.atMs}`}
-                className={cn(
-                  'absolute top-0 pl-0.5 text-[13px]',
-                  m.weak
-                    ? 'font-bold text-(--ssz-color-warning-700) underline'
-                    : 'text-(--ssz-text-secondary)',
-                )}
-                style={{ left: `min(${pct(m.atMs)}, calc(100% - 14px))` }}
-              >
-                {m.symbol}
-              </span>
-            ),
-          )}
-        </span>
-      )}
+      {onPlaySound === undefined && symbols}
     </button>
+  );
+  if (onPlaySound === undefined) return wave;
+  return (
+    <div className="flex flex-col gap-1">
+      {wave}
+      {soundButtons}
+    </div>
   );
 }

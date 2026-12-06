@@ -54,4 +54,30 @@ describe('useWavePlayer (plan 95, step 12)', () => {
     await act(async () => hook.result.current.play({ key: 'reference', url: 'u', speed: 1 }));
     expect(hook.result.current.key).toBeNull();
   });
+
+  it('says when a stretch played to its end, not when it was stopped (plan 91, П-24)', async () => {
+    const { el, hook, nextFrame } = setup();
+    const onEnd = vi.fn();
+    await act(async () =>
+      hook.result.current.play({
+        key: 'try',
+        url: 'blob:x',
+        fromMs: 300,
+        toMs: 500,
+        speed: 1,
+        onEnd,
+      }),
+    );
+    el.currentTime = 0.51;
+    nextFrame();
+    expect(onEnd).toHaveBeenCalledTimes(1);
+
+    const stopped = vi.fn();
+    await act(async () =>
+      hook.result.current.play({ key: 'reference', url: 'u', speed: 1, onEnd: stopped }),
+    );
+    act(() => hook.result.current.stop());
+    nextFrame();
+    expect(stopped).not.toHaveBeenCalled();
+  });
 });

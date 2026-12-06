@@ -227,4 +227,60 @@ describe('PronunciationSession', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Start a session' }));
     expect((await screen.findByRole('alert')).textContent).toContain("today's sessions");
   });
+
+  it('«Another session» goes straight on, and says the day is done once it is (plan 91, 1.8-102)', async () => {
+    let starts = 0;
+    const fetchMock = vi.fn(async (url: string) => {
+      if (url === '/api/sound-sessions') {
+        starts += 1;
+        if (starts === 1) {
+          return Response.json({ ...SESSION, phase: 'done', doneReason: 'finished', takes: 3, takeIndex: 3, step: null, budget: null });
+        }
+        if (starts === 2) return Response.json({ ...SESSION, attemptId: 'a2', budget: null });
+        return Response.json({ error: 'Refused', code: 'SESSION_LIMIT' }, { status: 422 });
+      }
+      if (url.includes('/submit')) {
+        return Response.json({ attemptId: 'a1', score: 100, doneReason: 'finished', sounds: [], diagnosticWeak: [], flagged: [] });
+      }
+      if (url.startsWith('/api/sound-sessions/a2/items')) {
+        return Response.json({ session: { ...SESSION, attemptId: 'a2' }, clips: [], instruction: null });
+      }
+      if (url.startsWith('/api/sound-sessions/a2/submit')) {
+        return Response.json({ attemptId: 'a2', score: 100, doneReason: 'finished', sounds: [], diagnosticWeak: [], flagged: [] });
+      }
+      return Response.json({ error: 'x' }, { status: 404 });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    renderScreen();
+    await userEvent.click(screen.getByRole('button', { name: 'Start a session' }));
+    await userEvent.click(await screen.findByRole('button', { name: messages.ending.finish }));
+    await userEvent.click(await screen.findByRole('button', { name: messages.result.again }));
+    // No start screen between: the next session's step is on screen.
+    expect(await screen.findByRole('button', { name: messages.record.record })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Start a session' })).toBeNull();
+  });
+
+  it('the day spent: the result keeps its ratings and says so instead of the button', async () => {
+    let starts = 0;
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => {
+        if (url === '/api/sound-sessions') {
+          starts += 1;
+          return starts === 1
+            ? Response.json({ ...SESSION, phase: 'done', doneReason: 'finished', takes: 3, takeIndex: 3, step: null, budget: null })
+            : Response.json({ error: 'Refused', code: 'SESSION_LIMIT' }, { status: 422 });
+        }
+        return Response.json({ attemptId: 'a1', score: 100, doneReason: 'finished', sounds: [], diagnosticWeak: [], flagged: [] });
+      }),
+    );
+    renderScreen();
+    await userEvent.click(screen.getByRole('button', { name: 'Start a session' }));
+    await userEvent.click(await screen.findByRole('button', { name: messages.ending.finish }));
+    await userEvent.click(await screen.findByRole('button', { name: messages.result.again }));
+    expect((await screen.findByRole('alert')).textContent).toBe(messages.result.dayDone);
+    expect(screen.getByText(messages.result.title)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: messages.result.again })).toBeNull();
+  });
 });
+

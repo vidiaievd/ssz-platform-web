@@ -5,12 +5,16 @@ import type { FeedbackWord } from '@/features/student/precheck';
 import {
   heardWord,
   LEAD_MS,
+  matchingMark,
   normalise,
   referenceMarks,
   sharedScaleMs,
   slicePeaks,
+  SOUND_PAD_MS,
+  soundSpan,
   TAIL_MS,
   unclear,
+  type SoundMark,
 } from './waves';
 
 const word = (over: Partial<FeedbackWord> = {}): FeedbackWord => ({
@@ -98,5 +102,35 @@ describe('unclear', () => {
     expect(unclear(heardWord([word({ accuracy: 50, phonemes: [] })], 'takk', 3000))).toBe(true);
     expect(unclear(heardWord([word({ accuracy: 80, phonemes: [] })], 'takk', 3000))).toBe(false);
     expect(unclear(null)).toBe(false);
+  });
+});
+
+describe('a sound in both waves (plan 91, П-24)', () => {
+  const m = (symbol: string, atMs: number): SoundMark => ({
+    symbol,
+    atMs,
+    durationMs: 80,
+    weak: false,
+  });
+
+  it('pairs sounds by place when both waves name the same sounds', () => {
+    const ref = [m('t', 0), m('ɑ', 80), m('k', 200)];
+    const mine = [m('t', 100), m('ɑ', 190), m('k', 400)];
+    expect(matchingMark(mine, mine[2]!, ref)).toBe(ref[2]);
+  });
+
+  it('pairs a repeated sound by its count when the waves differ', () => {
+    const ref = [m('e', 0), m('l', 80), m('e', 160)];
+    const mine = [m('e', 0), m('e', 120)];
+    expect(matchingMark(mine, mine[1]!, ref)).toBe(ref[2]);
+    expect(matchingMark(ref, ref[1]!, mine)).toBeNull();
+  });
+
+  it('widens a sound to be heard, inside its wave', () => {
+    expect(soundSpan(m('ɑ', 200), 1000, 600)).toEqual({
+      fromMs: 1200 - SOUND_PAD_MS,
+      toMs: 1280 + SOUND_PAD_MS,
+    });
+    expect(soundSpan(m('t', 10), 0, 120)).toEqual({ fromMs: 0, toMs: 120 });
   });
 });

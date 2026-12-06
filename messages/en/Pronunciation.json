@@ -50,12 +50,22 @@
     "record": "Record",
     "stop": "Stop",
     "recording": "Recording…",
-    "hearing": "Listening to you…",
-    "hearingLong": "Listening… If something is off, an explanation is on its way — this can take up to 20 seconds.",
+    "hearing": "Checking…",
+    "hearingLong": "Checking… If something is off, an explanation is on its way — this can take up to 20 seconds.",
     "mic": {
       "denied": "The microphone is blocked. Allow it in the browser and try again.",
       "noDevice": "No microphone found."
-    }
+    },
+    "speak": "Speak",
+    "listening": "Listening…",
+    "autoStop": "Recording stops by itself when you go quiet.",
+    "nothingHeard": "Nothing heard — the take was not sent and did not count."
+  },
+  "compare": {
+    "reference": "Reference",
+    "yours": "You",
+    "hint": "Click a wave to hear it.",
+    "hintSounds": "Click a wave to hear it all; click a sound to hear it in the reference, then in yours."
   },
   "notice": {
     "uploadFailed": "The recording did not upload. Try again.",
@@ -107,7 +117,8 @@
     "flagged": "Noted for later",
     "again": "Another session",
     "empty": "No sound was practised this time.",
-    "cardsNote": "Ratings are on your sound cards now."
+    "cardsNote": "Ratings are on your sound cards now.",
+    "dayDone": "That's all for today — the next session is tomorrow."
   },
   "broken": {
     "title": "Something is off with this session",

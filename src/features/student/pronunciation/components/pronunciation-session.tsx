@@ -6,11 +6,14 @@ import { Link } from '@/lib/i18n/navigation';
 import { cn } from '@/lib/utils';
 
 import { useSoundNames } from '../use-sound-names';
-import { useWordClips } from '../use-word-clips';
-import { useSoundSession, type TakeNotice } from '../use-sound-session';
+import type { Refusal } from '../session-api';
+import { useWordClips, useWordReference } from '../use-word-clips';
+import { useSoundSession, type TakeNotice, type TakeRecording } from '../use-sound-session';
+import { useTakeRecorder, type TakeRecorder as TakeRecorderState } from '../use-take-recorder';
 import type { SessionBudget, SessionStep, SoundSession, StepEvent, TakeResult } from '../types';
 import { ClipButtons } from './clip-buttons';
 import { MelodyChart } from './melody-chart';
+import { TakeComparison } from './take-comparison';
 import { TakeRecorder } from './take-recorder';
 
 /** Only Norwegian is taught so far (plan 86 §0). */
@@ -40,6 +43,7 @@ export function PronunciationSession({ atomId }: { atomId?: string }) {
   const s = useSoundSession({ language: LANGUAGE });
   const { session } = s;
   const soundName = useSoundNames(atomId === undefined ? [] : [atomId]);
+  const recorder = useTakeRecorder({ onCapture: (c) => s.sendTake(c) });
 
   if (s.phase === 'idle' || s.phase === 'starting' || s.phase === 'refused') {
     const refusedCode = s.refusal?.code;
@@ -104,7 +108,7 @@ export function PronunciationSession({ atomId }: { atomId?: string }) {
   }
 
   if (s.phase === 'result' && s.result !== null) {
-    return <ResultCard result={s.result} onAgain={s.reset} />;
+    return <ResultCard result={s.result} again={s.againStatus} onAgain={() => void s.again(atomId)} />;
   }
 
   if (session === null) return null;
@@ -132,12 +136,18 @@ export function PronunciationSession({ atomId }: { atomId?: string }) {
           instruction={s.instruction}
           notice={s.notice}
           sending={s.phase === 'sending'}
-          onCapture={(c) => void s.sendTake(c)}
+          recorder={recorder}
         />
       )}
 
       {s.phase === 'verdict' && s.take !== null && (
-        <VerdictCard take={s.take} onNext={() => void s.next()} last={session.phase === 'done' || s.take.outcome === 'stopped'} />
+        <VerdictCard
+          take={s.take}
+          attemptId={session.attemptId}
+          recording={s.recording}
+          onNext={() => void s.next()}
+          last={session.phase === 'done' || s.take.outcome === 'stopped'}
+        />
       )}
 
       {(s.phase === 'ending' || s.phase === 'submitting') && (
@@ -229,7 +239,7 @@ function StepCard({
   instruction,
   notice,
   sending,
-  onCapture,
+  recorder,
 }: {
   attemptId: string;
   step: SessionStep;
@@ -237,7 +247,7 @@ function StepCard({
   instruction: ReturnType<typeof useSoundSession>['instruction'];
   notice: TakeNotice | null;
   sending: boolean;
-  onCapture: Parameters<typeof TakeRecorder>[0]['onCapture'];
+  recorder: TakeRecorderState;
 }) {
   const t = useTranslations('Pronunciation.step');
   const tn = useTranslations('Pronunciation.notice');
@@ -300,7 +310,7 @@ function StepCard({
         </p>
       )}
 
-      <TakeRecorder sending={sending} onCapture={onCapture} />
+      <TakeRecorder sending={sending} recorder={recorder} />
     </section>
   );
 }
@@ -318,8 +328,23 @@ function eventLines(events: readonly StepEvent[]): Array<'sound_passed' | 'sound
   return best === undefined ? [] : [best];
 }
 
-function VerdictCard({ take, onNext, last }: { take: TakeResult; onNext: () => void; last: boolean }) {
+function VerdictCard({
+  take,
+  attemptId,
+  recording,
+  onNext,
+  last,
+}: {
+  take: TakeResult;
+  attemptId: string;
+  recording: TakeRecording | null;
+  onNext: () => void;
+  last: boolean;
+}) {
   const t = useTranslations('Pronunciation.verdict');
+  // The toneme has its melodies; a phrase has no one word to set against the word alone.
+  const word = take.toneme === null ? (recording?.word ?? null) : null;
+  const reference = useWordReference(word === null ? null : attemptId, word);
   const te = useTranslations('Pronunciation.events');
   const v = take.verdict;
   const headline = v === null || !v.measured || v.passed === null ? 'unmeasured' : v.passed ? 'passed' : 'missed';
@@ -331,6 +356,9 @@ function VerdictCard({ take, onNext, last }: { take: TakeResult; onNext: () => v
       <h2 className="text-lg font-semibold text-(--ssz-text-primary)">{t(headline)}</h2>
       {toneKey !== null && <p className="text-sm text-(--ssz-text-secondary)">{t(`tone.${toneKey}`)}</p>}
       {take.toneme !== null && <MelodyChart melody={take.toneme.melody} />}
+      {word !== null && (
+        <TakeComparison recording={recording} reference={reference} words={take.feedback?.words ?? []} />
+      )}
       {take.feedback !== null && (take.feedback.summary !== '' || take.feedback.items.length > 0) && (
         <div className="flex flex-col gap-2 text-sm text-(--ssz-text-secondary)">
           {take.feedback.summary !== '' && <p>{take.feedback.summary}</p>}
@@ -355,8 +383,18 @@ function VerdictCard({ take, onNext, last }: { take: TakeResult; onNext: () => v
   );
 }
 
-function ResultCard({ result, onAgain }: { result: NonNullable<ReturnType<typeof useSoundSession>['result']>; onAgain: () => void }) {
+function ResultCard({
+  result,
+  again,
+  onAgain,
+}: {
+  result: NonNullable<ReturnType<typeof useSoundSession>['result']>;
+  again: { state: 'starting' } | { state: 'refused'; refusal: Refusal } | null;
+  onAgain: () => void;
+}) {
   const t = useTranslations('Pronunciation.result');
+  const tr = useTranslations('Pronunciation.refused');
+  const refusal = again?.state === 'refused' ? again.refusal : null;
   const soundName = useSoundNames([...result.sounds.map((s) => s.atomId), ...result.diagnosticWeak]);
   return (
     <section className={cardClass}>
@@ -390,11 +428,25 @@ function ResultCard({ result, onAgain }: { result: NonNullable<ReturnType<typeof
           {t('weak')}: {result.diagnosticWeak.map(soundName).join(', ')}
         </p>
       )}
-      <div>
-        <button type="button" className={ghostClass} onClick={onAgain}>
-          {t('again')}
-        </button>
-      </div>
+      {refusal?.code === 'SESSION_LIMIT' ? (
+        // The day's sessions are spent (1.8-102): no button that can only be refused.
+        <p role="alert" className="text-sm font-medium text-(--ssz-text-primary)">
+          {t('dayDone')}
+        </p>
+      ) : (
+        <>
+          {refusal !== null && (
+            <p role="alert" className="text-sm font-medium text-(--ssz-text-primary)">
+              {refusal.code === 'POOL_EMPTY' || refusal.code === 'NOT_AVAILABLE' ? tr(refusal.code) : tr('generic')}
+            </p>
+          )}
+          <div>
+            <button type="button" className={ghostClass} disabled={again?.state === 'starting'} onClick={onAgain}>
+              {t('again')}
+            </button>
+          </div>
+        </>
+      )}
     </section>
   );
 }

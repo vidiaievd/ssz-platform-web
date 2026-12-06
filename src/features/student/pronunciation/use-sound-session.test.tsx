@@ -64,7 +64,13 @@ const settle = vi.fn(async () => null);
 
 function setup() {
   return renderHook(() =>
-    useSoundSession({ language: 'nb', api: api as unknown as SoundSessionApi, upload, settle }),
+    useSoundSession({
+      language: 'nb',
+      api: api as unknown as SoundSessionApi,
+      upload,
+      settle,
+      objectUrl: () => 'blob:take',
+    }),
   );
 }
 
@@ -228,5 +234,54 @@ describe('useSoundSession', () => {
     await act(() => result.current.start());
     expect(result.current.phase).toBe('ending');
     expect(api.items).not.toHaveBeenCalled();
+  });
+
+  it('keeps the take for the verdict until «Next», with the server’s peaks and the step’s word (plan 91, П-24)', async () => {
+    settle.mockImplementationOnce(async () => ({ peaks: [0.2, 0.9], durationMs: 2400 }) as never);
+    const { result } = setup();
+    await act(() => result.current.start());
+    api.take.mockResolvedValue({ ok: true, data: take({}) });
+    await act(() => result.current.sendTake({ ...capture, envelope: [0.5] }));
+    expect(result.current.recording).toEqual({ url: 'blob:take', totalMs: 2400, peaks: [0.2, 0.9], word: 'kino' });
+    await act(() => result.current.next());
+    expect(result.current.recording).toBeNull();
+  });
+
+  it('falls back to the recorder’s envelope when media-service gave no peaks', async () => {
+    const { result } = setup();
+    await act(() => result.current.start());
+    api.take.mockResolvedValue({ ok: true, data: take({}) });
+    await act(() => result.current.sendTake({ ...capture, seconds: 2.5, envelope: [0.5, 0.1] }));
+    expect(result.current.recording).toMatchObject({ totalMs: 2500, peaks: [0.5, 0.1] });
+  });
+
+  it('«one more session» goes straight to the new step; a refusal stays on the result (plan 91, 1.8-102)', async () => {
+    api.start.mockResolvedValue({
+      ok: true,
+      data: { session: session({ phase: 'done', doneReason: 'finished', step: null }), budget: null },
+    });
+    api.submit.mockResolvedValue({
+      ok: true,
+      data: { score: 90, doneReason: 'finished', sounds: [], diagnosticWeak: [], flagged: [] },
+    });
+    const { result } = setup();
+    await act(() => result.current.start());
+    await act(() => result.current.finish());
+    expect(result.current.phase).toBe('result');
+
+    api.start.mockResolvedValueOnce(refusal(422, 'SESSION_LIMIT'));
+    await act(() => result.current.again('nb:kj'));
+    expect(api.start).toHaveBeenLastCalledWith('nb', 'nb:kj');
+    expect(result.current.phase).toBe('result');
+    expect(result.current.result).not.toBeNull();
+    expect(result.current.againStatus).toMatchObject({ state: 'refused', refusal: { code: 'SESSION_LIMIT' } });
+
+    api.start.mockResolvedValueOnce({ ok: true, data: { session: session({ attemptId: 'a2' }), budget: null } });
+    api.items.mockResolvedValue({ ok: true, data: items(session({ attemptId: 'a2' })) });
+    await act(() => result.current.again());
+    expect(result.current.phase).toBe('step');
+    expect(result.current.result).toBeNull();
+    expect(result.current.againStatus).toBeNull();
+    expect(api.items).toHaveBeenLastCalledWith('a2', 'ru');
   });
 });

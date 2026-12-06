@@ -50,12 +50,22 @@
     "record": "Ta opp",
     "stop": "Stopp",
     "recording": "Tar opp…",
-    "hearing": "Lytter til deg…",
-    "hearingLong": "Lytter … Hvis noe ikke stemmer, lages en forklaring — det kan ta opptil 20 sekunder.",
+    "hearing": "Sjekker …",
+    "hearingLong": "Sjekker … Hvis noe ikke stemmer, lages en forklaring — det kan ta opptil 20 sekunder.",
     "mic": {
       "denied": "Mikrofonen er blokkert. Tillat den i nettleseren og prøv igjen.",
       "noDevice": "Fant ingen mikrofon."
-    }
+    },
+    "speak": "Snakk",
+    "listening": "Lytter …",
+    "autoStop": "Opptaket stopper av seg selv når du blir stille.",
+    "nothingHeard": "Vi hørte ingenting — opptaket ble ikke sendt og telles ikke."
+  },
+  "compare": {
+    "reference": "Referanse",
+    "yours": "Du",
+    "hint": "Klikk på en bølge for å høre den.",
+    "hintSounds": "Klikk på en bølge for å høre hele; klikk på en lyd for å høre den i referansen, så hos deg."
   },
   "notice": {
     "uploadFailed": "Opptaket ble ikke lastet opp. Prøv igjen.",
@@ -107,7 +117,8 @@
     "flagged": "Notert til senere",
     "again": "En økt til",
     "empty": "Ingen lyd ble øvd denne gangen.",
-    "cardsNote": "Vurderingene ligger nå på lydkortene dine."
+    "cardsNote": "Vurderingene ligger nå på lydkortene dine.",
+    "dayDone": "Det var alt for i dag — neste økt er i morgen."
   },
   "broken": {
     "title": "Noe er galt med økten",
