@@ -6,6 +6,7 @@ import { Link } from '@/lib/i18n/navigation';
 import { cn } from '@/lib/utils';
 
 import { useSoundNames } from '../use-sound-names';
+import { useWordClips } from '../use-word-clips';
 import { useSoundSession, type TakeNotice } from '../use-sound-session';
 import type { SessionBudget, SessionStep, SoundSession, StepEvent, TakeResult } from '../types';
 import { ClipButtons } from './clip-buttons';
@@ -125,6 +126,7 @@ export function PronunciationSession({ atomId }: { atomId?: string }) {
 
       {(s.phase === 'step' || s.phase === 'sending') && session.step !== null && (
         <StepCard
+          attemptId={session.attemptId}
           step={session.step}
           clips={s.clips}
           instruction={s.instruction}
@@ -221,6 +223,7 @@ function promptOf(step: SessionStep): { key: 'sayWord' | 'sayPair' | 'sayPhrase'
 const NOTICE_KEYS: readonly TakeNotice[] = ['uploadFailed', 'notReady', 'inaudible', 'tryAgain', 'stale'];
 
 function StepCard({
+  attemptId,
   step,
   clips,
   instruction,
@@ -228,6 +231,7 @@ function StepCard({
   sending,
   onCapture,
 }: {
+  attemptId: string;
   step: SessionStep;
   clips: ReturnType<typeof useSoundSession>['clips'];
   instruction: ReturnType<typeof useSoundSession>['instruction'];
@@ -239,6 +243,10 @@ function StepCard({
   const tn = useTranslations('Pronunciation.notice');
   const tc = useTranslations('Pronunciation.card');
   const { key, target } = promptOf(step);
+  const wordClips = useWordClips(
+    attemptId,
+    clips.map((c) => c.word),
+  );
   const pairNow = step.phase === 'drill' && step.element.kind === 'pair' ? step.say : null;
   const framed = step.phase === 'diagnostic' || step.element.kind === 'word' || step.element.kind === 'pair';
 
@@ -255,7 +263,7 @@ function StepCard({
         </p>
       )}
 
-      {(step.phase === 'diagnostic' || step.element.kind !== 'phrase') && <ClipButtons clips={clips} />}
+      {(step.phase === 'diagnostic' || step.element.kind !== 'phrase') && <ClipButtons clips={clips} wordClips={wordClips} />}
 
       {instruction !== null && (
         <details open className="rounded-(--ssz-radius-sm) border border-(--ssz-border-default) p-3 text-sm">

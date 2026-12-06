@@ -8,6 +8,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import messages from '../../../../../messages/en/Pronunciation.json';
 import { markSessionOpen } from '../open-session-mark';
 import { resetSoundNames } from '../use-sound-names';
+import { resetWordClips } from '../use-word-clips';
 import { PronunciationSession } from './pronunciation-session';
 
 vi.mock('@/lib/i18n/navigation', () => ({
@@ -55,6 +56,7 @@ describe('PronunciationSession', () => {
   beforeEach(() => {
     window.localStorage.clear();
     resetSoundNames();
+    resetWordClips();
   });
 
   it('after a reload with a session left open, offers to continue it (1.8-38)', async () => {
@@ -94,6 +96,54 @@ describe('PronunciationSession', () => {
     expect(screen.getByRole('button', { name: 'Record' })).toBeTruthy();
     // The started session is remembered: a reload offers to continue it.
     expect(window.localStorage.getItem('ssz:sound-session:open')).toContain('a1');
+  });
+
+  it('beside the frame, «Word» plays the word alone; a word without a reference has none (plan 91, П-23)', async () => {
+    const pair = {
+      ...SESSION,
+      step: { ...SESSION.step, element: { kind: 'pair', words: ['fisken', 'fiske'], judged: [0, 1] }, say: 'fisken' },
+    };
+    const fetchMock = vi.fn(async (url: string) => {
+      if (url === '/api/sound-sessions') return Response.json({ ...pair, budget: null });
+      if (url.includes('/words/fisken/reference')) {
+        return Response.json({ status: 'ok', word: 'fisken', clipUrl: 'https://x/alone-fisken.wav', durationMs: 500, peaks: [1], sounds: null, tone: 1 });
+      }
+      if (url.includes('/words/fiske/reference')) return Response.json({ status: 'none', word: 'fiske', reason: 'tone_mismatch', tone: 2 });
+      return Response.json({
+        session: pair,
+        clips: [
+          { word: 'fisken', url: 'https://x/fisken.mp3', mimeType: 'audio/mpeg' },
+          { word: 'fiske', url: 'https://x/fiske.mp3', mimeType: 'audio/mpeg' },
+        ],
+        instruction: null,
+      });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const played: string[] = [];
+    vi.stubGlobal(
+      'Audio',
+      class {
+        constructor(readonly src: string) {
+          played.push(src);
+        }
+        addEventListener() {}
+        pause() {}
+        play() {
+          return Promise.resolve();
+        }
+      },
+    );
+
+    renderScreen();
+    await userEvent.click(screen.getByRole('button', { name: 'Start a session' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'The word alone: fisken' }));
+    expect(played).toEqual(['https://x/alone-fisken.wav']);
+    expect(screen.getByRole('button', { name: 'Listen: fiske' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'The word alone: fiske' })).toBeNull();
+    expect(fetchMock.mock.calls.filter(([u]) => String(u).includes('/words/')).map(([u]) => u)).toEqual([
+      '/api/sound-sessions/a1/words/fisken/reference',
+      '/api/sound-sessions/a1/words/fiske/reference',
+    ]);
   });
 
   it('once the session is done, counts the takes made, not a next one (1.8-40)', async () => {

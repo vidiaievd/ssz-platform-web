@@ -73,7 +73,7 @@ beforeEach(() => {
   vi.stubGlobal('fetch', vi.fn(async () => new Response(null, { status: 204 })));
   upload.mockClear();
   settle.mockClear();
-  api = { start: vi.fn(), items: vi.fn(), take: vi.fn(), submit: vi.fn() };
+  api = { start: vi.fn(), items: vi.fn(), take: vi.fn(), wordReference: vi.fn(), submit: vi.fn() };
   api.start.mockResolvedValue({ ok: true, data: { session: session(), budget: null } });
   api.items.mockResolvedValue({ ok: true, data: items(session()) });
 });

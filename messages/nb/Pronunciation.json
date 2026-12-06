@@ -40,6 +40,8 @@
     "listen": "Lytt",
     "playing": "Spiller…",
     "noClip": "Ingen modellopptak for denne.",
+    "wordAlone": "Ordet",
+    "wordAloneLabel": "Bare ordet: {word}",
     "howTo": "Slik lager du lyden",
     "drill": "Prøv dette først",
     "commonError": "Vanlig feil"
