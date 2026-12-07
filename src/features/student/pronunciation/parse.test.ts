@@ -107,8 +107,31 @@ describe('parseTake', () => {
 
   it('reads the verdict and keeps only known events', () => {
     const r = parseTake(take({}));
-    expect(r?.verdict).toEqual({ measured: true, passed: false, key: 'KJ:major' });
+    expect(r?.verdict).toEqual({ measured: true, passed: false, key: 'KJ:major', unmeasured: null });
     expect(r?.events).toEqual([{ kind: 'retry', atomId: 'nb:kj' }]);
+  });
+
+  it('reads why nothing was measured, and a word the session left (1.8-123)', () => {
+    const r = parseTake(
+      take({
+        verdict: { measured: false, passed: null, key: null, unmeasured: 'quiet' },
+        events: [
+          { kind: 'element_skipped', atomId: 'nb:tone', reason: 'melody_unclear' },
+          { kind: 'element_skipped', atomId: 'nb:tone', reason: 'shouting' },
+        ],
+      }),
+    );
+    expect(r?.verdict).toEqual({ measured: false, passed: null, key: null, unmeasured: 'quiet' });
+    expect(r?.events).toEqual([
+      { kind: 'element_skipped', atomId: 'nb:tone', reason: 'melody_unclear' },
+      { kind: 'element_skipped', atomId: 'nb:tone', reason: null },
+    ]);
+    expect(parseTake(take({ verdict: { measured: false, unmeasured: 'loud' } }))?.verdict?.unmeasured).toBeNull();
+  });
+
+  it('keeps a skipped sound in the session (1.8-123)', () => {
+    const r = parseTake(take({ session: { ...SESSION, sounds: [{ atomId: 'nb:tone', family: 'tone', status: 'skipped' }] } }));
+    expect(r?.session.sounds).toEqual([{ atomId: 'nb:tone', family: 'tone', status: 'skipped' }]);
   });
 
   it('reads a toneme take with its syllables (П-25)', () => {

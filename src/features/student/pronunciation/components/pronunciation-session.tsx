@@ -315,17 +315,28 @@ function StepCard({
   );
 }
 
-function eventLines(events: readonly StepEvent[]): Array<'sound_passed' | 'sound_failed' | 'element_passed' | 'side_passed' | 'diagnostic_done'> {
-  const lines: Array<'sound_passed' | 'sound_failed' | 'element_passed' | 'side_passed' | 'diagnostic_done'> = [];
+type EventLine = 'sound_passed' | 'sound_failed' | 'element_passed' | 'element_skipped' | 'side_passed' | 'diagnostic_done';
+
+function eventLines(events: readonly StepEvent[]): EventLine[] {
+  const lines: EventLine[] = [];
   for (const e of events) {
-    if (e.kind === 'sound_passed' || e.kind === 'sound_failed' || e.kind === 'element_passed' || e.kind === 'side_passed' || e.kind === 'diagnostic_done') {
+    if (
+      e.kind === 'sound_passed' ||
+      e.kind === 'sound_failed' ||
+      e.kind === 'element_passed' ||
+      e.kind === 'element_skipped' ||
+      e.kind === 'side_passed' ||
+      e.kind === 'diagnostic_done'
+    ) {
       lines.push(e.kind);
     }
   }
-  // One line is enough: the strongest news first.
+  // One line is enough: the strongest news first — but a word left unmeasured is always said, so
+  // the learner knows why the session moved on (plan 91, 1.8-123).
   const order = ['sound_failed', 'sound_passed', 'diagnostic_done', 'element_passed', 'side_passed'] as const;
   const best = order.find((k) => lines.includes(k));
-  return best === undefined ? [] : [best];
+  const skipped: EventLine[] = lines.includes('element_skipped') ? ['element_skipped'] : [];
+  return best === undefined ? skipped : [...skipped, best];
 }
 
 function VerdictCard({
@@ -350,11 +361,14 @@ function VerdictCard({
   const headline = v === null || !v.measured || v.passed === null ? 'unmeasured' : v.passed ? 'passed' : 'missed';
   const tone = take.toneme?.verdict;
   const toneKey = tone === 'like_reference' || tone === 'other_tone' || tone === 'unsure' ? tone : null;
+  // Why nothing was measured (plan 91, 1.8-123); a melody between the tonemes has its tone line already.
+  const why = v !== null && !v.measured && v.unmeasured !== null && toneKey === null ? v.unmeasured : null;
 
   return (
     <section className={cardClass} aria-live="polite">
       <h2 className="text-lg font-semibold text-(--ssz-text-primary)">{t(headline)}</h2>
       {toneKey !== null && <p className="text-sm text-(--ssz-text-secondary)">{t(`tone.${toneKey}`)}</p>}
+      {why !== null && <p className="text-sm text-(--ssz-text-secondary)">{t(`why.${why}`)}</p>}
       {take.toneme?.syllables != null && <ToneSyllablesChart syllables={take.toneme.syllables} />}
       {word !== null && (
         <TakeComparison

@@ -26,7 +26,8 @@ export type SessionStep =
       fails: number;
     };
 
-export type SoundStatus = 'pending' | 'open' | 'passed' | 'failed';
+/** `skipped` — its words could not be measured and nothing on it passed (plan 91, 1.8-123). */
+export type SoundStatus = 'pending' | 'open' | 'passed' | 'failed' | 'skipped';
 
 export type DoneReason = 'finished' | 'take_limit' | 'stopped' | 'pool_empty' | 'not_available';
 
@@ -81,6 +82,8 @@ export interface SessionItems {
 export type StepEvent =
   | { kind: 'retry' | 'side_passed' | 'element_passed' | 'sound_failed' | 'sound_passed'; atomId: string }
   | { kind: 'diagnostic_measured'; atomId: string; weak: boolean }
+  /** The word measured nothing twice in a row; the session went on (plan 91, 1.8-123). */
+  | { kind: 'element_skipped'; atomId: string; reason: UnmeasuredReason | null }
   | { kind: 'diagnostic_done'; weak: string[] }
   | { kind: 'session_done'; reason: DoneReason };
 
@@ -97,11 +100,19 @@ export interface ToneSyllables {
   learner: [SyllableArrow, SyllableArrow];
 }
 
+/**
+ * Why a take measured nothing (plan 91, 1.8-123): too little voice, a file that could not be read,
+ * the word not heard, a melody between the tonemes, a melody not traced.
+ */
+export type UnmeasuredReason = 'quiet' | 'unreadable' | 'not_heard' | 'between_tones' | 'melody_unclear';
+
 export interface TakeVerdict {
   measured: boolean;
   passed: boolean | null;
   /** The kind of miss (`KJ:major`, `TONE:1`). */
   key: string | null;
+  /** Why nothing was measured; null when measured, or from an engine before 1.8-123. */
+  unmeasured: UnmeasuredReason | null;
 }
 
 /**

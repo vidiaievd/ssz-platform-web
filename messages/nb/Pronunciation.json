@@ -29,7 +29,8 @@
     "pending": "venter",
     "open": "nå",
     "passed": "ferdig",
-    "failed": "gjenta"
+    "failed": "gjenta",
+    "skipped": "ikke målt"
   },
   "step": {
     "sayWord": "Si dette ordet",
@@ -82,7 +83,14 @@
     "tone": {
       "like_reference": "Melodien stemmer med modellen.",
       "other_tone": "Melodien gikk motsatt vei.",
-      "unsure": "Vanskelig å høre melodien; prøv igjen."
+      "unsure": "Melodien ligger mellom de to tonemene — verken det første eller det andre. Lytt til modellen og si det igjen, tydeligere."
+    },
+    "why": {
+      "quiet": "Stemmen høres knapt over støyen. Snakk høyere eller nærmere mikrofonen.",
+      "unreadable": "Opptaket kunne ikke leses. Ta det opp på nytt.",
+      "not_heard": "Vi hørte ikke akkurat dette ordet i setningen. Si hele setningen tydelig, som i modellen.",
+      "between_tones": "Melodien ligger mellom de to tonemene — verken det første eller det andre.",
+      "melody_unclear": "Klarte ikke å følge melodien i ordet. Si det litt langsommere og høyere."
     },
     "next": "Neste",
     "toEnd": "Avslutt",
@@ -93,6 +101,7 @@
     "sound_passed": "Lyden er ferdig.",
     "sound_failed": "Denne lyden trenger mer tid. Se hintet og leksjonen, så kommer vi tilbake til den.",
     "element_passed": "Bra, neste steg.",
+    "element_skipped": "Dette ordet kunne ikke måles to ganger på rad — vi går videre. Det telles ikke som en feil.",
     "side_passed": "Ett ord i paret er ferdig.",
     "diagnostic_done": "Sjekken er ferdig."
   },

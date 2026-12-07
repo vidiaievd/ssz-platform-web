@@ -43,7 +43,7 @@ const items = (s: SoundSession): SessionItems => ({ session: s, clips: [], instr
 const take = (over: Partial<TakeResult>): TakeResult => ({
   outcome: 'judged',
   reason: null,
-  verdict: { measured: true, passed: true, key: null },
+  verdict: { measured: true, passed: true, key: null, unmeasured: null },
   feedback: null,
   envelope: null,
   toneme: null,

@@ -16,6 +16,7 @@ import type {
   TakeEnvelope,
   ToneSyllables,
   TakeResult,
+  UnmeasuredReason,
 } from './types';
 
 /**
@@ -29,7 +30,7 @@ const str = (v: unknown): string | null => (typeof v === 'string' ? v : null);
 const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 
 const DONE: readonly string[] = ['finished', 'take_limit', 'stopped', 'pool_empty', 'not_available'];
-const STATUS: readonly string[] = ['pending', 'open', 'passed', 'failed'];
+const STATUS: readonly string[] = ['pending', 'open', 'passed', 'failed', 'skipped'];
 
 function doneReason(v: unknown): DoneReason | null {
   return typeof v === 'string' && DONE.includes(v) ? (v as DoneReason) : null;
@@ -177,6 +178,9 @@ function parseEvents(raw: unknown): StepEvent[] {
       case 'sound_passed':
         if (typeof e.atomId === 'string') events.push({ kind: e.kind, atomId: e.atomId });
         break;
+      case 'element_skipped':
+        if (typeof e.atomId === 'string') events.push({ kind: e.kind, atomId: e.atomId, reason: unmeasuredReason(e.reason) });
+        break;
       case 'diagnostic_measured':
         if (typeof e.atomId === 'string') events.push({ kind: e.kind, atomId: e.atomId, weak: e.weak === true });
         break;
@@ -194,6 +198,12 @@ function parseEvents(raw: unknown): StepEvent[] {
     }
   }
   return events;
+}
+
+const UNMEASURED: ReadonlySet<unknown> = new Set(['quiet', 'unreadable', 'not_heard', 'between_tones', 'melody_unclear']);
+
+function unmeasuredReason(raw: unknown): UnmeasuredReason | null {
+  return UNMEASURED.has(raw) ? (raw as UnmeasuredReason) : null;
 }
 
 const ARROWS: ReadonlySet<unknown> = new Set(['up', 'down', 'level']);
@@ -247,6 +257,7 @@ export function parseTake(raw: unknown): TakeResult | null {
             measured: v.measured === true,
             passed: typeof v.passed === 'boolean' ? v.passed : null,
             key: str(v.key),
+            unmeasured: unmeasuredReason(v.unmeasured),
           },
     feedback,
     envelope: parseEnvelope(raw.envelope),
