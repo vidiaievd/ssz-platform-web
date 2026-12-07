@@ -10,6 +10,12 @@
  *   - no voice within `NO_SPEECH_MS` → `silent` (thrown away, nothing sent);
  *   - `MAX_TAKE_MS` whatever is heard → `stop`.
  *
+ * The meter reads 0 until its stream gives a frame, so calibration counts only readings above 0
+ * and waits for `CALIBRATE_READINGS` of them (at most `CALIBRATE_MAX_MS`); taken as noise, those
+ * zeros made the bound absolute and a room above it was «voice» to the ceiling (plan 91, 1.8-124,
+ * seen on VoxOrd). After voice, a level that stays within `STEADY_SPREAD` for the whole wait and
+ * `SPEECH_ABOVE_NOISE` under the loudest voice is quiet too — the room after the gain rose.
+ *
  * A browser that will not analyse reports a flat 0: a take that never read above 0 is not
  * called silent (the server judges it instead). The pause inside a word (~150 ms) is far below
  * 0.8 s; for sentences the silence would need another look. VoxOrd keeps its own copy
@@ -19,6 +25,10 @@
 /** How often the screen reads the level. */
 export const AUTO_STOP_POLL_MS = 90;
 export const CALIBRATE_MS = 300;
+/** Readings above 0 the noise is taken from… */
+export const CALIBRATE_READINGS = 2;
+/** …unless the meter stays at 0 this long: then the room is quieter than the meter's floor. */
+export const CALIBRATE_MAX_MS = 1000;
 /** 0.18 of the analyser's 45 dB = 8 dB over the noise. */
 export const SPEECH_ABOVE_NOISE = 0.18;
 /** Voice heard this long in a row is speech, not a knock. */
@@ -28,6 +38,8 @@ export const NO_SPEECH_MS = 7000;
 export const MAX_TAKE_MS = 10000;
 /** Noise is never taken as louder than this: a learner who speaks at once is still heard. */
 const NOISE_CAP = 0.5;
+/** 0.09 of the analyser's 45 dB = 4 dB: a level that moves less for the whole wait is not speech. */
+export const STEADY_SPREAD = 0.09;
 
 export type AutoStopVerdict = 'go' | 'stop' | 'silent';
 
@@ -71,6 +83,25 @@ export function createAutoStop(timing: AutoStopTiming = WORD_TIMING): AutoStop {
   let lastVoiceAt = 0;
   /** Whether the meter ever moved — a browser without an analyser never does. */
   let metered = false;
+  /** The loudest voice of the take. */
+  let peak = 0;
+  /** Readings of the last `silenceAfterSpeechMs`, once voice has been heard. */
+  const recent: Array<{ atMs: number; level: number }> = [];
+
+  /** The whole wait after voice was one steady level well under the voice: the room, louder now. */
+  const steadyRoom = (atMs: number): boolean => {
+    while ((recent[0]?.atMs ?? atMs) < atMs - silenceAfterSpeechMs) recent.shift();
+    const first = recent[0];
+    if (first === undefined || atMs - first.atMs < silenceAfterSpeechMs - AUTO_STOP_POLL_MS)
+      return false;
+    let lo = Infinity;
+    let hi = -Infinity;
+    for (const r of recent) {
+      lo = Math.min(lo, r.level);
+      hi = Math.max(hi, r.level);
+    }
+    return hi - lo <= STEADY_SPREAD && hi <= peak - SPEECH_ABOVE_NOISE;
+  };
 
   return {
     heard: () => spoke,
@@ -78,12 +109,11 @@ export function createAutoStop(timing: AutoStopTiming = WORD_TIMING): AutoStop {
       if (level > 0) metered = true;
       if (atMs >= maxTakeMs) return spoke || !metered ? 'stop' : 'silent';
       if (noise === null) {
-        if (atMs < CALIBRATE_MS) {
-          calibration.push(level);
-          return 'go';
-        }
+        if (level > 0) calibration.push(level);
+        const enough = atMs >= CALIBRATE_MS && calibration.length >= CALIBRATE_READINGS;
+        if (!enough && atMs < CALIBRATE_MAX_MS) return 'go';
         // The quietest reading of the first moments: the learner may already be speaking.
-        noise = Math.min(NOISE_CAP, calibration.length > 0 ? Math.min(...calibration) : level);
+        noise = Math.min(NOISE_CAP, calibration.length > 0 ? Math.min(...calibration) : 0);
       }
       const voice = level >= noise + SPEECH_ABOVE_NOISE;
       if (voice) {
@@ -93,7 +123,11 @@ export function createAutoStop(timing: AutoStopTiming = WORD_TIMING): AutoStop {
       } else {
         runFrom = null;
       }
-      if (spoke && atMs - lastVoiceAt >= silenceAfterSpeechMs) return 'stop';
+      if (spoke) {
+        if (voice) peak = Math.max(peak, level);
+        recent.push({ atMs, level });
+        if (atMs - lastVoiceAt >= silenceAfterSpeechMs || steadyRoom(atMs)) return 'stop';
+      }
       if (!spoke && metered && atMs >= noSpeechMs) return 'silent';
       return 'go';
     },
