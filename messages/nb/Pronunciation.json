@@ -127,12 +127,14 @@
     "reload": "Last på nytt",
     "restart": "Start på nytt"
   },
-  "melody": {
-    "title": "Melodi",
-    "yours": "Din",
-    "model": "Modell",
-    "label": "Tonehøyde i ordet ditt mot modellen: din er hel linje, modellen er stiplet.",
-    "none": "Kunne ikke tegne melodien."
+  "syllables": {
+    "caption": "Melodien stavelse for stavelse: pilen viser hvor stemmen går.",
+    "model": "Slik det skal være",
+    "yours": "Slik du sa det",
+    "syllable": "Stavelse {n}",
+    "up": "opp",
+    "down": "ned",
+    "level": "flatt"
   },
   "card": {
     "back": "Tilbake til treningen",

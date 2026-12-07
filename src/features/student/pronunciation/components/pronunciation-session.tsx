@@ -13,9 +13,9 @@ import { useSoundSession, type TakeNotice, type TakeRecording } from '../use-sou
 import { useTakeRecorder, type TakeRecorder as TakeRecorderState } from '../use-take-recorder';
 import type { SessionBudget, SessionStep, SoundSession, StepEvent, TakeResult } from '../types';
 import { ClipButtons } from './clip-buttons';
-import { MelodyChart } from './melody-chart';
 import { TakeComparison } from './take-comparison';
 import { TakeRecorder } from './take-recorder';
+import { ToneSyllablesChart } from './tone-syllables';
 
 /** Only Norwegian is taught so far (plan 86 §0). */
 const LANGUAGE = 'nb';
@@ -342,7 +342,7 @@ function VerdictCard({
   last: boolean;
 }) {
   const t = useTranslations('Pronunciation.verdict');
-  // The toneme has its melodies; a phrase has no one word to set against the word alone.
+  // The toneme has its syllables; a phrase has no one word to set against the word alone.
   const word = take.toneme === null ? (recording?.word ?? null) : null;
   const reference = useWordReference(word === null ? null : attemptId, word);
   const te = useTranslations('Pronunciation.events');
@@ -355,7 +355,7 @@ function VerdictCard({
     <section className={cardClass} aria-live="polite">
       <h2 className="text-lg font-semibold text-(--ssz-text-primary)">{t(headline)}</h2>
       {toneKey !== null && <p className="text-sm text-(--ssz-text-secondary)">{t(`tone.${toneKey}`)}</p>}
-      {take.toneme !== null && <MelodyChart melody={take.toneme.melody} />}
+      {take.toneme?.syllables != null && <ToneSyllablesChart syllables={take.toneme.syllables} />}
       {word !== null && (
         <TakeComparison
           recording={recording}

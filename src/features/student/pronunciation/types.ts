@@ -84,11 +84,17 @@ export type StepEvent =
   | { kind: 'diagnostic_done'; weak: string[] }
   | { kind: 'session_done'; reason: DoneReason };
 
-/** Pitch curves, one value per `stepMs`, `null` where there is no voiced sound. */
-export interface Melody {
-  stepMs: number;
-  learner: Array<number | null>;
-  reference: Array<number | null>;
+export type SyllableArrow = 'up' | 'down' | 'level';
+
+/**
+ * A toneme as two syllables (plan 91, П-25): the stressed one and the next, each with where the
+ * voice goes — in the reference and in the take. Computed by the server; drawn here as it is.
+ */
+export interface ToneSyllables {
+  /** The two syllables as written (*jen*, *te*); null when the server could not split the word. */
+  labels: [string, string] | null;
+  reference: [SyllableArrow, SyllableArrow];
+  learner: [SyllableArrow, SyllableArrow];
 }
 
 export interface TakeVerdict {
@@ -114,7 +120,8 @@ export interface TakeResult {
   feedback: Feedback | null;
   /** A sounds take's envelope; null for a toneme take or an engine before 1.8-107. */
   envelope: TakeEnvelope | null;
-  toneme: { tone: 1 | 2; verdict: string; melody: Melody } | null;
+  /** `syllables` null — a syllable had too little voice (or an engine before П-25): the verdict line alone. */
+  toneme: { tone: 1 | 2; verdict: string; syllables: ToneSyllables | null } | null;
   events: StepEvent[];
   session: SoundSession;
 }

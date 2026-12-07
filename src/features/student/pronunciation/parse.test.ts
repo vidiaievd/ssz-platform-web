@@ -111,15 +111,29 @@ describe('parseTake', () => {
     expect(r?.events).toEqual([{ kind: 'retry', atomId: 'nb:kj' }]);
   });
 
-  it('reads a toneme take with its melodies', () => {
-    const r = parseTake(
-      take({ toneme: { tone: 2, verdict: 'like_reference', melody: { stepMs: 10, learner: [1, null], reference: [2, 3] } } }),
-    );
-    expect(r?.toneme?.melody).toEqual({ stepMs: 10, learner: [1, null], reference: [2, 3] });
+  it('reads a toneme take with its syllables (П-25)', () => {
+    const syllables = { labels: ['jen', 'te'], reference: ['down', 'up'], learner: ['level', 'up'] };
+    const r = parseTake(take({ toneme: { tone: 2, verdict: 'like_reference', melody: { stepMs: 10 }, syllables } }));
+    expect(r?.toneme).toEqual({ tone: 2, verdict: 'like_reference', syllables });
   });
 
-  it('drops a toneme whose melody cannot be read', () => {
-    expect(parseTake(take({ toneme: { tone: 1, verdict: 'x', melody: { stepMs: 0 } } }))?.toneme).toBeNull();
+  it('keeps the verdict line when the syllables are missing or of another shape', () => {
+    const toneme = (syllables: unknown) => parseTake(take({ toneme: { tone: 1, verdict: 'unsure', syllables } }))?.toneme;
+    expect(toneme(null)).toEqual({ tone: 1, verdict: 'unsure', syllables: null });
+    expect(toneme(undefined)?.syllables).toBeNull();
+    expect(toneme({ labels: null, reference: ['up'], learner: ['up', 'up'] })?.syllables).toBeNull();
+    expect(toneme({ labels: null, reference: ['up', 'sideways'], learner: ['up', 'up'] })?.syllables).toBeNull();
+  });
+
+  it('draws the arrows without labels the server could not split', () => {
+    const r = parseTake(
+      take({ toneme: { tone: 2, verdict: 'other_tone', syllables: { labels: ['x'], reference: ['down', 'down'], learner: ['up', 'up'] } } }),
+    );
+    expect(r?.toneme?.syllables).toEqual({ labels: null, reference: ['down', 'down'], learner: ['up', 'up'] });
+  });
+
+  it('drops a toneme without a known tone', () => {
+    expect(parseTake(take({ toneme: { tone: 3, verdict: 'x' } }))?.toneme).toBeNull();
   });
 
   it('reads the remarks of a sounds take', () => {

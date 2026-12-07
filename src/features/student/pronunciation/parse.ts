@@ -2,7 +2,6 @@ import { parsePrecheckResult } from '@/features/student/precheck';
 
 import type {
   DoneReason,
-  Melody,
   Rating,
   ReferenceClip,
   SessionBudget,
@@ -13,7 +12,9 @@ import type {
   SoundSession,
   SoundStatus,
   StepEvent,
+  SyllableArrow,
   TakeEnvelope,
+  ToneSyllables,
   TakeResult,
 } from './types';
 
@@ -195,15 +196,24 @@ function parseEvents(raw: unknown): StepEvent[] {
   return events;
 }
 
-function parseMelody(raw: unknown): Melody | null {
+const ARROWS: ReadonlySet<unknown> = new Set(['up', 'down', 'level']);
+
+function parseArrows(raw: unknown): [SyllableArrow, SyllableArrow] | null {
+  return Array.isArray(raw) && raw.length === 2 && raw.every((a) => ARROWS.has(a))
+    ? [raw[0] as SyllableArrow, raw[1] as SyllableArrow]
+    : null;
+}
+
+function parseSyllables(raw: unknown): ToneSyllables | null {
   if (!isRec(raw)) return null;
-  const stepMs = num(raw.stepMs);
-  const curve = (v: unknown) =>
-    Array.isArray(v) ? v.map((x) => (typeof x === 'number' && Number.isFinite(x) ? x : null)) : null;
-  const learner = curve(raw.learner);
-  const reference = curve(raw.reference);
-  if (stepMs === null || stepMs <= 0 || learner === null || reference === null) return null;
-  return { stepMs, learner, reference };
+  const reference = parseArrows(raw.reference);
+  const learner = parseArrows(raw.learner);
+  if (reference === null || learner === null) return null;
+  const labels =
+    Array.isArray(raw.labels) && raw.labels.length === 2 && raw.labels.every((l) => typeof l === 'string' && l !== '')
+      ? ([raw.labels[0], raw.labels[1]] as [string, string])
+      : null;
+  return { labels, reference, learner };
 }
 
 function parseEnvelope(raw: unknown): TakeEnvelope | null {
@@ -225,7 +235,6 @@ export function parseTake(raw: unknown): TakeResult | null {
   if (session === null) return null;
   const v = isRec(raw.verdict) ? raw.verdict : null;
   const t = isRec(raw.toneme) ? raw.toneme : null;
-  const melody = t === null ? null : parseMelody(t.melody);
   const feedback =
     raw.feedback == null ? null : (parsePrecheckResult({ ai: { status: 'ok' }, feedback: raw.feedback })?.feedback ?? null);
   return {
@@ -242,8 +251,8 @@ export function parseTake(raw: unknown): TakeResult | null {
     feedback,
     envelope: parseEnvelope(raw.envelope),
     toneme:
-      t !== null && melody !== null && (t.tone === 1 || t.tone === 2) && typeof t.verdict === 'string'
-        ? { tone: t.tone, verdict: t.verdict, melody }
+      t !== null && (t.tone === 1 || t.tone === 2) && typeof t.verdict === 'string'
+        ? { tone: t.tone, verdict: t.verdict, syllables: parseSyllables(t.syllables) }
         : null,
     events: parseEvents(raw.events),
     session,
