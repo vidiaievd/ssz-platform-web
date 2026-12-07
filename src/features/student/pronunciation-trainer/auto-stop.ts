@@ -15,6 +15,9 @@
  * zeros made the bound absolute and a room above it was «voice» to the ceiling (plan 91, 1.8-124,
  * seen on VoxOrd). After voice, a level that stays within `STEADY_SPREAD` for the whole wait and
  * `SPEECH_ABOVE_NOISE` under the loudest voice is quiet too — the room after the gain rose.
+ * Calibration can also read under the room (VoxOrd's recording fades in over its first second,
+ * 1.8-124 phone check 07.12): once voice has been heard, a level `VOICE_BELOW_PEAK` under the
+ * loudest voice is not voice either, whatever the calibration said.
  *
  * A browser that will not analyse reports a flat 0: a take that never read above 0 is not
  * called silent (the server judges it instead). The pause inside a word (~150 ms) is far below
@@ -40,6 +43,8 @@ export const MAX_TAKE_MS = 10000;
 const NOISE_CAP = 0.5;
 /** 0.09 of the analyser's 45 dB = 4 dB: a level that moves less for the whole wait is not speech. */
 export const STEADY_SPREAD = 0.09;
+/** 0.27 of the analyser's 45 dB = 12 dB: after voice, a level this far under the loudest voice is the room. */
+export const VOICE_BELOW_PEAK = 0.27;
 
 export type AutoStopVerdict = 'go' | 'stop' | 'silent';
 
@@ -115,7 +120,8 @@ export function createAutoStop(timing: AutoStopTiming = WORD_TIMING): AutoStop {
         // The quietest reading of the first moments: the learner may already be speaking.
         noise = Math.min(NOISE_CAP, calibration.length > 0 ? Math.min(...calibration) : 0);
       }
-      const voice = level >= noise + SPEECH_ABOVE_NOISE;
+      const voice =
+        level >= noise + SPEECH_ABOVE_NOISE && (!spoke || level >= peak - VOICE_BELOW_PEAK);
       if (voice) {
         runFrom ??= atMs;
         lastVoiceAt = atMs;
