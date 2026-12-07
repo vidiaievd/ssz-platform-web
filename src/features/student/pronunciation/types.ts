@@ -105,8 +105,8 @@ export interface TakeVerdict {
 }
 
 /**
- * The take's loudness, one value 0..1 per `stepMs` (20) from the start of the recording — the axis
- * of the feedback's times (plan 91, 1.8-107). Finer than media's 100 peaks of the whole take.
+ * The take's loudness, one value 0..1 per `stepMs` (10, RMS) from the start of the recording — the axis
+ * of the feedback's times (plan 91, 1.8-107, 1.8-121). Finer than media's 100 peaks of the whole take.
  */
 export interface TakeEnvelope {
   stepMs: number;

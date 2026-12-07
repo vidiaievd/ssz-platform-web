@@ -32,7 +32,7 @@ import type { WordReference } from '../use-word-clips';
  * ones banded. A click on a wave plays it; a click on a sound plays that sound in the word alone,
  * then in the take. The toneme is not drawn here: its verdict has the two melodies.
  *
- * The take's wave is the verdict's envelope (20 ms frames, 1.8-107) when the engine sent one: media's
+ * The take's wave is the verdict's envelope (10 ms frames, 1.8-107, 1.8-121) when the engine sent one: media's
  * 100 peaks of a 4–5 s take leave the word a dozen bars against the word alone's hundred. Both are
  * on the axis of the whole recording, so the word is cut out of either by the same span.
  */
