@@ -190,6 +190,13 @@ describe('MySubmissionsPage', () => {
     expect(screen.queryByText('Se på perfektum.')).not.toBeInTheDocument();
   });
 
+  it('keeps a return a later hand-in superseded closed — it is history (plan 91, 1.8-141)', async () => {
+    renderPage(mockApi({ items: [{ ...RETURNED, canResubmit: false }] }));
+
+    expect(await screen.findByRole('button', { expanded: false })).toBeInTheDocument();
+    expect(screen.queryByText('Se på perfektum.')).not.toBeInTheDocument();
+  });
+
   it('keeps a marked submission closed until it is asked for', async () => {
     renderPage(mockApi({ items: [APPROVED_SILENTLY] }));
 

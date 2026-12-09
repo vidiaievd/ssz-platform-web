@@ -267,6 +267,15 @@ describe('GET /api/student/submissions', () => {
     expect(body.nextCursor).toBe('next');
   });
 
+  it('does not count a return a later hand-in superseded as work to redo (plan 91, 1.8-141)', async () => {
+    const superseded = { ...RETURNED, attemptId: 'att-1', attemptNo: 1, canResubmit: false };
+    upstream({ items: [RETURNED, superseded] });
+
+    const body = await (await GET(request())).json();
+
+    expect(body.summary).toEqual({ pending: 0, returned: 1, partial: false });
+  });
+
   /** A page of one tab knows nothing about the others; a subtitle drawn from it would lie. */
   it('offers no counts on a filtered list', async () => {
     upstream({ items: [RETURNED] });

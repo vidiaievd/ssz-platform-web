@@ -174,7 +174,9 @@ export async function GET(request: NextRequest) {
       status === 'all'
         ? {
             pending: items.filter((item) => item.status === 'pending').length,
-            returned: items.filter((item) => item.status === 'returned').length,
+            // Only work still to redo: a return a later hand-in superseded is history
+            // (`canResubmit: false`, plan 91, 1.8-141).
+            returned: items.filter((item) => item.status === 'returned' && item.canResubmit).length,
             partial: list.nextCursor !== null,
           }
         : null,
