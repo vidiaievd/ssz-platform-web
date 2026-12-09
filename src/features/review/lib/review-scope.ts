@@ -92,10 +92,10 @@ export async function resolveReviewScope(
  * stranger's 403 should trigger.
  */
 async function ownWorkspace(
-  roles: string[],
+  roles: string[] | undefined,
   schoolSlugOrId: string,
 ): Promise<{ schoolId: string } | null> {
-  if (!roles.some((role) => role.toLowerCase() === 'tutor')) return null;
+  if (!(roles ?? []).some((role) => role.toLowerCase() === 'tutor')) return null;
 
   const workspace = await getTutorWorkspace();
   if (!workspace || workspace.schoolId !== schoolSlugOrId) return null;
@@ -139,16 +139,26 @@ export async function resolveOversightAccess(
 
   const schools = await getMySchools();
   const school = schools.find((s) => s.slug === schoolSlugOrId || s.id === schoolSlugOrId);
-  const role = school?.myRole ?? null;
+
+  // A tutor's own solo workspace is absent from "my schools", as in `resolveReviewScope`;
+  // its owner oversees it. Without this every oversight read of a tutor was a 403 — the
+  // measured minutes on the review settings among them (plan 91, 1.8-139).
+  const workspace = school ? null : await ownWorkspace(user.roles, schoolSlugOrId);
+
+  const resolved = school
+    ? { id: school.id, role: school.myRole ?? null }
+    : workspace
+      ? { id: workspace.schoolId, role: 'OWNER' as SchoolRole }
+      : null;
 
   // One answer for "no such school", "not a member" and "not your job": a 404 here would
   // tell a curious teacher which schools exist, and a distinct message would tell them
   // which of the three it was.
-  if (!school || role === null || !OVERSIGHT_ROLES.includes(role)) {
+  if (!resolved || resolved.role === null || !OVERSIGHT_ROLES.includes(resolved.role)) {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   }
 
-  return { schoolId: school.id, userId: user.userId, role };
+  return { schoolId: resolved.id, userId: user.userId, role: resolved.role };
 }
 
 /**
