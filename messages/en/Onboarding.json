@@ -134,7 +134,13 @@
     },
     "proficiency": {
       "label": "Proficiency",
-      "placeholder": "Level"
+      "placeholder": "Level",
+      "levels": {
+        "NATIVE": "Native",
+        "FLUENT": "Fluent",
+        "ADVANCED": "Advanced",
+        "INTERMEDIATE": "Intermediate"
+      }
     },
     "hourlyRate": {
       "label": "Hourly rate (optional)",

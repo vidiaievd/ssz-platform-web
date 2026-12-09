@@ -18,7 +18,8 @@
       "open": "Open the queue",
       "emptyTitle": "Nothing to mark",
       "emptyBody": "Work your learners hand in shows up here."
-    }
+    },
+    "activityEmptyBody": "Your learners' activity will appear here: work handed in, lessons completed."
   },
   "students": {
     "title": "My students",

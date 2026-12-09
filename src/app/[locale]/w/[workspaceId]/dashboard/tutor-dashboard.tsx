@@ -31,6 +31,7 @@ function kpiByKey(result: KpisPayload | Unavailable): Map<string, Kpi> {
         key: k.key as Kpi['key'],
         value: k.value,
         hint: k.hint,
+        hintValues: k.hintValues,
         spark: k.spark,
         sub: k.sub,
         delta: k.delta ?? undefined,
@@ -47,8 +48,9 @@ function adaptActivity(result: ActivityPayload | Unavailable): WidgetData<Activi
     status: 'ok',
     data: result.items.map((item) => ({
       id: item.id,
-      who: item.who ?? 'Someone',
+      who: item.who ?? null,
       what: item.what,
+      eventType: item.eventType,
       target: item.target ?? '',
       time: item.occurredAt,
       iconKey: 'user' as const,
@@ -68,7 +70,11 @@ function adaptActivity(result: ActivityPayload | Unavailable): WidgetData<Activi
  * be marked, and what happened while they were away.
  */
 export async function TutorDashboard({ workspaceId }: Props) {
-  const [t, locale] = await Promise.all([getTranslations('Tutor'), getLocale()]);
+  const [t, tKpi, locale] = await Promise.all([
+    getTranslations('Tutor'),
+    getTranslations('School.dashboard.kpis'),
+    getLocale(),
+  ]);
 
   let profile: Awaited<ReturnType<typeof getMyProfile>> | null = null;
   let profileError = false;
@@ -86,6 +92,16 @@ export async function TutorDashboard({ workspaceId }: Props) {
   ]);
 
   const kpis = kpiByKey(kpisResult);
+  // The service writes its hints in English; with the numbers beside them we say them ourselves
+  // (the school strip does the same in `KpiStrip`).
+  const studentsKpi = kpis.get('active_students_7d');
+  const lessonsKpi = kpis.get('lessons_completed_7d');
+  const studentsHint = studentsKpi?.hintValues
+    ? tKpi('hints.active_students_7d', studentsKpi.hintValues)
+    : studentsKpi?.hint;
+  const lessonsHint = lessonsKpi?.hintValues
+    ? tKpi('hints.lessons_completed_7d', lessonsKpi.hintValues)
+    : lessonsKpi?.hint;
   const activity = adaptActivity(activityResult);
 
   // The group the workspace keeps for itself is not one of the tutor's groups — it holds
@@ -132,7 +148,7 @@ export async function TutorDashboard({ workspaceId }: Props) {
           <KpiCard
             label={t('dashboard.stats.students')}
             value={kpis.get('active_students_7d')?.value ?? '—'}
-            hint={kpis.get('active_students_7d')?.hint}
+            hint={studentsHint}
             spark={kpis.get('active_students_7d')?.spark}
           />
         </div>
@@ -140,7 +156,7 @@ export async function TutorDashboard({ workspaceId }: Props) {
           <KpiCard
             label={t('dashboard.stats.lessons')}
             value={kpis.get('lessons_completed_7d')?.value ?? '—'}
-            hint={kpis.get('lessons_completed_7d')?.hint}
+            hint={lessonsHint}
             spark={kpis.get('lessons_completed_7d')?.spark}
           />
         </div>
@@ -187,7 +203,7 @@ export async function TutorDashboard({ workspaceId }: Props) {
           )}
         </WidgetCard>
 
-        <ActivityFeed activity={activity} />
+        <ActivityFeed activity={activity} emptyBody={t('dashboard.activityEmptyBody')} />
       </div>
     </div>
   );

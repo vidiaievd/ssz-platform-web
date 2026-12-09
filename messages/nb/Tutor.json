@@ -18,7 +18,8 @@
       "open": "Åpne køen",
       "emptyTitle": "Ingenting å rette",
       "emptyBody": "Arbeid elevene leverer inn dukker opp her."
-    }
+    },
+    "activityEmptyBody": "Her vises aktiviteten til elevene dine: innleverte oppgaver og fullførte leksjoner."
   },
   "students": {
     "title": "Elevene mine",

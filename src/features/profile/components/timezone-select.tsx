@@ -1,6 +1,9 @@
 'use client';
 
 import { useController, type Control } from 'react-hook-form';
+import { useTranslations } from 'next-intl';
+
+import { ignoreEmptyChoice } from '../lib/select-choice';
 
 import {
   Select,
@@ -128,10 +131,11 @@ type TimezoneSelectProps = {
 
 export function TimezoneSelect({ control, disabled }: TimezoneSelectProps) {
   const { field } = useController({ name: 'timezone', control });
+  const t = useTranslations('Profile.selects');
 
   return (
-    <Select value={field.value} onValueChange={field.onChange} disabled={disabled}>
-      <SelectTrigger className="w-full" aria-label="Select timezone">
+    <Select value={field.value} onValueChange={ignoreEmptyChoice(field.onChange)} disabled={disabled}>
+      <SelectTrigger className="w-full" aria-label={t('timezoneLabel')}>
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

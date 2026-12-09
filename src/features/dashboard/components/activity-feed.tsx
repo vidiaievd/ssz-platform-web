@@ -43,6 +43,8 @@ const TONE_ICON_BG: Record<ActivityItem['tone'], string> = {
 
 type ActivityFeedProps = {
   activity: WidgetData<ActivityItem[]>;
+  /** Replaces the school's "as your school grows" line (a tutor's workspace is not a school). */
+  emptyBody?: string;
 };
 
 type Translate = ReturnType<typeof useTranslations<'School.dashboard.activity'>>;
@@ -82,7 +84,7 @@ function describe(item: ActivityItem, t: Translate): string {
   }
 }
 
-export function ActivityFeed({ activity }: ActivityFeedProps) {
+export function ActivityFeed({ activity, emptyBody }: ActivityFeedProps) {
   const t = useTranslations('School.dashboard.activity');
   const [activeFilter, setActiveFilter] = useState<ActivityTag>('all');
 
@@ -107,7 +109,7 @@ export function ActivityFeed({ activity }: ActivityFeedProps) {
           <WidgetEmptyState
             icon={Activity}
             title={t('emptyTitle')}
-            body={t('emptyBody')}
+            body={emptyBody ?? t('emptyBody')}
           />
         ) : undefined
       }

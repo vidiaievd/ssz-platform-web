@@ -19,5 +19,10 @@
     "clashes": "{count, plural, one {# clash} other {# clashes}}",
     "loadContact": "{contact, number, ::.0}h contact of {cap}h cap",
     "loadContactPrep": "{contact, number, ::.0}h contact + {prep, number, ::.0}h prep of {cap}h cap"
-  }
+  },
+  "languagePicker": {
+    "search": "Search languages…",
+    "empty": "No language found."
+  },
+  "close": "Close"
 }

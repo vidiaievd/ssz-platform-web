@@ -57,7 +57,10 @@
   "student": {
     "nativeLanguage": "Native language",
     "targetLanguages": "Learning languages",
-    "goals": "Learning goals"
+    "goals": "Learning goals",
+    "nativePlaceholder": "Select your native language…",
+    "targetPlaceholder": "Add a learning language…",
+    "removeLanguage": "Remove {name}"
   },
   "email": "Email address",
   "discard": "Discard",
@@ -76,5 +79,13 @@
     "tutor": "Tutor",
     "student": "Student"
   },
-  "saveShort": "Save"
+  "saveShort": "Save",
+  "selects": {
+    "placeholder": "Select…",
+    "common": "Common",
+    "more": "More currencies",
+    "currencyLabel": "Currency",
+    "timezoneLabel": "Timezone",
+    "localeLabel": "Language"
+  }
 }

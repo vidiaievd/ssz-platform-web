@@ -134,7 +134,13 @@
     },
     "proficiency": {
       "label": "Ferdighetsnivå",
-      "placeholder": "Nivå"
+      "placeholder": "Nivå",
+      "levels": {
+        "NATIVE": "Morsmål",
+        "FLUENT": "Flytende",
+        "ADVANCED": "Avansert",
+        "INTERMEDIATE": "Middels"
+      }
     },
     "hourlyRate": {
       "label": "Timepris (valgfritt)",

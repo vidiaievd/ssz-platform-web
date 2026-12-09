@@ -33,4 +33,10 @@ describe('ActivityFeed', () => {
     renderWithProviders(<ActivityFeed activity={{ status: 'ok', data: [item({ target: '' })] }} />);
     expect(screen.getByText('enrolled in a course')).toBeInTheDocument();
   });
+
+  it("says the caller's empty line instead of the school's one", () => {
+    renderWithProviders(<ActivityFeed activity={{ status: 'empty' }} emptyBody="Your learners will show up here." />);
+    expect(screen.getByText('Your learners will show up here.')).toBeInTheDocument();
+    expect(screen.queryByText(/school grows/)).not.toBeInTheDocument();
+  });
 });

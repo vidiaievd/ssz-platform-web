@@ -134,7 +134,13 @@
     },
     "proficiency": {
       "label": "Рівень",
-      "placeholder": "Рівень"
+      "placeholder": "Рівень",
+      "levels": {
+        "NATIVE": "Рідна",
+        "FLUENT": "Вільно",
+        "ADVANCED": "Просунутий",
+        "INTERMEDIATE": "Середній"
+      }
     },
     "hourlyRate": {
       "label": "Ставка за годину (необовʼязково)",

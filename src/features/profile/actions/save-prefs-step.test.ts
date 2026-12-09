@@ -30,7 +30,13 @@ const EMPTY_TUTOR_INPUT = {
 };
 
 describe('saveTutorStepAction', () => {
-  beforeEach(() => vi.clearAllMocks());
+  beforeEach(() => {
+    vi.clearAllMocks();
+    server.use(
+      http.post('http://profile.test/api/v1/profiles/me/teaching', () => HttpResponse.json({}, { status: 201 })),
+      http.post('http://profile.test/api/v1/profiles/me/teaching/languages', () => new HttpResponse(null, { status: 204 })),
+    );
+  });
 
   it('POSTs to create the tutor profile on success', async () => {
     let method = '';
@@ -100,5 +106,46 @@ describe('saveTutorStepAction', () => {
     expect(result.ok).toBe(false);
     if (result.ok) return;
     expect(result.error.code).toBe('validation');
+  });
+
+  it('writes the languages into the teaching profile the profile page reads, on the CEFR scale', async () => {
+    const added: unknown[] = [];
+    server.use(
+      http.post('http://profile.test/api/v1/profiles/me/tutor', () => HttpResponse.json({}, { status: 201 })),
+      http.post('http://profile.test/api/v1/profiles/me/teaching', () =>
+        HttpResponse.json({ title: 'Conflict' }, { status: 409 }),
+      ),
+      http.post('http://profile.test/api/v1/profiles/me/teaching/languages', async ({ request }) => {
+        added.push(await request.json());
+        return new HttpResponse(null, { status: 204 });
+      }),
+    );
+
+    const result = await saveTutorStepAction({
+      ...VALID_TUTOR_INPUT,
+      teachingLanguages: [
+        { code: 'nb', proficiency: 'NATIVE' },
+        { code: 'en', proficiency: 'ADVANCED' },
+      ],
+    });
+
+    expect(result.ok).toBe(true);
+    expect(added).toEqual([
+      { code: 'nb', level: 'C2' },
+      { code: 'en', level: 'C1' },
+    ]);
+  });
+
+  it('takes a language already in the teaching profile as done', async () => {
+    server.use(
+      http.post('http://profile.test/api/v1/profiles/me/tutor', () => HttpResponse.json({}, { status: 201 })),
+      http.post('http://profile.test/api/v1/profiles/me/teaching/languages', () =>
+        HttpResponse.json({ title: 'Conflict' }, { status: 409 }),
+      ),
+    );
+
+    const result = await saveTutorStepAction(VALID_TUTOR_INPUT);
+
+    expect(result.ok).toBe(true);
   });
 });

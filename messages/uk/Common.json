@@ -19,5 +19,10 @@
     "clashes": "{count, plural, one {# накладка} few {# накладки} many {# накладок} other {# накладки}}",
     "loadContact": "{contact, number, ::.0} год занять із {cap} год",
     "loadContactPrep": "{contact, number, ::.0} год занять + {prep, number, ::.0} год підготовки із {cap} год"
-  }
+  },
+  "languagePicker": {
+    "search": "Знайти мову…",
+    "empty": "Такої мови немає в списку."
+  },
+  "close": "Закрити"
 }

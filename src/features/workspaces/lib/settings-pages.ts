@@ -70,6 +70,18 @@ export function settingsPagesFor(
   return [];
 }
 
+/** Pages that only send the caller to their own account (`/account/...`), out of the workspace's settings. */
+const ACCOUNT_PAGES: ReadonlySet<SettingsPage> = new Set(['profile', 'account', 'notifications']);
+
+/**
+ * The page `settings` opens on: the first one that belongs to the workspace. A SOLO owner's list
+ * starts with `profile`, which redirects to the account, so opening settings used to drop the
+ * workspace's nav (review, progress) out of sight. Only account pages → the first of them.
+ */
+export function landingSettingsPage(pages: readonly SettingsPage[]): SettingsPage | undefined {
+  return pages.find((page) => !ACCOUNT_PAGES.has(page)) ?? pages[0];
+}
+
 /** The roles content-service lets change the recipe; an administrator only reads it. */
 export function canEditRecipe(role: SchoolRole | null): boolean {
   return role === 'OWNER' || role === 'CONTENT_ADMIN';

@@ -71,3 +71,20 @@ describe('proxy — the correlation id (OQ-43)', () => {
     expect(re.test('/robots.txt')).toBe(false);
   });
 });
+
+describe('proxy — renewing an expired session (plan 91, block 1.5)', () => {
+  it.each(['/ru/w/ws-1/students', '/ru/account/profile', '/ru/tutor/kari/dashboard', '/ru/onboarding', '/ru/student/home'])(
+    'sends %s through the refresh route when only the refresh cookie is left',
+    (path) => {
+      const response = proxy(request(path, { cookie: 'ssz_rt=rt' }));
+      const location = response.headers.get('location') ?? '';
+      expect(location).toContain('/api/auth/session/refresh');
+      expect(decodeURIComponent(location)).toContain(`next=${path}`);
+    },
+  );
+
+  it('leaves a public page alone', () => {
+    const response = proxy(request('/ru/login', { cookie: 'ssz_rt=rt' }));
+    expect(response.headers.get('location')).toBeNull();
+  });
+});

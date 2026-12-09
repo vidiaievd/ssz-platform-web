@@ -1,6 +1,9 @@
 'use client';
 
 import { useController, type Control } from 'react-hook-form';
+import { useTranslations } from 'next-intl';
+
+import { ignoreEmptyChoice } from '../lib/select-choice';
 
 import {
   Select,
@@ -66,19 +69,20 @@ type CurrencySelectProps = {
 
 export function CurrencySelect({ control, disabled }: CurrencySelectProps) {
   const { field } = useController({ name: 'currency', control });
+  const t = useTranslations('Profile.selects');
 
   return (
     <Select
       value={field.value ?? ''}
-      onValueChange={(v) => field.onChange(v || null)}
+      onValueChange={ignoreEmptyChoice(field.onChange)}
       disabled={disabled}
     >
-      <SelectTrigger className="w-full" aria-label="Select currency">
-        <SelectValue placeholder="Select…" />
+      <SelectTrigger className="w-full" aria-label={t('currencyLabel')}>
+        <SelectValue placeholder={t('placeholder')} />
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>
-          <SelectLabel>Common</SelectLabel>
+          <SelectLabel>{t('common')}</SelectLabel>
           {TOP_CURRENCIES.map((c) => (
             <SelectItem key={c.code} value={c.code}>
               {entryLabel(c)}
@@ -86,7 +90,7 @@ export function CurrencySelect({ control, disabled }: CurrencySelectProps) {
           ))}
         </SelectGroup>
         <SelectGroup>
-          <SelectLabel>More currencies</SelectLabel>
+          <SelectLabel>{t('more')}</SelectLabel>
           {MORE_CURRENCIES.map((c) => (
             <SelectItem key={c.code} value={c.code}>
               {entryLabel(c)}

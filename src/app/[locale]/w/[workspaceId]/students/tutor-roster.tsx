@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { getTranslations, getLocale } from 'next-intl/server';
 import { Users, UserPlus } from 'lucide-react';
 import Link from 'next/link';
@@ -7,7 +8,9 @@ import { formatRelative } from '@/lib/i18n/formatters';
 import type { Locale } from '@/lib/i18n/config';
 import { getTutorWorkspace } from '@/features/tutoring/api/get-tutor-workspace';
 import { wsHref } from '@/features/workspaces/lib/href';
-import { getStudents } from '@/features/students/api/queries';
+import { getGroupsForSelect, getStudents } from '@/features/students/api/queries';
+import { EnrollShell } from '@/features/students/components/enroll-shell';
+import { SeatsBadge } from '@/features/school-seats/components/seats-badge';
 import { TutorStudentsSearch } from '@/features/tutoring/components/tutor-students-search';
 import { TutorRosterList } from '@/features/tutoring/components/tutor-roster-list';
 import type { RosterRow } from '@/features/tutoring/components/tutor-roster-list';
@@ -35,7 +38,10 @@ export async function TutorRoster({ params, searchParams }: Props) {
     );
   }
 
-  const { items: all } = await getStudents(workspace.schoolId, { search: q });
+  const [{ items: all }, workspaceGroups] = await Promise.all([
+    getStudents(workspace.schoolId, { search: q }),
+    getGroupsForSelect(workspace.schoolId),
+  ]);
   // The roster endpoint ignores ?search, so the school screen filters in the browser;
   // here the whole list is already on the server, so filter it where it is.
   const needle = q?.trim().toLowerCase() ?? '';
@@ -45,7 +51,12 @@ export async function TutorRoster({ params, searchParams }: Props) {
           s.name.toLowerCase().includes(needle) || s.email.toLowerCase().includes(needle),
       )
     : all;
-  const invitationsHref = wsHref(workspaceId, 'invitations');
+  // The invitation dialog (`?enroll=1`), as on a school's roster: a tutor's invitation is a school
+  // invitation of their workspace (plan 91, 1.8-50). The invitations page only lists them — the
+  // button used to lead there, to a page with nothing to send from (block 1.5).
+  const inviteHref = `${wsHref(workspaceId, 'students')}?enroll=1`;
+  // The hidden group holds everybody; a learner is put in one of the tutor's own groups or none.
+  const ownGroups = workspaceGroups.filter((g) => !g.isDefault);
 
   const { groups, solo } = splitRosterByGroup(students);
   const toRow = (s: (typeof students)[number]): RosterRow => ({
@@ -58,6 +69,12 @@ export async function TutorRoster({ params, searchParams }: Props) {
 
   return (
     <main className="p-4 sm:p-6 lg:p-8 max-w-page mx-auto space-y-6">
+      <SeatsBadge schoolId={workspace.schoolId} />
+
+      <Suspense>
+        <EnrollShell schoolId={workspace.schoolId} groups={ownGroups} />
+      </Suspense>
+
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h1 className="text-2xl font-semibold">{t('title')}</h1>
@@ -87,7 +104,7 @@ export async function TutorRoster({ params, searchParams }: Props) {
           )}
           <Button size="sm" asChild>
             <WritableOnly>
-              <Link href={invitationsHref}>
+              <Link href={inviteHref}>
                 <UserPlus className="mr-1.5 h-4 w-4" aria-hidden />
                 {t('invite')}
               </Link>
@@ -108,7 +125,7 @@ export async function TutorRoster({ params, searchParams }: Props) {
           {!q && (
             <Button size="sm" asChild>
               <WritableOnly>
-                <Link href={invitationsHref}>
+                <Link href={inviteHref}>
                   <UserPlus className="mr-1.5 h-4 w-4" aria-hidden />
                   {t('invite')}
                 </Link>

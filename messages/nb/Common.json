@@ -19,5 +19,10 @@
     "clashes": "{count, plural, one {# kollisjon} other {# kollisjoner}}",
     "loadContact": "{contact, number, ::.0} t undervisning av {cap} t",
     "loadContactPrep": "{contact, number, ::.0} t undervisning + {prep, number, ::.0} t forberedelse av {cap} t"
-  }
+  },
+  "languagePicker": {
+    "search": "Søk etter språk…",
+    "empty": "Fant ikke språket."
+  },
+  "close": "Lukk"
 }

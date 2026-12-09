@@ -8,7 +8,12 @@ import { routing } from '@/lib/i18n/routing';
 const intlMiddleware = createMiddleware(routing);
 
 const localePattern = LOCALES.join('|');
-const PROTECTED_RE = new RegExp(`^/(${localePattern})/(school|student)(/.*)?$`);
+// Signed-in sections. `w` (every staff screen since plan 61), `account`, `tutor`, `teacher` and
+// `onboarding` were missing: past the 15-minute access cookie a teacher's navigation went to the
+// login page instead of renewing the session (plan 91, block 1.5).
+const PROTECTED_RE = new RegExp(
+  `^/(${localePattern})/(school|student|w|account|tutor|teacher|onboarding)(/.*)?$`,
+);
 
 /**
  * One id per incoming request, for the BFF's log and every upstream call it makes (OQ-43).
