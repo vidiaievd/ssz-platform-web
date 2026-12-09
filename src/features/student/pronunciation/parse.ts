@@ -179,7 +179,7 @@ function parseEvents(raw: unknown): StepEvent[] {
         if (typeof e.atomId === 'string') events.push({ kind: e.kind, atomId: e.atomId });
         break;
       case 'element_skipped':
-        if (typeof e.atomId === 'string') events.push({ kind: e.kind, atomId: e.atomId, reason: unmeasuredReason(e.reason) });
+        if (typeof e.atomId === 'string') events.push({ kind: e.kind, atomId: e.atomId, reason: e.reason === 'no_reference' ? 'no_reference' : unmeasuredReason(e.reason) });
         break;
       case 'diagnostic_measured':
         if (typeof e.atomId === 'string') events.push({ kind: e.kind, atomId: e.atomId, weak: e.weak === true });

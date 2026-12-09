@@ -129,6 +129,19 @@ describe('parseTake', () => {
     expect(parseTake(take({ verdict: { measured: false, unmeasured: 'loud' } }))?.verdict?.unmeasured).toBeNull();
   });
 
+  it('reads a word left because it cannot be checked (1.8-125)', () => {
+    const r = parseTake(
+      take({
+        outcome: 'judged',
+        reason: 'no_reference',
+        verdict: { measured: false, passed: null, key: null, unmeasured: null },
+        events: [{ kind: 'element_skipped', atomId: 'nb:tone', reason: 'no_reference' }],
+      }),
+    );
+    expect(r?.verdict).toEqual({ measured: false, passed: null, key: null, unmeasured: null });
+    expect(r?.events).toEqual([{ kind: 'element_skipped', atomId: 'nb:tone', reason: 'no_reference' }]);
+  });
+
   it('keeps a skipped sound in the session (1.8-123)', () => {
     const r = parseTake(take({ session: { ...SESSION, sounds: [{ atomId: 'nb:tone', family: 'tone', status: 'skipped' }] } }));
     expect(r?.session.sounds).toEqual([{ atomId: 'nb:tone', family: 'tone', status: 'skipped' }]);

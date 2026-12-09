@@ -82,8 +82,11 @@ export interface SessionItems {
 export type StepEvent =
   | { kind: 'retry' | 'side_passed' | 'element_passed' | 'sound_failed' | 'sound_passed'; atomId: string }
   | { kind: 'diagnostic_measured'; atomId: string; weak: boolean }
-  /** The word measured nothing twice in a row; the session went on (plan 91, 1.8-123). */
-  | { kind: 'element_skipped'; atomId: string; reason: UnmeasuredReason | null }
+  /**
+   * The session left the word and went on: it measured nothing twice in a row (plan 91, 1.8-123), or
+   * it cannot be checked at all — `no_reference` (1.8-125).
+   */
+  | { kind: 'element_skipped'; atomId: string; reason: UnmeasuredReason | 'no_reference' | null }
   | { kind: 'diagnostic_done'; weak: string[] }
   | { kind: 'session_done'; reason: DoneReason };
 

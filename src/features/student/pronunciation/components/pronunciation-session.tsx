@@ -315,11 +315,23 @@ function StepCard({
   );
 }
 
-type EventLine = 'sound_passed' | 'sound_failed' | 'element_passed' | 'element_skipped' | 'side_passed' | 'diagnostic_done';
+type EventLine =
+  | 'sound_passed'
+  | 'sound_failed'
+  | 'element_passed'
+  | 'element_skipped'
+  | 'word_unavailable'
+  | 'side_passed'
+  | 'diagnostic_done';
 
 function eventLines(events: readonly StepEvent[]): EventLine[] {
   const lines: EventLine[] = [];
   for (const e of events) {
+    // A word with no reference to check against (1.8-125) is said as such, not as «measured nothing twice».
+    if (e.kind === 'element_skipped' && e.reason === 'no_reference') {
+      lines.push('word_unavailable');
+      continue;
+    }
     if (
       e.kind === 'sound_passed' ||
       e.kind === 'sound_failed' ||
@@ -335,7 +347,11 @@ function eventLines(events: readonly StepEvent[]): EventLine[] {
   // the learner knows why the session moved on (plan 91, 1.8-123).
   const order = ['sound_failed', 'sound_passed', 'diagnostic_done', 'element_passed', 'side_passed'] as const;
   const best = order.find((k) => lines.includes(k));
-  const skipped: EventLine[] = lines.includes('element_skipped') ? ['element_skipped'] : [];
+  const skipped: EventLine[] = lines.includes('word_unavailable')
+    ? ['word_unavailable']
+    : lines.includes('element_skipped')
+      ? ['element_skipped']
+      : [];
   return best === undefined ? skipped : [...skipped, best];
 }
 

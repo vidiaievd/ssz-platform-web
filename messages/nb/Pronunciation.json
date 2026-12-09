@@ -102,6 +102,7 @@
     "sound_failed": "Denne lyden trenger mer tid. Se hintet og leksjonen, så kommer vi tilbake til den.",
     "element_passed": "Bra, neste steg.",
     "element_skipped": "Dette ordet kunne ikke måles to ganger på rad — vi går videre. Det telles ikke som en feil.",
+    "word_unavailable": "Dette ordet kan ikke sjekkes akkurat nå — vi går videre. Det telles ikke som en feil.",
     "side_passed": "Ett ord i paret er ferdig.",
     "diagnostic_done": "Sjekken er ferdig."
   },
