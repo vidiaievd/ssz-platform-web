@@ -87,31 +87,27 @@ function setup(
 }
 
 describe('TakeComparison (plan 91, П-24)', () => {
-  it('without a word alone, the hint promises a sound in the take only', () => {
+  it('says a wave plays when clicked, with a word alone or without', () => {
     setup(null, null);
-    expect(screen.getByText(messages.compare.hintSoundsMine)).toBeTruthy();
+    expect(screen.getByText(messages.compare.hint)).toBeTruthy();
   });
 
-  it('draws the word alone over the take, and plays a sound in the word alone, then in the take', async () => {
-    const { el, played, nextFrame } = setup();
+  it('draws the word alone over the take and plays the word, never one sound (1.8-130)', async () => {
+    const { played } = setup();
     expect(screen.getByTestId('wave-reference')).toBeTruthy();
     expect(screen.getByTestId('wave-try')).toBeTruthy();
-    expect(screen.getByText(messages.compare.hintSounds)).toBeTruthy();
+    expect(screen.getByText(messages.compare.hint)).toBeTruthy();
 
-    // The take's «ç», cut from 1100 ms: at 100 ms on its wave.
+    // The symbols are labels: no sound alone to click.
+    expect(screen.queryByTestId('sound-try-100')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'ç' })).toBeNull();
+
+    // The take's wave plays the word, cut from 1100 ms (100 before it).
     await act(async () => {
-      fireEvent.click(screen.getByTestId('sound-try-100'));
+      fireEvent.click(screen.getByTestId('wave-try'));
       await Promise.resolve();
     });
-    expect(played).toEqual(['https://media/kyss.wav@0.04']);
-
-    // The reference's stretch ends (100 + 120 + 60 ms): the take's follows.
-    el.currentTime = 0.3;
-    await act(async () => {
-      nextFrame();
-      await Promise.resolve();
-    });
-    expect(played).toEqual(['https://media/kyss.wav@0.04', 'blob:take@1.14']);
+    expect(played).toEqual(['blob:take@1.1']);
   });
 
   it('draws the take from the verdict envelope when there is one, finer than media peaks (1.8-107)', () => {

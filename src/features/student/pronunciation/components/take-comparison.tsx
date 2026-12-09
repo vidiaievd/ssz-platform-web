@@ -6,17 +6,13 @@ import type { FeedbackWord } from '@/features/student/precheck';
 import { DualWave, type WaveTrack } from '@/features/student/pronunciation-trainer/dual-wave';
 import {
   useWavePlayer,
-  type WaveClip,
   type WavePlayerDeps,
 } from '@/features/student/pronunciation-trainer/use-wave-player';
 import {
   heardWord,
-  matchingMark,
   referenceMarks,
   sharedScaleMs,
   slicePeaks,
-  soundSpan,
-  type SoundMark,
 } from '@/features/student/pronunciation-trainer/waves';
 
 import type { TakeEnvelope } from '../types';
@@ -29,8 +25,8 @@ import type { WordReference } from '../use-word-clips';
  * The reading trainer's two waves (plan 95), as they are: above, the word alone (П-23) with its
  * sounds on its time axis; below, the learner's take cut to the word practised (the take is a whole
  * carrier frame — `heardWord` finds the word in what Azure timed), its sounds named and the weak
- * ones banded. A click on a wave plays it; a click on a sound plays that sound in the word alone,
- * then in the take. The toneme is not drawn here: its verdict has the two melodies.
+ * ones banded. A click on a wave plays it; a sound's symbol is a label only (one sound alone was
+ * taken away, plan 91, 1.8-130). The toneme is not drawn here: its verdict has the two melodies.
  *
  * The take's wave is the verdict's envelope (10 ms frames, 1.8-107, 1.8-121) when the engine sent one: media's
  * 100 peaks of a 4–5 s take leave the word a dozen bars against the word alone's hundred. Both are
@@ -99,33 +95,6 @@ export function TakeComparison({ recording, reference, words, envelope = null, p
     }
   }
 
-  /** The sound in the word alone, then in the take; whichever has it. No cursor: it is a sliver. */
-  function playSound(trackKey: string, mark: SoundMark) {
-    const refMark = trackKey === 'reference' ? mark : matchingMark(tryMarks, mark, refMarks);
-    const tryMark = trackKey === 'try' ? mark : matchingMark(refMarks, mark, tryMarks);
-    const plays: WaveClip[] = [];
-    if (refMark !== null && reference !== null) {
-      plays.push({
-        key: 'reference-sound',
-        url: reference.clipUrl,
-        speed: 1,
-        ...soundSpan(refMark, 0, reference.durationMs),
-      });
-    }
-    if (tryMark !== null && mine !== null) {
-      plays.push({
-        key: 'try-sound',
-        url: mine.url,
-        speed: 1,
-        ...soundSpan(tryMark, span.fromMs, span.toMs - span.fromMs),
-      });
-    }
-    const [first, second] = plays;
-    if (first === undefined) return;
-    player.play(second === undefined ? first : { ...first, onEnd: () => player.play(second) });
-  }
-
-  const sounds = refMarks.length > 0 || tryMarks.length > 0;
   return (
     <div className="flex flex-col gap-1.5" data-testid="take-comparison">
       <DualWave
@@ -135,12 +104,8 @@ export function TakeComparison({ recording, reference, words, envelope = null, p
         playing={player.key}
         position={player.position}
         onPlay={playWave}
-        onPlaySound={sounds ? playSound : undefined}
       />
-      {/* A step without a word alone plays a sound in the take only: say so. */}
-      <p className="m-0 text-xs text-(--ssz-text-muted)">
-        {t(refMarks.length > 0 ? 'hintSounds' : sounds ? 'hintSoundsMine' : 'hint')}
-      </p>
+      <p className="m-0 text-xs text-(--ssz-text-muted)">{t('hint')}</p>
     </div>
   );
 }

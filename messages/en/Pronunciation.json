@@ -65,9 +65,7 @@
   "compare": {
     "reference": "Reference",
     "yours": "You",
-    "hint": "Click a wave to hear it.",
-    "hintSounds": "Click a wave to hear it all; click a sound to hear it in the reference, then in yours.",
-    "hintSoundsMine": "Click a wave to hear it all; click a sound to hear it in your take."
+    "hint": "Click a wave to hear it."
   },
   "notice": {
     "uploadFailed": "The recording did not upload. Try again.",
