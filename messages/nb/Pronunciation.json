@@ -38,12 +38,18 @@
     "sayPair": "Si begge ordene, ett etter ett",
     "sayPhrase": "Si denne linjen",
     "sayPairNow": "Si nå: {word}",
+    "sayLong": "Si det lange ordet",
+    "shortForCompare": "Til sammenligning, det korte ordet: {word}. Det skal du ikke si.",
+    "tone1": "tonem 1",
+    "tone2": "tonem 2",
     "frame": "I setningen",
     "listen": "Lytt",
     "playing": "Spiller…",
     "noClip": "Ingen modellopptak for denne.",
     "wordAlone": "Ordet",
     "wordAloneLabel": "Bare ordet: {word}",
+    "slow": "Sakte",
+    "slowLabel": "Sakte: {word}",
     "howTo": "Slik lager du lyden",
     "drill": "Prøv dette først",
     "commonError": "Vanlig feil"
@@ -66,7 +72,7 @@
   "compare": {
     "reference": "Referanse",
     "yours": "Du",
-    "hint": "Klikk på en bølge for å høre den."
+    "hint": "Klikk på forbildet eller deg selv for å høre det."
   },
   "notice": {
     "uploadFailed": "Opptaket ble ikke lastet opp. Prøv igjen.",

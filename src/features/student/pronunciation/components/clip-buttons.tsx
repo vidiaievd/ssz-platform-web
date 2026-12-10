@@ -6,6 +6,9 @@ import { useEffect, useRef, useState } from 'react';
 
 import type { ReferenceClip } from '../types';
 
+/** The word alone said slower, as the trainer's «0.75×». */
+const SLOW_RATE = 0.75;
+
 const buttonClass =
   'inline-flex items-center gap-1.5 rounded-full border border-(--ssz-border-strong) px-3 py-1.5 text-sm font-medium text-(--ssz-text-primary) hover:bg-(--ssz-bg-hover)';
 
@@ -17,10 +20,13 @@ const buttonClass =
 export function ClipButtons({
   clips,
   wordClips = {},
+  slowAllowed = false,
 }: {
   clips: readonly ReferenceClip[];
   /** Word → link of the word alone (`useWordClips`). */
   wordClips?: Readonly<Record<string, string>>;
+  /** «Slowly» beside «Word» — not on a step of length or toneme, where the speed is the lesson (plan 91, Ф4 / F3b). */
+  slowAllowed?: boolean;
 }) {
   const t = useTranslations('Pronunciation.step');
   const [playing, setPlaying] = useState<string | null>(null);
@@ -36,9 +42,10 @@ export function ClipButtons({
 
   if (clips.length === 0) return <p className="text-sm text-(--ssz-text-muted)">{t('noClip')}</p>;
 
-  function play(id: string, url: string) {
+  function play(id: string, url: string, rate = 1) {
     audio.current?.pause();
     const el = new Audio(url);
+    el.playbackRate = rate;
     audio.current = el;
     setPlaying(id);
     const done = () => setPlaying((p) => (p === id ? null : p));
@@ -73,6 +80,17 @@ export function ClipButtons({
               >
                 <Volume2 aria-hidden className="h-4 w-4" />
                 {playing === aloneId ? t('playing') : t('wordAlone')}
+              </button>
+            )}
+            {alone !== undefined && slowAllowed && (
+              <button
+                type="button"
+                onClick={() => play(`slow:${clip.word}`, alone, SLOW_RATE)}
+                aria-label={t('slowLabel', { word: clip.word })}
+                className={buttonClass}
+              >
+                <Volume2 aria-hidden className="h-4 w-4" />
+                {playing === `slow:${clip.word}` ? t('playing') : t('slow')}
               </button>
             )}
           </div>

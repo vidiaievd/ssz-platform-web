@@ -38,12 +38,18 @@
     "sayPair": "Say both words, one after the other",
     "sayPhrase": "Say this line",
     "sayPairNow": "Now say: {word}",
+    "sayLong": "Say the long word",
+    "shortForCompare": "For comparison, the short word: {word}. You do not say it.",
+    "tone1": "toneme 1",
+    "tone2": "toneme 2",
     "frame": "In the sentence",
     "listen": "Listen",
     "playing": "Playing…",
     "noClip": "No model clip for this one.",
     "wordAlone": "Word",
     "wordAloneLabel": "The word alone: {word}",
+    "slow": "Slowly",
+    "slowLabel": "Slowly: {word}",
     "howTo": "How to make the sound",
     "drill": "Try this first",
     "commonError": "Common slip"
@@ -66,7 +72,7 @@
   "compare": {
     "reference": "Reference",
     "yours": "You",
-    "hint": "Click a wave to hear it."
+    "hint": "Click the reference or yourself to hear it."
   },
   "notice": {
     "uploadFailed": "The recording did not upload. Try again.",

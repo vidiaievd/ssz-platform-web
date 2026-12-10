@@ -90,7 +90,15 @@ export function parseTimedSounds(raw: unknown): TimedSound[] | null {
     ) {
       return null;
     }
-    sounds.push({ symbol: entry.symbol, startMs: entry.startMs, durationMs: entry.durationMs });
+    sounds.push({
+      symbol: entry.symbol,
+      startMs: entry.startMs,
+      durationMs: entry.durationMs,
+      ...(isNumber(entry.syllable) && Number.isInteger(entry.syllable) && entry.syllable >= 0
+        ? { syllable: entry.syllable }
+        : {}),
+      ...(isString(entry.atomRef) ? { atomRef: entry.atomRef } : {}),
+    });
   }
   return sounds;
 }

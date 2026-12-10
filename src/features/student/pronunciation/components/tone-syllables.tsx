@@ -9,6 +9,10 @@ const GLYPH: Record<SyllableArrow, string> = { up: '↗', down: '↘', level: '�
  * arrow in each for where the voice goes — «as it should be» over «as you said it». Replaces
  * the two F0 curves, which a voiceless consonant broke and which looked different when the word
  * was accepted. The arrows are the server's; nothing is measured here.
+ *
+ * Only the second arrow is drawn — the step from the stressed syllable to the next, which is what tells
+ * the tonemes apart. The first (the slope inside the stressed vowel) is a fall for either toneme and was
+ * taken away as the approved theory teaches it (plan 91, OQ-148); the server still sends it.
  */
 export function ToneSyllablesChart({ syllables }: { syllables: ToneSyllables }) {
   const t = useTranslations('Pronunciation.syllables');
@@ -20,13 +24,17 @@ export function ToneSyllablesChart({ syllables }: { syllables: ToneSyllables }) 
       </th>
       {arrows.map((a, i) => (
         <td key={i} className="px-3 text-center">
-          <span
-            aria-hidden="true"
-            className={`text-2xl leading-none ${strong ? 'text-(--ssz-color-primary-600)' : 'text-(--ssz-text-secondary)'}`}
-          >
-            {GLYPH[a]}
-          </span>
-          <span className="sr-only">{t(a)}</span>
+          {i === 1 && (
+            <>
+              <span
+                aria-hidden="true"
+                className={`text-2xl leading-none ${strong ? 'text-(--ssz-color-primary-600)' : 'text-(--ssz-text-secondary)'}`}
+              >
+                {GLYPH[a]}
+              </span>
+              <span className="sr-only">{t(a)}</span>
+            </>
+          )}
         </td>
       ))}
     </tr>
@@ -39,7 +47,11 @@ export function ToneSyllablesChart({ syllables }: { syllables: ToneSyllables }) 
         <tr>
           <td />
           {heads.map((h, i) => (
-            <th key={i} scope="col" className="px-3 text-center text-sm font-medium text-(--ssz-text-primary)">
+            <th
+              key={i}
+              scope="col"
+              className="px-3 text-center text-sm font-medium text-(--ssz-text-primary)"
+            >
               {h}
             </th>
           ))}

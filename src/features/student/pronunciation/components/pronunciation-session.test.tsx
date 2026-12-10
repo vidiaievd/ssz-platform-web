@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { render, screen } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -144,6 +144,75 @@ describe('PronunciationSession', () => {
     expect(fetchMock.mock.calls.filter(([u]) => String(u).includes('/words/')).map(([u]) => u)).toEqual([
       '/api/sound-sessions/a1/words/fisken/reference',
     ]);
+  });
+
+  it('a toneme pair names its words «toneme 1 / toneme 2»; a length pair asks the long word only (plan 91, Ф4 / F2)', async () => {
+    const withPair = (element: unknown, say: string) => ({ ...SESSION, step: { ...SESSION.step, element, say } });
+    const answer = (session: unknown) =>
+      vi.fn(async (url: string) =>
+        url === '/api/sound-sessions'
+          ? Response.json({ ...(session as object), budget: null })
+          : Response.json({ session, clips: [], instruction: null }),
+      );
+
+    vi.stubGlobal('fetch', answer(withPair({ kind: 'pair', words: ['fisken', 'fiske'], judged: [0, 1] }, 'fisken')));
+    const first = renderScreen();
+    await userEvent.click(screen.getByRole('button', { name: 'Start a session' }));
+    const tone = await screen.findByTestId('tone-pair');
+    expect(tone.textContent).toBe('fiskentoneme 1fisketoneme 2');
+    expect(screen.queryByTestId('short-word')).toBeNull();
+    first.unmount();
+    window.localStorage.clear();
+
+    vi.stubGlobal('fetch', answer(withPair({ kind: 'pair', words: ['tak', 'takk'], judged: [0] }, 'tak')));
+    renderScreen();
+    await userEvent.click(screen.getByRole('button', { name: 'Start a session' }));
+    expect((await screen.findByText('Say the long word')).textContent).toBe('Say the long word');
+    expect(screen.getByTestId('short-word').textContent).toContain('takk');
+    expect(screen.queryByTestId('tone-pair')).toBeNull();
+    expect(screen.queryByText(/Now say/)).toBeNull();
+  });
+
+  it('cuts the word of the step into syllables and offers «Slowly» — except where speed is the lesson (plan 91, Ф4 / F3b)', async () => {
+    const run = async (family: string, element: unknown, say: string) => {
+      const session = { ...SESSION, step: { ...SESSION.step, family, element, say } };
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async (url: string) => {
+          if (url === '/api/sound-sessions') return Response.json({ ...session, budget: null });
+          if (url.includes('/reference')) {
+            return Response.json({
+              status: 'ok',
+              word: say,
+              clipUrl: 'https://x/alone.wav',
+              durationMs: 500,
+              peaks: [1],
+              sounds: [
+                { symbol: 'j', startMs: 0, durationMs: 50, syllable: 0 },
+                { symbol: 'ɛ', startMs: 50, durationMs: 50, syllable: 0 },
+                { symbol: 'n', startMs: 100, durationMs: 50, syllable: 0 },
+                { symbol: 't', startMs: 150, durationMs: 50, syllable: 1 },
+                { symbol: 'ə', startMs: 200, durationMs: 50, syllable: 1 },
+              ],
+              tone: null,
+            });
+          }
+          return Response.json({ session, clips: [{ word: say, url: 'https://x/c.mp3', mimeType: 'audio/mpeg' }], instruction: null });
+        }),
+      );
+      renderScreen();
+      await userEvent.click(screen.getByRole('button', { name: 'Start a session' }));
+      await screen.findByRole('button', { name: `The word alone: ${say}` });
+    };
+
+    await run('kj', { kind: 'word', word: 'jente' }, 'jente');
+    expect((await screen.findByTestId('step-syllables')).textContent).toBe('jen · te');
+    expect(screen.getByRole('button', { name: 'Slowly: jente' })).toBeTruthy();
+    cleanup();
+    window.localStorage.clear();
+
+    await run('vowel_length', { kind: 'word', word: 'jente' }, 'jente');
+    expect(screen.queryByRole('button', { name: /^Slowly/ })).toBeNull();
   });
 
   it('once the session is done, counts the takes made, not a next one (1.8-40)', async () => {

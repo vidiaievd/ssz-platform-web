@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils';
 import { takeWord } from '../take-word';
 import { useSoundNames } from '../use-sound-names';
 import type { Refusal } from '../session-api';
+import { syllableCount, syllablesOfWord } from '../syllables';
 import { useWordClips, useWordReference } from '../use-word-clips';
 import { useSoundSession, type TakeNotice, type TakeRecording } from '../use-sound-session';
 import { useTakeRecorder, type TakeRecorder as TakeRecorderState } from '../use-take-recorder';
@@ -242,11 +243,23 @@ function Progress({ session, counted }: { session: SoundSession; counted: SoundS
   );
 }
 
-function promptOf(step: SessionStep): { key: 'sayWord' | 'sayPair' | 'sayPhrase'; target: string } {
+/**
+ * A pair says what is asked (plan 91, Ф4 / F2): a length pair judges the long word only, so only it is asked;
+ * a toneme pair asks both, toneme 1 first.
+ */
+export function isLengthPair(step: SessionStep): boolean {
+  return step.phase === 'drill' && step.element.kind === 'pair' && step.element.judged.length === 1;
+}
+
+function promptOf(step: SessionStep): { key: 'sayWord' | 'sayLong' | 'sayPair' | 'sayPhrase'; target: string } {
   if (step.phase === 'diagnostic') return { key: 'sayWord', target: step.word };
   const e = step.element;
   if (e.kind === 'word') return { key: 'sayWord', target: e.word };
-  if (e.kind === 'pair') return { key: 'sayPair', target: e.words.join('  /  ') };
+  if (e.kind === 'pair') {
+    return isLengthPair(step)
+      ? { key: 'sayLong', target: e.words[0] }
+      : { key: 'sayPair', target: e.words.join('  /  ') };
+  }
   return { key: 'sayPhrase', target: e.text };
 }
 
@@ -276,15 +289,49 @@ function StepCard({
   // «Слово» only for the word of this take: on a pair the other side is not said now (1.8-115).
   const said = takeWord(step);
   const wordClips = useWordClips(attemptId, said === null ? [] : [said]);
-  const pairNow = step.phase === 'drill' && step.element.kind === 'pair' ? step.say : null;
+  // The word cut into syllables as written, once the word alone says how many it has (plan 91, Ф4 / F3b).
+  const aloneRef = useWordReference(attemptId, said);
+  const count = aloneRef === null ? null : syllableCount(aloneRef.sounds);
+  const syllables =
+    said !== null && count !== null && !(step.phase === 'drill' && step.element.kind === 'pair')
+      ? syllablesOfWord(said, count)
+      : null;
+  const speedIsLesson = step.family === 'vowel_length' || step.family === 'tone';
+  const pairNow = step.phase === 'drill' && step.element.kind === 'pair' && !isLengthPair(step) ? step.say : null;
+  const tonePair =
+    step.phase === 'drill' && step.element.kind === 'pair' && !isLengthPair(step) ? step.element.words : null;
+  const shortWord = step.phase === 'drill' && step.element.kind === 'pair' && isLengthPair(step) ? step.element.words[1] : null;
   const framed = step.phase === 'diagnostic' || step.element.kind === 'word' || step.element.kind === 'pair';
 
   return (
     <section className={cardClass}>
       <p className="text-xs font-bold tracking-[0.06em] text-(--ssz-text-muted) uppercase">{t(key)}</p>
-      <p lang="nb" className="text-3xl font-bold text-(--ssz-text-primary)">
-        {target}
-      </p>
+      {tonePair !== null ? (
+        <div className="flex flex-wrap gap-x-8 gap-y-2" data-testid="tone-pair">
+          {tonePair.map((word, i) => (
+            <p key={word} className="m-0 flex flex-col">
+              <span lang="nb" className="text-3xl font-bold text-(--ssz-text-primary)">
+                {word}
+              </span>
+              <span className="text-xs font-medium text-(--ssz-text-muted)">{t(i === 0 ? 'tone1' : 'tone2')}</span>
+            </p>
+          ))}
+        </div>
+      ) : (
+        <p lang="nb" className="text-3xl font-bold text-(--ssz-text-primary)">
+          {target}
+        </p>
+      )}
+      {syllables !== null && (
+        <p lang="nb" className="m-0 text-lg text-(--ssz-text-secondary)" data-testid="step-syllables">
+          {syllables.join(' · ')}
+        </p>
+      )}
+      {shortWord !== null && (
+        <p className="text-sm text-(--ssz-text-secondary)" data-testid="short-word">
+          {t('shortForCompare', { word: shortWord })}
+        </p>
+      )}
       {pairNow !== null && <p className="text-sm font-medium text-(--ssz-text-secondary)">{t('sayPairNow', { word: pairNow })}</p>}
       {framed && (
         <p className="text-sm text-(--ssz-text-secondary)">
@@ -292,7 +339,7 @@ function StepCard({
         </p>
       )}
 
-      {(step.phase === 'diagnostic' || step.element.kind !== 'phrase') && <ClipButtons clips={clips} wordClips={wordClips} />}
+      {(step.phase === 'diagnostic' || step.element.kind !== 'phrase') && <ClipButtons clips={clips} wordClips={wordClips} slowAllowed={!speedIsLesson} />}
 
       {instruction !== null && (
         <details open className="rounded-(--ssz-radius-sm) border border-(--ssz-border-default) p-3 text-sm">

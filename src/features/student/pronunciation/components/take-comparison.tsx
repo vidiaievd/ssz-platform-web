@@ -3,7 +3,8 @@
 import { useTranslations } from 'next-intl';
 
 import type { FeedbackWord } from '@/features/student/precheck';
-import { DualWave, type WaveTrack } from '@/features/student/pronunciation-trainer/dual-wave';
+import type { WaveTrack } from '@/features/student/pronunciation-trainer/dual-wave';
+import { WordView } from '@/features/student/pronunciation-trainer/word-view';
 import {
   useWavePlayer,
   type WavePlayerDeps,
@@ -97,7 +98,7 @@ export function TakeComparison({ recording, reference, words, envelope = null, p
 
   return (
     <div className="flex flex-col gap-1.5" data-testid="take-comparison">
-      <DualWave
+      <WordView
         reference={refTrack}
         attempt={tryTrack}
         scaleMs={scaleMs}
