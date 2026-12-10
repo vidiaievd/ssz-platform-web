@@ -187,6 +187,31 @@ describe('PronunciationSession', () => {
     expect(screen.queryByText(/\[kj\]/)).toBeNull();
   });
 
+  it('a result with no rated sound says no percentage (every word left unmeasured)', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) =>
+        url.startsWith('/api/sound-atoms/')
+          ? Response.json({ error: 'Not found' }, { status: 404 })
+          : url.includes('/submit')
+            ? Response.json({
+                attemptId: 'a1',
+                score: 0,
+                doneReason: 'finished',
+                sounds: [{ atomId: 'nb:tone', status: 'skipped', passes: 0, fails: 0, rating: null }],
+                diagnosticWeak: [],
+                flagged: [],
+              })
+            : Response.json({ ...SESSION, phase: 'done', doneReason: 'finished', takes: 3, takeIndex: 3, step: null, budget: null }),
+      ),
+    );
+    renderScreen();
+    await userEvent.click(screen.getByRole('button', { name: 'Start a session' }));
+    await userEvent.click(await screen.findByRole('button', { name: messages.ending.finish }));
+    expect(await screen.findByText(messages.result.none)).toBeTruthy();
+    expect(screen.queryByText(messages.result.score.replace('{score}', '0'))).toBeNull();
+  });
+
   it('a sound chosen with a session open: no promise to continue; once the day is spent, continue the open one', async () => {
     markSessionOpen('a1', '2099-01-01T00:00:00.000Z');
     const fetchMock = vi.fn(async (url: string, init?: RequestInit) =>

@@ -45,14 +45,14 @@ function spentUntil(refusal: Refusal | null | undefined): Date | null {
   return end.getTime() > Date.now() ? end : null;
 }
 
-/** The refusal's one line; a spent pool names the day it renews. */
+/** The refusal's one line; a spent pool names the day it renews, without the full stop ru / uk end the year with (the line brings its own). */
 function useRefusalText(): (refusal: Refusal | null | undefined) => string {
   const t = useTranslations('Pronunciation.refused');
   const format = useFormatter();
   return (refusal) => {
     const code = refusal?.code;
     const end = spentUntil(refusal);
-    if (end !== null) return t('POOL_EMPTY_UNTIL', { date: format.dateTime(end, { dateStyle: 'long' }) });
+    if (end !== null) return t('POOL_EMPTY_UNTIL', { date: format.dateTime(end, { dateStyle: 'long' }).replace(/\.$/, '') });
     return code === 'SESSION_LIMIT' || code === 'POOL_EMPTY' || code === 'NOT_AVAILABLE' ? t(code) : t('generic');
   };
 }
@@ -457,7 +457,10 @@ function ResultCard({
         <p className="text-sm text-(--ssz-text-secondary)">{t('empty')}</p>
       ) : (
         <>
-          {result.score !== null && <p className="text-sm text-(--ssz-text-secondary)">{t('score', { score: Math.round(result.score) })}</p>}
+          {/* No sound rated (every word was left unmeasured): «0 % passed» would read as a failure it was not. */}
+          {result.score !== null && result.sounds.some((s) => s.rating !== null) && (
+            <p className="text-sm text-(--ssz-text-secondary)">{t('score', { score: Math.round(result.score) })}</p>
+          )}
           <ul className="flex flex-col gap-2">
             {result.sounds.map((s) => (
               <li key={s.atomId} className="flex items-center justify-between gap-3 rounded-(--ssz-radius-sm) border border-(--ssz-border-default) px-3 py-2 text-sm">
