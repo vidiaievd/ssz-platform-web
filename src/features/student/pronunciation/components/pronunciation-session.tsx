@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useFormatter, useTranslations } from 'next-intl';
 
 import { Link } from '@/lib/i18n/navigation';
 import { cn } from '@/lib/utils';
@@ -38,18 +38,39 @@ function lowBudget(b: SessionBudget | null): b is SessionBudget {
   );
 }
 
+/** True while a refusal's `periodEnd` is still ahead: asking again only repeats it (1.8-143). */
+function spentUntil(refusal: Refusal | null | undefined): Date | null {
+  if (refusal?.code !== 'POOL_EMPTY' || !refusal.periodEnd) return null;
+  const end = new Date(refusal.periodEnd);
+  return end.getTime() > Date.now() ? end : null;
+}
+
+/** The refusal's one line; a spent pool names the day it renews. */
+function useRefusalText(): (refusal: Refusal | null | undefined) => string {
+  const t = useTranslations('Pronunciation.refused');
+  const format = useFormatter();
+  return (refusal) => {
+    const code = refusal?.code;
+    const end = spentUntil(refusal);
+    if (end !== null) return t('POOL_EMPTY_UNTIL', { date: format.dateTime(end, { dateStyle: 'long' }) });
+    return code === 'SESSION_LIMIT' || code === 'POOL_EMPTY' || code === 'NOT_AVAILABLE' ? t(code) : t('generic');
+  };
+}
+
 /** `atomId` — the learner chose a sound on its card; the session practises that one. */
 export function PronunciationSession({ atomId }: { atomId?: string }) {
   const t = useTranslations('Pronunciation');
   const s = useSoundSession({ language: LANGUAGE });
   const { session } = s;
   const soundName = useSoundNames(atomId === undefined ? [] : [atomId]);
+  const refusalText = useRefusalText();
   const recorder = useTakeRecorder({ onCapture: (c) => s.sendTake(c) });
 
   if (s.phase === 'idle' || s.phase === 'starting' || s.phase === 'refused') {
     const refusedCode = s.refusal?.code;
     const chosen = atomId !== undefined;
     const limitReached = s.phase === 'refused' && refusedCode === 'SESSION_LIMIT';
+    const poolSpent = s.phase === 'refused' && spentUntil(s.refusal) !== null;
     // A start with a sound chosen may begin a new session; only without one does it go on with
     // the open session — and that is what is left to do once the day's sessions are spent.
     const continuing = s.resumable && (!chosen || limitReached);
@@ -61,13 +82,11 @@ export function PronunciationSession({ atomId }: { atomId?: string }) {
         )}
         {s.phase === 'refused' && (
           <p role="alert" className="text-sm font-medium text-(--ssz-text-primary)">
-            {refusedCode === 'SESSION_LIMIT' || refusedCode === 'POOL_EMPTY' || refusedCode === 'NOT_AVAILABLE'
-              ? t(`refused.${refusedCode}`)
-              : t('refused.generic')}
+            {refusalText(s.refusal)}
           </p>
         )}
         {/* The day's sessions spent and none open: asking again only repeats the refusal. */}
-        {!(limitReached && !continuing) && (
+        {!(limitReached && !continuing) && !(poolSpent && !continuing) && (
           <div>
             <button
               type="button"
@@ -428,7 +447,7 @@ function ResultCard({
   onAgain: () => void;
 }) {
   const t = useTranslations('Pronunciation.result');
-  const tr = useTranslations('Pronunciation.refused');
+  const refusalText = useRefusalText();
   const refusal = again?.state === 'refused' ? again.refusal : null;
   const soundName = useSoundNames([...result.sounds.map((s) => s.atomId), ...result.diagnosticWeak]);
   return (
@@ -472,14 +491,16 @@ function ResultCard({
         <>
           {refusal !== null && (
             <p role="alert" className="text-sm font-medium text-(--ssz-text-primary)">
-              {refusal.code === 'POOL_EMPTY' || refusal.code === 'NOT_AVAILABLE' ? tr(refusal.code) : tr('generic')}
+              {refusalText(refusal)}
             </p>
           )}
-          <div>
-            <button type="button" className={ghostClass} disabled={again?.state === 'starting'} onClick={onAgain}>
-              {t('again')}
-            </button>
-          </div>
+          {spentUntil(refusal) === null && (
+            <div>
+              <button type="button" className={ghostClass} disabled={again?.state === 'starting'} onClick={onAgain}>
+                {t('again')}
+              </button>
+            </div>
+          )}
         </>
       )}
     </section>

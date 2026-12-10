@@ -45,6 +45,17 @@ describe('POST /api/sound-sessions', () => {
     await expect(res.json()).resolves.toEqual({ error: 'Refused', code: 'SESSION_LIMIT', retryAfterMs: 3000 });
   });
 
+  it('passes the renewal date of a spent pool on (1.8-143) and drops an unreadable one', async () => {
+    vi.mocked(serverFetch).mockRejectedValueOnce(
+      new AppError('validation', 'x', { code: 'POOL_EMPTY', periodEnd: '2027-01-01T00:00:00.000Z', message: 'prose' }),
+    );
+    const res = await POST(post('/api/sound-sessions', { language: 'nb' }));
+    await expect(res.json()).resolves.toEqual({ error: 'Refused', code: 'POOL_EMPTY', periodEnd: '2027-01-01T00:00:00.000Z' });
+    vi.mocked(serverFetch).mockRejectedValueOnce(new AppError('validation', 'x', { code: 'POOL_EMPTY', periodEnd: 'soon' }));
+    const bad = await POST(post('/api/sound-sessions', { language: 'nb' }));
+    await expect(bad.json()).resolves.toEqual({ error: 'Refused', code: 'POOL_EMPTY' });
+  });
+
   it('turns a missing payer answer into 503 and anything else into 502', async () => {
     vi.mocked(serverFetch).mockRejectedValueOnce(new AppError('upstream_unavailable', 'x', null));
     expect((await POST(post('/api/sound-sessions', { language: 'nb' }))).status).toBe(503);

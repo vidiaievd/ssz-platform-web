@@ -16,6 +16,7 @@
   "refused": {
     "SESSION_LIMIT": "Du har gjort dagens økter. Kom tilbake i morgen.",
     "POOL_EMPTY": "KI-kvoten for økter er brukt opp for nå.",
+    "POOL_EMPTY_UNTIL": "KI-kvoten for økter er brukt opp. Den fornyes {date}.",
     "NOT_AVAILABLE": "Uttaleøkter er ikke en del av abonnementet ditt.",
     "generic": "Økten kunne ikke starte. Prøv igjen om litt.",
     "retry": "Prøv igjen"

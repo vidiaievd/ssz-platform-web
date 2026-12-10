@@ -9,6 +9,8 @@ export interface Refusal {
   code: string | null;
   retryAfterMs: number | null;
   takeIndex: number | null;
+  /** ISO; on `POOL_EMPTY` when the allowance renews, null when the server did not say (1.8-143). */
+  periodEnd?: string | null;
 }
 
 export type Call<T> = { ok: true; data: T } | { ok: false; refusal: Refusal };
@@ -39,6 +41,7 @@ async function call<T>(
       code: typeof body.code === 'string' ? body.code : null,
       retryAfterMs: typeof body.retryAfterMs === 'number' ? body.retryAfterMs : null,
       takeIndex: typeof body.takeIndex === 'number' ? body.takeIndex : null,
+      periodEnd: typeof body.periodEnd === 'string' ? body.periodEnd : null,
     },
   };
 }
