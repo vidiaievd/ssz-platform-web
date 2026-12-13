@@ -12,15 +12,17 @@ import { PLANS } from './pricing';
  *
  * Step 4 of the spec brought the six the home page shows, step 5 the pronunciation page's three,
  * step 6 the payment questions of `/pricing`, step 7 the «For teachers» group of `/for-tutors`; step 8
- * adds the rest of §4.8 and the groups of `/faq`.
+ * added the rest of §4.8 and the four groups of `/faq` (`FAQ_GROUPS`).
  * A number in an answer that `pricing.ts` holds is passed in from there, never written in the text.
  */
 export type FaqId =
   | 'studyLevel'
   | 'studyExam'
   | 'studyLanguages'
+  | 'studyTime'
   | 'checkWriting'
   | 'voiceRecordings'
+  | 'pronunciationAccuracy'
   | 'payFree'
   | 'payPlus'
   | 'payCancel'
@@ -62,6 +64,20 @@ export const TEACHER_FAQ: readonly FaqId[] = [
   'teachEarlyAccess',
 ];
 
+/** The four groups of `/faq` (spec 20 §4.8), in their order; every id is also usable on its own page. */
+export const FAQ_GROUPS = [
+  { id: 'study', ids: ['studyLevel', 'studyExam', 'studyLanguages', 'studyTime'] },
+  {
+    id: 'check',
+    ids: ['checkWriting', 'pronunciationAccuracy', 'voiceRecordings', 'micNeeded'],
+  },
+  { id: 'pay', ids: ['payFree', 'payPlus', 'payCancel', 'payRefund'] },
+  {
+    id: 'teach',
+    ids: ['teachOwnStudents', 'teachLearnerAi', 'teachOwnCourse', 'teachEarlyAccess'],
+  },
+] as const satisfies readonly { id: string; ids: readonly FaqId[] }[];
+
 /** Seats of a workspace plan as a number for an answer; «by agreement» plans have none. */
 function seatsOf(id: 'start' | 'tutor'): number {
   const seats = PLANS[id].studentSeats;
@@ -76,6 +92,11 @@ export async function readFaq(ids: readonly FaqId[]): Promise<FaqEntry[]> {
     studyLevel: { question: t('studyLevel.question'), answer: t('studyLevel.answer') },
     studyExam: { question: t('studyExam.question'), answer: t('studyExam.answer') },
     studyLanguages: { question: t('studyLanguages.question'), answer: t('studyLanguages.answer') },
+    studyTime: { question: t('studyTime.question'), answer: t('studyTime.answer') },
+    pronunciationAccuracy: {
+      question: t('pronunciationAccuracy.question'),
+      answer: t('pronunciationAccuracy.answer'),
+    },
     checkWriting: { question: t('checkWriting.question'), answer: t('checkWriting.answer') },
     voiceRecordings: {
       question: t('voiceRecordings.question'),

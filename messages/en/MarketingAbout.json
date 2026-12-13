@@ -6,5 +6,36 @@
   "hero": {
     "headline": "Language should not be what a new life breaks on",
     "subline": "Who builds the platform, why it works the way it does, and where it stands today."
+  },
+  "why": {
+    "heading": "Why we build this",
+    "p1": "Learning the language of a new country is not a hobby: work, paperwork and a doctor’s appointment depend on it. People who have to do it arrive with another native language and an evening or two a week — and most tools explain in a language they do not speak yet, or only say “wrong”.",
+    "p2": "So the platform is built for them: the explanation comes in the learner’s own language, a mistake is shown where it is and why, and what you got wrong comes back on the day you are about to forget it. Tutors and schools get the same tools to make their own materials and follow their students."
+  },
+  "principles": {
+    "heading": "How we work",
+    "languageTitle": "We explain in your language",
+    "languageBody": "Ukrainian, Russian, English or Norwegian — chosen separately from the language of the interface.",
+    "showTitle": "We show what is wrong, not a mark",
+    "showBody": "A remark names the mistake, the rule behind it and the sound or word where it happened.",
+    "honestTitle": "We do not promise what is not there",
+    "honestBody": "AI feedback is called AI feedback. What is not built yet says “coming”. No invented numbers, logos or reviews."
+  },
+  "now": {
+    "heading": "Where we are now",
+    "lead": "An early stage, said plainly.",
+    "nowTitle": "Today",
+    "nowBody": "Norwegian at B1–B2 with explanations in four languages, a closed launch, and early access for tutors and schools.",
+    "nextTitle": "Next",
+    "nextBody": "A track and mock exam for norskprøven, courses for professions, the phone app in stores, and other languages."
+  },
+  "data": {
+    "heading": "Your data",
+    "body": "We keep what learning needs: your email, your answers and your progress. A recording you make in a pronunciation session is deleted as soon as it has been assessed. You can download your data or delete your account in the account settings.",
+    "link": "Read the privacy policy"
+  },
+  "contact": {
+    "heading": "Contact",
+    "body": "The platform’s own mailing address and a contact form are being set up and will be here before the public launch. Until then, write to the person who gave you access."
   }
 }

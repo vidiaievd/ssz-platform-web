@@ -5,6 +5,37 @@
   },
   "hero": {
     "headline": "Språket skal ikke være det et nytt liv strander på",
-    "subline": "Hvem som lager plattformen, hvorfor den er bygd slik, og hvor den står i dag."
+    "subline": "Hvem som bygger plattformen, hvorfor den fungerer som den gjør, og hvor den står i dag."
+  },
+  "why": {
+    "heading": "Hvorfor vi bygger dette",
+    "p1": "Å lære språket i et nytt land er ikke en hobby: jobb, papirer og legetimen avhenger av det. De som må gjøre det har et annet morsmål og en kveld eller to i uken – og de fleste verktøy forklarer på et språk de ennå ikke kan, eller sier bare «feil».",
+    "p2": "Derfor er plattformen laget for dem: forklaringen kommer på elevens eget språk, feilen vises der den er og med årsak, og det du tok feil av kommer tilbake den dagen du holder på å glemme det. Lærere og skoler får de samme verktøyene til å lage egne materialer og følge elevene sine."
+  },
+  "principles": {
+    "heading": "Slik jobber vi",
+    "languageTitle": "Vi forklarer på ditt språk",
+    "languageBody": "Ukrainsk, russisk, engelsk eller norsk – valgt separat fra språket i grensesnittet.",
+    "showTitle": "Vi viser hva som er feil, ikke en karakter",
+    "showBody": "En kommentar peker på feilen, regelen bak den og lyden eller ordet der det skjedde.",
+    "honestTitle": "Vi lover ikke det som ikke finnes",
+    "honestBody": "KI-tilbakemelding kalles KI-tilbakemelding. Det som ikke er bygget ennå, sier «kommer». Ingen oppdiktede tall, logoer eller omtaler."
+  },
+  "now": {
+    "heading": "Hvor vi er nå",
+    "lead": "Tidlig fase – sagt rett ut.",
+    "nowTitle": "I dag",
+    "nowBody": "Norsk på B1–B2 med forklaringer på fire språk, en lukket lansering og tidlig tilgang for lærere og skoler.",
+    "nextTitle": "Videre",
+    "nextBody": "Forberedelse til norskprøven med prøveeksamen, kurs for yrker, mobilappen i appbutikkene og andre språk."
+  },
+  "data": {
+    "heading": "Dine data",
+    "body": "Vi lagrer det læringen trenger: e-posten din, svarene dine og fremgangen din. Et opptak du gjør i en uttaleøkt slettes så snart det er vurdert. Du kan laste ned dataene dine eller slette kontoen i kontoinnstillingene.",
+    "link": "Les personvernerklæringen"
+  },
+  "contact": {
+    "heading": "Kontakt",
+    "body": "Plattformens egen adresse og et kontaktskjema er under oppsett og kommer her før den offentlige lanseringen. Inntil da kan du skrive til den som ga deg tilgang."
   }
 }

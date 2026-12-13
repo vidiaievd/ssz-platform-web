@@ -67,6 +67,25 @@
     "teachEarlyAccess": {
       "question": "What does “early access” mean?",
       "answer": "The platform is just opening, and for now teachers use it for free. The price shown is what we expect to charge later. A workspace opens on Start; during early access we switch on Tutor or School when you write to us."
+    },
+    "studyTime": {
+      "question": "How much time a day do I need?",
+      "answer": "A short session every day works better than a long one once a week. Review of words and of your mistakes comes on its own day and takes a few minutes; lessons and exercises you do at your own pace — nothing runs out if you skip a day."
+    },
+    "pronunciationAccuracy": {
+      "question": "How accurate is the pronunciation score?",
+      "answer": "The score comes from a speech assessment service, and the sounds are named by a Norwegian pronunciation dictionary — so it shows which sound went wrong, not just a mark. It is a guide, not an examiner’s verdict: in noise or with a poor microphone it is wrong more often, and its thresholds are still being checked against recordings of native speakers."
     }
+  },
+  "groups": {
+    "study": "Learning",
+    "check": "Feedback and pronunciation",
+    "pay": "Payment",
+    "teach": "For teachers"
+  },
+  "band": {
+    "headline": "Did not find your answer?",
+    "subline": "Write to us — we answer in person.",
+    "action": "Write to us"
   }
 }

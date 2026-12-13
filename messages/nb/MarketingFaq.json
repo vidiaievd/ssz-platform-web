@@ -67,6 +67,25 @@
     "teachEarlyAccess": {
       "question": "Hva betyr «tidlig tilgang»?",
       "answer": "Plattformen har så vidt åpnet, og foreløpig bruker lærere den gratis. Prisen som vises, er det vi regner med å ta senere. Et arbeidsområde åpner på Start; i tidlig tilgang slår vi på Privatlærer eller Skole når du skriver til oss."
+    },
+    "studyTime": {
+      "question": "Hvor mye tid trenger jeg om dagen?",
+      "answer": "En kort økt hver dag fungerer bedre enn en lang én gang i uken. Repetisjon av ord og feil kommer på sin dag og tar noen minutter; leksjoner og oppgaver tar du i ditt eget tempo – ingenting går tapt om du hopper over en dag."
+    },
+    "pronunciationAccuracy": {
+      "question": "Hvor nøyaktig er uttalevurderingen?",
+      "answer": "Vurderingen kommer fra en tjeneste for taleanalyse, og lydene navngis av en norsk uttaleordbok – så den viser hvilken lyd som ble feil, ikke bare en karakter. Den er en veiledning, ikke en sensors dom: i støy eller med dårlig mikrofon tar den oftere feil, og grensene sjekkes fortsatt mot opptak av morsmålstalere."
     }
+  },
+  "groups": {
+    "study": "Læring",
+    "check": "Tilbakemelding og uttale",
+    "pay": "Betaling",
+    "teach": "For lærere"
+  },
+  "band": {
+    "headline": "Fant du ikke svaret?",
+    "subline": "Skriv til oss – vi svarer selv.",
+    "action": "Skriv til oss"
   }
 }
