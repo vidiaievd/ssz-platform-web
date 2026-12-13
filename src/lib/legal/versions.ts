@@ -8,3 +8,9 @@
  */
 export const TERMS_VERSION = '2026-12-03-draft';
 export const PRIVACY_VERSION = '2026-12-03-draft';
+
+/**
+ * The cookie notice is not accepted at registration — it only says which cookies the site sets
+ * (all of them needed for it to work, so no consent banner). Its version is the date of the text.
+ */
+export const COOKIES_VERSION = '2026-12-13-draft';

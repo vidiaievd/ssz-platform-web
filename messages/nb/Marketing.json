@@ -1,21 +1,42 @@
 {
-  "features": "Funksjoner",
-  "pricing": "Priser",
-  "signIn": "Logg inn",
-  "getStarted": "Kom i gang",
-  "startLearning": "Begynn å lære",
-  "forSchools": "For skoler",
-  "goToDashboard": "Min oversikt",
-  "Legal": {
-    "version": "Versjon {version}",
-    "draft": "Dette er et utkast. Den fullstendige teksten er under arbeid og erstatter denne siden før lanseringen.",
-    "terms": {
-      "title": "Bruksvilkår",
-      "summary": "Du bruker tjenesten til å lære språk, holder innloggingen din trygg og misbruker ikke materiellet til skoler og lærere."
+  "nav": {
+    "label": "Hovedmeny",
+    "features": "Funksjoner",
+    "featuresAll": "Alle funksjoner",
+    "pronunciation": "Uttale",
+    "feedback": "Tilbakemelding",
+    "memory": "Repetisjon",
+    "courses": "Kurs",
+    "forTeachers": "For lærere",
+    "tutors": "For privatlærere",
+    "schools": "For skoler",
+    "pricing": "Priser",
+    "signIn": "Logg inn",
+    "startFree": "Start gratis",
+    "toDashboard": "Til min side",
+    "openMenu": "Åpne menyen"
+  },
+  "footer": {
+    "tagline": "Lær språket du trenger. Se nøyaktig hva du skal rette.",
+    "copyright": "© {year} {appName}",
+    "columns": {
+      "product": "Produkt",
+      "teachers": "For lærere",
+      "project": "Prosjektet",
+      "legal": "Juridisk"
     },
-    "privacy": {
-      "title": "Personvernerklæring",
-      "summary": "Vi lagrer bare det læringen trenger: e-posten din, svarene i spørreskjemaet og fremgangen din. Du kan laste ned dataene dine eller slette kontoen i kontoinnstillingene."
+    "links": {
+      "features": "Funksjoner",
+      "courses": "Kurs",
+      "pricing": "Priser",
+      "tutors": "For privatlærere",
+      "schools": "For skoler",
+      "about": "Om oss",
+      "faq": "Spørsmål og svar",
+      "contact": "Skriv til oss",
+      "privacy": "Personvern",
+      "terms": "Vilkår",
+      "cookies": "Informasjonskapsler"
     }
   }
 }

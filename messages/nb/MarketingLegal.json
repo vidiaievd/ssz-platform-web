@@ -1,0 +1,16 @@
+{
+  "version": "Versjon {version}",
+  "draft": "Dette er et utkast. Den fullstendige teksten er under arbeid og erstatter denne siden før lanseringen.",
+  "terms": {
+    "title": "Bruksvilkår",
+    "summary": "Du bruker tjenesten til å lære språk, holder innloggingen din trygg og misbruker ikke materiellet til skoler og lærere."
+  },
+  "privacy": {
+    "title": "Personvernerklæring",
+    "summary": "Vi lagrer bare det læringen trenger: e-posten din, svarene i spørreskjemaet og fremgangen din. Du kan laste ned dataene dine eller slette kontoen i kontoinnstillingene."
+  },
+  "cookies": {
+    "title": "Informasjonskapsler",
+    "summary": "Nettstedet setter bare informasjonskapslene det ikke fungerer uten: innloggingen din, språket du valgte, en invitasjon eller en e-postbekreftelse som pågår. Det finnes ingen informasjonskapsler for reklame eller analyse."
+  }
+}

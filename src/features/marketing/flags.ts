@@ -1,0 +1,15 @@
+/**
+ * What the public site may promise today (spec 20 §3.4). A block about something not built yet reads
+ * its flag and hides or says «coming» — it is never commented out. Flip a flag in the same change
+ * that ships the thing.
+ */
+export const MARKETING_FLAGS = {
+  /** VoxOrd is in Google Play (plan 91, phase 6, step 4). Until then no store badge and no `/app` page. */
+  appPublished: false,
+  /** The norskprøven track and the «Exam» plan (after launch, plan 92 §5). */
+  examTrack: false,
+  /** Schools pay for their plan on the site (not before launch, plan 91 §1). Until then school prices are a guide. */
+  schoolBilling: false,
+} as const;
+
+export type MarketingFlag = keyof typeof MARKETING_FLAGS;
