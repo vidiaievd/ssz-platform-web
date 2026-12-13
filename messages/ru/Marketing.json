@@ -47,6 +47,7 @@
     "shotPending": "Здесь будет экран",
     "courses": {
       "lessons": "{count, plural, one {# урок} few {# урока} many {# уроков} other {# урока}}",
+      "freeLessons": "{count, plural, one {# урок бесплатно} few {# урока бесплатно} many {# уроков бесплатно} other {# урока бесплатно}}",
       "open": "Открыть курс"
     },
     "soon": "Скоро"

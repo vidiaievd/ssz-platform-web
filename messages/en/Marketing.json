@@ -47,6 +47,7 @@
     "shotPending": "Screen to come",
     "courses": {
       "lessons": "{count, plural, one {# lesson} other {# lessons}}",
+      "freeLessons": "{count, plural, one {# lesson free} other {# lessons free}}",
       "open": "Open the course"
     },
     "soon": "Coming soon"

@@ -116,4 +116,22 @@ describe('CourseCardGrid', () => {
     rerender(<CourseCardGrid courses={[]} />);
     expect(container).toBeEmptyDOMElement();
   });
+
+  it('says how many lessons are free, and nothing when none is (OQ-153 (б))', () => {
+    const base = { slug: null, targetLanguage: 'nb', difficultyLevel: 'A2' };
+    renderWithProviders(
+      <CourseCardGrid
+        courses={[
+          { ...base, id: 'c1', title: 'Course A', freeLessonCount: 3 },
+          { ...base, id: 'c2', title: 'Course B', freeLessonCount: 1 },
+          { ...base, id: 'c3', title: 'Course C', freeLessonCount: 0 },
+          { ...base, id: 'c4', title: 'Course D', freeLessonCount: null },
+        ]}
+      />,
+    );
+    expect(screen.getByText('3 lessons free')).toBeInTheDocument();
+    expect(screen.getByText('1 lesson free')).toBeInTheDocument();
+    expect(screen.queryAllByText(/free$/)).toHaveLength(2);
+    expect(screen.getAllByRole('link', { name: /Open the course/ })).toHaveLength(4);
+  });
 });

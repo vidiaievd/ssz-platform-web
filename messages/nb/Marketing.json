@@ -47,6 +47,7 @@
     "shotPending": "Skjermbilde kommer",
     "courses": {
       "lessons": "{count, plural, one {# leksjon} other {# leksjoner}}",
+      "freeLessons": "{count, plural, one {# leksjon gratis} other {# leksjoner gratis}}",
       "open": "Åpne kurset"
     },
     "soon": "Kommer snart"

@@ -15,6 +15,11 @@ export type MarketingCourse = {
   targetLanguage: string;
   difficultyLevel: string;
   lessonCount?: number;
+  /**
+   * Lessons of the published course a visitor opens without paying — sent by the catalogue list
+   * (plan 91, OQ-153 (б)); null or absent on anything but a published course.
+   */
+  freeLessonCount?: number | null;
 };
 
 /** The course's language in the reader's own language («norsk», «норвежский»); the code if unknown. */
@@ -28,7 +33,8 @@ function languageName(code: string, locale: string): string {
 
 /**
  * Public courses as cards linking to their catalogue page (spec 20 §3.2). Drawn from data given;
- * `CourseCards` fetches it on the server. With no courses it draws nothing.
+ * `CourseCards` fetches it on the server. With no courses it draws nothing. A course with free
+ * lessons says how many (OQ-153 (б)); the button stays «Open the course».
  */
 export function CourseCardGrid({ courses }: { courses: readonly MarketingCourse[] }) {
   const t = useTranslations('Marketing.blocks.courses');
@@ -44,6 +50,11 @@ export function CourseCardGrid({ courses }: { courses: readonly MarketingCourse[
               <span>{languageName(course.targetLanguage, locale)}</span>
               {course.lessonCount ? (
                 <span>· {t('lessons', { count: course.lessonCount })}</span>
+              ) : null}
+              {course.freeLessonCount ? (
+                <Badge variant="success">
+                  {t('freeLessons', { count: course.freeLessonCount })}
+                </Badge>
               ) : null}
             </div>
             <h3 className="mt-3 text-lg font-bold text-(--ssz-text-primary)">{course.title}</h3>

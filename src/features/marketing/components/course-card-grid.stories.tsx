@@ -13,6 +13,7 @@ const COURSES: MarketingCourse[] = [
     targetLanguage: 'nb',
     difficultyLevel: 'B1',
     lessonCount: 12,
+    freeLessonCount: 3,
   },
   {
     id: '2',
@@ -31,6 +32,7 @@ const COURSES: MarketingCourse[] = [
     targetLanguage: 'nb',
     difficultyLevel: 'A2',
     lessonCount: 1,
+    freeLessonCount: 1,
   },
 ];
 
