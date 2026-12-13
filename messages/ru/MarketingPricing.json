@@ -72,7 +72,7 @@
     "sessionsFree": "Несколько в месяц",
     "sessionsDaily": "До 3 в день",
     "soundHours": "{hours, plural, one {Около # часа звука в месяц} other {Около # часов звука в месяц}}",
-    "withCeiling": "Да, с потолком на ученика"
+    "withCeiling": "Да, с лимитом на ученика"
   },
   "workspace": {
     "startSummaryTutor": "Чтобы начать с первыми учениками.",
@@ -87,7 +87,7 @@
     "paidFeatures": {
       "everythingInStart": "Всё, что в «Старте»",
       "ai": "ИИ-черновик проверки и ИИ в конструкторе",
-      "learnerAi": "ИИ ученикам за ваш счёт — с потолком на ученика"
+      "learnerAi": "ИИ ученикам за ваш счёт — с лимитом на ученика"
     },
     "largeSchoolSummary": "Для большой школы — условия по договору.",
     "largeSchoolFeatures": {

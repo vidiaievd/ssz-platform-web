@@ -70,11 +70,11 @@
     },
     "studyTime": {
       "question": "Hvor mye tid trenger jeg om dagen?",
-      "answer": "En kort økt hver dag fungerer bedre enn en lang én gang i uken. Repetisjon av ord og feil kommer på sin dag og tar noen minutter; leksjoner og oppgaver tar du i ditt eget tempo – ingenting går tapt om du hopper over en dag."
+      "answer": "En kort økt hver dag fungerer bedre enn en lang én gang i uken. Repetisjon av ord og feil kommer på sin dag og tar noen minutter; leksjoner og oppgaver tar du i ditt eget tempo — ingenting går tapt om du hopper over en dag."
     },
     "pronunciationAccuracy": {
       "question": "Hvor nøyaktig er uttalevurderingen?",
-      "answer": "Vurderingen kommer fra en tjeneste for taleanalyse, og lydene navngis av en norsk uttaleordbok – så den viser hvilken lyd som ble feil, ikke bare en karakter. Den er en veiledning, ikke en sensors dom: i støy eller med dårlig mikrofon tar den oftere feil, og grensene sjekkes fortsatt mot opptak av morsmålstalere."
+      "answer": "Vurderingen kommer fra en tjeneste for taleanalyse, og lydene navngis av en norsk uttaleordbok — så den viser hvilken lyd som ble feil, ikke bare en karakter. Den er en veiledning, ikke en sensors dom: i støy eller med dårlig mikrofon tar den oftere feil, og grensene sjekkes fortsatt mot opptak av morsmålstalere."
     }
   },
   "groups": {
@@ -85,7 +85,7 @@
   },
   "band": {
     "headline": "Fant du ikke svaret?",
-    "subline": "Skriv til oss – vi svarer selv.",
+    "subline": "Skriv til oss — vi svarer selv.",
     "action": "Skriv til oss"
   }
 }

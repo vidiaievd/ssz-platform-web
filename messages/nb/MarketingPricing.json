@@ -4,7 +4,7 @@
     "description": "Start gratis. Betal når du vil ha alle kurs og full tilbakemelding."
   },
   "hero": {
-    "headline": "Enkle planer. Ingen stjerner.",
+    "headline": "Enkle priser. Ingen liten skrift.",
     "subline": "Start gratis. Betal når du vil ha alle kurs og full tilbakemelding."
   },
   "tabs": {
@@ -57,7 +57,7 @@
     "writingReview": "KI-gjennomgang av skriftlig arbeid etter levering",
     "mockExam": "Prøveeksamen",
     "seats": "Elever",
-    "teaching": "Grupper, timeplan, oppgaver, retteliste, analyse",
+    "teaching": "Grupper, timeplan, oppgaver, rettekø, analyse",
     "ownCourses": "Egne kurs og byggeverktøyet",
     "reviewDraft": "KI-utkast til retting for læreren",
     "authoring": "KI i byggeverktøyet",
@@ -103,7 +103,7 @@
     "soundOutTitle": "Når lydtimene er brukt opp",
     "soundOutBody": "Læringen stopper ikke: du leverer høytlesing som vanlig og vurderer deg selv mot modellsvaret — som på gratisplanen. Lydtimene fornyes ved starten av neste måned.",
     "cancelTitle": "Slik sier du opp",
-    "cancelBody": "Betalingen er ikke åpnet ennå. Når den åpner, kan du si opp Pluss når som helst: den varer ut betalt periode, så går kontoen over til gratisplanen.",
+    "cancelBody": "Betalingen er ikke åpnet ennå. Når den åpner, kan du si opp Pluss når som helst: den varer ut den betalte perioden, så går kontoen over til gratisplanen.",
     "vatTitle": "Priser med mva.",
     "vatBody": "Priser for elever er i norske kroner med mva. Priser for privatlærere og skoler er uten mva.",
     "earlyAccessTitle": "Tidlig tilgang",

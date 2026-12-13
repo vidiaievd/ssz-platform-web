@@ -27,9 +27,9 @@
     "soundsTitle": "Enkeltlyder",
     "soundsBody": "For eksempel kj i «kjøpe» eller y i «ny» — lyder som verken russisk eller ukrainsk har.",
     "lengthTitle": "Vokallengde",
-    "lengthBody": "En lang eller kort vokal endrer ordet: «tak» og «takk».",
-    "toneTitle": "Ordtone",
-    "toneBody": "Ord som skrives likt, skilles av melodien — tonemet: «tanken» (beholderen) og «tanken» (tankegangen). Få steder forklarer det; her blir tonemet sjekket.",
+    "lengthBody": "En lang eller kort vokal endrer ordet: «tak» (på huset) og «takk» (for hjelpen).",
+    "toneTitle": "Tonelag",
+    "toneBody": "Ord som skrives likt, skilles av melodien — tonelaget: «tanken» (beholderen) og «tanken» (tankegangen). Få steder forklarer det; her blir tonelaget sjekket.",
     "readAloudClaim": "Høytlesing av en hel tekst",
     "readAloudBody": "Du leser en tekst høyt — plattformen markerer ordene som ikke satt, og lar deg høre hvordan hvert av dem skal låte. Øv på et ord alene til det sitter.",
     "readAloudShot": "Høytlesing: ordene som ikke satt, er markert i teksten"

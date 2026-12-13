@@ -56,15 +56,15 @@
   },
   "next": {
     "heading": "Hva som kommer",
-    "billingTitle": "Betaling for abonnementet på nettstedet",
-    "billingBody": "Foreløpig slår vi på skolens abonnement når du skriver til oss; betaling på nettstedet kommer senere.",
+    "billingTitle": "Betaling for planen på nettstedet",
+    "billingBody": "Foreløpig slår vi på skolens plan når du skriver til oss; betaling på nettstedet kommer senere.",
     "coursesTitle": "Plattformens ferdige kurs",
     "coursesBody": "Plattformens kurs for gruppene deres, ved siden av deres egne."
   },
   "plans": {
-    "heading": "Abonnement",
+    "heading": "Priser",
     "lead": "Tidlig tilgang er gratis. Prisen som vises, er det vi regner med å ta senere.",
-    "all": "Alle abonnementer for skoler"
+    "all": "Alle planer for skoler"
   },
   "band": {
     "headline": "Fortell oss om skolen din",

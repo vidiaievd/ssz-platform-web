@@ -72,7 +72,7 @@
     "sessionsFree": "Кілька на місяць",
     "sessionsDaily": "До 3 на день",
     "soundHours": "{hours, plural, one {Близько # години звуку на місяць} other {Близько # годин звуку на місяць}}",
-    "withCeiling": "Так, зі стелею на учня"
+    "withCeiling": "Так, з обмеженням на учня"
   },
   "workspace": {
     "startSummaryTutor": "Щоб почати з першими учнями.",
@@ -87,7 +87,7 @@
     "paidFeatures": {
       "everythingInStart": "Усе, що в «Старті»",
       "ai": "ШІ-чернетка перевірки й ШІ в конструкторі",
-      "learnerAi": "ШІ учням за ваш рахунок — зі стелею на учня"
+      "learnerAi": "ШІ учням за ваш рахунок — з обмеженням на учня"
     },
     "largeSchoolSummary": "Для великої школи — умови за домовленістю.",
     "largeSchoolFeatures": {

@@ -41,7 +41,7 @@
   },
   "blocks": {
     "before": "Før",
-    "after": "Nå",
+    "after": "Etter",
     "included": "Inkludert",
     "notIncluded": "Ikke inkludert",
     "shotPending": "Skjermbilde kommer",
@@ -75,6 +75,6 @@
     "afterLaunch": "Etter lansering",
     "seats": "Opptil {count} elever",
     "seatsFrom": "Fra {count} elever",
-    "soundHours": "Rundt {hours} timer uttalevurdering lyd for lyd i måneden"
+    "soundHours": "Rundt {hours} timer lyd i måneden, vurdert lyd for lyd"
   }
 }
