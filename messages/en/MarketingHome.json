@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "title": "Norwegian for the exam and for work",
+    "description": "B1–B2 courses explained in your language. Pronunciation is reviewed sound by sound, writing before you hand it in, and mistakes come back in review."
+  },
+  "hero": {
+    "headline": "Norwegian for the exam and for work — with every mistake explained",
+    "subline": "B1–B2 courses explained in your language. Pronunciation is reviewed sound by sound, writing before you hand it in, and mistakes come back in review.",
+    "startFree": "Start free",
+    "seeCourses": "See the courses",
+    "note": "The first lessons of every course are free. No card.",
+    "shotCaption": "Pronunciation feedback: which sound did not work and how to place it"
+  },
+  "facts": {
+    "languagesLabel": "languages of explanation",
+    "exercisesLabel": "kinds of exercises",
+    "offlineValue": "Offline",
+    "offlineLabel": "a phone app for lessons and words",
+    "offlineLabelSoon": "a phone app for lessons and words — coming soon",
+    "professionsLabel": "courses for the exam and for professions"
+  },
+  "steps": {
+    "heading": "How it works",
+    "lessonTitle": "Lesson",
+    "lessonBody": "A text with translation and audio. Tap any word to see what it means.",
+    "exerciseTitle": "Exercise with feedback",
+    "exerciseBody": "What is wrong and why — right after you answer, in your language.",
+    "reviewTitle": "Review",
+    "reviewBody": "The mistake returns on the right day — when you begin to forget it."
+  },
+  "differences": {
+    "heading": "Three things we do differently",
+    "pronunciationClaim": "It hears not just «good» or «bad», but which sound",
+    "pronunciationBody": "The feedback shows which sound did not work and how to place it — in your language, with the mistake Russian and Ukrainian speakers typically make. Vowel length and word tone are reviewed too.",
+    "pronunciationLink": "More about pronunciation",
+    "pronunciationShot": "A pronunciation session step: a word with a model to listen to and your recording",
+    "feedbackClaim": "Check your answer before you hand it in",
+    "feedbackBody": "«Check» marks the places with a mistake, names the rule and lets you rewrite. It never gives away the answer.",
+    "feedbackHonesty": "The review is done by AI. It helps you see the mistake; it does not replace an examiner.",
+    "feedbackLink": "More about feedback",
+    "feedbackShot": "«Check» before handing in: the answer with the places to fix marked",
+    "memoryClaim": "A mistake is not lost: the rule comes back in review",
+    "memoryBody": "A word, a grammar rule or a sound you got wrong returns in review on the day you begin to forget it — whether the mistake came from an exercise, a check, a teacher's remark or a pronunciation session.",
+    "memoryLink": "More about review",
+    "memoryShot": "The review queue and a grammar rule card with its next review date"
+  },
+  "courses": {
+    "heading": "Courses",
+    "lead": "Start with the first lessons of a course — they are free.",
+    "all": "All courses"
+  },
+  "audiences": {
+    "heading": "Who the platform is for",
+    "learnerTitle": "I am learning on my own",
+    "learnerBody": "Courses for the exam and for work, feedback on every mistake and review — at your own pace.",
+    "learnerLink": "Start free",
+    "tutorTitle": "I am a tutor",
+    "tutorBody": "Your students, homework and review in one place — and they practise between lessons.",
+    "tutorLink": "For tutors",
+    "schoolTitle": "We are a school",
+    "schoolBody": "Teachers, groups, courses and review in one system — with AI you control.",
+    "schoolLink": "For schools"
+  },
+  "plans": {
+    "heading": "Plans",
+    "lead": "Start free. Pay when you want every course and full feedback.",
+    "freeSummary": "To start and to see if it suits you.",
+    "freeFeatures": {
+      "firstLessons": "The first lessons of every course",
+      "review": "Words and review",
+      "selfCheck": "Self-check against a model answer",
+      "tryFeedback": "A few checks before handing in and questions to the assistant, to try them"
+    },
+    "plusSummary": "For learning every day.",
+    "plusFeatures": {
+      "allCourses": "Every course in full",
+      "feedback": "Checks before handing in and the assistant — fair use, no counting",
+      "writingReview": "An AI review of your written work after you hand it in"
+    },
+    "preliminary": "Prices are preliminary and may change before payment opens.",
+    "all": "All plans"
+  },
+  "faq": {
+    "heading": "Questions and answers",
+    "all": "All questions"
+  },
+  "band": {
+    "headline": "The first lesson is free",
+    "subline": "Sign up and open the first lessons of any course.",
+    "note": "No card."
+  }
+}

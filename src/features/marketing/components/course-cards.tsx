@@ -22,7 +22,11 @@ export async function CourseCards({ limit = 3 }: { limit?: number }) {
   return <CourseCardGrid courses={courses} />;
 }
 
-async function readPublicCourses(limit: number): Promise<MarketingCourse[]> {
+/**
+ * The same read for a page that draws the block itself (the home page drops the whole band, heading
+ * included, when this comes back empty).
+ */
+export async function readPublicCourses(limit: number): Promise<MarketingCourse[]> {
   try {
     const page = await serverFetch<{ items: MarketingCourse[] }>({
       service: 'content',

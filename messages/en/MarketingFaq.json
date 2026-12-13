@@ -6,5 +6,31 @@
   "hero": {
     "headline": "Questions and answers",
     "subline": "Learning, feedback and pronunciation, payment, and teaching on the platform."
+  },
+  "items": {
+    "studyLevel": {
+      "question": "What level should I start at?",
+      "answer": "The courses are B1–B2. Start if you already read simple texts, at about A2. The first lessons of every course are free, so you can see whether the level suits you."
+    },
+    "studyExam": {
+      "question": "Does it prepare for norskprøven?",
+      "answer": "The courses teach Norwegian at B1–B2 — the reading, writing and pronunciation the exam checks. A separate exam track with a mock exam is not ready yet; it will come later."
+    },
+    "studyLanguages": {
+      "question": "In which languages are things explained?",
+      "answer": "Rules, feedback and the assistant explain in Ukrainian, Russian, English or Norwegian. You choose the language of explanations in your profile, separately from the language of the interface."
+    },
+    "checkWriting": {
+      "question": "Who checks my writing?",
+      "answer": "If you learn on your own, your writing is reviewed by AI — with «Check» before you hand it in and after — and you mark yourself against a model answer. If you learn with a teacher, the teacher checks the work and the AI prepares a draft of remarks for them. The review is done by AI. It helps you see the mistake; it does not replace an examiner."
+    },
+    "voiceRecordings": {
+      "question": "What happens to my voice recordings?",
+      "answer": "In a pronunciation session your recording is deleted as soon as it has been assessed. A reading you hand in for review is kept with the work, so that a teacher can listen to it, and is deleted with your account. To be assessed, a recording is sent to a speech recognition service. The details are in the privacy policy."
+    },
+    "payFree": {
+      "question": "What is free?",
+      "answer": "The first lessons of every course, words and review, self-check against a model answer, and a few checks before handing in and questions to the assistant, to try them. No card is needed."
+    }
   }
 }

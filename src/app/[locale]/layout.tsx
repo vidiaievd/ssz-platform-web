@@ -30,14 +30,14 @@ export async function generateMetadata({
 
   const [common, home] = await Promise.all([
     getTranslations({ locale, namespace: 'Common' }),
-    getTranslations({ locale, namespace: 'Home' }),
+    getTranslations({ locale, namespace: 'MarketingHome' }),
   ]);
   const appName = common('appName');
 
   return {
     metadataBase: siteUrl(),
     title: { default: appName, template: `%s · ${appName}` },
-    description: home('heroSubheadline'),
+    description: home('meta.description'),
     applicationName: appName,
     openGraph: {
       type: 'website',

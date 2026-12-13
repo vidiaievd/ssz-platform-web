@@ -6,5 +6,31 @@
   "hero": {
     "headline": "Spørsmål og svar",
     "subline": "Læring, tilbakemelding og uttale, betaling og undervisning på plattformen."
+  },
+  "items": {
+    "studyLevel": {
+      "question": "Hvilket nivå bør jeg begynne på?",
+      "answer": "Kursene er på B1–B2. Begynn hvis du allerede leser enkle tekster, omtrent på A2. De første leksjonene i hvert kurs er gratis, så du ser om nivået passer deg."
+    },
+    "studyExam": {
+      "question": "Forbereder det til norskprøven?",
+      "answer": "Kursene lærer deg norsk på B1–B2 — den lesingen, skrivingen og uttalen prøven måler. Et eget eksamensløp med prøveeksamen er ikke klart ennå; det kommer senere."
+    },
+    "studyLanguages": {
+      "question": "På hvilke språk forklares det?",
+      "answer": "Regler, tilbakemelding og assistenten forklarer på ukrainsk, russisk, engelsk eller norsk. Du velger forklaringsspråket i profilen, uavhengig av språket i grensesnittet."
+    },
+    "checkWriting": {
+      "question": "Hvem retter skrivingen min?",
+      "answer": "Lærer du på egen hånd, gjennomgås skrivingen av KI — «Sjekk» før du leverer og en gjennomgang etterpå — og du vurderer deg selv mot et modellsvar. Lærer du med en lærer, retter læreren arbeidet, og KI lager et utkast til kommentarer. Tilbakemeldingen gis av KI. Den hjelper deg å se feilen, men erstatter ikke en sensor."
+    },
+    "voiceRecordings": {
+      "question": "Hva skjer med lydopptakene mine?",
+      "answer": "I en uttaleøkt slettes opptaket så snart det er vurdert. En opplesning du leverer til retting, lagres sammen med arbeidet slik at en lærer kan høre den, og slettes sammen med kontoen. For å bli vurdert sendes opptaket til en tjeneste for talegjenkjenning. Detaljene står i personvernerklæringen."
+    },
+    "payFree": {
+      "question": "Hva er gratis?",
+      "answer": "De første leksjonene i hvert kurs, ord og repetisjon, egenvurdering mot et modellsvar, og noen sjekker før levering og spørsmål til assistenten, for å prøve. Du trenger ikke kort."
+    }
   }
 }
