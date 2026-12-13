@@ -19,6 +19,7 @@ const STEP = {
   element: { kind: 'word', word: 'kino' },
   say: 'kino',
   sentence: 'Nå sier jeg kino igjen.',
+  framed: true,
   fails: 0,
 } as const;
 

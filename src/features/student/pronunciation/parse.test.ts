@@ -44,6 +44,17 @@ describe('parseSession', () => {
     });
   });
 
+  it('reads whether the take is framed; an engine before Ф5 framed every word and no line (plan 91, F1)', () => {
+    const at = (step: object) => parseSession({ ...SESSION, step: { ...SESSION.step, ...step } })?.step;
+    expect(at({ framed: false, sentence: 'kino' })).toMatchObject({ framed: false, sentence: 'kino' });
+    expect(at({ framed: true })).toMatchObject({ framed: true });
+    expect(at({})).toMatchObject({ framed: true });
+    expect(at({ element: { kind: 'phrase', text: 'Jeg er på kino.', carriers: [] }, say: null })).toMatchObject({ framed: false });
+    const diagnostic = { phase: 'diagnostic', atomId: 'nb:kj', family: 'kj', index: 0, total: 8, word: 'kyss', sentence: 'kyss' };
+    expect(parseSession({ ...SESSION, phase: 'diagnostic', step: { ...diagnostic, framed: false } })?.step).toMatchObject({ framed: false });
+    expect(parseSession({ ...SESSION, phase: 'diagnostic', step: diagnostic })?.step).toMatchObject({ framed: true });
+  });
+
   it('is silent about a live session with no readable step', () => {
     expect(parseSession({ ...SESSION, step: null })).toBeNull();
     expect(parseSession({ ...SESSION, step: { ...SESSION.step, element: { kind: 'x' } } })).toBeNull();

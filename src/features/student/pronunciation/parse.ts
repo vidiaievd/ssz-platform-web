@@ -36,6 +36,14 @@ function doneReason(v: unknown): DoneReason | null {
   return typeof v === 'string' && DONE.includes(v) ? (v as DoneReason) : null;
 }
 
+/**
+ * Whether the take is said in the carrier frame. An engine before plan 91, Ф5 sends no `framed`: then
+ * every word was framed and a course line was not.
+ */
+function framedOf(v: unknown, before: boolean): boolean {
+  return typeof v === 'boolean' ? v : before;
+}
+
 function parseStep(raw: unknown): SessionStep | null {
   if (!isRec(raw)) return null;
   const atomId = str(raw.atomId);
@@ -47,7 +55,7 @@ function parseStep(raw: unknown): SessionStep | null {
     const index = num(raw.index);
     const total = num(raw.total);
     if (word === null || index === null || total === null) return null;
-    return { phase: 'diagnostic', atomId, family, index, total, word, sentence };
+    return { phase: 'diagnostic', atomId, family, index, total, word, sentence, framed: framedOf(raw.framed, true) };
   }
   if (raw.phase !== 'drill' || !isRec(raw.element)) return null;
   const e = raw.element;
@@ -77,6 +85,7 @@ function parseStep(raw: unknown): SessionStep | null {
     element,
     say: str(raw.say),
     sentence,
+    framed: framedOf(raw.framed, element.kind !== 'phrase'),
     fails: num(raw.fails) ?? 0,
   };
 }

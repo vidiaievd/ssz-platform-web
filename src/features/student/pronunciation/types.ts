@@ -10,6 +10,8 @@ export type SessionStep =
       total: number;
       word: string;
       sentence: string;
+      /** Said in the carrier frame (the toneme) or alone (every other sound) — plan 91, Ф5 / F1. */
+      framed: boolean;
     }
   | {
       phase: 'drill';
@@ -23,6 +25,8 @@ export type SessionStep =
       /** The word of this take; null for a phrase. */
       say: string | null;
       sentence: string;
+      /** The word in the carrier frame (the toneme); false — the word alone or a course line. */
+      framed: boolean;
       fails: number;
     };
 

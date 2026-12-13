@@ -287,8 +287,9 @@ function StepCard({
   const tc = useTranslations('Pronunciation.card');
   const { key, target } = promptOf(step);
   // «Слово» only for the word of this take: on a pair the other side is not said now (1.8-115).
+  // A step said alone (every sound but the toneme, plan 91, Ф5 / F1) has the word alone as its clip already.
   const said = takeWord(step);
-  const wordClips = useWordClips(attemptId, said === null ? [] : [said]);
+  const wordClips = useWordClips(attemptId, said === null || !step.framed ? [] : [said]);
   // The word cut into syllables as written, once the word alone says how many it has (plan 91, Ф4 / F3b).
   const aloneRef = useWordReference(attemptId, said);
   const count = aloneRef === null ? null : syllableCount(aloneRef.sounds);
@@ -301,7 +302,7 @@ function StepCard({
   const tonePair =
     step.phase === 'drill' && step.element.kind === 'pair' && !isLengthPair(step) ? step.element.words : null;
   const shortWord = step.phase === 'drill' && step.element.kind === 'pair' && isLengthPair(step) ? step.element.words[1] : null;
-  const framed = step.phase === 'diagnostic' || step.element.kind === 'word' || step.element.kind === 'pair';
+  const isPhrase = step.phase === 'drill' && step.element.kind === 'phrase';
 
   return (
     <section className={cardClass}>
@@ -333,13 +334,22 @@ function StepCard({
         </p>
       )}
       {pairNow !== null && <p className="text-sm font-medium text-(--ssz-text-secondary)">{t('sayPairNow', { word: pairNow })}</p>}
-      {framed && (
-        <p className="text-sm text-(--ssz-text-secondary)">
+      {/* The sound is said in the word alone, the toneme in its phrase — the screen says which (plan 91, Ф5 / F1). */}
+      {step.framed ? (
+        <p className="text-sm text-(--ssz-text-secondary)" data-testid="step-frame">
           {t('frame')}: <span lang="nb">{step.sentence}</span>
         </p>
+      ) : (
+        !isPhrase && (
+          <p className="text-sm text-(--ssz-text-secondary)" data-testid="step-alone">
+            {t('alone')}
+          </p>
+        )
       )}
 
-      {(step.phase === 'diagnostic' || step.element.kind !== 'phrase') && <ClipButtons clips={clips} wordClips={wordClips} slowAllowed={!speedIsLesson} />}
+      {!isPhrase && (
+        <ClipButtons clips={clips} wordClips={wordClips} slowAllowed={!speedIsLesson} framed={step.framed} />
+      )}
 
       {instruction !== null && (
         <details open className="rounded-(--ssz-radius-sm) border border-(--ssz-border-default) p-3 text-sm">

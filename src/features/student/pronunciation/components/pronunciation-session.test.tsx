@@ -146,6 +146,22 @@ describe('PronunciationSession', () => {
     ]);
   });
 
+  it('a sound said alone says so, has no frame and no «Word» beside its clip (plan 91, Ф5 / F1)', async () => {
+    const alone = { ...SESSION, step: { ...SESSION.step, sentence: 'kino', framed: false } };
+    const fetchMock = vi.fn(async (url: string) => {
+      if (url === '/api/sound-sessions') return Response.json({ ...alone, budget: null });
+      if (url.includes('/reference')) return Response.json({ status: 'none', word: 'kino', reason: 'not_in_lexicon', tone: null });
+      return Response.json({ session: alone, clips: [{ word: 'kino', url: 'https://x/kino.wav', mimeType: 'audio/wav' }], instruction: null });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    renderScreen();
+    await userEvent.click(screen.getByRole('button', { name: 'Start a session' }));
+    expect((await screen.findByTestId('step-alone')).textContent).toBe(messages.step.alone);
+    expect(screen.queryByTestId('step-frame')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Listen: kino' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'The word alone: kino' })).toBeNull();
+  });
+
   it('a toneme pair names its words «toneme 1 / toneme 2»; a length pair asks the long word only (plan 91, Ф4 / F2)', async () => {
     const withPair = (element: unknown, say: string) => ({ ...SESSION, step: { ...SESSION.step, element, say } });
     const answer = (session: unknown) =>
