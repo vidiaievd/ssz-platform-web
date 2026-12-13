@@ -48,7 +48,8 @@
     "courses": {
       "lessons": "{count, plural, one {# lesson} other {# lessons}}",
       "open": "Open the course"
-    }
+    },
+    "soon": "Coming soon"
   },
   "plans": {
     "names": {

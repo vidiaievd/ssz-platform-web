@@ -39,10 +39,10 @@
     "feedbackHonesty": "The review is done by AI. It helps you see the mistake; it does not replace an examiner.",
     "feedbackLink": "More about feedback",
     "feedbackShot": "«Check» before handing in: the answer with the places to fix marked",
-    "memoryClaim": "A mistake is not lost: the rule comes back in review",
-    "memoryBody": "A word, a grammar rule or a sound you got wrong returns in review on the day you begin to forget it — whether the mistake came from an exercise, a check, a teacher's remark or a pronunciation session.",
+    "memoryClaim": "A mistake is not lost: it comes back in review",
+    "memoryBody": "A word or an exercise you got wrong returns in review on the day you begin to forget it, and a weak sound in your next pronunciation session. A teacher's decision on your work moves that day too.",
     "memoryLink": "More about review",
-    "memoryShot": "The review queue and a grammar rule card with its next review date"
+    "memoryShot": "The review queue and a card with its next review date"
   },
   "courses": {
     "heading": "Courses",

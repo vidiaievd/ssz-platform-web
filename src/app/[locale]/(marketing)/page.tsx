@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { getTranslations } from 'next-intl/server';
-import { ArrowRight, GraduationCap, School, UserRound } from 'lucide-react';
+import { GraduationCap, School, UserRound } from 'lucide-react';
 
 import { getCurrentUser } from '@/features/auth/api/get-current-user';
 import { actionsForViewer, type MarketingViewer } from '@/features/marketing/actions';
@@ -13,6 +13,7 @@ import { FactStrip } from '@/features/marketing/components/fact-strip';
 import { FaqList } from '@/features/marketing/components/faq-list';
 import { FeatureRow } from '@/features/marketing/components/feature-row';
 import { MarketingSection } from '@/features/marketing/components/marketing-section';
+import { MoreLink } from '@/features/marketing/components/more-link';
 import { PageHero } from '@/features/marketing/components/page-hero';
 import { PlanCard } from '@/features/marketing/components/plan-card';
 import { ProductShot } from '@/features/marketing/components/product-shot';
@@ -24,7 +25,6 @@ import { pageMetadata } from '@/features/marketing/page-metadata';
 import { PRICES_PRELIMINARY } from '@/features/marketing/pricing';
 import { MARKETING_ROUTES, SIGN_UP_PATHS } from '@/features/marketing/routes';
 import type { Locale } from '@/lib/i18n/config';
-import { Link } from '@/lib/i18n/navigation';
 
 type Props = { params: Promise<{ locale: Locale }> };
 
@@ -144,7 +144,7 @@ export default async function HomePage() {
               claim={t('differences.memoryClaim')}
               body={t('differences.memoryBody')}
               link={{ label: t('differences.memoryLink'), href: MARKETING_ROUTES.memory }}
-              shot={<ProductShot shot="reviewQueueRule" caption={t('differences.memoryShot')} />}
+              shot={<ProductShot shot="reviewQueueCard" caption={t('differences.memoryShot')} />}
             />
           </div>
         </MarketingSection>
@@ -277,20 +277,5 @@ export default async function HomePage() {
         note={user ? undefined : t('band.note')}
       />
     </>
-  );
-}
-
-/** «All courses», «All plans», «All questions» — a quiet link under a band's content. */
-function MoreLink({ href, label }: { href: string; label: string }) {
-  return (
-    <div className="mt-8 text-center">
-      <Link
-        href={href}
-        className="inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:shadow-focus-primary"
-      >
-        {label}
-        <ArrowRight aria-hidden className="size-4" />
-      </Link>
-    </div>
   );
 }

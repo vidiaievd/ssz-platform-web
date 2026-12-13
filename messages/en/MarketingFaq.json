@@ -31,6 +31,14 @@
     "payFree": {
       "question": "What is free?",
       "answer": "The first lessons of every course, words and review, self-check against a model answer, and a few checks before handing in and questions to the assistant, to try them. No card is needed."
+    },
+    "micNeeded": {
+      "question": "Do I need a microphone?",
+      "answer": "Yes — the one built into your phone or laptop will do. Recording happens right in the browser, which asks for microphone access once. A quiet place is better: in noise the score is wrong more often."
+    },
+    "pronunciationSessions": {
+      "question": "How many sessions does the free plan have?",
+      "answer": "A few sessions a month, to try it; the same allowance covers checks before handing in. When it runs out, a new session opens at the start of the next month. On Plus — up to three sessions a day."
     }
   }
 }

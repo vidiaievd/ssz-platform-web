@@ -1,10 +1,48 @@
 {
   "meta": {
     "title": "Repetisjon",
-    "description": "Ord, regler og lyder kommer tilbake i repetisjonen den dagen du begynner å glemme dem."
+    "description": "Ord og oppgaver kommer tilbake i repetisjonen, og lyder i en uttaleøkt, den dagen du begynner å glemme dem."
   },
   "hero": {
     "headline": "En feil går ikke tapt",
-    "subline": "Ord, regler og lyder kommer tilbake i repetisjonen den dagen du begynner å glemme dem."
+    "subline": "Ord og oppgaver kommer tilbake i repetisjonen, og lyder i en uttaleøkt, den dagen du begynner å glemme dem.",
+    "startFree": "Start gratis"
+  },
+  "what": {
+    "heading": "Hva som kommer tilbake",
+    "wordsTitle": "Ord",
+    "wordsBody": "Fra leksjonene og dine egne: trykk på et ord i en tekst, så er det blant ordene dine.",
+    "exercisesTitle": "Oppgaver",
+    "exercisesBody": "Bommet du — kommer den samme oppgaven tilbake, og i en hulloppgave akkurat det hullet du bommet på.",
+    "soundsTitle": "Lyder",
+    "soundsBody": "En svak lyd kommer tilbake i en uttaleøkt når dagen dens kommer.",
+    "rulesTitle": "Grammatikkregler",
+    "rulesBody": "En feil i en oppgave tar regelen med tilbake i repetisjonen.",
+    "rulesBodySoon": "Plattformen markerer allerede regelen bak hver feil, og læreren ser gruppens svake regler. Regler i din egen repetisjon kommer senere."
+  },
+  "day": {
+    "claim": "Slik velges dagen",
+    "body": "Intervallet vokser så lenge du svarer riktig, og krymper etter en feil. I dag ser du bare det som er tid for — og aldri mer enn dagens grense.",
+    "shotCaption": "Repetisjonskøen og et kort med neste repetisjonsdato"
+  },
+  "sources": {
+    "heading": "Hvor en feil kommer fra",
+    "exerciseTitle": "Et svar i en oppgave",
+    "exerciseBody": "Hvert svar flytter repetisjonsdagen: et riktig lenger unna, en feil nærmere.",
+    "verdictTitle": "En avgjørelse om innlevert arbeid",
+    "verdictBody": "Lærerens vurdering av arbeidet, eller din egenvurdering mot en modell.",
+    "sessionTitle": "En uttaleøkt",
+    "sessionBody": "En lyd som ikke satt, kommer tilbake i en av de neste øktene.",
+    "rehearsal": "«Sjekk» før innlevering er en generalprøve: den flytter ikke repetisjonen. Det du leverer, teller."
+  },
+  "phone": {
+    "claim": "På mobilen",
+    "body": "Repetisjonskøen er i appen; ord kan repeteres uten nett.",
+    "bodySoon": "Mobilappen kommer snart: repetisjonskøen blir der, og ord kan repeteres uten nett.",
+    "shotCaption": "Mobil: en leksjon og repetisjon"
+  },
+  "band": {
+    "headline": "Begynn med den første leksjonen",
+    "subline": "Ordene du markerer, havner rett i repetisjonen."
   }
 }

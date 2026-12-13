@@ -37,7 +37,7 @@ const meta = {
       {
         title: 'Review',
         body: 'The mistake returns on the right day.',
-        shot: <ProductShot shot="reviewQueueRule" caption="A rule with the date it comes back" />,
+        shot: <ProductShot shot="reviewQueueCard" caption="A card with the date it comes back" />,
       },
     ],
   },

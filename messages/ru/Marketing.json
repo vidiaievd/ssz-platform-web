@@ -48,7 +48,8 @@
     "courses": {
       "lessons": "{count, plural, one {# урок} few {# урока} many {# уроков} other {# урока}}",
       "open": "Открыть курс"
-    }
+    },
+    "soon": "Скоро"
   },
   "plans": {
     "names": {

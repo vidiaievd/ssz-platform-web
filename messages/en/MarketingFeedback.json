@@ -1,10 +1,50 @@
 {
   "meta": {
     "title": "Feedback",
-    "description": "Check an answer before you hand it in: where the mistake is, which rule, how to fix it. Teachers get the work with an AI draft of the remarks."
+    "description": "Check your answer before you hand it in: where the mistake is, which rule, how to fix it. The teacher gets the work with an AI draft of remarks."
   },
   "hero": {
     "headline": "A review of every answer — before you hand in and after",
-    "subline": "Check an answer before you hand it in: where the mistake is, which rule, how to fix it. Teachers get the work with an AI draft of the remarks."
+    "subline": "Check your answer before you hand it in: where the mistake is, which rule, how to fix it. The teacher gets the work with an AI draft of remarks.",
+    "startFree": "Start free",
+    "forTeachers": "For teachers"
+  },
+  "learner": {
+    "heading": "For the learner"
+  },
+  "check": {
+    "claim": "«Check» — before you hand it in",
+    "body": "The platform reviews your answer place by place: what is wrong, which rule, how to fix it. Rewrite and check again — hand it in when you are ready. The hint never gives away the answer.",
+    "rehearsal": "A check before handing in is a rehearsal: your mark and your review count what you hand in.",
+    "shotCaption": "«Check» before handing in: the answer with the places to fix marked"
+  },
+  "assistant": {
+    "claim": "The assistant",
+    "body": "Ask about a rule from the lesson or about your own mistake — in your language. The assistant explains, but never names the answer to an exercise.",
+    "shotCaption": "The assistant: a question about the lesson and an explanation"
+  },
+  "selfCheck": {
+    "claim": "Self-check against a model",
+    "body": "Where there is no answer key — writing, translation, reading aloud — after handing in you see a model answer and the criteria, and you mark yourself.",
+    "advisory": "On the Plus plan, AI reviews your handed-in written work and suggests a mark; you decide.",
+    "shotCaption": "Self-check: a model answer and the criteria next to yours"
+  },
+  "teacher": {
+    "heading": "For the teacher",
+    "claim": "A review queue with a draft",
+    "body": "The group's work arrives in a review queue. AI prepares a draft of remarks; the teacher accepts it, edits it or discards it. The decision on the work is a person's.",
+    "shotCaption": "The review queue: a learner's work and the AI draft of remarks"
+  },
+  "kinds": {
+    "heading": "What is checked, and how",
+    "instantTitle": "At once, by the key",
+    "instantBody": "Choosing an answer, gaps, word forms, word order — the answer is matched with the key the moment you give it.",
+    "reviewTitle": "By review",
+    "reviewBody": "A short answer, a translation, writing, reading aloud — such an answer has no single right version, so it is reviewed.",
+    "honesty": "The review is done by AI. It helps you see the mistake; it does not replace an examiner."
+  },
+  "band": {
+    "headline": "Check your first answer",
+    "subline": "The free plan has a few checks before handing in and questions to the assistant."
   }
 }

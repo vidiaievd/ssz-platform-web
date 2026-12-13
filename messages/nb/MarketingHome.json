@@ -39,10 +39,10 @@
     "feedbackHonesty": "Tilbakemeldingen gis av KI. Den hjelper deg å se feilen, men erstatter ikke en sensor.",
     "feedbackLink": "Mer om tilbakemelding",
     "feedbackShot": "«Sjekk» før levering: svaret med stedene som skal rettes markert",
-    "memoryClaim": "En feil går ikke tapt: regelen kommer tilbake i repetisjonen",
-    "memoryBody": "Et ord, en grammatikkregel eller en lyd du bommet på, kommer tilbake i repetisjonen den dagen du begynner å glemme den — enten feilen kom fra en oppgave, en sjekk, en kommentar fra læreren eller en uttaleøkt.",
+    "memoryClaim": "En feil går ikke tapt: den kommer tilbake i repetisjonen",
+    "memoryBody": "Et ord eller en oppgave du bommet på, kommer tilbake i repetisjonen den dagen du begynner å glemme det, og en svak lyd i neste uttaleøkt. Lærerens vurdering av innleveringen flytter også den dagen.",
     "memoryLink": "Mer om repetisjon",
-    "memoryShot": "Repetisjonskøen og et regelkort med neste repetisjonsdato"
+    "memoryShot": "Repetisjonskøen og et kort med neste repetisjonsdato"
   },
   "courses": {
     "heading": "Kurs",

@@ -10,6 +10,12 @@ export const MARKETING_FLAGS = {
   examTrack: false,
   /** Schools pay for their plan on the site (not before launch, plan 91 §1). Until then school prices are a guide. */
   schoolBilling: false,
+  /**
+   * Grammar rules are shown in the learner's review queue (plan 63, phase 7). Until then rule cards are
+   * shadow — scheduled and pulled by mistakes, but not listed by `GET srs/due` — so the site says
+   * «coming» about rules in review (OQ-154).
+   */
+  grammarReview: false,
 } as const;
 
 export type MarketingFlag = keyof typeof MARKETING_FLAGS;

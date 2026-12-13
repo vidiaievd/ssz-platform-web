@@ -5,6 +5,54 @@
   },
   "hero": {
     "headline": "Uttale, gjennomgått lyd for lyd",
-    "subline": "Plattformen hører hvilken lyd som ikke satt, forklarer på ditt språk hvordan du lager den, og tar den med tilbake i øvingen."
+    "subline": "Plattformen hører hvilken lyd som ikke satt, forklarer på ditt språk hvordan du lager den, og tar den med tilbake i øvingen.",
+    "trySession": "Prøv en økt",
+    "note": "De første øktene er med i gratisplanen. Uten kort.",
+    "shotCaption": "Et steg i økten: et ord med modell og opptaket ditt"
+  },
+  "session": {
+    "heading": "Slik foregår en økt",
+    "diagnosticTitle": "En kort sjekk",
+    "diagnosticBody": "Noen få ord med ulike lyder viser hvilke av dem som er svake hos deg.",
+    "drillTitle": "Ord og fraser med disse lydene",
+    "drillBody": "Først ordet alene, så et lengre ord, så en frase. Alt har en modell du kan lytte til.",
+    "takeTitle": "Opptak og tilbakemelding",
+    "takeBody": "Du sier det — plattformen svarer om lyden satt, og hvis ikke, hva som gikk galt.",
+    "returnTitle": "Svake lyder kommer tilbake",
+    "returnBody": "En lyd som ikke sitter ennå, kommer tilbake i en av de neste øktene — den dagen det er tid for den.",
+    "recordingNote": "Opptaket slettes så snart det er vurdert."
+  },
+  "hears": {
+    "heading": "Hva den hører",
+    "soundsTitle": "Enkeltlyder",
+    "soundsBody": "For eksempel kj i «kjøpe» eller y i «ny» — lyder som verken russisk eller ukrainsk har.",
+    "lengthTitle": "Vokallengde",
+    "lengthBody": "En lang eller kort vokal endrer ordet: «tak» og «takk».",
+    "toneTitle": "Ordtone",
+    "toneBody": "Ord som skrives likt, skilles av melodien — tonemet: «tanken» (beholderen) og «tanken» (tankegangen). Få steder forklarer det; her blir tonemet sjekket.",
+    "readAloudClaim": "Høytlesing av en hel tekst",
+    "readAloudBody": "Du leser en tekst høyt — plattformen markerer ordene som ikke satt, og lar deg høre hvordan hvert av dem skal låte. Øv på et ord alene til det sitter.",
+    "readAloudShot": "Høytlesing: ordene som ikke satt, er markert i teksten"
+  },
+  "explain": {
+    "claim": "Forklart på ditt språk",
+    "body": "Tilbakemeldingen kommer på ukrainsk, russisk, engelsk eller norsk. Hvordan du lager en lyd, står med ord: hvor tungen er, hva leppene gjør.",
+    "commonError": "Får du forklaringene på russisk eller ukrainsk, nevner plattformen også den typiske feilen: hvilken lyd fra de språkene den norske blir forvekslet med.",
+    "shotCaption": "Et lydkort: hva som gikk galt, og hvordan du lager lyden"
+  },
+  "model": {
+    "claim": "En modell ved siden av opptaket ditt",
+    "body": "Hvert ord og hver frase har en referanseuttale. Lytt til den, ta opp deg selv og sammenlign."
+  },
+  "limits": {
+    "heading": "Ærlig om begrensningene",
+    "body": "Vurderingen gjøres av en maskin; den tar feil ved støy og på sjeldne ord. Der en lyd ikke kan skilles sikkert, gir plattformen en modell å lytte til i stedet for en vurdering."
+  },
+  "faq": {
+    "heading": "Spørsmål"
+  },
+  "band": {
+    "headline": "Prøv én økt",
+    "subline": "Noen minutter — og du vet hvilke lyder du skal øve på."
   }
 }

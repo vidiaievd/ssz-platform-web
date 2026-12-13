@@ -5,6 +5,53 @@
   },
   "hero": {
     "headline": "What the platform does",
-    "subline": "Lessons, exercises, feedback and review for the learner. Courses, groups and work review for the teacher."
+    "subline": "Lessons, exercises, feedback and review for the learner. Courses, groups and work review for the teacher.",
+    "startFree": "Start free",
+    "forTeachers": "For teachers"
+  },
+  "learner": {
+    "heading": "For the learner",
+    "lessonsTitle": "Lessons and reading",
+    "lessonsBody": "A text with a translation of every paragraph and audio. Tap a word to see what it means and add it to your words.",
+    "exercisesTitle": "{count, plural, one {# kind of exercise} other {# kinds of exercises}}",
+    "exercisesBody": "From choosing an answer and filling gaps to translation, writing and reading aloud.",
+    "pronunciationTitle": "Pronunciation",
+    "pronunciationBody": "Which sound did not work and how to place it — explained in your language.",
+    "pronunciationLink": "More about pronunciation",
+    "feedbackTitle": "Feedback",
+    "feedbackBody": "Check your answer before you hand it in: where the mistake is, which rule, how to fix it. The hint never gives away the answer.",
+    "feedbackLink": "More about feedback",
+    "memoryTitle": "Review",
+    "memoryBody": "Words and exercises you got wrong come back on the day you begin to forget them.",
+    "memoryLink": "More about review",
+    "phoneTitle": "Phone, without a network",
+    "phoneBody": "Lessons and review in the app; a downloaded course and your words work offline too."
+  },
+  "teacher": {
+    "heading": "For the teacher",
+    "builderTitle": "Course builder",
+    "builderBody": "Lessons with audio and exercises of every kind. The draft and the published version are kept apart: learners see a course only once you publish it.",
+    "groupsTitle": "Groups and schedule",
+    "groupsBody": "Groups and one-to-one lessons, a week and a month view, teacher substitutions, lesson reminders.",
+    "assignmentsTitle": "Homework",
+    "assignmentsBody": "A lesson or an exercise for a group or for one learner, with a due date.",
+    "reviewTitle": "Review queue",
+    "reviewBody": "Handed-in work arrives in a queue; AI prepares a draft of remarks, and you decide.",
+    "progressTitle": "Progress and weak rules",
+    "progressBody": "What the group and each learner have covered, and which grammar rules the group gets wrong most often.",
+    "aiTitle": "A school's AI settings",
+    "aiBody": "Whether the check before handing in is on and how much it may cost per learner a month; who has the assistant — nobody, everyone, or chosen groups and learners.",
+    "link": "For tutors"
+  },
+  "basics": {
+    "heading": "Under the hood, briefly",
+    "languages": "Explanations in Ukrainian, Russian, English or Norwegian",
+    "cefr": "Every course has its CEFR level",
+    "twoFactor": "Sign-in with two-factor protection",
+    "data": "A copy of your data and account deletion on request"
+  },
+  "band": {
+    "headline": "Start with the first lesson",
+    "subline": "The first lessons of every course are free. No card."
   }
 }

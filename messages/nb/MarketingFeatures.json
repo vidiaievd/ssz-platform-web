@@ -4,7 +4,54 @@
     "description": "Leksjoner, oppgaver, tilbakemelding og repetisjon for eleven. Kurs, grupper og retting for læreren."
   },
   "hero": {
-    "headline": "Hva plattformen kan",
-    "subline": "Leksjoner, oppgaver, tilbakemelding og repetisjon for eleven. Kurs, grupper og retting for læreren."
+    "headline": "Hva plattformen gjør",
+    "subline": "Leksjoner, oppgaver, tilbakemelding og repetisjon for eleven. Kurs, grupper og retting for læreren.",
+    "startFree": "Start gratis",
+    "forTeachers": "For lærere"
+  },
+  "learner": {
+    "heading": "For eleven",
+    "lessonsTitle": "Leksjoner og lesing",
+    "lessonsBody": "En tekst med oversettelse av hvert avsnitt og innlesing. Trykk på et ord for å se hva det betyr, og legg det til i ordene dine.",
+    "exercisesTitle": "{count, plural, one {# oppgavetype} other {# oppgavetyper}}",
+    "exercisesBody": "Fra å velge svar og fylle inn hull til oversettelse, skriving og høytlesing.",
+    "pronunciationTitle": "Uttale",
+    "pronunciationBody": "Hvilken lyd som ikke satt, og hvordan du lager den — forklart på ditt språk.",
+    "pronunciationLink": "Mer om uttale",
+    "feedbackTitle": "Sjekk og tilbakemelding",
+    "feedbackBody": "Sjekk svaret før du leverer: hvor feilen er, hvilken regel og hvordan du retter den. Hintet gir aldri bort svaret.",
+    "feedbackLink": "Mer om tilbakemelding",
+    "memoryTitle": "Repetisjon",
+    "memoryBody": "Ord og oppgaver du bommet på, kommer tilbake den dagen du begynner å glemme dem.",
+    "memoryLink": "Mer om repetisjon",
+    "phoneTitle": "Mobil, også uten nett",
+    "phoneBody": "Leksjoner og repetisjon i appen; et nedlastet kurs og ordene dine virker også uten nett."
+  },
+  "teacher": {
+    "heading": "For læreren",
+    "builderTitle": "Kursbygger",
+    "builderBody": "Leksjoner med innlesing og oppgaver av alle typer. Utkastet og den publiserte versjonen holdes adskilt: elevene ser kurset først når du publiserer det.",
+    "groupsTitle": "Grupper og timeplan",
+    "groupsBody": "Grupper og enetimer, uke- og månedsvisning, vikar for læreren, påminnelser om timer.",
+    "assignmentsTitle": "Lekser",
+    "assignmentsBody": "En leksjon eller en oppgave til en gruppe eller én elev, med frist.",
+    "reviewTitle": "Rettekø",
+    "reviewBody": "Innleverte arbeider havner i en kø; KI lager et utkast til kommentarer, og du bestemmer.",
+    "progressTitle": "Fremgang og svake regler",
+    "progressBody": "Hva gruppen og hver elev har gått gjennom, og hvilke grammatikkregler gruppen oftest bommer på.",
+    "aiTitle": "Skolens KI-innstillinger",
+    "aiBody": "Om sjekken før innlevering er på, og hvor mye den kan koste per elev i måneden; hvem som har assistenten — ingen, alle eller utvalgte grupper og elever.",
+    "link": "For privatlærere"
+  },
+  "basics": {
+    "heading": "Under panseret, kort",
+    "languages": "Forklaringer på ukrainsk, russisk, engelsk eller norsk",
+    "cefr": "Hvert kurs har sitt CEFR-nivå",
+    "twoFactor": "Innlogging med tofaktorbeskyttelse",
+    "data": "En kopi av dataene dine og sletting av kontoen på forespørsel"
+  },
+  "band": {
+    "headline": "Begynn med den første leksjonen",
+    "subline": "De første leksjonene i hvert kurs er gratis. Uten kort."
   }
 }

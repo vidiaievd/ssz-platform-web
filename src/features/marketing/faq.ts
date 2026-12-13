@@ -7,8 +7,8 @@ import { getTranslations } from 'next-intl/server';
  * blocks of the home and pricing pages, so an answer is written once. Texts live in
  * `MarketingFaq.items.<id>`; answers about data must match the privacy policy.
  *
- * Step 4 of the spec brought the six the home page shows; step 8 adds the rest of §4.8 and the
- * groups of `/faq`.
+ * Step 4 of the spec brought the six the home page shows, step 5 the pronunciation page's three;
+ * step 8 adds the rest of §4.8 and the groups of `/faq`.
  */
 export type FaqId =
   | 'studyLevel'
@@ -16,7 +16,9 @@ export type FaqId =
   | 'studyLanguages'
   | 'checkWriting'
   | 'voiceRecordings'
-  | 'payFree';
+  | 'payFree'
+  | 'micNeeded'
+  | 'pronunciationSessions';
 
 export type FaqEntry = { id: FaqId; question: string; answer: string };
 
@@ -28,6 +30,13 @@ export const HOME_FAQ: readonly FaqId[] = [
   'checkWriting',
   'voiceRecordings',
   'payFree',
+];
+
+/** The questions of `/features/pronunciation` (spec 20 §4.3, block 7), in their order. */
+export const PRONUNCIATION_FAQ: readonly FaqId[] = [
+  'micNeeded',
+  'voiceRecordings',
+  'pronunciationSessions',
 ];
 
 /** The entries asked for, in the order asked, in the request's locale. */
@@ -44,6 +53,11 @@ export async function readFaq(ids: readonly FaqId[]): Promise<FaqEntry[]> {
       answer: t('voiceRecordings.answer'),
     },
     payFree: { question: t('payFree.question'), answer: t('payFree.answer') },
+    micNeeded: { question: t('micNeeded.question'), answer: t('micNeeded.answer') },
+    pronunciationSessions: {
+      question: t('pronunciationSessions.question'),
+      answer: t('pronunciationSessions.answer'),
+    },
   };
   return ids.map((id) => ({ id, ...all[id] }));
 }

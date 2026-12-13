@@ -48,7 +48,8 @@
     "courses": {
       "lessons": "{count, plural, one {# leksjon} other {# leksjoner}}",
       "open": "Åpne kurset"
-    }
+    },
+    "soon": "Kommer snart"
   },
   "plans": {
     "names": {

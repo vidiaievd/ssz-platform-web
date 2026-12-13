@@ -31,6 +31,14 @@
     "payFree": {
       "question": "Hva er gratis?",
       "answer": "De første leksjonene i hvert kurs, ord og repetisjon, egenvurdering mot et modellsvar, og noen sjekker før levering og spørsmål til assistenten, for å prøve. Du trenger ikke kort."
+    },
+    "micNeeded": {
+      "question": "Trenger jeg mikrofon?",
+      "answer": "Ja — den innebygde i mobilen eller den bærbare holder. Opptaket skjer rett i nettleseren, som spør om tilgang til mikrofonen én gang. Et stille sted er best: i støy tar vurderingen oftere feil."
+    },
+    "pronunciationSessions": {
+      "question": "Hvor mange økter har gratisplanen?",
+      "answer": "Noen økter i måneden, for å prøve; den samme potten dekker sjekker før innlevering. Når den er brukt opp, åpner en ny økt ved starten av neste måned. Med Pluss — opptil tre økter om dagen."
     }
   }
 }

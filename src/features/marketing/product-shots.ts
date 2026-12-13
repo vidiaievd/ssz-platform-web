@@ -19,7 +19,7 @@ export type ProductShotId =
   | 'precheckAnswer'
   | 'assistantAnswer'
   | 'selfCheckModel'
-  | 'reviewQueueRule'
+  | 'reviewQueueCard'
   | 'myWords'
   | 'phoneLessonReview'
   | 'reviewQueueAiDraft'
@@ -49,7 +49,7 @@ export const PRODUCT_SHOTS: Record<ProductShotId, ProductShotEntry> = {
   precheckAnswer: { frame: 'desktop', files: null }, // 5
   assistantAnswer: { frame: 'desktop', files: null }, // 6
   selfCheckModel: { frame: 'desktop', files: null }, // 7
-  reviewQueueRule: { frame: 'desktop', files: null }, // 8
+  reviewQueueCard: { frame: 'desktop', files: null }, // 8
   myWords: { frame: 'desktop', files: null }, // 9
   phoneLessonReview: { frame: 'phone', files: null }, // 10
   reviewQueueAiDraft: { frame: 'desktop', files: null }, // 11

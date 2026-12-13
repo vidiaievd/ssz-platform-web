@@ -36,9 +36,9 @@ export const ScreenOnTheLeft: Story = {
   args: {
     reverse: true,
     claim: 'A mistake is not lost',
-    body: 'Words, rules and sounds return on the day you begin to forget them.',
+    body: 'Words and exercises return on the day you begin to forget them.',
     shot: (
-      <ProductShot shot="reviewQueueRule" caption="Review: a rule with the date it comes back" />
+      <ProductShot shot="reviewQueueCard" caption="Review: a card with the date it comes back" />
     ),
   },
 };
