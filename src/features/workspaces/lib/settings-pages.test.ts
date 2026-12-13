@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { canEditRecipe, settingsPagesFor } from './settings-pages';
+import { canEditRecipe, landingSettingsPage, settingsPagesFor } from './settings-pages';
 
 describe('settingsPagesFor', () => {
   it('gives an owner and an administrator every page of a school', () => {
@@ -82,5 +82,20 @@ describe('canEditRecipe', () => {
     expect(canEditRecipe('OWNER')).toBe(true);
     expect(canEditRecipe('CONTENT_ADMIN')).toBe(true);
     expect(canEditRecipe('ADMIN')).toBe(false);
+  });
+});
+
+describe('landingSettingsPage', () => {
+  it("opens a tutor's settings on the workspace's own page, not on the account profile", () => {
+    expect(landingSettingsPage(settingsPagesFor('OWNER', 'SOLO'))).toBe('review');
+  });
+
+  it("opens a school's settings on the school page", () => {
+    expect(landingSettingsPage(settingsPagesFor('OWNER', 'SCHOOL'))).toBe('school');
+  });
+
+  it('falls back to the first page when every page is an account one', () => {
+    expect(landingSettingsPage(['profile', 'account'])).toBe('profile');
+    expect(landingSettingsPage([])).toBeUndefined();
   });
 });

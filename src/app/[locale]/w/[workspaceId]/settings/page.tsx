@@ -4,16 +4,16 @@ import { getLocale } from 'next-intl/server';
 import { settingsFeaturesOf } from '@/features/workspaces/api/require-settings-page';
 import { resolveWorkspace } from '@/features/workspaces/api/resolve-workspace';
 import { wsHref } from '@/features/workspaces/lib/href';
-import { settingsPagesFor } from '@/features/workspaces/lib/settings-pages';
+import { landingSettingsPage, settingsPagesFor } from '@/features/workspaces/lib/settings-pages';
 
 type Props = { params: Promise<{ workspaceId: string }> };
 
-/** The first page the caller may open — the recipe, for a content admin. */
+/** The first workspace page the caller may open — review for a tutor, the recipe for a content admin. */
 export default async function SchoolSettingsPage({ params }: Props) {
   const { workspaceId } = await params;
   const workspace = await resolveWorkspace(workspaceId);
   const first = workspace
-    ? settingsPagesFor(workspace.myRole, workspace.kind, await settingsFeaturesOf(workspace))[0]
+    ? landingSettingsPage(settingsPagesFor(workspace.myRole, workspace.kind, await settingsFeaturesOf(workspace)))
     : undefined;
   if (!first) notFound();
 

@@ -84,10 +84,10 @@
   "exerciseTypes": {
     "multiple_choice": "Множинний вибір",
     "multiple_choice_group": "Блок питань із вибором",
-    "fill_in_blank": "Заповніть пропуск",
+    "fill_in_blank": "Заповнення пропуску",
     "translate_to_target": "Переклад цільовою мовою",
     "translate_from_target": "Переклад з цільової мови",
-    "match_pairs": "З’єднайте пари",
+    "match_pairs": "Зіставлення пар",
     "short_answer": "Коротка відповідь",
     "writing_task": "Письмове завдання",
     "sentence_schema": "Схема речення",

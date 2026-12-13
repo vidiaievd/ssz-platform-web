@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { readLearnerKey, readSelfRating } from './parse';
+import { readAdvisory, readLearnerKey, readSelfRating } from './parse';
 
 describe('readLearnerKey', () => {
   it('reads a writing task key and drops unreadable rubric lines', () => {
@@ -87,5 +87,88 @@ describe('readSelfRating', () => {
     expect(readSelfRating('HARD')).toBe('HARD');
     expect(readSelfRating('EASY')).toBeNull();
     expect(readSelfRating(null)).toBeNull();
+  });
+});
+
+describe('readAdvisory (plan 91, 1.8-91)', () => {
+  it('none asked for, or a shape it does not know → null', () => {
+    expect(readAdvisory(null)).toBeNull();
+    expect(readAdvisory({ status: 'thinking' })).toBeNull();
+  });
+
+  it('outside `ready` nothing suggests, whatever came with it', () => {
+    expect(
+      readAdvisory({ status: 'pending', suggestedRating: 'GOOD', comment: 'x', remarks: [{}] }),
+    ).toEqual({
+      status: 'pending',
+      suggestedRating: null,
+      comment: null,
+      remarks: [],
+      marks: null,
+    });
+  });
+
+  it('ready: copied field by field, marks named and put in rubric order', () => {
+    const advisory = readAdvisory(
+      {
+        status: 'ready',
+        suggestedRating: 'HARD',
+        comment: 'Fine.',
+        modelId: 'secret-model',
+        remarks: [
+          {
+            itemId: 'i1',
+            sentenceIndex: 1,
+            aspect: 'grammar',
+            fragment: 'har gå',
+            comment: 'Participle.',
+            suggestion: 'har gått',
+            atomRef: { atomType: 'grammar_rule_atom', atomId: 'x' },
+          },
+          { itemId: 'i2', comment: 7 },
+        ],
+        marks: [
+          { criterionId: 'c2', mark: 1, reason: 'Short.' },
+          { criterionId: 'c1', mark: 3, reason: 'All points.' },
+          { criterionId: 'c9', mark: 5, reason: 'Out of scale.' },
+        ],
+      },
+      [
+        { id: 'c1', name: 'Content' },
+        { id: 'c2', name: 'Length' },
+      ],
+    );
+    expect(advisory).toEqual({
+      status: 'ready',
+      suggestedRating: 'HARD',
+      comment: 'Fine.',
+      remarks: [
+        {
+          itemId: 'i1',
+          sentenceIndex: 1,
+          aspect: 'grammar',
+          fragment: 'har gå',
+          comment: 'Participle.',
+          suggestion: 'har gått',
+        },
+      ],
+      marks: [
+        { criterionId: 'c1', criterionName: 'Content', mark: 3, reason: 'All points.' },
+        { criterionId: 'c2', criterionName: 'Length', mark: 1, reason: 'Short.' },
+      ],
+    });
+    expect(JSON.stringify(advisory)).not.toContain('secret-model');
+  });
+
+  it('a mark the criteria do not know keeps the name it came with', () => {
+    expect(
+      readAdvisory({
+        status: 'ready',
+        suggestedRating: 'EASY',
+        comment: null,
+        remarks: [],
+        marks: [{ criterionId: 'c1', criterionName: 'Content', mark: 2, reason: '' }],
+      }),
+    ).toMatchObject({ suggestedRating: null, marks: [{ criterionName: 'Content' }] });
   });
 });

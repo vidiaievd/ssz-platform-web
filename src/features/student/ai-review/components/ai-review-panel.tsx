@@ -261,6 +261,28 @@ function Sounds({
   );
 }
 
+/**
+ * A model's remarks and an essay's marks, drawn as this panel draws them — for the advisory
+ * review of work the learner rates (plan 91, 1.8-91), which has its own frame and no dispute.
+ */
+export function AiReviewBody({
+  items,
+  marks,
+  templateCode,
+}: {
+  items: AiReviewRemark[];
+  marks: AiReviewMark[] | null;
+  templateCode: string;
+}) {
+  const t = useTranslations('Review.aiReview');
+  return (
+    <>
+      <Remarks t={t} items={items} templateCode={templateCode} />
+      {marks !== null && marks.length > 0 && <Marks t={t} marks={marks} />}
+    </>
+  );
+}
+
 /** The remarks, grouped under the item they are about, in the order of the work. */
 function Remarks({
   t,

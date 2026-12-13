@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import { X } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { useQueryClient } from '@tanstack/react-query';
 
@@ -11,11 +11,12 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { LanguageCombobox } from './onboarding/language-combobox';
 import { useMyStudentProfile, useUpdateStudentProfile } from '../api/use-my-student-profile';
 import { profileKeys } from '../api/keys';
-import { getEnglishName } from '../lib/iso-languages';
+import { getLocalizedName } from '../lib/iso-languages';
 
 export function StudentProfileSection() {
   const t = useTranslations('Profile');
   const tErr = useTranslations('Errors');
+  const locale = useLocale();
   const { data: student, isLoading } = useMyStudentProfile();
   const updateStudent = useUpdateStudentProfile();
   const queryClient = useQueryClient();
@@ -83,7 +84,7 @@ export function StudentProfileSection() {
           id="native-lang"
           value={newNative || nativeLanguage}
           onChange={saveNative}
-          placeholder="Select your native language…"
+          placeholder={t('student.nativePlaceholder')}
           disabled={isPending}
         />
       </Field>
@@ -92,7 +93,7 @@ export function StudentProfileSection() {
         <div className="space-y-2">
           <div className="flex flex-wrap gap-2">
             {targetLanguages.map(({ code }) => {
-              const name = getEnglishName(code);
+              const name = getLocalizedName(code, locale);
               return (
                 <span
                   key={code}
@@ -101,7 +102,7 @@ export function StudentProfileSection() {
                   <span>{name}</span>
                   <button
                     type="button"
-                    aria-label={`Remove ${name}`}
+                    aria-label={t('student.removeLanguage', { name })}
                     disabled={isPending}
                     onClick={() => removeTarget(code)}
                     className="text-(--ssz-text-muted) hover:text-destructive disabled:opacity-50 leading-none"
@@ -116,7 +117,7 @@ export function StudentProfileSection() {
             id="target-lang-picker"
             value={newTarget}
             onChange={addTarget}
-            placeholder="Add a learning language…"
+            placeholder={t('student.targetPlaceholder')}
             exclude={[nativeLanguage, ...targetLanguages.map((l) => l.code)]}
             disabled={isPending}
           />

@@ -287,7 +287,10 @@ export interface UnitContentsItem {
   id: string;
   contentType: string;
   contentId: string;
+  /** The author's title; null for an untitled exercise — `useUnitContents` names it by its template. */
   title: string | null;
+  /** The exercise's template (plan 91, 1.8-72); null for other items and from an older learning. */
+  templateCode?: string | null;
   lessonKind: string | null;
   durationMinutes: number | null;
   xpReward: number | null;

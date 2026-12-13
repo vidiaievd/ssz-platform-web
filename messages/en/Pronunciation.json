@@ -10,12 +10,13 @@
     "hint": "The session picks sounds for you: those due for review first, then the ones you slipped on lately. If you are new, it begins with a short check.",
     "lowBudget": "Your AI allowance is low for a full session ({remaining} of about {estimated} credits left). You can still go on; a session stops when the allowance runs out.",
     "schoolPays": "Your school covers this session.",
-    "trainSound": "Train sound [{family}]",
-    "chosen": "You chose the sound [{family}]; the session practises it."
+    "trainSound": "Train: {sound}",
+    "chosen": "You chose: {sound}; the session practises it."
   },
   "refused": {
     "SESSION_LIMIT": "You have done today's sessions. Come back tomorrow.",
     "POOL_EMPTY": "The AI allowance for sessions has run out for now.",
+    "POOL_EMPTY_UNTIL": "The AI allowance for sessions has run out. It renews on {date}.",
     "NOT_AVAILABLE": "Pronunciation sessions are not part of your plan.",
     "generic": "The session could not start. Try again in a moment.",
     "retry": "Try again"
@@ -29,17 +30,27 @@
     "pending": "waiting",
     "open": "now",
     "passed": "done",
-    "failed": "to repeat"
+    "failed": "to repeat",
+    "skipped": "not measured"
   },
   "step": {
     "sayWord": "Say this word",
     "sayPair": "Say both words, one after the other",
     "sayPhrase": "Say this line",
     "sayPairNow": "Now say: {word}",
-    "frame": "In the sentence",
+    "sayLong": "Say the long word",
+    "shortForCompare": "For comparison, the short word: {word}. You do not say it.",
+    "tone1": "toneme 1",
+    "tone2": "toneme 2",
+    "frame": "The toneme is heard in a phrase — say all of it",
+    "alone": "Say the word on its own, with no phrase around it",
     "listen": "Listen",
     "playing": "Playing…",
     "noClip": "No model clip for this one.",
+    "wordAlone": "Word",
+    "wordAloneLabel": "The word alone: {word}",
+    "slow": "Slowly",
+    "slowLabel": "Slowly: {word}",
     "howTo": "How to make the sound",
     "drill": "Try this first",
     "commonError": "Common slip"
@@ -48,12 +59,21 @@
     "record": "Record",
     "stop": "Stop",
     "recording": "Recording…",
-    "hearing": "Listening to you…",
-    "hearingLong": "Listening… If something is off, an explanation is on its way — this can take up to 20 seconds.",
+    "hearing": "Checking…",
+    "hearingLong": "Checking… If something is off, an explanation is on its way — this can take up to 20 seconds.",
     "mic": {
       "denied": "The microphone is blocked. Allow it in the browser and try again.",
       "noDevice": "No microphone found."
-    }
+    },
+    "speak": "Speak",
+    "listening": "Listening…",
+    "autoStop": "Recording stops by itself when you go quiet.",
+    "nothingHeard": "Nothing heard — the take was not sent and did not count."
+  },
+  "compare": {
+    "reference": "Reference",
+    "yours": "You",
+    "hint": "Click the reference or yourself to hear it."
   },
   "notice": {
     "uploadFailed": "The recording did not upload. Try again.",
@@ -69,7 +89,15 @@
     "tone": {
       "like_reference": "The melody matches the model.",
       "other_tone": "The melody went the other way.",
-      "unsure": "Hard to tell the melody; try again."
+      "unsure": "The melody lies between the two tonemes — neither the first nor the second. Listen to the model and say it again, more clearly."
+    },
+    "why": {
+      "quiet": "Your voice is barely heard over the noise. Speak louder or closer to the microphone.",
+      "unreadable": "The recording could not be read. Record it again.",
+      "not_heard": "We did not hear this very word in the sentence. Say the whole sentence clearly, as in the model.",
+      "not_heard_alone": "We did not hear this word. Say it clearly, as in the model.",
+      "between_tones": "The melody lies between the two tonemes — neither the first nor the second.",
+      "melody_unclear": "Could not follow the melody of the word. Say it a little slower and louder."
     },
     "next": "Next",
     "toEnd": "Finish",
@@ -80,6 +108,8 @@
     "sound_passed": "Sound done.",
     "sound_failed": "This sound needs more time. See the hint and the lesson, and we will come back to it.",
     "element_passed": "Good, next step.",
+    "element_skipped": "This word could not be measured twice in a row — we move on. It does not count as a mistake.",
+    "word_unavailable": "This word cannot be checked right now — we move on. It does not count as a mistake.",
     "side_passed": "One word of the pair done.",
     "diagnostic_done": "Check finished."
   },
@@ -105,7 +135,8 @@
     "flagged": "Noted for later",
     "again": "Another session",
     "empty": "No sound was practised this time.",
-    "cardsNote": "Ratings are on your sound cards now."
+    "cardsNote": "Ratings are on your sound cards now.",
+    "dayDone": "That's all for today — the next session is tomorrow."
   },
   "broken": {
     "title": "Something is off with this session",
@@ -113,12 +144,14 @@
     "reload": "Reload",
     "restart": "Start over"
   },
-  "melody": {
-    "title": "Melody",
-    "yours": "Yours",
-    "model": "Model",
-    "label": "Pitch of your word against the model: yours is solid, the model is dashed.",
-    "none": "No melody could be drawn."
+  "syllables": {
+    "caption": "The melody syllable by syllable: the arrow shows where the voice goes.",
+    "model": "As it should be",
+    "yours": "As you said it",
+    "syllable": "Syllable {n}",
+    "up": "up",
+    "down": "down",
+    "level": "level"
   },
   "card": {
     "back": "Back to practice",

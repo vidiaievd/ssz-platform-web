@@ -43,9 +43,10 @@ function parseAtom(raw: unknown): FeedbackAtom | null {
 }
 
 /** A sound atom's natural key (`nb:kj`, plan 86): anything else is no card to open. */
+const SOUND_ATOM = /^[a-z]{2,3}:[a-z0-9_]+$/;
 function parseSoundAtom(raw: unknown): string | null {
   if (!isRecord(raw) || raw.atomType !== 'sound' || typeof raw.atomId !== 'string') return null;
-  return /^[a-z]{2,3}:[a-z0-9_]+$/.test(raw.atomId) ? raw.atomId : null;
+  return SOUND_ATOM.test(raw.atomId) ? raw.atomId : null;
 }
 
 function isTime(v: unknown): v is number {
@@ -63,6 +64,8 @@ function parsePhonemes(raw: unknown): FeedbackPhoneme[] | null {
       accuracy: typeof entry.accuracy === 'number' ? entry.accuracy : null,
       startMs: isTime(entry.startMs) ? entry.startMs : null,
       durationMs: isTime(entry.durationMs) ? entry.durationMs : null,
+      syllable: isTime(entry.syllable) && Number.isInteger(entry.syllable) ? entry.syllable : null,
+      atomRef: typeof entry.atomRef === 'string' && SOUND_ATOM.test(entry.atomRef) ? entry.atomRef : null,
     });
   }
   return out;

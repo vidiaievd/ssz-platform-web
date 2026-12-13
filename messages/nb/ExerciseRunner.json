@@ -279,6 +279,7 @@
       "tally": "{pass} godkjent · {partial} delvis · {fail} ikke godkjent",
       "teacher": "Læreren ser over svarene dine.",
       "unread": "Ingen vurderer disse svarene — sammenlign dem med modellsvarene nedenfor og vurder hvordan det gikk.",
+      "advised": "KI leser svarene dine og foreslår en vurdering — du velger selv.",
       "again": "Gjør på nytt",
       "skipped": "Ikke besvart: {count}",
       "ai": "KI leser svarene dine."
@@ -821,8 +822,9 @@
       "checking": "Lytter…",
       "reference": "Forbilde · syntetisk stemme",
       "yours": "Ditt forsøk",
-      "tapHint": "Klikk på en bølge for å høre den.",
+      "tapHint": "Klikk på forbildet eller forsøket ditt for å høre det.",
       "scale": "{seconds} s",
+      "view": { "label": "Visning av ordet", "sounds": "Lyder", "wave": "Bølge" },
       "refLoading": "Henter forbildet…",
       "refFailed": "Fikk ikke hentet forbildet nå.",
       "retry": "Prøv igjen",
@@ -1055,6 +1057,16 @@
     "rateFailed": "Vurderingen ble ikke lagret. Prøv igjen.",
     "rateClosed": "Dette arbeidet kan ikke vurderes her lenger.",
     "plusHint": "Flere KI-gjennomganger følger med Plus.",
-    "plusHintClose": "Skjul"
+    "plusHintClose": "Skjul",
+    "advisory": {
+      "label": "KI-gjennomgang",
+      "caveat": "Dette er KIs mening, ikke en lærers. Du velger vurderingen for repetisjon.",
+      "reading": "KI leser arbeidet ditt — vanligvis under ett minutt. Du kan vurdere selv uten å vente.",
+      "unavailable": "KI-gjennomgangen kom ikke — vurder arbeidet selv.",
+      "ask": "Sjekket av KI — bekreft vurderingen",
+      "askWhy": "KI foreslår «{rating}». Velg selv: vurderingen din bestemmer når oppgaven kommer tilbake til repetisjon.",
+      "suggested": "foreslått av KI",
+      "ratedOther": "KI foreslo «{rating}»."
+    }
   }
 }

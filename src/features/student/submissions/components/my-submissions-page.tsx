@@ -183,7 +183,7 @@ export function MySubmissionsPage() {
 }
 
 /**
- * Returned work opens itself, so does unrated self-checked work and the card a notification
+ * Returned work still to redo opens itself, so does unrated self-checked work and the card a notification
  * pointed at, and everything else opens when asked.
  *
  * The default is per row rather than per screen, and it is the whole reason the state map
@@ -197,7 +197,8 @@ function isOpen(
 ): boolean {
   return (
     toggled[submission.id] ??
-    (submission.status === 'returned' ||
+    // A superseded return is history and stays shut (plan 91, 1.8-141).
+    ((submission.status === 'returned' && submission.canResubmit) ||
       // Self-checked work not rated yet: the way to rate it is in the card, so it shows at once.
       (submission.status === 'self' && submission.selfRating === null) ||
       submission.id === focused)

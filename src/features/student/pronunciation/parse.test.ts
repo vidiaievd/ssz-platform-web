@@ -44,6 +44,17 @@ describe('parseSession', () => {
     });
   });
 
+  it('reads whether the take is framed; an engine before Ф5 framed every word and no line (plan 91, F1)', () => {
+    const at = (step: object) => parseSession({ ...SESSION, step: { ...SESSION.step, ...step } })?.step;
+    expect(at({ framed: false, sentence: 'kino' })).toMatchObject({ framed: false, sentence: 'kino' });
+    expect(at({ framed: true })).toMatchObject({ framed: true });
+    expect(at({})).toMatchObject({ framed: true });
+    expect(at({ element: { kind: 'phrase', text: 'Jeg er på kino.', carriers: [] }, say: null })).toMatchObject({ framed: false });
+    const diagnostic = { phase: 'diagnostic', atomId: 'nb:kj', family: 'kj', index: 0, total: 8, word: 'kyss', sentence: 'kyss' };
+    expect(parseSession({ ...SESSION, phase: 'diagnostic', step: { ...diagnostic, framed: false } })?.step).toMatchObject({ framed: false });
+    expect(parseSession({ ...SESSION, phase: 'diagnostic', step: diagnostic })?.step).toMatchObject({ framed: true });
+  });
+
   it('is silent about a live session with no readable step', () => {
     expect(parseSession({ ...SESSION, step: null })).toBeNull();
     expect(parseSession({ ...SESSION, step: { ...SESSION.step, element: { kind: 'x' } } })).toBeNull();
@@ -107,24 +118,83 @@ describe('parseTake', () => {
 
   it('reads the verdict and keeps only known events', () => {
     const r = parseTake(take({}));
-    expect(r?.verdict).toEqual({ measured: true, passed: false, key: 'KJ:major' });
+    expect(r?.verdict).toEqual({ measured: true, passed: false, key: 'KJ:major', unmeasured: null });
     expect(r?.events).toEqual([{ kind: 'retry', atomId: 'nb:kj' }]);
   });
 
-  it('reads a toneme take with its melodies', () => {
+  it('reads why nothing was measured, and a word the session left (1.8-123)', () => {
     const r = parseTake(
-      take({ toneme: { tone: 2, verdict: 'like_reference', melody: { stepMs: 10, learner: [1, null], reference: [2, 3] } } }),
+      take({
+        verdict: { measured: false, passed: null, key: null, unmeasured: 'quiet' },
+        events: [
+          { kind: 'element_skipped', atomId: 'nb:tone', reason: 'melody_unclear' },
+          { kind: 'element_skipped', atomId: 'nb:tone', reason: 'shouting' },
+        ],
+      }),
     );
-    expect(r?.toneme?.melody).toEqual({ stepMs: 10, learner: [1, null], reference: [2, 3] });
+    expect(r?.verdict).toEqual({ measured: false, passed: null, key: null, unmeasured: 'quiet' });
+    expect(r?.events).toEqual([
+      { kind: 'element_skipped', atomId: 'nb:tone', reason: 'melody_unclear' },
+      { kind: 'element_skipped', atomId: 'nb:tone', reason: null },
+    ]);
+    expect(parseTake(take({ verdict: { measured: false, unmeasured: 'loud' } }))?.verdict?.unmeasured).toBeNull();
   });
 
-  it('drops a toneme whose melody cannot be read', () => {
-    expect(parseTake(take({ toneme: { tone: 1, verdict: 'x', melody: { stepMs: 0 } } }))?.toneme).toBeNull();
+  it('reads a word left because it cannot be checked (1.8-125)', () => {
+    const r = parseTake(
+      take({
+        outcome: 'judged',
+        reason: 'no_reference',
+        verdict: { measured: false, passed: null, key: null, unmeasured: null },
+        events: [{ kind: 'element_skipped', atomId: 'nb:tone', reason: 'no_reference' }],
+      }),
+    );
+    expect(r?.verdict).toEqual({ measured: false, passed: null, key: null, unmeasured: null });
+    expect(r?.events).toEqual([{ kind: 'element_skipped', atomId: 'nb:tone', reason: 'no_reference' }]);
+  });
+
+  it('keeps a skipped sound in the session (1.8-123)', () => {
+    const r = parseTake(take({ session: { ...SESSION, sounds: [{ atomId: 'nb:tone', family: 'tone', status: 'skipped' }] } }));
+    expect(r?.session.sounds).toEqual([{ atomId: 'nb:tone', family: 'tone', status: 'skipped' }]);
+  });
+
+  it('reads a toneme take with its syllables (П-25)', () => {
+    const syllables = { labels: ['jen', 'te'], reference: ['down', 'up'], learner: ['level', 'up'] };
+    const r = parseTake(take({ toneme: { tone: 2, verdict: 'like_reference', melody: { stepMs: 10 }, syllables } }));
+    expect(r?.toneme).toEqual({ tone: 2, verdict: 'like_reference', syllables });
+  });
+
+  it('keeps the verdict line when the syllables are missing or of another shape', () => {
+    const toneme = (syllables: unknown) => parseTake(take({ toneme: { tone: 1, verdict: 'unsure', syllables } }))?.toneme;
+    expect(toneme(null)).toEqual({ tone: 1, verdict: 'unsure', syllables: null });
+    expect(toneme(undefined)?.syllables).toBeNull();
+    expect(toneme({ labels: null, reference: ['up'], learner: ['up', 'up'] })?.syllables).toBeNull();
+    expect(toneme({ labels: null, reference: ['up', 'sideways'], learner: ['up', 'up'] })?.syllables).toBeNull();
+  });
+
+  it('draws the arrows without labels the server could not split', () => {
+    const r = parseTake(
+      take({ toneme: { tone: 2, verdict: 'other_tone', syllables: { labels: ['x'], reference: ['down', 'down'], learner: ['up', 'up'] } } }),
+    );
+    expect(r?.toneme?.syllables).toEqual({ labels: null, reference: ['down', 'down'], learner: ['up', 'up'] });
+  });
+
+  it('drops a toneme without a known tone', () => {
+    expect(parseTake(take({ toneme: { tone: 3, verdict: 'x' } }))?.toneme).toBeNull();
   });
 
   it('reads the remarks of a sounds take', () => {
     const r = parseTake(take({ feedback: { summary: 'Close', items: [] } }));
     expect(r?.feedback?.summary).toBe('Close');
+  });
+
+  it('reads the take envelope, and drops one of another shape (1.8-107)', () => {
+    expect(parseTake(take({ envelope: { stepMs: 20, levels: [0, 0.5, 1] } }))?.envelope).toEqual({
+      stepMs: 20,
+      levels: [0, 0.5, 1],
+    });
+    expect(parseTake(take({ envelope: { stepMs: 20, levels: [0, 'x'] } }))?.envelope).toBeNull();
+    expect(parseTake(take({}))?.envelope).toBeNull();
   });
 
   it('refuses an unknown outcome', () => {

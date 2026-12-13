@@ -33,11 +33,31 @@ export function getEnglishName(code: string): string {
   }
 }
 
-export type LanguageOption = { code: string; endonym: string; english: string };
+/** Returns the name of a language code in the given interface locale. Falls back to the English name. */
+export function getLocalizedName(code: string, locale: string): string {
+  try {
+    return new Intl.DisplayNames([locale], { type: 'language' }).of(code) ?? getEnglishName(code);
+  } catch {
+    return getEnglishName(code);
+  }
+}
+
+/** `localized` is the name in the interface locale (shown beside the endonym); `english` stays searchable. */
+export type LanguageOption = { code: string; endonym: string; localized: string; english: string };
 
 /** Builds the sorted language option list, optionally excluding certain codes. */
-export function buildLanguageOptions(exclude: string[] = []): LanguageOption[] {
+export function buildLanguageOptions(exclude: string[] = [], locale = 'en'): LanguageOption[] {
   return ISO_LANGUAGE_CODES.filter((c) => !exclude.includes(c))
-    .map((code) => ({ code, endonym: getEndonym(code), english: getEnglishName(code) }))
+    .map((code) => ({
+      code,
+      endonym: getEndonym(code),
+      localized: getLocalizedName(code, locale),
+      english: getEnglishName(code),
+    }))
     .sort((a, b) => a.endonym.localeCompare(b.endonym));
+}
+
+/** Text the picker filters on: a learner types the name in their own interface language, the endonym or English. */
+export function languageSearchValue(lang: LanguageOption): string {
+  return `${lang.endonym} ${lang.localized} ${lang.english} ${lang.code}`;
 }

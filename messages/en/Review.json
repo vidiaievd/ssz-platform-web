@@ -635,7 +635,13 @@
       "bodyUnrated": "Handed in {when}. Nobody reviews this work: compare your answer with the author's and rate it yourself — your rating decides when the exercise comes back for review.",
       "bodyRated": "Handed in {when}. Your rating: {rating}. The exercise will come back for review when it is due.",
       "rate": "Rate it",
-      "open": "Open the exercise"
+      "open": "Open the exercise",
+      "aiReading": "AI is reading…",
+      "suggested": "AI suggests: {rating}",
+      "aiSaid": "AI: {rating}",
+      "bodyAiReading": "Handed in {when}. AI is reading the work and will suggest a rating — the choice is yours.",
+      "bodySuggested": "Handed in {when}. AI checked the work and suggests “{rating}” — open the review and confirm the rating or choose another.",
+      "confirm": "Confirm the rating"
     }
   },
   "readAloud": {

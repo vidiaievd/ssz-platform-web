@@ -608,7 +608,7 @@ function ReadAloudSession({
       const handedIn = data === undefined ? null : handedInFromSubmit(data);
       setSubmitted(submission.recordings);
       setStage('sent');
-      setUnread(handedIn === 'unread');
+      setUnread(handedIn === 'unread' || handedIn === 'advised');
       setByAi(handedIn === 'ai');
       setAiFirst(data === undefined ? null : aiFirstFromSubmit(data));
       setHandedInId(attemptId);

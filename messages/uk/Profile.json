@@ -57,7 +57,10 @@
   "student": {
     "nativeLanguage": "Рідна мова",
     "targetLanguages": "Мови вивчення",
-    "goals": "Цілі навчання"
+    "goals": "Цілі навчання",
+    "nativePlaceholder": "Оберіть рідну мову…",
+    "targetPlaceholder": "Додати мову вивчення…",
+    "removeLanguage": "Прибрати {name}"
   },
   "email": "Електронна пошта",
   "discard": "Скасувати",
@@ -76,5 +79,13 @@
     "tutor": "Репетитор",
     "student": "Учень"
   },
-  "saveShort": "Зберегти"
+  "saveShort": "Зберегти",
+  "selects": {
+    "placeholder": "Оберіть…",
+    "common": "Часті",
+    "more": "Інші валюти",
+    "currencyLabel": "Валюта",
+    "timezoneLabel": "Часовий пояс",
+    "localeLabel": "Мова"
+  }
 }

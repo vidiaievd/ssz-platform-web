@@ -14,6 +14,7 @@ import {
   goalProblem,
   interestsProblem,
   intakeProblem,
+  interestsOfDraft,
   toIntakeInput,
   type DraftLanguage,
   type IntakeProblem,
@@ -76,7 +77,7 @@ function stepProblem(step: IntakeStep, draft: StudentIntakeDraft): IntakeProblem
       return language ? goalProblem(language, step.index) : null;
     }
     case 'interests':
-      return interestsProblem(draft);
+      return interestsProblem(interestsOfDraft(draft));
     case 'rhythm':
       return draft.dailyGoalMin === null ? { code: 'DAILY_GOAL_REQUIRED', field: 'dailyGoalMin' } : null;
     default:
@@ -218,7 +219,7 @@ export function IntakeFlow({ mode, userId, initialDraft, catalog, savedTimezone,
       ? t(`${step.kind}.title`, { language: nameOf(language?.code ?? '') })
       : t(`${step.kind}.title`);
   const optional = step.kind === 'interests';
-  const nothingChosen = draft.interests.length === 0 && !draft.interestNote.trim();
+  const nothingChosen = draft.interestOrder.length === 0 && !draft.interestNote.trim();
 
   return (
     <div className="space-y-6">

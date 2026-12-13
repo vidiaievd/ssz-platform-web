@@ -23,7 +23,7 @@ export default async function WorkspaceInvitationsPage({ params, searchParams }:
   if (!workspace) notFound();
 
   return workspace.kind === 'SOLO' ? (
-    <TutorInvitations />
+    <TutorInvitations workspaceId={workspaceId} schoolId={workspace.id} />
   ) : (
     <SchoolInvitations params={params} searchParams={searchParams} />
   );

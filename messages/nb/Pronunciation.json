@@ -10,12 +10,13 @@
     "hint": "Økten velger lyder for deg: først de som skal repeteres, så de du nylig bommet på. Er du ny, starter den med en kort sjekk.",
     "lowBudget": "KI-kvoten din kan være for liten til en hel økt ({remaining} av omtrent {estimated} kreditter igjen). Du kan fortsette; økten stopper når kvoten er brukt opp.",
     "schoolPays": "Skolen din dekker denne økten.",
-    "trainSound": "Tren lyden [{family}]",
-    "chosen": "Du valgte lyden [{family}]; økten øver på den."
+    "trainSound": "Tren: {sound}",
+    "chosen": "Du valgte: {sound}; økten øver på den."
   },
   "refused": {
     "SESSION_LIMIT": "Du har gjort dagens økter. Kom tilbake i morgen.",
     "POOL_EMPTY": "KI-kvoten for økter er brukt opp for nå.",
+    "POOL_EMPTY_UNTIL": "KI-kvoten for økter er brukt opp. Den fornyes {date}.",
     "NOT_AVAILABLE": "Uttaleøkter er ikke en del av abonnementet ditt.",
     "generic": "Økten kunne ikke starte. Prøv igjen om litt.",
     "retry": "Prøv igjen"
@@ -29,17 +30,27 @@
     "pending": "venter",
     "open": "nå",
     "passed": "ferdig",
-    "failed": "gjenta"
+    "failed": "gjenta",
+    "skipped": "ikke målt"
   },
   "step": {
     "sayWord": "Si dette ordet",
     "sayPair": "Si begge ordene, ett etter ett",
     "sayPhrase": "Si denne linjen",
     "sayPairNow": "Si nå: {word}",
-    "frame": "I setningen",
+    "sayLong": "Si det lange ordet",
+    "shortForCompare": "Til sammenligning, det korte ordet: {word}. Det skal du ikke si.",
+    "tone1": "tonem 1",
+    "tone2": "tonem 2",
+    "frame": "Tonemet høres i en setning — si hele setningen",
+    "alone": "Si ordet alene, uten setning rundt",
     "listen": "Lytt",
     "playing": "Spiller…",
     "noClip": "Ingen modellopptak for denne.",
+    "wordAlone": "Ordet",
+    "wordAloneLabel": "Bare ordet: {word}",
+    "slow": "Sakte",
+    "slowLabel": "Sakte: {word}",
     "howTo": "Slik lager du lyden",
     "drill": "Prøv dette først",
     "commonError": "Vanlig feil"
@@ -48,12 +59,21 @@
     "record": "Ta opp",
     "stop": "Stopp",
     "recording": "Tar opp…",
-    "hearing": "Lytter til deg…",
-    "hearingLong": "Lytter … Hvis noe ikke stemmer, lages en forklaring — det kan ta opptil 20 sekunder.",
+    "hearing": "Sjekker …",
+    "hearingLong": "Sjekker … Hvis noe ikke stemmer, lages en forklaring — det kan ta opptil 20 sekunder.",
     "mic": {
       "denied": "Mikrofonen er blokkert. Tillat den i nettleseren og prøv igjen.",
       "noDevice": "Fant ingen mikrofon."
-    }
+    },
+    "speak": "Snakk",
+    "listening": "Lytter …",
+    "autoStop": "Opptaket stopper av seg selv når du blir stille.",
+    "nothingHeard": "Vi hørte ingenting — opptaket ble ikke sendt og telles ikke."
+  },
+  "compare": {
+    "reference": "Referanse",
+    "yours": "Du",
+    "hint": "Klikk på forbildet eller deg selv for å høre det."
   },
   "notice": {
     "uploadFailed": "Opptaket ble ikke lastet opp. Prøv igjen.",
@@ -69,7 +89,15 @@
     "tone": {
       "like_reference": "Melodien stemmer med modellen.",
       "other_tone": "Melodien gikk motsatt vei.",
-      "unsure": "Vanskelig å høre melodien; prøv igjen."
+      "unsure": "Melodien ligger mellom de to tonemene — verken det første eller det andre. Lytt til modellen og si det igjen, tydeligere."
+    },
+    "why": {
+      "quiet": "Stemmen høres knapt over støyen. Snakk høyere eller nærmere mikrofonen.",
+      "unreadable": "Opptaket kunne ikke leses. Ta det opp på nytt.",
+      "not_heard": "Vi hørte ikke akkurat dette ordet i setningen. Si hele setningen tydelig, som i modellen.",
+      "not_heard_alone": "Vi hørte ikke dette ordet. Si det tydelig, som i modellen.",
+      "between_tones": "Melodien ligger mellom de to tonemene — verken det første eller det andre.",
+      "melody_unclear": "Klarte ikke å følge melodien i ordet. Si det litt langsommere og høyere."
     },
     "next": "Neste",
     "toEnd": "Avslutt",
@@ -80,6 +108,8 @@
     "sound_passed": "Lyden er ferdig.",
     "sound_failed": "Denne lyden trenger mer tid. Se hintet og leksjonen, så kommer vi tilbake til den.",
     "element_passed": "Bra, neste steg.",
+    "element_skipped": "Dette ordet kunne ikke måles to ganger på rad — vi går videre. Det telles ikke som en feil.",
+    "word_unavailable": "Dette ordet kan ikke sjekkes akkurat nå — vi går videre. Det telles ikke som en feil.",
     "side_passed": "Ett ord i paret er ferdig.",
     "diagnostic_done": "Sjekken er ferdig."
   },
@@ -105,7 +135,8 @@
     "flagged": "Notert til senere",
     "again": "En økt til",
     "empty": "Ingen lyd ble øvd denne gangen.",
-    "cardsNote": "Vurderingene ligger nå på lydkortene dine."
+    "cardsNote": "Vurderingene ligger nå på lydkortene dine.",
+    "dayDone": "Det var alt for i dag — neste økt er i morgen."
   },
   "broken": {
     "title": "Noe er galt med økten",
@@ -113,12 +144,14 @@
     "reload": "Last på nytt",
     "restart": "Start på nytt"
   },
-  "melody": {
-    "title": "Melodi",
-    "yours": "Din",
-    "model": "Modell",
-    "label": "Tonehøyde i ordet ditt mot modellen: din er hel linje, modellen er stiplet.",
-    "none": "Kunne ikke tegne melodien."
+  "syllables": {
+    "caption": "Melodien stavelse for stavelse: pilen viser hvor stemmen går.",
+    "model": "Slik det skal være",
+    "yours": "Slik du sa det",
+    "syllable": "Stavelse {n}",
+    "up": "opp",
+    "down": "ned",
+    "level": "flatt"
   },
   "card": {
     "back": "Tilbake til treningen",

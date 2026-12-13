@@ -13,13 +13,14 @@ export const SOUND_SESSION_TIMEOUT_MS = 60_000;
 const EXPECTED = [400, 403, 404, 409, 422, 503];
 
 /** What a client may learn from a refusal: its code and the numbers it acts on, never the prose. */
-function refusalOf(details: unknown): { code?: string; retryAfterMs?: number | null; takeIndex?: number } {
+function refusalOf(details: unknown): { code?: string; retryAfterMs?: number | null; takeIndex?: number; periodEnd?: string } {
   if (typeof details !== 'object' || details === null) return {};
   const d = details as Record<string, unknown>;
   return {
     ...(typeof d.code === 'string' ? { code: d.code } : {}),
     ...(typeof d.retryAfterMs === 'number' || d.retryAfterMs === null ? { retryAfterMs: d.retryAfterMs as number | null } : {}),
     ...(typeof d.takeIndex === 'number' ? { takeIndex: d.takeIndex } : {}),
+    ...(typeof d.periodEnd === 'string' && !Number.isNaN(Date.parse(d.periodEnd)) ? { periodEnd: d.periodEnd } : {}),
   };
 }
 

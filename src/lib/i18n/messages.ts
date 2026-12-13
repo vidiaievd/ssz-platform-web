@@ -261,6 +261,8 @@ export const ACCOUNT_NAMESPACES = [
   'Account',
   'Profile',
   'Settings',
+  // The avatar uploader's AssetPicker (plan 91, block 1.5: "Media.upload" showed raw on /account/profile).
+  'Media',
 ] as const satisfies readonly Namespace[];
 
 export const ONBOARDING_NAMESPACES = [

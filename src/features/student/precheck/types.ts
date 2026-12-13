@@ -44,6 +44,10 @@ export interface FeedbackPhoneme {
   accuracy: number | null;
   startMs: number | null;
   durationMs: number | null;
+  /** The syllable of the word the sound is in, 0-based; absent from an older answer (plan 91, Ф4). */
+  syllable?: number | null;
+  /** The sound's card (`nb:kj`) when the server named the sound. */
+  atomRef?: string | null;
 }
 
 export interface FeedbackWord {

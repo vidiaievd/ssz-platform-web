@@ -19,6 +19,8 @@ export interface WaveClip {
   toMs?: number;
   /** 1, or 0.75 for «Slower». */
   speed: number;
+  /** The stretch played to its end (not stopped, not replaced) — the next one may follow. */
+  onEnd?: () => void;
 }
 
 export interface WavePlayerDeps {
@@ -87,6 +89,7 @@ export function useWavePlayer({
         const at = el.currentTime * 1000;
         if (el.ended || (clip.toMs !== undefined && at >= clip.toMs)) {
           stop();
+          clip.onEnd?.();
           return;
         }
         setPosition(Math.max(0, at - fromMs));

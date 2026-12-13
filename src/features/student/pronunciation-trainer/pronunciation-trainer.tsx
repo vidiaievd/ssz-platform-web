@@ -20,7 +20,8 @@ import {
   type TrainerWords,
 } from './api';
 import { AUTO_STOP_POLL_MS, createAutoStop } from './auto-stop';
-import { DualWave, type WaveTrack } from './dual-wave';
+import type { WaveTrack } from './dual-wave';
+import { WordView } from './word-view';
 import { useWavePlayer, type WavePlayerDeps } from './use-wave-player';
 import {
   heardWord,
@@ -427,7 +428,7 @@ export function PronunciationTrainer({
 
         {(refTrack !== null || tryTrack !== null) && (
           <>
-            <DualWave
+            <WordView
               reference={refTrack}
               attempt={tryTrack}
               scaleMs={scaleMs}

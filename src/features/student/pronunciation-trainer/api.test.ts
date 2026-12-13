@@ -4,7 +4,13 @@ vi.mock('@/features/media', () => ({ uploadRecording: vi.fn() }));
 
 import { uploadRecording } from '@/features/media';
 
-import { parseTrainerReference, parseTrainerWords, sayWord, type SayWordInput } from './api';
+import {
+  parseTrainerReference,
+  parseTrainerWords,
+  sayWord,
+  type SayWordInput,
+  parseTimedSounds,
+} from './api';
 
 const INPUT: SayWordInput = {
   exerciseId: 'ex-1',
@@ -126,5 +132,22 @@ describe('sayWord', () => {
     const said = await sayWord(INPUT, async () => {});
     expect(said.answer).toEqual({ kind: 'line', line: 'failed' });
     expect(calls).toEqual([]);
+  });
+});
+
+describe('parseTimedSounds (plan 91, Ф4 / F3b)', () => {
+  it('keeps the syllable and the card of a sound, and takes a clip kept before them as it is', () => {
+    expect(
+      parseTimedSounds([
+        { symbol: 'ç', startMs: 0, durationMs: 80, syllable: 0, atomRef: 'nb:kj' },
+        { symbol: 'ɛ', startMs: 80, durationMs: 60 },
+      ]),
+    ).toEqual([
+      { symbol: 'ç', startMs: 0, durationMs: 80, syllable: 0, atomRef: 'nb:kj' },
+      { symbol: 'ɛ', startMs: 80, durationMs: 60 },
+    ]);
+    expect(parseTimedSounds([{ symbol: 'ç', startMs: 0, durationMs: 80, syllable: -1 }])).toEqual([
+      { symbol: 'ç', startMs: 0, durationMs: 80 },
+    ]);
   });
 });

@@ -1,3 +1,5 @@
+import { parseTrainerReference, type TrainerReference } from '@/features/student/pronunciation-trainer/api';
+
 import { parseItems, parseResult, parseStart, parseTake } from './parse';
 import type { SessionBudget, SessionItems, SessionResult, SoundSession, TakeResult } from './types';
 
@@ -7,6 +9,8 @@ export interface Refusal {
   code: string | null;
   retryAfterMs: number | null;
   takeIndex: number | null;
+  /** ISO; on `POOL_EMPTY` when the allowance renews, null when the server did not say (1.8-143). */
+  periodEnd?: string | null;
 }
 
 export type Call<T> = { ok: true; data: T } | { ok: false; refusal: Refusal };
@@ -37,6 +41,7 @@ async function call<T>(
       code: typeof body.code === 'string' ? body.code : null,
       retryAfterMs: typeof body.retryAfterMs === 'number' ? body.retryAfterMs : null,
       takeIndex: typeof body.takeIndex === 'number' ? body.takeIndex : null,
+      periodEnd: typeof body.periodEnd === 'string' ? body.periodEnd : null,
     },
   };
 }
@@ -59,6 +64,14 @@ export const soundSessionApi = {
     attemptId: string,
     body: { recordingAssetId: string; takeIndex: number; explanationLanguage: string },
   ): Promise<Call<TakeResult>> => call(`/api/sound-sessions/${attemptId}/takes`, json(body), parseTake),
+
+  /** The word alone beside the frame (plan 91, П-23): the reading trainer's reference, `none` — no button. */
+  wordReference: (attemptId: string, word: string): Promise<Call<TrainerReference>> =>
+    call(
+      `/api/sound-sessions/${attemptId}/words/${encodeURIComponent(word)}/reference`,
+      undefined,
+      parseTrainerReference,
+    ),
 
   submit: (attemptId: string, locale: string): Promise<Call<SessionResult>> =>
     call(`/api/sound-sessions/${attemptId}/submit?locale=${encodeURIComponent(locale)}`, { method: 'POST' }, parseResult),

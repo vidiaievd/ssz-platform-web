@@ -86,6 +86,19 @@ export interface MySubmission {
   canResubmit: boolean;
   /** The learner's own rating of a `self` row; `null` — not rated yet, and on every other status. */
   selfRating: MySubmissionSelfRating | null;
+  /**
+   * A `self` row a model read in advisory mode (plan 91, 1.8-91): what it suggests beside the
+   * learner's own rating — the review itself is on the exercise. Null when none was asked for.
+   */
+  advisory: MySubmissionAdvisory | null;
+}
+
+/** The compact form of a model's advisory review on a list row (plan 91, 1.8-91). */
+export interface MySubmissionAdvisory {
+  /** `pending` — AI is reading; `ready` — it suggests; `unavailable` — no review is coming. */
+  status: 'pending' | 'ready' | 'unavailable';
+  /** `ready` only. */
+  suggestedRating: MySubmissionSelfRating | null;
 }
 
 /**

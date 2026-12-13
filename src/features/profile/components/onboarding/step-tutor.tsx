@@ -33,6 +33,12 @@ type StepTutorProps = {
 
 export function StepTutor({ headingRef, onBack, onDone }: StepTutorProps) {
   const t = useTranslations('Onboarding');
+  const levelNames: Record<ProficiencyLevel, string> = {
+    NATIVE: t('tutor.proficiency.levels.NATIVE'),
+    FLUENT: t('tutor.proficiency.levels.FLUENT'),
+    ADVANCED: t('tutor.proficiency.levels.ADVANCED'),
+    INTERMEDIATE: t('tutor.proficiency.levels.INTERMEDIATE'),
+  };
   const [isPending, startTransition] = useTransition();
   const liveRegionId = useId();
 
@@ -160,7 +166,7 @@ export function StepTutor({ headingRef, onBack, onDone }: StepTutorProps) {
                   </SelectTrigger>
                   <SelectContent>
                     {PROFICIENCY_LEVELS.map((level) => (
-                      <SelectItem key={level} value={level}>{level}</SelectItem>
+                      <SelectItem key={level} value={level}>{levelNames[level]}</SelectItem>
                     ))}
                   </SelectContent>
                 </Select>

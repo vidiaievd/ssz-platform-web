@@ -28,6 +28,12 @@ export const useIntakeDraftStore = create<IntakeDraftState>()(
       save: (userId, draft, stepIndex) => set({ userId, draft, stepIndex }),
       clear: () => set({ userId: null, draft: null, stepIndex: 0 }),
     }),
-    { name: 'ssz:intake:v1' },
+    {
+      name: 'ssz:intake:v1',
+      // v2 (plan 91, П-22 / П-22б): goals per language and interests in the order chosen. A draft of
+      // the older shape is dropped — the learner starts the screens again from what is saved.
+      version: 2,
+      migrate: () => ({ userId: null, draft: null, stepIndex: 0 }),
+    },
   ),
 );

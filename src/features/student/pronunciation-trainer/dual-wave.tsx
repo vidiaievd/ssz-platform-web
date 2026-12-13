@@ -14,7 +14,9 @@ import { normalise, type SoundMark } from './waves';
  * the width, so a longer sound is a longer wave (*takk* against *tak*). Sounds are marked on
  * their starts with the NB Uttale symbol; a weak sound of the try is banded. A click on a wave
  * plays it, and while it plays a cursor runs along it (`position`, ms into the wave). The SVG is
- * drawn in a fixed 1000-unit box stretched to the width, so nothing has to be measured.
+ * drawn in a fixed 1000-unit box stretched to the width, so nothing has to be measured. The
+ * symbols are labels only: playing one sound (platform plan 91, П-24) was taken away on the
+ * owner's word (1.8-130) — a 100 ms sliver is a stutter, not a lesson.
  */
 
 export interface WaveTrack {
@@ -101,6 +103,27 @@ function WaveRow({
   const grid: number[] = [];
   for (let ms = GRID_MS; ms < scaleMs; ms += GRID_MS) grid.push(x(ms));
 
+  const symbols = track.marks.some((m) => m.symbol !== '') && (
+    <span className="relative block h-[18px] w-full" style={{ fontFamily: 'var(--ssz-font-mono)' }}>
+      {track.marks.map((m) =>
+        m.symbol === '' ? null : (
+          <span
+            key={`sym-${m.atMs}`}
+            className={cn(
+              'absolute top-0 pl-0.5 text-[13px]',
+              m.weak
+                ? 'font-bold text-(--ssz-color-warning-700) underline'
+                : 'text-(--ssz-text-secondary)',
+            )}
+            style={{ left: `min(${pct(m.atMs)}, calc(100% - 14px))` }}
+          >
+            {m.symbol}
+          </span>
+        ),
+      )}
+    </span>
+  );
+
   return (
     <button
       type="button"
@@ -182,29 +205,7 @@ function WaveRow({
           />
         )}
       </span>
-      {track.marks.some((m) => m.symbol !== '') && (
-        <span
-          className="relative block h-[18px] w-full"
-          style={{ fontFamily: 'var(--ssz-font-mono)' }}
-        >
-          {track.marks.map((m) =>
-            m.symbol === '' ? null : (
-              <span
-                key={`sym-${m.atMs}`}
-                className={cn(
-                  'absolute top-0 pl-0.5 text-[13px]',
-                  m.weak
-                    ? 'font-bold text-(--ssz-color-warning-700) underline'
-                    : 'text-(--ssz-text-secondary)',
-                )}
-                style={{ left: `min(${pct(m.atMs)}, calc(100% - 14px))` }}
-              >
-                {m.symbol}
-              </span>
-            ),
-          )}
-        </span>
-      )}
+      {symbols}
     </button>
   );
 }

@@ -180,7 +180,12 @@ export interface SubmitAnswerResponse {
    * `NO_REVIEWER` — no verdict is coming, and «sent for review» would be a promise
    * nobody keeps. Absent when nothing went to review, and from engines before the step.
    */
-  reviewer?: 'teacher' | 'ai' | 'none';
+  reviewer?: 'teacher' | 'ai' | 'advisory' | 'none';
+  /**
+   * With `reviewer: 'advisory'` (plan 91, 1.8-91): the model's review as it stands — `pending`
+   * at hand-in. The attempt is closed as `NO_REVIEWER` either way; read through `readAdvisory`.
+   */
+  advisory?: unknown;
   /**
    * With `reviewer: 'teacher'`: the school has a model answer first (plan 80), so its
    * provisional verdict comes before the teacher's (OQ-110). Absent from older engines.
@@ -820,6 +825,12 @@ export interface AttemptRecord {
    * for one. Absent from engines before the step.
    */
   selfRating?: 'GOOD' | 'HARD' | 'AGAIN' | null;
+  /**
+   * A model's advisory review of this `NO_REVIEWER` work (plan 91, 1.8-91), or null when none
+   * was asked for. Only whether it is there matters to the solvers; the card reads it in full
+   * through the key route. Absent from engines before the step.
+   */
+  advisory?: unknown;
 }
 
 /**

@@ -57,7 +57,10 @@
   "student": {
     "nativeLanguage": "Родной язык",
     "targetLanguages": "Языки изучения",
-    "goals": "Цели обучения"
+    "goals": "Цели обучения",
+    "nativePlaceholder": "Выберите родной язык…",
+    "targetPlaceholder": "Добавить язык изучения…",
+    "removeLanguage": "Убрать {name}"
   },
   "email": "Электронная почта",
   "discard": "Отменить",
@@ -76,5 +79,13 @@
     "tutor": "Репетитор",
     "student": "Ученик"
   },
-  "saveShort": "Сохранить"
+  "saveShort": "Сохранить",
+  "selects": {
+    "placeholder": "Выберите…",
+    "common": "Частые",
+    "more": "Другие валюты",
+    "currencyLabel": "Валюта",
+    "timezoneLabel": "Часовой пояс",
+    "localeLabel": "Язык"
+  }
 }

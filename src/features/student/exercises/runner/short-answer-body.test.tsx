@@ -139,6 +139,25 @@ describe('ShortAnswerBody', () => {
     expect(screen.queryByText(/\bwords\b/i)).not.toBeInTheDocument();
   });
 
+  it('draws a passage’s quote, bold and list as Markdown, not as raw marks (1.8-64)', () => {
+    const passage = [
+      '> **Backend-utvikler søkes**',
+      '>',
+      '> **Vi ønsker at du:**',
+      '> - har erfaring med C# og .NET',
+      '> - kan grunnleggende SQL',
+    ].join('\n');
+    const set = makeSet({
+      questions: [{ id: 'sa1', kind: 'reading', prompt: 'Hva slags firma?', passage }],
+    });
+    const { container } = render(wrap(<Harness set={set} />));
+
+    const items = [...container.querySelectorAll('li')].map((li) => li.textContent);
+    expect(items).toEqual(['har erfaring med C# og .NET', 'kan grunnleggende SQL']);
+    expect(container.querySelector('strong')?.textContent).toBe('Backend-utvikler søkes');
+    expect(container.textContent).not.toMatch(/[>*]|- har/);
+  });
+
   it('will not hand in an empty answer, and says the hand-in is final', async () => {
     const onSubmit = vi.fn();
     render(wrap(<Harness onSubmit={onSubmit} />));

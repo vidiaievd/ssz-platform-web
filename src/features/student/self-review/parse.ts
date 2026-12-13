@@ -1,4 +1,13 @@
-import type { LearnerKey, LearnerKeyCriterion, ReadAloudKey, SelfRating } from './types';
+import type { AiReviewMark, AiReviewRemark } from '@/features/student/ai-review/types';
+
+import type {
+  AdvisoryReview,
+  AdvisoryStatus,
+  LearnerKey,
+  LearnerKeyCriterion,
+  ReadAloudKey,
+  SelfRating,
+} from './types';
 import { SELF_RATINGS } from './types';
 
 /**
@@ -109,6 +118,71 @@ export function readSelfRating(raw: unknown): SelfRating | null {
   return typeof raw === 'string' && (SELF_RATINGS as readonly string[]).includes(raw)
     ? (raw as SelfRating)
     : null;
+}
+
+const ADVISORY_STATUSES: readonly AdvisoryStatus[] = ['pending', 'ready', 'unavailable'];
+
+/**
+ * The engine's `advisory` on one attempt (plan 91, 1.8-91), or null when none was asked for or
+ * its shape is unknown. Copied field by field, so nothing added upstream reaches the learner
+ * by inheritance. A rating or remarks outside `ready` are dropped: only a ready review suggests.
+ *
+ * `criteria` names an essay's marks and puts them in rubric order — the attempt's frozen rubric,
+ * or the author's rubric from the key; a mark whose criterion is not there keeps the name it
+ * came with (the BFF's own, when the screen reads it back), else none.
+ */
+export function readAdvisory(
+  raw: unknown,
+  criteria: ReadonlyArray<{ id: string; name: string }> = [],
+): AdvisoryReview | null {
+  if (!isRecord(raw)) return null;
+  const status = raw.status as AdvisoryStatus;
+  if (!ADVISORY_STATUSES.includes(status)) return null;
+  if (status !== 'ready') {
+    return { status, suggestedRating: null, comment: null, remarks: [], marks: null };
+  }
+
+  const remarks = arrayOf<AiReviewRemark>(raw.remarks, (r) =>
+    typeof r.itemId === 'string' && typeof r.comment === 'string'
+      ? {
+          itemId: r.itemId,
+          sentenceIndex: typeof r.sentenceIndex === 'number' ? r.sentenceIndex : 0,
+          aspect: typeof r.aspect === 'string' ? r.aspect : '',
+          fragment: nonEmpty(r.fragment),
+          comment: r.comment,
+          suggestion: nonEmpty(r.suggestion),
+        }
+      : null,
+  );
+
+  const position = new Map(criteria.map((c, i) => [c.id, i]));
+  const marks = Array.isArray(raw.marks)
+    ? arrayOf<AiReviewMark>(raw.marks, (m) =>
+        typeof m.criterionId === 'string' &&
+        (m.mark === 0 || m.mark === 1 || m.mark === 2 || m.mark === 3)
+          ? {
+              criterionId: m.criterionId,
+              criterionName:
+                criteria.find((c) => c.id === m.criterionId)?.name ?? nonEmpty(m.criterionName),
+              mark: m.mark,
+              reason: typeof m.reason === 'string' ? m.reason : '',
+            }
+          : null,
+      ).sort(
+        (a, b) =>
+          // Unknown criteria last, in the order they came (Infinity − Infinity would be NaN).
+          (position.get(a.criterionId) ?? criteria.length) -
+          (position.get(b.criterionId) ?? criteria.length),
+      )
+    : null;
+
+  return {
+    status,
+    suggestedRating: readSelfRating(raw.suggestedRating),
+    comment: nonEmpty(raw.comment),
+    remarks,
+    marks,
+  };
 }
 
 function readRubric(raw: unknown): LearnerKeyCriterion[] | null {

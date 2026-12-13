@@ -1,4 +1,4 @@
-export { AiReviewPanel } from './components/ai-review-panel';
+export { AiReviewBody, AiReviewPanel } from './components/ai-review-panel';
 export { AiFirstPanel, ProvisionalVerdictCard } from './components/ai-first-panel';
 export {
   aiFirstFromAttempt,

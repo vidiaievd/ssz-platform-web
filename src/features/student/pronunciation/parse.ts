@@ -2,7 +2,6 @@ import { parsePrecheckResult } from '@/features/student/precheck';
 
 import type {
   DoneReason,
-  Melody,
   Rating,
   ReferenceClip,
   SessionBudget,
@@ -13,7 +12,11 @@ import type {
   SoundSession,
   SoundStatus,
   StepEvent,
+  SyllableArrow,
+  TakeEnvelope,
+  ToneSyllables,
   TakeResult,
+  UnmeasuredReason,
 } from './types';
 
 /**
@@ -27,10 +30,18 @@ const str = (v: unknown): string | null => (typeof v === 'string' ? v : null);
 const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 
 const DONE: readonly string[] = ['finished', 'take_limit', 'stopped', 'pool_empty', 'not_available'];
-const STATUS: readonly string[] = ['pending', 'open', 'passed', 'failed'];
+const STATUS: readonly string[] = ['pending', 'open', 'passed', 'failed', 'skipped'];
 
 function doneReason(v: unknown): DoneReason | null {
   return typeof v === 'string' && DONE.includes(v) ? (v as DoneReason) : null;
+}
+
+/**
+ * Whether the take is said in the carrier frame. An engine before plan 91, Ф5 sends no `framed`: then
+ * every word was framed and a course line was not.
+ */
+function framedOf(v: unknown, before: boolean): boolean {
+  return typeof v === 'boolean' ? v : before;
 }
 
 function parseStep(raw: unknown): SessionStep | null {
@@ -44,7 +55,7 @@ function parseStep(raw: unknown): SessionStep | null {
     const index = num(raw.index);
     const total = num(raw.total);
     if (word === null || index === null || total === null) return null;
-    return { phase: 'diagnostic', atomId, family, index, total, word, sentence };
+    return { phase: 'diagnostic', atomId, family, index, total, word, sentence, framed: framedOf(raw.framed, true) };
   }
   if (raw.phase !== 'drill' || !isRec(raw.element)) return null;
   const e = raw.element;
@@ -74,6 +85,7 @@ function parseStep(raw: unknown): SessionStep | null {
     element,
     say: str(raw.say),
     sentence,
+    framed: framedOf(raw.framed, element.kind !== 'phrase'),
     fails: num(raw.fails) ?? 0,
   };
 }
@@ -175,6 +187,9 @@ function parseEvents(raw: unknown): StepEvent[] {
       case 'sound_passed':
         if (typeof e.atomId === 'string') events.push({ kind: e.kind, atomId: e.atomId });
         break;
+      case 'element_skipped':
+        if (typeof e.atomId === 'string') events.push({ kind: e.kind, atomId: e.atomId, reason: e.reason === 'no_reference' ? 'no_reference' : unmeasuredReason(e.reason) });
+        break;
       case 'diagnostic_measured':
         if (typeof e.atomId === 'string') events.push({ kind: e.kind, atomId: e.atomId, weak: e.weak === true });
         break;
@@ -194,15 +209,42 @@ function parseEvents(raw: unknown): StepEvent[] {
   return events;
 }
 
-function parseMelody(raw: unknown): Melody | null {
+const UNMEASURED: ReadonlySet<unknown> = new Set(['quiet', 'unreadable', 'not_heard', 'between_tones', 'melody_unclear']);
+
+function unmeasuredReason(raw: unknown): UnmeasuredReason | null {
+  return UNMEASURED.has(raw) ? (raw as UnmeasuredReason) : null;
+}
+
+const ARROWS: ReadonlySet<unknown> = new Set(['up', 'down', 'level']);
+
+function parseArrows(raw: unknown): [SyllableArrow, SyllableArrow] | null {
+  return Array.isArray(raw) && raw.length === 2 && raw.every((a) => ARROWS.has(a))
+    ? [raw[0] as SyllableArrow, raw[1] as SyllableArrow]
+    : null;
+}
+
+function parseSyllables(raw: unknown): ToneSyllables | null {
+  if (!isRec(raw)) return null;
+  const reference = parseArrows(raw.reference);
+  const learner = parseArrows(raw.learner);
+  if (reference === null || learner === null) return null;
+  const labels =
+    Array.isArray(raw.labels) && raw.labels.length === 2 && raw.labels.every((l) => typeof l === 'string' && l !== '')
+      ? ([raw.labels[0], raw.labels[1]] as [string, string])
+      : null;
+  return { labels, reference, learner };
+}
+
+function parseEnvelope(raw: unknown): TakeEnvelope | null {
   if (!isRec(raw)) return null;
   const stepMs = num(raw.stepMs);
-  const curve = (v: unknown) =>
-    Array.isArray(v) ? v.map((x) => (typeof x === 'number' && Number.isFinite(x) ? x : null)) : null;
-  const learner = curve(raw.learner);
-  const reference = curve(raw.reference);
-  if (stepMs === null || stepMs <= 0 || learner === null || reference === null) return null;
-  return { stepMs, learner, reference };
+  if (stepMs === null || stepMs <= 0 || !Array.isArray(raw.levels) || raw.levels.length === 0) return null;
+  const levels: number[] = [];
+  for (const l of raw.levels) {
+    if (typeof l !== 'number' || !Number.isFinite(l)) return null;
+    levels.push(l);
+  }
+  return { stepMs, levels };
 }
 
 export function parseTake(raw: unknown): TakeResult | null {
@@ -212,7 +254,6 @@ export function parseTake(raw: unknown): TakeResult | null {
   if (session === null) return null;
   const v = isRec(raw.verdict) ? raw.verdict : null;
   const t = isRec(raw.toneme) ? raw.toneme : null;
-  const melody = t === null ? null : parseMelody(t.melody);
   const feedback =
     raw.feedback == null ? null : (parsePrecheckResult({ ai: { status: 'ok' }, feedback: raw.feedback })?.feedback ?? null);
   return {
@@ -225,11 +266,13 @@ export function parseTake(raw: unknown): TakeResult | null {
             measured: v.measured === true,
             passed: typeof v.passed === 'boolean' ? v.passed : null,
             key: str(v.key),
+            unmeasured: unmeasuredReason(v.unmeasured),
           },
     feedback,
+    envelope: parseEnvelope(raw.envelope),
     toneme:
-      t !== null && melody !== null && (t.tone === 1 || t.tone === 2) && typeof t.verdict === 'string'
-        ? { tone: t.tone, verdict: t.verdict, melody }
+      t !== null && (t.tone === 1 || t.tone === 2) && typeof t.verdict === 'string'
+        ? { tone: t.tone, verdict: t.verdict, syllables: parseSyllables(t.syllables) }
         : null,
     events: parseEvents(raw.events),
     session,

@@ -12,10 +12,12 @@ type ChoiceCardProps = {
   disabled?: boolean;
   /** `radio` inside a radiogroup, `checkbox` for a multiple choice. */
   role?: 'radio' | 'checkbox';
+  /** A short mark beside the title («main»). */
+  badge?: string;
 };
 
 /** One answer of a questionnaire screen: a full-width card the whole of which is clickable. */
-export function ChoiceCard({ selected, onSelect, title, description, disabled, role = 'radio' }: ChoiceCardProps) {
+export function ChoiceCard({ selected, onSelect, title, description, disabled, role = 'radio', badge }: ChoiceCardProps) {
   return (
     <button
       type="button"
@@ -43,7 +45,12 @@ export function ChoiceCard({ selected, onSelect, title, description, disabled, r
         {selected && <Check className="size-3.5" />}
       </span>
       <span className="min-w-0">
-        <span className="block font-medium text-(--ssz-text-primary)">{title}</span>
+        <span className="flex flex-wrap items-center gap-2 font-medium text-(--ssz-text-primary)">
+          {title}
+          {badge && (
+            <span className="rounded-full bg-(--ssz-color-primary-600) px-2 py-0.5 text-xs font-medium text-white">{badge}</span>
+          )}
+        </span>
         {description && <span className="mt-0.5 block text-sm text-(--ssz-text-secondary)">{description}</span>}
       </span>
     </button>
@@ -56,10 +63,12 @@ type ChipProps = {
   label: string;
   disabled?: boolean;
   role?: 'radio' | 'checkbox';
+  /** A chosen chip of the second rank (an extra interest): outlined instead of filled. */
+  secondary?: boolean;
 };
 
 /** A short answer among many (interests, minutes a day). */
-export function Chip({ selected, onToggle, label, disabled, role = 'checkbox' }: ChipProps) {
+export function Chip({ selected, onToggle, label, disabled, role = 'checkbox', secondary }: ChipProps) {
   return (
     <button
       type="button"
@@ -70,9 +79,9 @@ export function Chip({ selected, onToggle, label, disabled, role = 'checkbox' }:
       className={cn(
         'rounded-full border px-4 py-2 text-sm font-medium transition-colors',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-        selected
-          ? 'border-(--ssz-color-primary-600) bg-(--ssz-color-primary-600) text-white'
-          : 'border-(--ssz-border-base) text-(--ssz-text-secondary) hover:bg-(--ssz-bg-subtle)',
+        selected && !secondary && 'border-(--ssz-color-primary-600) bg-(--ssz-color-primary-600) text-white',
+        selected && secondary && 'border-(--ssz-color-primary-600) bg-(--ssz-color-primary-600)/8 text-(--ssz-color-primary-600)',
+        !selected && 'border-(--ssz-border-base) text-(--ssz-text-secondary) hover:bg-(--ssz-bg-subtle)',
         disabled && !selected && 'cursor-not-allowed opacity-50',
       )}
     >

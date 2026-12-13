@@ -1,6 +1,9 @@
 'use client';
 
 import { useController, type Control } from 'react-hook-form';
+import { useTranslations } from 'next-intl';
+
+import { ignoreEmptyChoice } from '../lib/select-choice';
 
 import {
   Select,
@@ -20,10 +23,11 @@ type LocaleSelectProps = {
 
 export function LocaleSelect({ name, control, disabled }: LocaleSelectProps) {
   const { field } = useController({ name, control });
+  const t = useTranslations('Profile.selects');
 
   return (
-    <Select value={field.value} onValueChange={field.onChange} disabled={disabled}>
-      <SelectTrigger className="w-full" aria-label="Select language">
+    <Select value={field.value} onValueChange={ignoreEmptyChoice(field.onChange)} disabled={disabled}>
+      <SelectTrigger className="w-full" aria-label={t('localeLabel')}>
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

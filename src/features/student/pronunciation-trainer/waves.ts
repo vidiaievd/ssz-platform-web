@@ -24,6 +24,10 @@ export interface TimedSound {
   symbol: string;
   startMs: number;
   durationMs: number;
+  /** The syllable of the word the sound is in, 0-based; absent from a clip kept before plan 91, Ф4. */
+  syllable?: number;
+  /** The sound's card (`nb:kj`). */
+  atomRef?: string;
 }
 
 /** A stretch of a recording, ms from its start. */
@@ -38,6 +42,12 @@ export interface SoundMark {
   atMs: number;
   durationMs: number;
   weak: boolean;
+  /** Azure's 0–100 for the sound; null / absent for a reference or an unscored sound. */
+  accuracy?: number | null;
+  /** The sound's card (`nb:kj`) when the server names it — the tile then opens it. */
+  atomId?: string;
+  /** The syllable of the word the sound is in, 0-based. */
+  syllable?: number;
 }
 
 /** What the try of one word gave: its stretch of the recording, its score and its sounds. */
@@ -78,6 +88,9 @@ export function heardWord(
       atMs: p.startMs - fromMs,
       durationMs: p.durationMs,
       weak: p.accuracy !== null && p.accuracy < WEAK_BELOW,
+      accuracy: p.accuracy,
+      ...(p.syllable != null ? { syllable: p.syllable } : {}),
+      ...(p.atomRef != null ? { atomId: p.atomRef } : {}),
     });
   }
   return { span: { fromMs, toMs: Math.max(fromMs + 1, toMs) }, accuracy: word.accuracy, marks };
@@ -98,6 +111,8 @@ export function referenceMarks(sounds: readonly TimedSound[] | null): SoundMark[
     atMs: s.startMs,
     durationMs: s.durationMs,
     weak: false,
+    ...(s.syllable !== undefined ? { syllable: s.syllable } : {}),
+    ...(s.atomRef !== undefined ? { atomId: s.atomRef } : {}),
   }));
 }
 

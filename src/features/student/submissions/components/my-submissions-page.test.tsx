@@ -60,6 +60,7 @@ function submission(overrides: Partial<MySubmission> = {}): MySubmission {
     aiFirst: false,
     canResubmit: false,
     selfRating: null,
+    advisory: null,
     ...overrides,
   };
 }
@@ -186,6 +187,13 @@ describe('MySubmissionsPage', () => {
 
     await userEvent.click(await screen.findByRole('button', { expanded: true }));
 
+    expect(screen.queryByText('Se på perfektum.')).not.toBeInTheDocument();
+  });
+
+  it('keeps a return a later hand-in superseded closed — it is history (plan 91, 1.8-141)', async () => {
+    renderPage(mockApi({ items: [{ ...RETURNED, canResubmit: false }] }));
+
+    expect(await screen.findByRole('button', { expanded: false })).toBeInTheDocument();
     expect(screen.queryByText('Se på perfektum.')).not.toBeInTheDocument();
   });
 

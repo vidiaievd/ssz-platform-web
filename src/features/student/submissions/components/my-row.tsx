@@ -72,6 +72,13 @@ export function MyRow({ submission, open, onToggle, showPath = true }: MyRowProp
   const self = submission.status === 'self';
   const selfRating =
     self && submission.selfRating !== null ? ratingLabel(tRating, submission.selfRating) : null;
+  /** A model's advisory review of this `self` row (plan 91, 1.8-91): reading, or its suggestion. */
+  const advisory = self ? submission.advisory : null;
+  const aiReading = advisory?.status === 'pending';
+  const suggested =
+    advisory?.status === 'ready' && advisory.suggestedRating !== null
+      ? ratingLabel(tRating, advisory.suggestedRating)
+      : null;
   /** A model's verdict (plan 79, 2.3c): labelled as such on the row and in full when open. */
   const byAi = submission.reader === 'ai' && !self;
   const decidedAt = submission.decision
@@ -136,7 +143,15 @@ export function MyRow({ submission, open, onToggle, showPath = true }: MyRowProp
           </span>
           <span className="mt-px block text-[11.5px] text-(--ssz-text-muted)">
             {self
-              ? (selfRating ?? t('self.unrated'))
+              ? selfRating !== null
+                ? suggested !== null
+                  ? `${selfRating} · ${t('self.aiSaid', { rating: suggested })}`
+                  : selfRating
+                : suggested !== null
+                  ? t('self.suggested', { rating: suggested })
+                  : aiReading
+                    ? t('self.aiReading')
+                    : t('self.unrated')
               : submission.status === 'pending'
                 ? byAi
                   ? t('due.ai')
@@ -172,9 +187,13 @@ export function MyRow({ submission, open, onToggle, showPath = true }: MyRowProp
           {self && (
             <div className="flex flex-col gap-2">
               <p className="text-[13px] leading-relaxed text-(--ssz-text-secondary)">
-                {selfRating === null
-                  ? t('self.bodyUnrated', { when: handedIn })
-                  : t('self.bodyRated', { when: handedIn, rating: selfRating })}
+                {selfRating !== null
+                  ? t('self.bodyRated', { when: handedIn, rating: selfRating })
+                  : suggested !== null
+                    ? t('self.bodySuggested', { when: handedIn, rating: suggested })
+                    : aiReading
+                      ? t('self.bodyAiReading', { when: handedIn })
+                      : t('self.bodyUnrated', { when: handedIn })}
               </p>
               <Link
                 href={`/student/exercises/${submission.exerciseId}`}
@@ -185,7 +204,11 @@ export function MyRow({ submission, open, onToggle, showPath = true }: MyRowProp
                     : 'border-[1.5px] border-(--ssz-border-default) text-(--ssz-text-primary) hover:bg-(--ssz-bg-subtle)',
                 )}
               >
-                {selfRating === null ? t('self.rate') : t('self.open')}
+                {selfRating !== null
+                  ? t('self.open')
+                  : suggested !== null
+                    ? t('self.confirm')
+                    : t('self.rate')}
               </Link>
             </div>
           )}

@@ -148,8 +148,8 @@ describe('parsePrecheckResult', () => {
           startMs: 320,
           endMs: 780,
           phonemes: [
-            { symbol: 't', accuracy: 90, startMs: 320, durationMs: 60 },
-            { symbol: 'ɑ', accuracy: 41 },
+            { symbol: 't', accuracy: 90, startMs: 320, durationMs: 60, syllable: 0, atomRef: 'nb:kj' },
+            { symbol: 'ɑ', accuracy: 41, syllable: -1, atomRef: 'not a card' },
           ],
         },
       ]),
@@ -161,8 +161,8 @@ describe('parsePrecheckResult', () => {
         startMs: 320,
         endMs: 780,
         phonemes: [
-          { symbol: 't', accuracy: 90, startMs: 320, durationMs: 60 },
-          { symbol: 'ɑ', accuracy: 41, startMs: null, durationMs: null },
+          { symbol: 't', accuracy: 90, startMs: 320, durationMs: 60, syllable: 0, atomRef: 'nb:kj' },
+          { symbol: 'ɑ', accuracy: 41, startMs: null, durationMs: null, syllable: null, atomRef: null },
         ],
       },
     ]);

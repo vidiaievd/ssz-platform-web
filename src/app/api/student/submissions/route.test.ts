@@ -267,6 +267,15 @@ describe('GET /api/student/submissions', () => {
     expect(body.nextCursor).toBe('next');
   });
 
+  it('does not count a return a later hand-in superseded as work to redo (plan 91, 1.8-141)', async () => {
+    const superseded = { ...RETURNED, attemptId: 'att-1', attemptNo: 1, canResubmit: false };
+    upstream({ items: [RETURNED, superseded] });
+
+    const body = await (await GET(request())).json();
+
+    expect(body.summary).toEqual({ pending: 0, returned: 1, partial: false });
+  });
+
   /** A page of one tab knows nothing about the others; a subtitle drawn from it would lie. */
   it('offers no counts on a filtered list', async () => {
     upstream({ items: [RETURNED] });
@@ -301,6 +310,46 @@ describe('GET /api/student/submissions', () => {
     ]);
     // Self-checked work waits for nobody: no date is owed on it.
     expect(body.items[0].expectedResponseBy).toBeNull();
+  });
+
+  it('carries a model’s advisory suggestion on self rows only, a rating only when ready (plan 91, 1.8-91)', async () => {
+    upstream({
+      items: [
+        {
+          ...PENDING,
+          attemptId: 'a1',
+          schoolId: null,
+          status: 'self',
+          advisory: { status: 'ready', suggestedRating: 'HARD', comment: 'not for the row' },
+        },
+        {
+          ...PENDING,
+          attemptId: 'a2',
+          schoolId: null,
+          status: 'self',
+          advisory: { status: 'pending', suggestedRating: 'GOOD' },
+        },
+        {
+          ...PENDING,
+          attemptId: 'a3',
+          schoolId: null,
+          status: 'self',
+          advisory: { status: 'odd' },
+        },
+        { ...PENDING, attemptId: 'a4', schoolId: null, status: 'self' },
+        { ...PENDING, attemptId: 'a5', advisory: { status: 'ready', suggestedRating: 'GOOD' } },
+      ],
+    });
+
+    const body = await (await GET(request('?status=self'))).json();
+
+    expect(body.items.map((item: { advisory: unknown }) => item.advisory)).toEqual([
+      { status: 'ready', suggestedRating: 'HARD' },
+      { status: 'pending', suggestedRating: null },
+      null,
+      null,
+      null,
+    ]);
   });
 
   it('falls back to the whole list when asked for a status that is not one', async () => {

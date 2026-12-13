@@ -7,6 +7,7 @@ vi.mock('@/lib/api/server-fetcher', () => ({ serverFetch: vi.fn() }));
 
 const { POST } = await import('./route');
 const takes = await import('./[attemptId]/takes/route');
+const wordRef = await import('./[attemptId]/words/[word]/reference/route');
 import { serverFetch } from '@/lib/api/server-fetcher';
 import { AppError } from '@/lib/errors';
 
@@ -44,6 +45,17 @@ describe('POST /api/sound-sessions', () => {
     await expect(res.json()).resolves.toEqual({ error: 'Refused', code: 'SESSION_LIMIT', retryAfterMs: 3000 });
   });
 
+  it('passes the renewal date of a spent pool on (1.8-143) and drops an unreadable one', async () => {
+    vi.mocked(serverFetch).mockRejectedValueOnce(
+      new AppError('validation', 'x', { code: 'POOL_EMPTY', periodEnd: '2027-01-01T00:00:00.000Z', message: 'prose' }),
+    );
+    const res = await POST(post('/api/sound-sessions', { language: 'nb' }));
+    await expect(res.json()).resolves.toEqual({ error: 'Refused', code: 'POOL_EMPTY', periodEnd: '2027-01-01T00:00:00.000Z' });
+    vi.mocked(serverFetch).mockRejectedValueOnce(new AppError('validation', 'x', { code: 'POOL_EMPTY', periodEnd: 'soon' }));
+    const bad = await POST(post('/api/sound-sessions', { language: 'nb' }));
+    await expect(bad.json()).resolves.toEqual({ error: 'Refused', code: 'POOL_EMPTY' });
+  });
+
   it('turns a missing payer answer into 503 and anything else into 502', async () => {
     vi.mocked(serverFetch).mockRejectedValueOnce(new AppError('upstream_unavailable', 'x', null));
     expect((await POST(post('/api/sound-sessions', { language: 'nb' }))).status).toBe(503);
@@ -68,5 +80,27 @@ describe('POST /api/sound-sessions/[attemptId]/takes', () => {
   it('wants the recording and the take index', async () => {
     const res = await takes.POST(post('/api/sound-sessions/att-1/takes', { recordingAssetId: 'r1' }), { params });
     expect(res.status).toBe(400);
+  });
+});
+
+// Plan 91, П-23: the word alone beside the frame.
+describe('GET /api/sound-sessions/:attemptId/words/:word/reference', () => {
+  const get = (word: string) =>
+    wordRef.GET(new NextRequest('http://localhost/x'), { params: Promise.resolve({ attemptId: 'a1', word }) });
+
+  it('asks the engine for the word, encoded again', async () => {
+    vi.mocked(serverFetch).mockResolvedValue({ status: 'ok', word: 'blå' });
+    const res = await get('blå');
+    expect(res.status).toBe(200);
+    expect(serverFetch).toHaveBeenCalledWith(
+      expect.objectContaining({ service: 'exercises', path: '/sound-sessions/a1/words/bl%C3%A5/reference' }),
+    );
+  });
+
+  it('keeps the engine’s refusal code', async () => {
+    vi.mocked(serverFetch).mockRejectedValueOnce(new AppError('validation', 'x', { code: 'WORD_NOT_IN_SESSION' }));
+    const res = await get('hund');
+    expect(res.status).toBe(422);
+    expect(await res.json()).toMatchObject({ code: 'WORD_NOT_IN_SESSION' });
   });
 });

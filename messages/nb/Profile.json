@@ -57,7 +57,10 @@
   "student": {
     "nativeLanguage": "Morsmål",
     "targetLanguages": "Lærlingsspråk",
-    "goals": "Læringsmål"
+    "goals": "Læringsmål",
+    "nativePlaceholder": "Velg morsmålet ditt…",
+    "targetPlaceholder": "Legg til et språk du lærer…",
+    "removeLanguage": "Fjern {name}"
   },
   "email": "E-postadresse",
   "discard": "Forkast",
@@ -76,5 +79,13 @@
     "tutor": "Privatlærer",
     "student": "Elev"
   },
-  "saveShort": "Lagre"
+  "saveShort": "Lagre",
+  "selects": {
+    "placeholder": "Velg …",
+    "common": "Vanlige",
+    "more": "Flere valutaer",
+    "currencyLabel": "Valuta",
+    "timezoneLabel": "Tidssone",
+    "localeLabel": "Språk"
+  }
 }

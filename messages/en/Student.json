@@ -176,6 +176,12 @@
       "cta": "Review {count, plural, one {# item} other {# items}}",
       "empty": "Nothing to review right now. Items come back when they are due."
     },
+    "advisory": {
+      "overline": "Checked by AI — confirm the rating",
+      "waiting": "{count, plural, one {work waits for your rating} other {works wait for your rating}}",
+      "cta": "Confirm ratings",
+      "untitled": "Untitled work"
+    },
     "training": {
       "title": "Quick training",
       "subtitle": "Jump straight into focused practice — or a mixed session.",
