@@ -16,6 +16,11 @@ export const MARKETING_FLAGS = {
    * «coming» about rules in review (OQ-154).
    */
   grammarReview: false,
+  /**
+   * A school can give its groups the platform's own published courses (not built: a school teaches
+   * the courses it made). Until then `/for-schools` says «coming» about it (spec 20 §5.2, block 8).
+   */
+  schoolPlatformCourses: false,
 } as const;
 
 export type MarketingFlag = keyof typeof MARKETING_FLAGS;

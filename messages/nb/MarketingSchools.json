@@ -5,6 +5,69 @@
   },
   "hero": {
     "headline": "En språkskole uten regneark og chatter",
-    "subline": "Lærere, grupper, timeplan, kurs og retting i ett system."
+    "subline": "Lærere, grupper, timeplan, kurs og retting i ett system.",
+    "writeToUs": "Skriv til oss",
+    "startAsTutor": "Start som privatlærer",
+    "note": "Skoler kobler vi på plattformen når du skriver til oss. Tidlig tilgang er gratis.",
+    "shotCaption": "En gruppe: timeplan og timelogg"
+  },
+  "roles": {
+    "heading": "Hvem den er for på en skole",
+    "ownerTitle": "Eier",
+    "ownerBody": "Elevplasser, retteregler og skolens KI-innstillinger.",
+    "adminTitle": "Administrator",
+    "adminBody": "Grupper, elever, invitasjoner og søknader.",
+    "teacherTitle": "Lærer",
+    "teacherBody": "Timer, oppgaver og retting.",
+    "studentTitle": "Elev",
+    "studentBody": "Leksjoner, oppgaver og egen fremgang."
+  },
+  "organization": {
+    "claim": "Grupper, elever og timeplan — i ett system",
+    "body": "Elever kommer inn via invitasjon eller søknad og plasseres i grupper. Timeplan for uke og måned, lærerfravær og vikarer, og en timelogg for hver gruppe.",
+    "shotCaption": "En gruppe: timeplan og timelogg"
+  },
+  "teaching": {
+    "claim": "Egne kurs og egne regler for retting",
+    "body": "Skolen bygger kursene sine i byggeverktøyet og setter fristen for når et arbeid skal være rettet — for hele skolen eller for ett kurs. Rettetiden står i lærerens timeplan, som en time.",
+    "shotCaption": "Rettekøen med et KI-utkast til kommentarer"
+  },
+  "picture": {
+    "claim": "Se hvor en gruppe henger etter",
+    "body": "Fremgangen til gruppene og hver elev, grammatikkreglene de oftest bommer på, og rettebelastningen for hver lærer.",
+    "shotCaption": "Gruppens fremgang og svake regler"
+  },
+  "ai": {
+    "claim": "Du slår på KI — og bestemmer hva den koster",
+    "body": "«Sjekk» før innlevering — av, eller på med et kostnadstak per elev i måneden. Assistenten — for ingen, alle eller utvalgte grupper og elever.",
+    "draft": "KI lager et utkast til kommentarer til læreren; avgjørelsen om arbeidet tar læreren.",
+    "shotCaption": "Skolens KI-innstillinger"
+  },
+  "data": {
+    "heading": "Data og tilgang",
+    "rolesTitle": "Roller",
+    "rolesBody": "Eier, administrator, lærer og elev — hver rolle har sine egne rettigheter.",
+    "mfaTitle": "Innlogging i to trinn",
+    "mfaBody": "Innlogging med kode fra en autentiseringsapp — for alle kontoer.",
+    "deletionTitle": "Sletting av data",
+    "deletionBody": "Et halvt år etter at en skole er stengt, slettes dataene. En elev kan laste ned sine data og slette kontoen.",
+    "coursesTitle": "Kursene er deres",
+    "coursesBody": "Kursene skolen lager, tilhører skolen. Andre ser dem bare hvis skolen deler dem."
+  },
+  "next": {
+    "heading": "Hva som kommer",
+    "billingTitle": "Betaling for abonnementet på nettstedet",
+    "billingBody": "Foreløpig slår vi på skolens abonnement når du skriver til oss; betaling på nettstedet kommer senere.",
+    "coursesTitle": "Plattformens ferdige kurs",
+    "coursesBody": "Plattformens kurs for gruppene deres, ved siden av deres egne."
+  },
+  "plans": {
+    "heading": "Abonnement",
+    "lead": "Tidlig tilgang er gratis. Prisen som vises, er det vi regner med å ta senere.",
+    "all": "Alle abonnementer for skoler"
+  },
+  "band": {
+    "headline": "Fortell oss om skolen din",
+    "subline": "Skriv til oss — vi forteller hvordan skolen kommer i gang i tidlig tilgang. Eller start selv, som privatlærer."
   }
 }

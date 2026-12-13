@@ -1,10 +1,72 @@
 {
   "meta": {
     "title": "For privatlærere",
-    "description": "Et arbeidsrom for privatlærere: grupper og enetimer, timeplan, oppgaver og retting med KI-utkast."
+    "description": "Et arbeidsområde for privatlærere: grupper og enetimer, timeplan, oppgaver og retting med KI-utkast."
   },
   "hero": {
     "headline": "Elevene, oppgavene og rettingen din — på ett sted",
-    "subline": "Et arbeidsrom for privatlærere: grupper og enetimer, timeplan, oppgaver og retting med KI-utkast."
+    "subline": "Et arbeidsområde for privatlærere: grupper og enetimer, timeplan, oppgaver og retting med KI-utkast.",
+    "createWorkspace": "Opprett arbeidsområde",
+    "note": "Tidlig tilgang er gratis.",
+    "shotCaption": "Rettekøen: en elevs arbeid og KI-utkastet til kommentarer"
+  },
+  "familiar": {
+    "heading": "Kjenner du deg igjen?",
+    "homeworkBefore": "Leksene kommer som et bilde i en chat",
+    "homeworkAfter": "Leksene på plattformen, og innleverte arbeider i en rettekø",
+    "lastTimeBefore": "«Hva snakket vi om sist?»",
+    "lastTimeAfter": "Gruppens timelogg: hva dere gikk gjennom og hva som ble gitt i lekse",
+    "scheduleBefore": "Timeplanen ligger i meldinger",
+    "scheduleAfter": "Uke og måned i timeplanen, og eleven får en påminnelse dagen før timen",
+    "materialsBefore": "Materiellet settes sammen på nytt hvert år",
+    "materialsAfter": "Et kurs bygges én gang og brukes av de neste gruppene"
+  },
+  "week": {
+    "heading": "Slik ser en uke ut",
+    "assignTitle": "Du gir oppgaven",
+    "assignBody": "En leksjon eller en oppgave til en gruppe eller én elev, med frist.",
+    "doTitle": "Eleven gjør den",
+    "doBody": "Har du slått på «Sjekk», ser eleven før innlevering hvor det ble feil og hvilken regel det gjelder — men ikke svaret.",
+    "reviewTitle": "Arbeidet kommer til deg",
+    "reviewBody": "I rettekøen ligger arbeidet og et KI-utkast til kommentarer. Du godtar det, endrer det eller forkaster det.",
+    "seeTitle": "Du ser helheten",
+    "seeBody": "Fremgangen til gruppen og hver elev, og grammatikkreglene gruppen oftest bommer på.",
+    "shotCaption": "En gruppe: timeplan og timelogg"
+  },
+  "materials": {
+    "claim": "Et kurs bygges én gang",
+    "body": "I byggeverktøyet lager du leksjoner med tekst og innlesing og oppgaver av {types} typer. Utkastet og den publiserte versjonen holdes adskilt: elevene ser kurset når du publiserer det.",
+    "shotCaption": "Oppgavebyggeren"
+  },
+  "between": {
+    "claim": "Elevene jobber også mellom timene",
+    "body": "Ord og oppgaver de har bommet på, kommer tilbake i repetisjonen den dagen de begynner å glemme dem. Du ser hva de har gått gjennom og hvor de bommer.",
+    "app": "Repetisjonen fungerer i nettleseren og i mobilappen — også uten nett.",
+    "appSoon": "Repetisjonen fungerer i nettleseren; mobilappen kommer snart.",
+    "rulesSoon": "Grammatikkregler i elevens repetisjon kommer snart.",
+    "shotCaption": "Gruppens fremgang og svake regler"
+  },
+  "ai": {
+    "heading": "KI som du styrer",
+    "lead": "Du bestemmer hvilken KI elevene dine får, og hvordan arbeider rettes.",
+    "checkTitle": "«Sjekk» før innlevering",
+    "checkBody": "Du slår den på for elevene dine eller lar være, og setter et kostnadstak per elev i måneden.",
+    "assistantTitle": "Assistenten",
+    "assistantBody": "Du bestemmer hvem som har den: ingen, alle eller utvalgte grupper og elever.",
+    "decisionTitle": "Avgjørelsen om arbeidet er din",
+    "decisionBody": "KI lager et utkast til kommentarer; du godtar det, endrer det eller forkaster det. Uten ditt samtykke vurderer ikke KI noe arbeid."
+  },
+  "plans": {
+    "heading": "Abonnement",
+    "lead": "Tidlig tilgang er gratis. Prisen som vises, er det vi regner med å ta senere.",
+    "all": "Alle abonnementer for privatlærere"
+  },
+  "faq": {
+    "heading": "Spørsmål",
+    "all": "Alle spørsmål"
+  },
+  "band": {
+    "headline": "Opprett arbeidsområdet ditt",
+    "subline": "Tidlig tilgang er gratis. Uten kort."
   }
 }

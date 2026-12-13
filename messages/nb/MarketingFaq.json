@@ -51,6 +51,22 @@
     "pronunciationSessions": {
       "question": "Hvor mange økter har gratisplanen?",
       "answer": "Noen økter i måneden, for å prøve; den samme potten dekker sjekker før innlevering. Når den er brukt opp, åpner en ny økt ved starten av neste måned. Med Pluss — opptil tre økter om dagen."
+    },
+    "teachOwnStudents": {
+      "question": "Kan jeg undervise mine egne elever?",
+      "answer": "Ja. Du inviterer elever via e-post og underviser dem i grupper eller enetimer. Start gir plass til {startSeats, plural, one {# elev} other {# elever}}, Privatlærer til {tutorSeats, plural, one {# elev} other {# elever}}."
+    },
+    "teachLearnerAi": {
+      "question": "Hvem betaler for elevenes KI?",
+      "answer": "«Sjekk» på oppgavene dine betales av arbeidsområdet ditt — hvis du har slått den på; taket per elev i måneden setter du. Elever du har gitt assistenten, bruker den på din regning, de andre på sitt eget abonnement. På Start er KI for elevene på din regning ikke med."
+    },
+    "teachOwnCourse": {
+      "question": "Kan jeg laste opp mitt eget kurs?",
+      "answer": "Ditt eget kurs bygges i byggeverktøyet: leksjoner med tekst og innlesing, oppgaver av {types} typer, et utkast og en publisert versjon. En ferdig fil kan ikke lastes opp — materiellet flyttes inn i byggeverktøyet. Kurset tilhører arbeidsområdet ditt."
+    },
+    "teachEarlyAccess": {
+      "question": "Hva betyr «tidlig tilgang»?",
+      "answer": "Plattformen har så vidt åpnet, og foreløpig bruker lærere den gratis. Prisen som vises, er det vi regner med å ta senere. Et arbeidsområde åpner på Start; i tidlig tilgang slår vi på Privatlærer eller Skole når du skriver til oss."
     }
   }
 }

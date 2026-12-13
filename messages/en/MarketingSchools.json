@@ -5,6 +5,69 @@
   },
   "hero": {
     "headline": "A language school without spreadsheets and chats",
-    "subline": "Teachers, groups, schedule, courses and work review in one system."
+    "subline": "Teachers, groups, schedule, courses and work review in one system.",
+    "writeToUs": "Write to us",
+    "startAsTutor": "Start as a tutor",
+    "note": "We bring schools onto the platform when you write to us. Early access is free.",
+    "shotCaption": "A group: schedule and lesson log"
+  },
+  "roles": {
+    "heading": "Who it is for in a school",
+    "ownerTitle": "Owner",
+    "ownerBody": "Student seats, review rules and the school's AI settings.",
+    "adminTitle": "Administrator",
+    "adminBody": "Groups, students, invitations and applications.",
+    "teacherTitle": "Teacher",
+    "teacherBody": "Lessons, homework and work review.",
+    "studentTitle": "Student",
+    "studentBody": "Lessons, homework and their own progress."
+  },
+  "organization": {
+    "claim": "Groups, students and the schedule — in one system",
+    "body": "Students join by invitation or by application and are placed in groups. A week and a month schedule, teacher absences and substitutions, and a lesson log for every group.",
+    "shotCaption": "A group: schedule and lesson log"
+  },
+  "teaching": {
+    "claim": "Your own courses and your own review rules",
+    "body": "The school builds its courses in the builder and sets the time within which work is reviewed — for the whole school or for one course. Review time sits in a teacher's schedule, like a lesson.",
+    "shotCaption": "The review queue with an AI draft of remarks"
+  },
+  "picture": {
+    "claim": "See where a group is falling behind",
+    "body": "The progress of groups and of each student, the grammar rules they get wrong most often, and the review load of each teacher.",
+    "shotCaption": "Group progress and weak rules"
+  },
+  "ai": {
+    "claim": "You switch AI on — and decide what it costs",
+    "body": "«Check» before handing in — off, or on with a spending cap per student a month. The assistant — for nobody, everyone, or chosen groups and students.",
+    "draft": "For the teacher, AI prepares a draft of remarks on the work; the teacher makes the decision.",
+    "shotCaption": "The school's AI settings"
+  },
+  "data": {
+    "heading": "Data and access",
+    "rolesTitle": "Roles",
+    "rolesBody": "Owner, administrator, teacher and student — each role has its own rights.",
+    "mfaTitle": "Two-factor sign-in",
+    "mfaBody": "Sign-in with a code from an authenticator app — for any account.",
+    "deletionTitle": "Deleting data",
+    "deletionBody": "Six months after a school is closed, its data is deleted. A student can download their data and delete their account.",
+    "coursesTitle": "Your courses stay yours",
+    "coursesBody": "The courses a school creates belong to the school. Others see them only if the school shares them."
+  },
+  "next": {
+    "heading": "What comes next",
+    "billingTitle": "Paying for the plan on the site",
+    "billingBody": "For now we switch a school's plan on when you write to us; paying on the site comes later.",
+    "coursesTitle": "The platform's ready-made courses",
+    "coursesBody": "The platform's courses for your groups, next to your own."
+  },
+  "plans": {
+    "heading": "Plans",
+    "lead": "Early access is free. The price shown is what we expect to charge later.",
+    "all": "All plans for schools"
+  },
+  "band": {
+    "headline": "Tell us about your school",
+    "subline": "Write to us — we will tell you how to bring your school on in early access. Or start on your own, as a tutor."
   }
 }

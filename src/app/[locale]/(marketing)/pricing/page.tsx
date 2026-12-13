@@ -9,22 +9,21 @@ import { FeatureTile, FeatureTileGrid } from '@/features/marketing/components/fe
 import { MarketingSection } from '@/features/marketing/components/marketing-section';
 import { MoreLink } from '@/features/marketing/components/more-link';
 import { PageHero } from '@/features/marketing/components/page-hero';
-import { PlanCard } from '@/features/marketing/components/plan-card';
+import { PlanCardRow } from '@/features/marketing/components/plan-card-row';
 import { PlanTable, type PlanTableValue } from '@/features/marketing/components/plan-table';
 import { PricingTabs, type PricingPanel } from '@/features/marketing/components/pricing-tabs';
 import { PRICING_FAQ, readFaq } from '@/features/marketing/faq';
 import { MARKETING_FLAGS } from '@/features/marketing/flags';
 import { pageMetadata } from '@/features/marketing/page-metadata';
 import {
-  isPlanShown,
   parsePricingAudience,
   PLANS,
   PLANS_BY_AUDIENCE,
   PRICES_PRELIMINARY,
-  type BillingPeriod,
   type MarketingPlanId,
 } from '@/features/marketing/pricing';
-import { CONTACT_PATH, MARKETING_ROUTES, SIGN_UP_PATHS } from '@/features/marketing/routes';
+import { MARKETING_ROUTES, SIGN_UP_PATHS } from '@/features/marketing/routes';
+import { readWorkspacePlans, type PlanCardSpec } from '@/features/marketing/workspace-plans';
 import type { Locale } from '@/lib/i18n/config';
 
 type Props = {
@@ -41,14 +40,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-type CardSpec = {
-  plan: MarketingPlanId;
-  summary: string;
-  features: readonly string[];
-  action?: MarketingAction;
-  highlighted?: boolean;
-};
-
 /**
  * Plans (spec 20 §4.6): three tabs — learner (default), tutor, school — kept in the address as
  * `?for=`; the month / year switch on the learner's tab only, while schools do not pay. Every
@@ -60,13 +51,15 @@ type CardSpec = {
  * «Write to us». The «Exam» plan and its column stay out while `examTrack` is off.
  */
 export default async function PricingPage({ searchParams }: Partial<Props> = {}) {
-  const [t, tPlans, tNav, user, faq, query] = await Promise.all([
+  const [t, tPlans, tNav, user, faq, query, tutorPlans, schoolPlans] = await Promise.all([
     getTranslations('MarketingPricing'),
     getTranslations('Marketing.plans'),
     getTranslations('Marketing.nav'),
     getCurrentUser(),
     readFaq(PRICING_FAQ),
     searchParams ?? Promise.resolve({} as { for?: string | string[] }),
+    readWorkspacePlans('tutor'),
+    readWorkspacePlans('school'),
   ]);
   const initial = parsePricingAudience(query.for);
   const viewer = user ? { roles: user.roles } : null;
@@ -79,17 +72,6 @@ export default async function PricingPage({ searchParams }: Partial<Props> = {})
     href: SIGN_UP_PATHS.student,
     signUp: true,
   };
-  const createWorkspace: MarketingAction = {
-    label: t('actions.createWorkspace'),
-    href: SIGN_UP_PATHS.tutor,
-    signUp: true,
-  };
-  const startAsTutor: MarketingAction = {
-    label: t('actions.startAsTutor'),
-    href: SIGN_UP_PATHS.tutor,
-    signUp: true,
-  };
-  const writeToUs: MarketingAction = { label: t('actions.writeToUs'), href: CONTACT_PATH };
 
   // Facts the table states are read off `pricing.ts`, like the cards' (spec 20 §3.4).
   const seats = (id: MarketingPlanId): string => {
@@ -102,31 +84,15 @@ export default async function PricingPage({ searchParams }: Partial<Props> = {})
     return hours ? t('values.soundHours', { hours }) : false;
   };
 
-  const cardRow = (audience: 'student' | 'tutor' | 'school', specs: readonly CardSpec[]) => {
-    const shown = specs.filter((spec) => isPlanShown(PLANS[spec.plan], MARKETING_FLAGS));
-    const render = (billing: BillingPeriod) => (
-      <div
-        className={
-          shown.length >= 3
-            ? 'grid gap-5 md:grid-cols-2 lg:grid-cols-3'
-            : 'mx-auto grid max-w-3xl gap-5 md:grid-cols-2'
-        }
-      >
-        {shown.map((spec) => (
-          <PlanCard
-            key={spec.plan}
-            plan={spec.plan}
-            summary={spec.summary}
-            features={spec.features}
-            action={spec.action ? forViewer(spec.action) : undefined}
-            highlighted={spec.highlighted}
-            billing={billing}
-            idScope={billing === 'year' ? `${audience}-year` : audience}
-          />
-        ))}
-      </div>
-    );
-    return { month: render('month'), year: render('year') };
+  const cardRow = (audience: 'student' | 'tutor' | 'school', specs: readonly PlanCardSpec[]) => {
+    const cards = specs.map((spec) => ({
+      ...spec,
+      action: spec.action ? forViewer(spec.action) : undefined,
+    }));
+    return {
+      month: <PlanCardRow cards={cards} idScope={audience} />,
+      year: <PlanCardRow cards={cards} billing="year" idScope={`${audience}-year`} />,
+    };
   };
 
   const notes = (items: readonly { title: string; body: string }[]) => (
@@ -259,31 +225,7 @@ export default async function PricingPage({ searchParams }: Partial<Props> = {})
     { title: t('notes.moreSeatsTitle'), body: t('notes.moreSeatsBody') },
     { title: t('notes.vatWorkspaceTitle'), body: t('notes.vatWorkspaceBody') },
   ];
-  const startFeatures = [
-    t('workspace.startFeatures.teaching'),
-    t('workspace.startFeatures.ownCourses'),
-    t('workspace.startFeatures.tryAi'),
-  ];
-
-  const tutorCards = cardRow('tutor', [
-    {
-      plan: 'start',
-      summary: t('workspace.startSummaryTutor'),
-      features: startFeatures,
-      action: createWorkspace,
-    },
-    {
-      plan: 'tutor',
-      summary: t('workspace.tutorSummary'),
-      features: [
-        t('workspace.paidFeatures.everythingInStart'),
-        t('workspace.paidFeatures.ai'),
-        t('workspace.paidFeatures.learnerAi'),
-      ],
-      action: writeToUs,
-      highlighted: true,
-    },
-  ]);
+  const tutorCards = cardRow('tutor', tutorPlans);
   const tutor: PricingPanel = {
     cards: tutorCards.month,
     details: (
@@ -298,31 +240,7 @@ export default async function PricingPage({ searchParams }: Partial<Props> = {})
     ),
   };
 
-  const schoolCards = cardRow('school', [
-    {
-      plan: 'start',
-      summary: t('workspace.startSummarySchool'),
-      features: startFeatures,
-      action: startAsTutor,
-    },
-    {
-      plan: 'school',
-      summary: t('workspace.schoolSummary'),
-      features: [
-        t('workspace.paidFeatures.everythingInStart'),
-        t('workspace.paidFeatures.ai'),
-        t('workspace.paidFeatures.learnerAi'),
-      ],
-      action: writeToUs,
-      highlighted: true,
-    },
-    {
-      plan: 'largeSchool',
-      summary: t('workspace.largeSchoolSummary'),
-      features: [t('workspace.largeSchoolFeatures.everythingInSchool')],
-      action: writeToUs,
-    },
-  ]);
+  const schoolCards = cardRow('school', schoolPlans);
   const school: PricingPanel = {
     cards: schoolCards.month,
     details: (

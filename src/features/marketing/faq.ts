@@ -2,6 +2,7 @@ import 'server-only';
 
 import { getTranslations } from 'next-intl/server';
 
+import { MARKETING_FACTS } from './facts';
 import { PLANS } from './pricing';
 
 /**
@@ -10,7 +11,8 @@ import { PLANS } from './pricing';
  * `MarketingFaq.items.<id>`; answers about data must match the privacy policy.
  *
  * Step 4 of the spec brought the six the home page shows, step 5 the pronunciation page's three,
- * step 6 the payment questions of `/pricing`; step 8 adds the rest of §4.8 and the groups of `/faq`.
+ * step 6 the payment questions of `/pricing`, step 7 the «For teachers» group of `/for-tutors`; step 8
+ * adds the rest of §4.8 and the groups of `/faq`.
  * A number in an answer that `pricing.ts` holds is passed in from there, never written in the text.
  */
 export type FaqId =
@@ -24,7 +26,11 @@ export type FaqId =
   | 'payCancel'
   | 'payRefund'
   | 'micNeeded'
-  | 'pronunciationSessions';
+  | 'pronunciationSessions'
+  | 'teachOwnStudents'
+  | 'teachLearnerAi'
+  | 'teachOwnCourse'
+  | 'teachEarlyAccess';
 
 export type FaqEntry = { id: FaqId; question: string; answer: string };
 
@@ -47,6 +53,20 @@ export const PRONUNCIATION_FAQ: readonly FaqId[] = [
 
 /** The payment questions of `/pricing` (spec 20 §4.6; the «Payment» group of §4.8), in their order. */
 export const PRICING_FAQ: readonly FaqId[] = ['payFree', 'payPlus', 'payCancel', 'payRefund'];
+
+/** The «For teachers» group of §4.8, shown on `/for-tutors` (spec 20 §5.1, block 8), in its order. */
+export const TEACHER_FAQ: readonly FaqId[] = [
+  'teachOwnStudents',
+  'teachLearnerAi',
+  'teachOwnCourse',
+  'teachEarlyAccess',
+];
+
+/** Seats of a workspace plan as a number for an answer; «by agreement» plans have none. */
+function seatsOf(id: 'start' | 'tutor'): number {
+  const seats = PLANS[id].studentSeats;
+  return typeof seats === 'number' ? seats : 0;
+}
 
 /** The entries asked for, in the order asked, in the request's locale. */
 export async function readFaq(ids: readonly FaqId[]): Promise<FaqEntry[]> {
@@ -72,6 +92,22 @@ export async function readFaq(ids: readonly FaqId[]): Promise<FaqEntry[]> {
     pronunciationSessions: {
       question: t('pronunciationSessions.question'),
       answer: t('pronunciationSessions.answer'),
+    },
+    teachOwnStudents: {
+      question: t('teachOwnStudents.question'),
+      answer: t('teachOwnStudents.answer', {
+        startSeats: seatsOf('start'),
+        tutorSeats: seatsOf('tutor'),
+      }),
+    },
+    teachLearnerAi: { question: t('teachLearnerAi.question'), answer: t('teachLearnerAi.answer') },
+    teachOwnCourse: {
+      question: t('teachOwnCourse.question'),
+      answer: t('teachOwnCourse.answer', { types: MARKETING_FACTS.exerciseTypes }),
+    },
+    teachEarlyAccess: {
+      question: t('teachEarlyAccess.question'),
+      answer: t('teachEarlyAccess.answer'),
     },
   };
   return ids.map((id) => ({ id, ...all[id] }));

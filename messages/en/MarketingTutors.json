@@ -5,6 +5,68 @@
   },
   "hero": {
     "headline": "Your students, homework and review — in one place",
-    "subline": "A tutor's workspace: groups and one-to-one lessons, a schedule, homework, and work review with an AI draft."
+    "subline": "A tutor's workspace: groups and one-to-one lessons, a schedule, homework, and work review with an AI draft.",
+    "createWorkspace": "Create a workspace",
+    "note": "Early access is free.",
+    "shotCaption": "The review queue: a learner's work and the AI draft of remarks"
+  },
+  "familiar": {
+    "heading": "Sound familiar?",
+    "homeworkBefore": "Homework arrives as a photo in a chat",
+    "homeworkAfter": "Homework on the platform, and handed-in work in a review queue",
+    "lastTimeBefore": "“What did we talk about last time?”",
+    "lastTimeAfter": "The group's lesson log: what was covered and what was set",
+    "scheduleBefore": "The schedule lives in messages",
+    "scheduleAfter": "A week and a month in the schedule, and the learner is reminded the day before a lesson",
+    "materialsBefore": "Materials are put together again every year",
+    "materialsAfter": "A course is built once and serves the next groups"
+  },
+  "week": {
+    "heading": "What a week looks like",
+    "assignTitle": "You set the work",
+    "assignBody": "A lesson or an exercise for a group or for one learner, with a due date.",
+    "doTitle": "The learner does it",
+    "doBody": "If you have switched «Check» on, before handing in they see where they went wrong and which rule — but not the answer.",
+    "reviewTitle": "The work comes to you",
+    "reviewBody": "The review queue holds the work and an AI draft of remarks. You accept it, edit it or discard it.",
+    "seeTitle": "You see the picture",
+    "seeBody": "The progress of the group and of each learner, and the grammar rules the group gets wrong most often.",
+    "shotCaption": "A group: schedule and lesson log"
+  },
+  "materials": {
+    "claim": "A course is built once",
+    "body": "The builder has lessons with text and audio and {types} kinds of exercises. The draft and the published version are kept apart: learners see a course once you publish it.",
+    "shotCaption": "The exercise builder"
+  },
+  "between": {
+    "claim": "Learners keep working between lessons",
+    "body": "Words and exercises they got wrong come back in review on the day they begin to forget them. You see what they have covered and where they go wrong.",
+    "app": "Review works in the browser and in the phone app — offline too.",
+    "appSoon": "Review works in the browser; the phone app is coming soon.",
+    "rulesSoon": "Grammar rules in the learner's review are coming soon.",
+    "shotCaption": "Group progress and weak rules"
+  },
+  "ai": {
+    "heading": "AI under your control",
+    "lead": "You decide which AI your learners get and how work is reviewed.",
+    "checkTitle": "«Check» before handing in",
+    "checkBody": "You switch it on for your learners or not, and set a spending cap per learner a month.",
+    "assistantTitle": "The assistant",
+    "assistantBody": "You decide who has it: nobody, everyone, or chosen groups and learners.",
+    "decisionTitle": "The decision on the work is yours",
+    "decisionBody": "AI prepares a draft of remarks; you accept it, edit it or discard it. Without your consent AI does not mark any work."
+  },
+  "plans": {
+    "heading": "Plans",
+    "lead": "Early access is free. The price shown is what we expect to charge later.",
+    "all": "All plans for tutors"
+  },
+  "faq": {
+    "heading": "Questions",
+    "all": "All questions"
+  },
+  "band": {
+    "headline": "Create your workspace",
+    "subline": "Early access is free. No card."
   }
 }

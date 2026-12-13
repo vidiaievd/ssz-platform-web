@@ -51,6 +51,22 @@
     "pronunciationSessions": {
       "question": "How many sessions does the free plan have?",
       "answer": "A few sessions a month, to try it; the same allowance covers checks before handing in. When it runs out, a new session opens at the start of the next month. On Plus — up to three sessions a day."
+    },
+    "teachOwnStudents": {
+      "question": "Can I teach my own students?",
+      "answer": "Yes. You invite students by email and teach them in groups or one to one. Start takes up to {startSeats, plural, one {# student} other {# students}}, Tutor up to {tutorSeats, plural, one {# student} other {# students}}."
+    },
+    "teachLearnerAi": {
+      "question": "Who pays for my students' AI?",
+      "answer": "«Check» on your homework is paid from your workspace — if you have switched it on; you set the cap per student a month. Students you have given the assistant use it at your cost, the others on their own plan. On Start, AI for your students at your cost is not included."
+    },
+    "teachOwnCourse": {
+      "question": "Can I upload my own course?",
+      "answer": "Your own course is built in the builder: lessons with text and audio, {types} kinds of exercises, a draft and a published version. A ready file cannot be uploaded — the material is moved into the builder. The course belongs to your workspace."
+    },
+    "teachEarlyAccess": {
+      "question": "What does “early access” mean?",
+      "answer": "The platform is just opening, and for now teachers use it for free. The price shown is what we expect to charge later. A workspace opens on Start; during early access we switch on Tutor or School when you write to us."
     }
   }
 }
