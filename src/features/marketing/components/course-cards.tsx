@@ -12,9 +12,9 @@ const CATALOGUE_TIMEOUT_MS = 3000;
  * obsolete ones left out by the content service). The catalogue failing, slow or empty hides the
  * block and leaves the page whole (spec 20 §3.4, §6 «Состояния»).
  *
- * The visitor's token goes along when there is one. Without it the content service still answers
- * 401 to a list of containers (plan 91, finding 1.8-156), so a visitor who is not signed in sees no
- * block until that is fixed.
+ * The visitor's token goes along when there is one. Without it the content service answers the
+ * public catalogue only — public, published, neither obsolete nor archived (plan 91, 1.8-156).
+ * A stale token is still a 401, which hides the block like any other refusal.
  */
 export async function CourseCards({ limit = 3 }: { limit?: number }) {
   const courses = await readPublicCourses(limit);
