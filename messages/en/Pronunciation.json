@@ -95,6 +95,7 @@
       "quiet": "Your voice is barely heard over the noise. Speak louder or closer to the microphone.",
       "unreadable": "The recording could not be read. Record it again.",
       "not_heard": "We did not hear this very word in the sentence. Say the whole sentence clearly, as in the model.",
+      "not_heard_alone": "We did not hear this word. Say it clearly, as in the model.",
       "between_tones": "The melody lies between the two tonemes — neither the first nor the second.",
       "melody_unclear": "Could not follow the melody of the word. Say it a little slower and louder."
     },

@@ -12,6 +12,7 @@ import { syllableCount, syllablesOfWord } from '../syllables';
 import { useWordClips, useWordReference } from '../use-word-clips';
 import { useSoundSession, type TakeNotice, type TakeRecording } from '../use-sound-session';
 import { useTakeRecorder, type TakeRecorder as TakeRecorderState } from '../use-take-recorder';
+import { whyLine } from '../why-line';
 import type { SessionBudget, SessionStep, SoundSession, StepEvent, TakeResult } from '../types';
 import { ClipButtons } from './clip-buttons';
 import { TakeComparison } from './take-comparison';
@@ -166,6 +167,7 @@ export function PronunciationSession({ atomId }: { atomId?: string }) {
           take={s.take}
           attemptId={session.attemptId}
           recording={s.recording}
+          framed={s.heardOn?.step?.framed ?? true}
           onNext={() => void s.next()}
           last={session.phase === 'done' || s.take.outcome === 'stopped'}
         />
@@ -435,12 +437,15 @@ function VerdictCard({
   take,
   attemptId,
   recording,
+  framed,
   onNext,
   last,
 }: {
   take: TakeResult;
   attemptId: string;
   recording: TakeRecording | null;
+  /** The take was of a step in the carrier frame; false — the word alone, so «not heard» speaks of the word, not a phrase. */
+  framed: boolean;
   onNext: () => void;
   last: boolean;
 }) {
@@ -453,14 +458,14 @@ function VerdictCard({
   const headline = v === null || !v.measured || v.passed === null ? 'unmeasured' : v.passed ? 'passed' : 'missed';
   const tone = take.toneme?.verdict;
   const toneKey = tone === 'like_reference' || tone === 'other_tone' || tone === 'unsure' ? tone : null;
-  // Why nothing was measured (plan 91, 1.8-123); a melody between the tonemes has its tone line already.
-  const why = v !== null && !v.measured && v.unmeasured !== null && toneKey === null ? v.unmeasured : null;
+  // Why nothing was measured (plan 91, 1.8-123, 1.8-155).
+  const whyKey = whyLine(v, toneKey !== null, framed);
 
   return (
     <section className={cardClass} aria-live="polite">
       <h2 className="text-lg font-semibold text-(--ssz-text-primary)">{t(headline)}</h2>
       {toneKey !== null && <p className="text-sm text-(--ssz-text-secondary)">{t(`tone.${toneKey}`)}</p>}
-      {why !== null && <p className="text-sm text-(--ssz-text-secondary)">{t(`why.${why}`)}</p>}
+      {whyKey !== null && <p className="text-sm text-(--ssz-text-secondary)">{t(`why.${whyKey}`)}</p>}
       {take.toneme?.syllables != null && <ToneSyllablesChart syllables={take.toneme.syllables} />}
       {word !== null && (
         <TakeComparison

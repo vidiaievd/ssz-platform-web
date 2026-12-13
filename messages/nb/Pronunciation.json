@@ -95,6 +95,7 @@
       "quiet": "Stemmen høres knapt over støyen. Snakk høyere eller nærmere mikrofonen.",
       "unreadable": "Opptaket kunne ikke leses. Ta det opp på nytt.",
       "not_heard": "Vi hørte ikke akkurat dette ordet i setningen. Si hele setningen tydelig, som i modellen.",
+      "not_heard_alone": "Vi hørte ikke dette ordet. Si det tydelig, som i modellen.",
       "between_tones": "Melodien ligger mellom de to tonemene — verken det første eller det andre.",
       "melody_unclear": "Klarte ikke å følge melodien i ordet. Si det litt langsommere og høyere."
     },
