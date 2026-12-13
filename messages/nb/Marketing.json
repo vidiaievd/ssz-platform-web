@@ -38,5 +38,39 @@
       "terms": "Vilkår",
       "cookies": "Informasjonskapsler"
     }
+  },
+  "blocks": {
+    "before": "Før",
+    "after": "Nå",
+    "included": "Inkludert",
+    "notIncluded": "Ikke inkludert",
+    "shotPending": "Skjermbilde kommer",
+    "courses": {
+      "lessons": "{count, plural, one {# leksjon} other {# leksjoner}}",
+      "open": "Åpne kurset"
+    }
+  },
+  "plans": {
+    "names": {
+      "free": "Gratis",
+      "plus": "Pluss",
+      "exam": "Eksamen",
+      "start": "Start",
+      "tutor": "Privatlærer",
+      "school": "Skole",
+      "largeSchool": "Stor skole"
+    },
+    "free": "Gratis",
+    "byAgreement": "Skriv til oss",
+    "perMonth": "i måneden",
+    "perYear": "eller {price} i året",
+    "vatIncluded": "inkl. mva.",
+    "vatExcluded": "ekskl. mva.",
+    "earlyAccess": "Gratis tidlig tilgang",
+    "priceAfterEarlyAccess": "pris etter tidlig tilgang",
+    "afterLaunch": "Etter lansering",
+    "seats": "Opptil {count} elever",
+    "seatsFrom": "Fra {count} elever",
+    "soundHours": "Rundt {hours} timer uttalevurdering lyd for lyd i måneden"
   }
 }

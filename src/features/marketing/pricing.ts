@@ -120,3 +120,15 @@ export const PLANS_BY_AUDIENCE: Record<PlanAudience, readonly MarketingPlanId[]>
 export function isPlanShown(plan: MarketingPlan, flags: Record<MarketingFlag, boolean>): boolean {
   return plan.flag === undefined || flags[plan.flag];
 }
+
+/** What a plan's price line says, before any wording: free, a price, or «by agreement». */
+export type PlanPrice =
+  | { kind: 'free' }
+  | { kind: 'agreement' }
+  | { kind: 'paid'; month: number; year: number | null };
+
+export function planPrice(plan: MarketingPlan): PlanPrice {
+  if (plan.price === null) return { kind: 'agreement' };
+  if (plan.price.month === 0) return { kind: 'free' };
+  return { kind: 'paid', month: plan.price.month, year: plan.price.year };
+}

@@ -38,5 +38,39 @@
       "terms": "Умови",
       "cookies": "Cookies"
     }
+  },
+  "blocks": {
+    "before": "Було",
+    "after": "Стало",
+    "included": "Входить",
+    "notIncluded": "Не входить",
+    "shotPending": "Тут буде екран",
+    "courses": {
+      "lessons": "{count, plural, one {# урок} few {# уроки} many {# уроків} other {# уроку}}",
+      "open": "Відкрити курс"
+    }
+  },
+  "plans": {
+    "names": {
+      "free": "Безкоштовно",
+      "plus": "Плюс",
+      "exam": "Іспит",
+      "start": "Старт",
+      "tutor": "Репетитор",
+      "school": "Школа",
+      "largeSchool": "Велика школа"
+    },
+    "free": "Безкоштовно",
+    "byAgreement": "Напишіть нам",
+    "perMonth": "на місяць",
+    "perYear": "або {price} на рік",
+    "vatIncluded": "з ПДВ",
+    "vatExcluded": "без ПДВ",
+    "earlyAccess": "Ранній доступ безкоштовно",
+    "priceAfterEarlyAccess": "ціна після раннього доступу",
+    "afterLaunch": "Після запуску",
+    "seats": "{count, plural, one {До # учня} other {До # учнів}}",
+    "seatsFrom": "{count, plural, one {Від # учня} other {Від # учнів}}",
+    "soundHours": "Близько {hours} годин звуку на місяць із розбором за звуками"
   }
 }

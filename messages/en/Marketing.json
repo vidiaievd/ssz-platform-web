@@ -38,5 +38,39 @@
       "terms": "Terms",
       "cookies": "Cookies"
     }
+  },
+  "blocks": {
+    "before": "Before",
+    "after": "After",
+    "included": "Included",
+    "notIncluded": "Not included",
+    "shotPending": "Screen to come",
+    "courses": {
+      "lessons": "{count, plural, one {# lesson} other {# lessons}}",
+      "open": "Open the course"
+    }
+  },
+  "plans": {
+    "names": {
+      "free": "Free",
+      "plus": "Plus",
+      "exam": "Exam",
+      "start": "Start",
+      "tutor": "Tutor",
+      "school": "School",
+      "largeSchool": "Large school"
+    },
+    "free": "Free",
+    "byAgreement": "Write to us",
+    "perMonth": "a month",
+    "perYear": "or {price} a year",
+    "vatIncluded": "VAT included",
+    "vatExcluded": "excluding VAT",
+    "earlyAccess": "Early access free",
+    "priceAfterEarlyAccess": "price after early access",
+    "afterLaunch": "After launch",
+    "seats": "Up to {count} students",
+    "seatsFrom": "From {count} students",
+    "soundHours": "About {hours} hours of audio assessed by sounds a month"
   }
 }

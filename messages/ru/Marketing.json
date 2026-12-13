@@ -38,5 +38,39 @@
       "terms": "Условия",
       "cookies": "Cookies"
     }
+  },
+  "blocks": {
+    "before": "Было",
+    "after": "Стало",
+    "included": "Входит",
+    "notIncluded": "Не входит",
+    "shotPending": "Здесь будет экран",
+    "courses": {
+      "lessons": "{count, plural, one {# урок} few {# урока} many {# уроков} other {# урока}}",
+      "open": "Открыть курс"
+    }
+  },
+  "plans": {
+    "names": {
+      "free": "Бесплатно",
+      "plus": "Плюс",
+      "exam": "Экзамен",
+      "start": "Старт",
+      "tutor": "Репетитор",
+      "school": "Школа",
+      "largeSchool": "Крупная школа"
+    },
+    "free": "Бесплатно",
+    "byAgreement": "Напишите нам",
+    "perMonth": "в месяц",
+    "perYear": "или {price} в год",
+    "vatIncluded": "с НДС",
+    "vatExcluded": "без НДС",
+    "earlyAccess": "Ранний доступ бесплатно",
+    "priceAfterEarlyAccess": "цена после раннего доступа",
+    "afterLaunch": "После запуска",
+    "seats": "{count, plural, one {До # ученика} other {До # учеников}}",
+    "seatsFrom": "{count, plural, one {От # ученика} other {От # учеников}}",
+    "soundHours": "Около {hours} часов звука в месяц с разбором по звукам"
   }
 }
