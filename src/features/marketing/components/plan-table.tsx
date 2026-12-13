@@ -31,11 +31,13 @@ export function PlanTable({
 
   return (
     // The scrolling region is focusable so a keyboard can scroll it (axe «scrollable-region-focusable»).
+    // `relative` makes it the containing block of the cells' `sr-only` words: absolutely positioned,
+    // they would otherwise escape its clipping and widen the whole page on a phone.
     <div
       tabIndex={0}
       role="region"
       aria-label={caption}
-      className="overflow-x-auto rounded-2xl border border-border bg-surface focus-visible:outline-none focus-visible:shadow-focus-primary"
+      className="relative overflow-x-auto rounded-2xl border border-border bg-surface focus-visible:outline-none focus-visible:shadow-focus-primary"
     >
       <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
         <caption className="sr-only">{caption}</caption>

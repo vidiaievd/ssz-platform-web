@@ -32,6 +32,18 @@
       "question": "Hva er gratis?",
       "answer": "De første leksjonene i hvert kurs, ord og repetisjon, egenvurdering mot et modellsvar, og noen sjekker før levering og spørsmål til assistenten, for å prøve. Du trenger ikke kort."
     },
+    "payPlus": {
+      "question": "Hva er med i Pluss?",
+      "answer": "Alle kurs i sin helhet, sjekk før levering og assistenten uten telling — rimelig bruk, opptil tre uttaleøkter om dagen, KI-gjennomgang av skriftlig arbeid etter levering og høytlesing vurdert lyd for lyd — {hours, plural, one {rundt # time} other {rundt # timer}} lyd i måneden. Egenvurdering mot et modellsvar er fortsatt med."
+    },
+    "payCancel": {
+      "question": "Hvordan sier jeg opp Pluss?",
+      "answer": "Betaling for Pluss er ikke åpnet ennå — det er ingenting å betale nå. Når den åpner, kan du si opp når som helst: Pluss varer ut betalt periode, så går kontoen over til gratisplanen. Ordene dine, repetisjonen og leverte arbeider blir værende."
+    },
+    "payRefund": {
+      "question": "Kan jeg få pengene tilbake?",
+      "answer": "Det trekkes ingen penger ennå: betalingen er ikke åpnet. Vilkår for refusjon kommer i brukervilkårene når betalingen åpner."
+    },
     "micNeeded": {
       "question": "Trenger jeg mikrofon?",
       "answer": "Ja — den innebygde i mobilen eller den bærbare holder. Opptaket skjer rett i nettleseren, som spør om tilgang til mikrofonen én gang. Et stille sted er best: i støy tar vurderingen oftere feil."

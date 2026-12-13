@@ -66,6 +66,8 @@
     "byAgreement": "Write to us",
     "perMonth": "a month",
     "perYear": "or {price} a year",
+    "perYearOnly": "a year",
+    "yearMonthly": "≈ {price} a month — {months, plural, one {# month} other {# months}} free",
     "vatIncluded": "VAT included",
     "vatExcluded": "excluding VAT",
     "earlyAccess": "Early access free",

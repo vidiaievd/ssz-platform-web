@@ -66,6 +66,8 @@
     "byAgreement": "Skriv til oss",
     "perMonth": "i måneden",
     "perYear": "eller {price} i året",
+    "perYearOnly": "i året",
+    "yearMonthly": "≈ {price} i måneden — {months, plural, one {# måned} other {# måneder}} gratis",
     "vatIncluded": "inkl. mva.",
     "vatExcluded": "ekskl. mva.",
     "earlyAccess": "Gratis tidlig tilgang",

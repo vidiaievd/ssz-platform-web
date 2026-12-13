@@ -32,6 +32,18 @@
       "question": "What is free?",
       "answer": "The first lessons of every course, words and review, self-check against a model answer, and a few checks before handing in and questions to the assistant, to try them. No card is needed."
     },
+    "payPlus": {
+      "question": "What is in Plus?",
+      "answer": "Every course in full, checks before handing in and the assistant with no counting — fair use, up to three pronunciation sessions a day, an AI review of written work after you hand it in, and reading aloud assessed by sounds — {hours, plural, one {about # hour} other {about # hours}} of audio a month. Self-check against a model answer stays."
+    },
+    "payCancel": {
+      "question": "How do I cancel Plus?",
+      "answer": "Payment for Plus is not open yet — there is nothing to pay for now. Once it opens, you can cancel at any time: Plus runs to the end of the paid period, then your account moves to the free plan. Your words, review and handed-in work stay."
+    },
+    "payRefund": {
+      "question": "Can I get a refund?",
+      "answer": "No money is taken yet: payment is not open. Refund terms will be in the terms of use when payment opens."
+    },
     "micNeeded": {
       "question": "Do I need a microphone?",
       "answer": "Yes — the one built into your phone or laptop will do. Recording happens right in the browser, which asks for microphone access once. A quiet place is better: in noise the score is wrong more often."

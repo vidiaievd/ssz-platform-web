@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 
 import type { MarketingAction } from '../actions';
 import { MARKETING_FLAGS, type MarketingFlag } from '../flags';
-import { isPlanShown, PLANS, type MarketingPlanId } from '../pricing';
+import { isPlanShown, PLANS, type BillingPeriod, type MarketingPlanId } from '../pricing';
 import { ActionButtons } from './action-buttons';
 import { usePlanLabels } from './plan-labels';
 
@@ -19,6 +19,8 @@ export function PlanCard({
   features,
   action,
   highlighted = false,
+  billing = 'month',
+  idScope,
   flags = MARKETING_FLAGS,
 }: {
   plan: MarketingPlanId;
@@ -29,17 +31,24 @@ export function PlanCard({
   action?: MarketingAction;
   /** The plan the page recommends: a stronger border. One per row. */
   highlighted?: boolean;
+  /** Which price a plan with a yearly one shows (the learner's month / year switch, spec 20 §4.6). */
+  billing?: BillingPeriod;
+  /**
+   * Keeps the heading id unique when one plan is drawn more than once on a page («Start» on two
+   * pricing tabs, «Plus» by month and by year).
+   */
+  idScope?: string;
   flags?: Record<MarketingFlag, boolean>;
 }) {
   const labels = usePlanLabels();
   const plan = PLANS[planId];
   if (!isPlanShown(plan, flags)) return null;
 
-  const price = labels.price(plan);
+  const price = labels.price(plan, billing);
   const stage = labels.stage(plan);
   const facts = labels.facts(plan);
   const terms = labels.terms(plan);
-  const headingId = `plan-${planId}`;
+  const headingId = idScope ? `plan-${idScope}-${planId}` : `plan-${planId}`;
 
   return (
     <article

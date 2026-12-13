@@ -116,6 +116,28 @@ export const PLANS_BY_AUDIENCE: Record<PlanAudience, readonly MarketingPlanId[]>
   school: ['start', 'school', 'largeSchool'],
 };
 
+/** The tabs of `/pricing`, in their order; the first is the default. */
+export const PRICING_AUDIENCES: readonly PlanAudience[] = ['student', 'tutor', 'school'];
+
+/** The tab a `?for=` value names; anything else (absent, unknown, repeated) is the learner's tab. */
+export function parsePricingAudience(value: string | string[] | undefined): PlanAudience {
+  return typeof value === 'string' && (PRICING_AUDIENCES as readonly string[]).includes(value)
+    ? (value as PlanAudience)
+    : 'student';
+}
+
+/** How a paid plan is billed. Only learner plans have a yearly price for now (spec 20 §4.6). */
+export type BillingPeriod = 'month' | 'year';
+
+/**
+ * Months a yearly price gives free against twelve monthly ones — 2 for «twelve for the price of
+ * ten» (plan 93 §4.1 p. 7); `0` when there is no yearly price or it saves nothing.
+ */
+export function yearlyFreeMonths(plan: MarketingPlan): number {
+  if (!plan.price || plan.price.year === null || plan.price.month <= 0) return 0;
+  return Math.max(0, Math.round(12 - plan.price.year / plan.price.month));
+}
+
 /** A plan the site may show now: not announced-only, or its flag is on. */
 export function isPlanShown(plan: MarketingPlan, flags: Record<MarketingFlag, boolean>): boolean {
   return plan.flag === undefined || flags[plan.flag];

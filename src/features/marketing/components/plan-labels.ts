@@ -1,6 +1,13 @@
 import { useFormatter, useTranslations } from 'next-intl';
 
-import { CURRENCY, planPrice, type MarketingPlan, type MarketingPlanId } from '../pricing';
+import {
+  CURRENCY,
+  planPrice,
+  yearlyFreeMonths,
+  type BillingPeriod,
+  type MarketingPlan,
+  type MarketingPlanId,
+} from '../pricing';
 
 /**
  * The words around a plan's numbers, shared by `PlanCard` and `PlanTable`: its name, its price
@@ -29,11 +36,28 @@ export function usePlanLabels() {
       maximumFractionDigits: 0,
     });
 
-  /** `{ amount, period }` — «149 kr» + «a month»; `period` empty for free and by agreement. */
-  function price(plan: MarketingPlan): { amount: string; period: string; yearly: string | null } {
+  /**
+   * `{ amount, period, yearly }` — «149 kr» + «a month» + «or 1 490 kr a year»; `period` empty for
+   * free and by agreement. Billed yearly: «1 490 kr» + «a year» + «≈ 124 kr a month, 2 months
+   * free». A plan without a yearly price keeps its monthly line either way.
+   */
+  function price(
+    plan: MarketingPlan,
+    billing: BillingPeriod = 'month',
+  ): { amount: string; period: string; yearly: string | null } {
     const p = planPrice(plan);
     if (p.kind === 'free') return { amount: t('free'), period: '', yearly: null };
     if (p.kind === 'agreement') return { amount: t('byAgreement'), period: '', yearly: null };
+    if (billing === 'year' && p.year) {
+      return {
+        amount: money(p.year),
+        period: t('perYearOnly'),
+        yearly: t('yearMonthly', {
+          price: money(Math.round(p.year / 12)),
+          months: yearlyFreeMonths(plan),
+        }),
+      };
+    }
     return {
       amount: money(p.month),
       period: t('perMonth'),

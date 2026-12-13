@@ -66,6 +66,8 @@
     "byAgreement": "Напишите нам",
     "perMonth": "в месяц",
     "perYear": "или {price} в год",
+    "perYearOnly": "в год",
+    "yearMonthly": "≈ {price} в месяц — {months, plural, one {# месяц} few {# месяца} many {# месяцев} other {# месяца}} в подарок",
     "vatIncluded": "с НДС",
     "vatExcluded": "без НДС",
     "earlyAccess": "Ранний доступ бесплатно",

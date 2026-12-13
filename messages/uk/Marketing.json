@@ -66,6 +66,8 @@
     "byAgreement": "Напишіть нам",
     "perMonth": "на місяць",
     "perYear": "або {price} на рік",
+    "perYearOnly": "на рік",
+    "yearMonthly": "≈ {price} на місяць — {months, plural, one {# місяць} few {# місяці} many {# місяців} other {# місяця}} у подарунок",
     "vatIncluded": "з ПДВ",
     "vatExcluded": "без ПДВ",
     "earlyAccess": "Ранній доступ безкоштовно",
