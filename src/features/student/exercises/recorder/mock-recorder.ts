@@ -54,6 +54,8 @@ export function createMockRecorder(): MockRecorder {
     },
     isOpen: () => open,
     levels: () => (open ? new Array<number>(METER_BANDS).fill(level) : flatLevels()),
+    // The level on the browser analyser's −70…−25 dB scale; 0 is a meter that does not move.
+    loudness: () => (open && level > 0 ? -70 + 45 * level : null),
     start() {
       if (!open) return;
       calls.start += 1;

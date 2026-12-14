@@ -20,7 +20,7 @@ import {
   type TrainerWord,
   type TrainerWords,
 } from './api';
-import { AUTO_STOP_POLL_MS, createAutoStop } from './auto-stop';
+import { AUTO_STOP_POLL_MS, createAutoStop, createBackgroundEar } from './auto-stop';
 import type { WaveTrack } from './dual-wave';
 import { WordView } from './word-view';
 import { useWavePlayer, type WavePlayerDeps } from './use-wave-player';
@@ -120,6 +120,9 @@ export function PronunciationTrainer({
   const [speed, setSpeed] = useState<Speed>(1);
   const player = useWavePlayer(playerDeps);
   const port = useRef<RecorderPort | null>(null);
+  /** The room between tries: the background the next try's voice is judged against (plan 91, Ф8). */
+  const [ear] = useState(createBackgroundEar);
+  const background = useRef<number[]>([]);
   const live = useRef(true);
   const urls = useRef<string[]>([]);
   /** A try is being finished — the automatic stop and the button must not both send it. */
@@ -236,6 +239,7 @@ export function PronunciationTrainer({
       setMicError(opened);
       return;
     }
+    background.current = ear.heard(performance.now());
     port.current.start();
     setPhase('rec');
   }
@@ -311,15 +315,38 @@ export function PronunciationTrainer({
     onAuto.current = { stop: () => void finish(), silent: giveUp };
   });
 
+  // The microphone opens with the trainer, so the room is heard before the first try too; a refusal
+  // is said when «Say it» asks again.
+  useEffect(() => {
+    port.current ??= createPort();
+    const active = port.current;
+    void active.open().then((opened) => {
+      if (opened === 'ok' || port.current !== active) return;
+      active.close();
+      port.current = null;
+    });
+  }, [createPort]);
+
+  // Between tries the open microphone hears the room.
+  useEffect(() => {
+    if (phase === 'rec') return;
+    const timer = setInterval(() => {
+      const active = port.current;
+      if (active === null || !active.isOpen()) return;
+      ear.hear(active.loudness(), performance.now());
+    }, AUTO_STOP_POLL_MS);
+    return () => clearInterval(timer);
+  }, [phase, ear]);
+
   // The automatic stop listens while a try records.
   useEffect(() => {
     if (phase !== 'rec') return;
-    const auto = createAutoStop();
+    const auto = createAutoStop(undefined, background.current);
     const began = performance.now();
     const timer = setInterval(() => {
       const active = port.current;
       if (active === null) return;
-      const verdict = auto.feed(Math.max(...active.levels()), performance.now() - began);
+      const verdict = auto.feed(active.loudness(), performance.now() - began);
       if (verdict === 'go') return;
       clearInterval(timer);
       if (verdict === 'stop') onAuto.current.stop();

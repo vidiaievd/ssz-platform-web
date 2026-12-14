@@ -19,6 +19,11 @@ const MIN_DB = -70;
 const MAX_DB = -25;
 /** Voice lives in the lower part of the spectrum; the bands spread over this share of the bins. */
 const VOICE_SHARE = 0.5;
+/**
+ * The window `loudness` is the RMS of: 2048 samples, ~43 ms at 48 kHz — a syllable's loudness, not a
+ * single period's. Its own analyser, so the meter's bars keep the resolution they were tuned on.
+ */
+const LOUDNESS_FFT = 2048;
 
 type AudioContextCtor = typeof AudioContext;
 
@@ -79,6 +84,8 @@ export function createBrowserRecorder(): RecorderPort {
   let context: AudioContext | null = null;
   let analyser: AnalyserNode | null = null;
   let bins: Uint8Array<ArrayBuffer> | null = null;
+  let ear: AnalyserNode | null = null;
+  let wave: Float32Array<ArrayBuffer> | null = null;
   let opening: Promise<OpenResult> | null = null;
 
   let recorder: MediaRecorder | null = null;
@@ -96,6 +103,14 @@ export function createBrowserRecorder(): RecorderPort {
     if (analyser === null || bins === null) return flatLevels();
     analyser.getByteFrequencyData(bins);
     return bandsOf(bins);
+  }
+
+  function loudness(): number | null {
+    if (ear === null || wave === null) return null;
+    ear.getFloatTimeDomainData(wave);
+    let sum = 0;
+    for (const v of wave) sum += v * v;
+    return 10 * Math.log10(sum / wave.length + 1e-12);
   }
 
   function stopEnvelope() {
@@ -137,6 +152,8 @@ export function createBrowserRecorder(): RecorderPort {
     stream = null;
     analyser = null;
     bins = null;
+    ear = null;
+    wave = null;
     void context?.close().catch(() => undefined);
     context = null;
     if (typeof document !== 'undefined') {
@@ -181,12 +198,19 @@ export function createBrowserRecorder(): RecorderPort {
         analyser.minDecibels = MIN_DB;
         analyser.maxDecibels = MAX_DB;
         analyser.smoothingTimeConstant = 0.6;
-        context.createMediaStreamSource(opened).connect(analyser);
+        const source = context.createMediaStreamSource(opened);
+        source.connect(analyser);
         bins = new Uint8Array(analyser.frequencyBinCount);
+        ear = context.createAnalyser();
+        ear.fftSize = LOUDNESS_FFT;
+        source.connect(ear);
+        wave = new Float32Array(ear.fftSize);
         void context.resume().catch(() => undefined);
       } catch {
         analyser = null;
         bins = null;
+        ear = null;
+        wave = null;
       }
     }
 
@@ -215,6 +239,8 @@ export function createBrowserRecorder(): RecorderPort {
     isOpen: () => stream !== null,
 
     levels,
+
+    loudness,
 
     start() {
       if (stream === null || (recorder !== null && recorder.state !== 'inactive')) return;

@@ -95,7 +95,11 @@ export function PronunciationSession({ atomId }: { atomId?: string }) {
               type="button"
               className={buttonClass}
               disabled={s.phase === 'starting'}
-              onClick={() => void s.start(continuing ? undefined : atomId)}
+              onClick={() => {
+                // The microphone opens with the session: the room is heard before the first take.
+                void recorder.listen();
+                void s.start(continuing ? undefined : atomId);
+              }}
             >
               {s.phase === 'starting'
                 ? t('start.starting')
