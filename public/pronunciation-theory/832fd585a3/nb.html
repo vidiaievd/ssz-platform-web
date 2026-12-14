@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uttaleteori</title>
+<style>
+/* Onest (SIL OFL 1.1, fonts/OFL.txt): our own copy, no request to Google — offline in the app, nothing about the reader leaves. */
+@font-face{font-family:Onest;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/onest-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:Onest;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/onest-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:Onest;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/onest-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* VOICE everyday learning: calm, plain words, one step at a time, never a lecture
+   IDEA a phonetics textbook page with a music staff: a word is sung on three lines, two dots mark its toneme
+   PICTURE the real pitch line of bønder and bønner, drawn as the word plays, with the step between two dots
+   COLOUR white / deep night; ink; toneme 1 fjord blue, toneme 2 flag red, third diphthong amber
+   TYPE Onest 800 titles, Onest 400/600 text (Cyrillic and ø æ å); LAYOUT tabs, title, full-width staff band, then one reading column
+   TABS vowels: a mouth map with the learner's own vowels in grey and the error as an arrow; unstressed: a strip of the
+   recording (height = loudness, colour = vowel / nasal hum / noise) that shows where the ending has a vowel and where none */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1322);--ink:light-dark(#141a26,#e9edf7);--mut:light-dark(#566175,#9ba7be);--line:light-dark(#dfe4ee,#2a3652);--panel:light-dark(#f3f5fa,#131b2e);--band:light-dark(#e9eefb,#1a2540);--t1:light-dark(#1f4fd1,#86a9ff);--t2:light-dark(#c8102e,#ff7b8b);--t3:light-dark(#a8650a,#f2b453);--ok:light-dark(#1d7a46,#6fd39b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Onest,system-ui,sans-serif;overflow-x:clip}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:4px;max-width:1040px;margin:0 auto;padding:8px max(4vw,16px)}
+.tabs a{flex:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;color:var(--mut);text-decoration:none;font-weight:600}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--t1);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+.col{max-width:740px}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:28px 0 12px;font-weight:800;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;margin:48px 0 10px;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:19px;margin:0 0 6px;font-weight:800}
+p{margin:0 0 12px}
+.lead{font-size:19px;max-width:700px;margin-bottom:18px}
+.mut{color:var(--mut)}
+.small{font-size:14.5px;color:var(--mut)}
+.band{background:var(--panel);border-block:1px solid var(--line);padding:22px 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:680px){.two{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card.c1{border-top:5px solid var(--t1)}
+.card.c2{border-top:5px solid var(--t2)}
+.card.c3{border-top:5px solid var(--t3)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.gloss{color:var(--mut);font-size:15px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:Onest,system-ui,sans-serif}
+.say,.hum{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 12px;margin:3px 4px 3px 0;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:600 16px Onest,system-ui,sans-serif;cursor:pointer;vertical-align:middle}
+.say::before{content:"";width:0;height:0;border-left:10px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent;opacity:.8}
+.hum{font-weight:400;color:var(--mut);padding:0 14px}
+.hum::before{content:"♪";font-size:18px;line-height:1}
+.say:hover,.hum:hover{border-color:var(--mut)}
+.say.on,.hum.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.say.sel{box-shadow:0 0 0 2px var(--ink) inset}
+.say:disabled,.hum:disabled{opacity:.45;cursor:default}
+.say.big{font-size:20px;min-height:52px;padding:0 20px 0 16px}
+.tn{display:inline-block;padding:1px 9px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;color:var(--bg);vertical-align:1px}
+.tn.t1{background:var(--t1)}
+.tn.t2{background:var(--t2)}
+.words{margin:8px 0 4px}
+.sum{border:2px solid var(--ink);border-radius:16px;padding:14px 18px;margin:0 0 22px;max-width:740px}
+.sum p{margin:6px 0}
+.callout{border-left:4px solid var(--ink);padding:4px 0 4px 16px;margin:18px 0}
+.how{margin:14px 0 0;padding-left:20px;font-size:15.5px}
+.how li{margin-bottom:6px}
+.pairs{width:100%;border-collapse:collapse;margin:8px 0}
+.pairs td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.pairs td.g{color:var(--mut);font-size:15px}
+@media(max-width:680px){.pairs tr{display:grid;grid-template-columns:1fr;padding:6px 0;border-bottom:1px solid var(--line)}.pairs td{border:0;padding:2px 0}}
+ol.rules{padding-left:22px}
+ol.rules>li{margin-bottom:20px}
+.viewer{margin-top:10px}
+.cap{font-size:14px;color:var(--mut);margin:4px 0 0;min-height:22px}
+.quiz{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:10px}
+.quiz .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.choice{min-height:52px;padding:0 18px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Onest,system-ui,sans-serif;cursor:pointer}
+.choice.c1{border-color:var(--t1)}
+.choice.c2{border-color:var(--t2)}
+.choice:disabled{cursor:default;opacity:.55}
+.choice.picked{opacity:1;box-shadow:0 0 0 3px var(--ink) inset}
+.fb{min-height:26px;font-weight:600;margin:0}
+.fb.good{color:var(--ok)}
+.fb.bad{color:var(--t2)}
+.next{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font:600 16px Onest,system-ui,sans-serif;cursor:pointer}
+table.read{width:100%;border-collapse:collapse}
+table.read th{text-align:left;font-size:14px;color:var(--mut);font-weight:600;padding:6px 8px 6px 0;border-bottom:1px solid var(--line)}
+table.read td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+@media(max-width:600px){table.read thead{display:none}table.read tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}table.read td{border:0;padding:2px 0}}
+.ipa{font-weight:600;white-space:nowrap}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.spell{font-weight:600;letter-spacing:.14em;color:var(--mut);white-space:nowrap}
+.spell b{color:var(--t2);font-weight:800}
+.mark{display:inline-block;font-size:13px;line-height:1.5;font-weight:600;letter-spacing:0;padding:1px 10px;border-radius:999px;border:1.5px solid;white-space:nowrap;vertical-align:4px}
+h2 .mark{margin-left:8px}
+.mark.ok{color:var(--ok)}
+.mark.part{color:var(--t3)}
+.mark.ear{color:var(--mut)}
+.acc{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 12px;margin:3px 4px 3px 0;border:1.5px dashed var(--mut);border-radius:999px;background:var(--bg);color:var(--ink);font:400 16px Onest,system-ui,sans-serif;cursor:pointer;vertical-align:middle}
+.acc::before{content:"";width:0;height:0;border-left:9px solid var(--t2);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.acc small{font-size:12px;color:var(--mut)}
+.acc:hover{border-color:var(--ink)}
+.acc.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.acc.on small{color:var(--bg)}
+.lab{display:inline-block;min-width:92px;font-size:14px;color:var(--mut)}
+.err{background:var(--panel);border-radius:12px;padding:10px 14px;margin:10px 0 0}
+.err p{margin:0 0 4px}
+.pair{display:inline-flex;align-items:center;flex-wrap:wrap;gap:2px 0;margin:0 14px 4px 0}
+.pair .dash{color:var(--mut);margin:0 4px 0 0}
+.strips{display:grid;gap:6px;margin:6px 0 4px}
+.srow{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);align-items:center;gap:12px}
+@media(max-width:600px){.srow{grid-template-columns:minmax(0,1fr);gap:0}}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mut);margin:6px 0 0}
+.key i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+.vk,.ck{min-width:56px;min-height:48px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 20px Onest,system-ui,sans-serif;cursor:pointer}
+.vk[aria-pressed=true],.ck[aria-pressed=true]{border-color:var(--t1);box-shadow:0 0 0 2px var(--t1) inset}
+.vpanel{min-height:150px}
+.vpanel h3{margin-top:10px}
+#vmap2 .pt,#cmap .pt{cursor:pointer}
+.abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin:12px 0 4px}
+.ab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:66px;padding:6px 4px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:400 13px/1.2 Onest,system-ui,sans-serif;cursor:pointer;text-decoration:none;text-align:center}
+.ab b{font-size:21px;font-weight:800;letter-spacing:.02em}
+.ab small{color:var(--mut);font-size:13px}
+.ab:hover{border-color:var(--mut)}
+.ab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ab.on small{color:var(--bg)}
+footer{margin:56px 0 40px;padding-top:14px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+</style>
+<script>
+// The app passes its theme (?theme=light|dark); without it the page follows the system.
+{ const t = new URLSearchParams(location.search).get('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; }
+</script>
+</head>
+<body>
+<nav class="top" aria-label="Emner"><div class="tabs"><a href="#vokaler" id="tab-vokaler">Vokaler</a><a href="#trykklett" id="tab-trykklett">Trykklette stavelser</a><a href="#diftonger" id="tab-diftonger">Diftonger</a><a href="#konsonanter" id="tab-konsonanter">Nye konsonanter</a><a href="#kjente" id="tab-kjente">Kjente konsonanter</a><a href="#lesing" id="tab-lesing">Lesing</a><a href="#tonemer" id="tab-tonemer">Tonemer</a></div></nav>
+
+<main id="vokaler" hidden>
+  <div class="wrap">
+    <h1>Vokaler: nye lyder og lengde</h1>
+    <p class="lead">Norsk har ni vokalbokstaver: a, e, i, o, u, y, æ, ø, å. Russisk og ukrainsk har ikke egne vokaler som y, u, ø og æ — dem må du lære fra bunnen av. Og nesten hver trykksterk vokal er enten lang eller kort, og det endrer ordet: <i lang="nb">tak</i> og <i lang="nb">takk</i> er to forskjellige ord.</p>
+    <div class="sum">
+      <p><b>Kort fortalt</b></p>
+      <p><b lang="nb">y</b> — tungen som for [i], leppene som for [u].</p>
+      <p><b lang="nb">u</b> — mellom [u] og [ju]: tungen midt i munnen. Russisk «у» [u] skrives <b lang="nb">o</b> på norsk.</p>
+      <p><b lang="nb">ø</b> — tungen som for [e], leppene runde.</p>
+      <p><b lang="nb">æ</b> — bredere enn [e], nesten [a]. <b lang="nb">e</b> foran <b lang="nb">r</b> lyder ofte likt: <i lang="nb">er, her</i>.</p>
+      <p><b>Lang e</b> — trangere enn russisk «э» [ɛ], nærmere [i].</p>
+      <p><b>En lang vokal</b> er halvannen til to ganger så lang som en kort. Etter en kort vokal er konsonanten lang.</p>
+      <p class="small">Merker ved emnene: <span class="mark ok">med vurdering</span> — i uttaleøkten og i lesetreneren vurderer appen denne lyden; <span class="mark ear">sammenlign på gehør</span> — vurderes ikke ennå, sammenlign deg selv med forbildet.</p>
+    </div>
+  </div>
+  <section class="band" aria-label="Munnkart: norske vokaler og typiske feil">
+    <div class="wrap">
+      <div class="two">
+        <div class="card"><svg id="vmap2" viewBox="0 0 360 270" role="img" aria-label="Munnkart: norske vokaler i farge, russiske og ukrainske i grått"></svg></div>
+        <div>
+          <p style="font-weight:600;margin-bottom:6px">Munnkart: hvor tungen er, og hva leppene gjør. Norske vokaler i farge, russiske og ukrainske i grått. Velg en lyd: du hører et ord, og en pil viser hvor vanen drar lyden.</p>
+          <p class="small">Til venstre — tungen fremme, til høyre — bak. Øverst er munnen nesten lukket, nederst åpen. Ring betyr runde lepper, prikk betyr ikke runde. En skisse, ikke en måling.</p>
+          <div class="row" role="group" aria-label="Lyd på kartet" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">
+            <button class="vk" data-k="y" lang="nb" aria-pressed="true">y</button><button class="vk" data-k="u" lang="nb" aria-pressed="false">u</button><button class="vk" data-k="ø" lang="nb" aria-pressed="false">ø</button><button class="vk" data-k="æ" lang="nb" aria-pressed="false">æ</button><button class="vk" data-k="e" lang="nb" aria-pressed="false" aria-label="lang e">eː</button>
+          </div>
+          <div class="vpanel" id="vpanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="col">
+    <h2>1. y — [i] med runde lepper<span class="mark part">med vurdering · i noen ord</span></h2>
+    <p>Si en lang [i]. Uten å flytte tungen runder du leppene og skyver dem litt fram, som for [u]. Da får du <i lang="nb">y</i>. Tungen blir liggende høyt og fremme — bare leppene endrer seg.</p>
+    <p class="words"><button class="say" data-w="by" lang="nb">by</button><button class="say" data-w="lys" lang="nb">lys</button><button class="say" data-w="ny" lang="nb">ny</button><button class="say" data-w="nytt" lang="nb">nytt</button> <span class="gloss">(kort y i nytt)</span></p>
+    <p>Hør på trappen: først blir leppene runde, så går tungen bakover.</p>
+    <p class="words"><button class="say" data-w="lin" lang="nb">lin</button> <span class="mut">→ runde lepper →</span> <button class="say" data-w="lyn" lang="nb">lyn</button> <span class="mut">→ tungen til midten →</span> <button class="say" data-w="lun" lang="nb">lun</button></p>
+    <div class="err">
+      <p><b>Feil.</b> Russisktalende sier ofte [ju] eller [u] (russisk «ю», «у»): tungen går bakover sammen med leppene, og <i lang="nb">by</i> lyder som [bʲu]. Ukrainsktalende sier oftere [i] (ukrainsk «і»): leppene blir ikke runde.</p>
+      <p><span class="lab">med aksent</span><button class="acc" data-a="r_by.mp3">[bʲu] <small>russ.</small></button><button class="acc" data-a="u_by.mp3">[bi] <small>ukr.</small></button><button class="acc" data-a="r_lys.mp3">[lʲus] <small>russ.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">Appen vurderer ikke y i alle ord: i noen ord blander den selv y med i og u. Der det ikke er noen vurdering, sammenligner du på gehør.</p>
+
+    <h2>2. u — mellom [u] og [ju]<span class="mark ok">med vurdering</span></h2>
+    <p>Norsk <i lang="nb">u</i> er ikke russisk «у» [u]. Tungen er midt i munnen: ikke fremme, som for [i], og ikke bak, som for [u]. Leppene er runde og samlet til en liten ring, men ikke skjøvet fram som et rør. Det hjelper å si «ю» [ju] uten [j] i begynnelsen.</p>
+    <p class="words"><button class="say" data-w="du" lang="nb">du</button><button class="say" data-w="hus" lang="nb">hus</button><button class="say" data-w="ut" lang="nb">ut</button><button class="say" data-w="bru" lang="nb">bru</button><button class="say" data-w="hund" lang="nb">hund</button> <span class="gloss">(kort u i hund)</span></p>
+    <p>Russisk [u] finnes også på norsk, men skrives med <b lang="nb">o</b>. Derfor blir det et annet ord med russisk [u]:</p>
+    <p><span class="pair"><button class="say" data-w="du" lang="nb">du</button><span class="dash">—</span><button class="say" data-w="do" lang="nb">do</button></span><span class="gloss">pronomen — toalett</span><br><span class="pair"><button class="say" data-w="hus" lang="nb">hus</button><span class="dash">—</span><button class="say" data-w="hos" lang="nb">hos</button></span><span class="gloss">bygning — preposisjon</span><br><span class="pair"><button class="say" data-w="bu" lang="nb">bu</button><span class="dash">—</span><button class="say" data-w="bo" lang="nb">bo</button></span><span class="gloss">bod — å bo</span></p>
+    <div class="err">
+      <p><b>Feil.</b> Russisk [u] langt bak, med leppene skjøvet fram: <i lang="nb">du</i> lyder som [du], altså som <i lang="nb">do</i>. Det motsatte skjer også — en full [ju] med [j] først.</p>
+      <p><span class="lab">med aksent</span><button class="acc" data-a="r_du.mp3">[du] <small>russ.</small></button><button class="acc" data-a="r_hus.mp3">[xus] <small>russ.</small></button></p>
+    </div>
+
+    <h2>3. ø — [e] med runde lepper<span class="mark ok">med vurdering</span></h2>
+    <p>Si [e]. Uten å flytte tungen runder du leppene. Tungen blir liggende fremme. En kort <i lang="nb">ø</i> er litt bredere: munnen er litt mer åpen.</p>
+    <p class="words"><button class="say" data-w="søt" lang="nb">søt</button><button class="say" data-w="brød" lang="nb">brød</button><button class="say" data-w="før" lang="nb">før</button><button class="say" data-w="øl" lang="nb">øl</button><button class="say" data-w="søster" lang="nb">søster</button> <span class="gloss">(kort ø i søster)</span></p>
+    <p>Et par der bare leppene er forskjellige:</p>
+    <p><span class="pair"><button class="say" data-w="ser" lang="nb">ser</button><span class="dash">—</span><button class="say" data-w="sør" lang="nb">sør</button></span><span class="gloss">verb — himmelretning</span></p>
+    <div class="err">
+      <p><b>Feil.</b> [o] eller [jo] (russisk «о», «ё»): tungen går bakover sammen med leppene. <i lang="nb">før</i> lyder som [fʲor], <i lang="nb">søt</i> som [sʲot].</p>
+      <p><span class="lab">med aksent</span><button class="acc" data-a="r_fo_r.mp3">[fʲor] <small>russ.</small></button><button class="acc" data-a="r_so_t.mp3">[sʲot] <small>russ.</small></button></p>
+    </div>
+
+    <h2>4. æ — bredere enn [e]<span class="mark ok">lang — med vurdering</span> <span class="mark ear">kort — sammenlign på gehør</span></h2>
+    <p>Begynn med [e] og senk kjeven, så munnen blir nesten like åpen som for [a]. Tungen blir liggende fremme, leppene er ikke runde.</p>
+    <p class="words"><button class="say" data-w="vær" lang="nb">vær</button> <span class="mut">— og i <i lang="nb">være, lærer, ærlig</i></span></p>
+    <p>Den samme lyden skrives svært ofte <b lang="nb">e</b> foran <b lang="nb">r</b>:</p>
+    <p class="words"><button class="say" data-w="er" lang="nb">er</button><button class="say" data-w="her" lang="nb">her</button><button class="say" data-w="der" lang="nb">der</button><button class="say" data-w="hver" lang="nb">hver</button></p>
+    <p>Og nesten alltid når det kommer enda en konsonant etter <i lang="nb">r</i> — da er <i lang="nb">æ</i> kort:</p>
+    <p class="words"><button class="say" data-w="sterk" lang="nb">sterk</button><button class="say" data-w="ferdig" lang="nb">ferdig</button><button class="say" data-w="verden" lang="nb">verden</button></p>
+    <p>Men ikke overalt: i <i lang="nb">ser, mer, fler</i> er det vanlig lang <i lang="nb">e</i> (om den — i neste avsnitt).</p>
+    <p class="words"><button class="say" data-w="ser" lang="nb">ser</button><button class="say" data-w="mer" lang="nb">mer</button></p>
+    <p>To forskjellige e-er i samme ramme:</p>
+    <p><span class="pair"><button class="say" data-w="se" lang="nb">se</button><span class="dash">—</span><button class="say" data-w="sær" lang="nb">sær</button></span></p>
+    <div class="err">
+      <p><b>Feil.</b> Russisk «э» [ɛ]: munnen er for lite åpen. <i lang="nb">her</i> lyder som [xɛr], <i lang="nb">er</i> som [ɛr].</p>
+      <p><span class="lab">med aksent</span><button class="acc" data-a="r_er.mp3">[ɛr] <small>russ.</small></button><button class="acc" data-a="r_her.mp3">[xɛr] <small>russ.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">Lang æ vurderer appen. Kort æ vurderer den ikke: selv folk med norsk som morsmål får ofte lav vurdering på den, så den sammenligner du på gehør.</p>
+
+    <h2>5. Lang e — trangere enn [ɛ]<span class="mark ear">sammenlign på gehør</span></h2>
+    <p>Norsk lang <i lang="nb">e</i> er trang: munnen er mindre åpen enn for russisk «э» [ɛ], og lyden ligger nærmere [i]. Leppene er litt strukket, som i et smil.</p>
+    <p class="words"><button class="say" data-w="se" lang="nb">se</button><button class="say" data-w="tre" lang="nb">tre</button><button class="say" data-w="pen" lang="nb">pen</button><button class="say" data-w="ser" lang="nb">ser</button></p>
+    <p>Kort <i lang="nb">e</i> er en vanlig [ɛ]:</p>
+    <p class="words"><button class="say" data-w="penn" lang="nb">penn</button><button class="say" data-w="fem" lang="nb">fem</button><button class="say" data-w="hjem" lang="nb">hjem</button></p>
+    <div class="err">
+      <p><b>Feil.</b> Åpen [ɛ] i lang e: <i lang="nb">se</i> lyder som [sɛ], og forskjellen mellom <i lang="nb">e</i> og <i lang="nb">æ</i> forsvinner.</p>
+      <p><span class="lab">med aksent</span><button class="acc" data-a="r_se.mp3">[sɛ] <small>russ.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">For denne lyden vurderer appen bare lengden. Trang e og [ɛ] skiller den ikke — sammenlign på gehør.</p>
+
+    <h2>6. Lang og kort vokal<span class="mark ok">med vurdering · ord alene</span></h2>
+    <p>En trykksterk stavelse i et norsk ord har alltid én av to former: <b>lang vokal</b> — eller <b>kort vokal og lang konsonant etter</b>. Noen mellomlengde, som på russisk, finnes ikke. En lang vokal er halvannen til to ganger så lang som en kort.</p>
+    <table class="pairs"><tbody>
+      <tr><td><span class="pair"><button class="say" data-w="tak" lang="nb">tak</button><span class="dash">—</span><button class="say" data-w="takk" lang="nb">takk</button></span></td></tr>
+      <tr><td><span class="pair"><button class="say" data-w="mat" lang="nb">mat</button><span class="dash">—</span><button class="say" data-w="matt" lang="nb">matt</button></span></td></tr>
+      <tr><td><span class="pair"><button class="say" data-w="hat" lang="nb">hat</button><span class="dash">—</span><button class="say" data-w="hatt" lang="nb">hatt</button></span></td></tr>
+      <tr><td><span class="pair"><button class="say" data-w="fin" lang="nb">fin</button><span class="dash">—</span><button class="say" data-w="finn" lang="nb">finn</button></span></td></tr>
+      <tr><td><span class="pair"><button class="say" data-w="pen" lang="nb">pen</button><span class="dash">—</span><button class="say" data-w="penn" lang="nb">penn</button></span></td></tr>
+    </tbody></table>
+    <p style="margin-top:14px">Slik ser det ut i et opptak. Trykk på et ord — en markør går langs stripen.</p>
+    <div class="strips" data-group="len">
+      <div class="srow"><span><button class="say" data-w="pen" data-s="s-pen" lang="nb">pen</button></span><svg class="strip" id="s-pen" data-f="w_pen.mp3" viewBox="0 0 560 64" role="img" aria-label="pen: lang vokal, kort n"></svg></div>
+      <div class="srow"><span><button class="say" data-w="penn" data-s="s-penn" lang="nb">penn</button></span><svg class="strip" id="s-penn" data-f="w_penn.mp3" viewBox="0 0 560 64" role="img" aria-label="penn: kort vokal, lang n"></svg></div>
+      <div class="srow"><span><button class="say" data-w="fin" data-s="s-fin" lang="nb">fin</button></span><svg class="strip" id="s-fin" data-f="w_fin.mp3" viewBox="0 0 560 64" role="img" aria-label="fin: lang vokal"></svg></div>
+      <div class="srow"><span><button class="say" data-w="finn" data-s="s-finn" lang="nb">finn</button></span><svg class="strip" id="s-finn" data-f="w_finn.mp3" viewBox="0 0 560 64" role="img" aria-label="finn: kort vokal"></svg></div>
+    </div>
+    <p class="key"><span><i style="background:var(--t1)"></i>vokal</span><span><i style="background:var(--mut)"></i>summing av n</span><span><i style="background:var(--line)"></i>sus: p, f</span></p>
+    <p style="margin-top:10px">I <i lang="nb">pen</i> er vokalen lang og <i lang="nb">n</i> kort. I <i lang="nb">penn</i> er det omvendt: vokalen er kort, og <i lang="nb">n</i> trekkes ut. Også i <i lang="nb">fin</i> og <i lang="nb">finn</i> er vokalen lengre i det første ordet. En lang vokal lyder ofte også annerledes: i <i lang="nb">pen</i> er e trang, i <i lang="nb">penn</i> er den en vanlig [ɛ].</p>
+    <h3 style="margin-top:22px">Slik ser du det på skrivemåten</h3>
+    <ol class="rules">
+      <li><b>Dobbel konsonant — vokalen foran er kort:</b> <i lang="nb">takk, matt, penn, nytt</i>.</li>
+      <li><b>Én konsonant på slutten av ordet eller mellom vokaler — som regel lang:</b> <i lang="nb">tak, mat, pen, lese, gate</i>.</li>
+      <li><b>Unntak er korte, vanlige ord:</b> i dem er vokalen kort, selv om det bare står én konsonant.<div class="words"><button class="say" data-w="han" lang="nb">han</button><button class="say" data-w="skal" lang="nb">skal</button><button class="say" data-w="vil" lang="nb">vil</button><button class="say" data-w="til" lang="nb">til</button></div></li>
+      <li><b>m dobles ikke på slutten av ord:</b> <i lang="nb">fem, hjem, som</i> — vokalen er kort.</li>
+    </ol>
+    <div class="err">
+      <p><b>Feil.</b> Alle trykksterke vokaler får samme mellomlengde, og dobbel konsonant trekkes ikke ut: <i lang="nb">tak</i> og <i lang="nb">takk</i> lyder likt — [tak]. Trekk den lange vokalen ut uten frykt: for et russisk øre virker den for lang, for et norsk øre er den normal.</p>
+      <p><span class="lab">med aksent</span><button class="acc" data-a="r_tak.mp3">[tak] <small>russ.</small></button><button class="acc" data-a="r_fin.mp3">[fʲin] <small>russ.</small></button></p>
+    </div>
+    <p style="margin-top:12px">Øvelse: les parene og bank i bordet på hver vokal — to slag for en lang, ett for en kort.</p>
+    <p class="small">Appen vurderer lengden i et ord som sies alene. I en setning gjør den det ikke ennå: der sammenligner du på gehør.</p>
+
+    <h2>7. Test deg selv</h2>
+    <p>Hør på ordet og velg hvilket du hørte.</p>
+    <div class="quiz" id="vq" data-pairs="tak,takk;mat,matt;hat,hatt;fin,finn;pen,penn;lyn,lun;by,bu;bu,bo;ser,sør;du,do">
+      <div class="head"><b class="pq-num"></b><span class="small pq-score"></span></div>
+      <div class="row"><button class="say big pq-play">Hør</button></div>
+      <div class="row pq-choices"></div>
+      <p class="fb pq-fb" aria-live="polite"></p>
+      <div class="row pq-after" hidden></div>
+      <button class="next pq-next" hidden>Neste</button>
+    </div>
+  </div></div>
+</main>
+
+<main id="trykklett" hidden>
+  <div class="wrap">
+    <h1>Trykklette stavelser: svak e og stavelse uten vokal</h1>
+    <p class="lead">Den trykksterke stavelsen i et norsk ord er sterk og tydelig. Bokstaven e i en trykklett stavelse er det motsatte: en kort, svak lyd. Noen ganger er det ingen vokal der i det hele tatt, og stavelsen bæres av en n alene. De andre trykklette vokalene — a, i, o, u — beholder hele lyden sin, uten russisk «akanje» (der trykklett o blir til a).</p>
+    <div class="sum">
+      <p><b>Kort fortalt</b></p>
+      <p><b>Trykklett e</b> — en kort, svak lyd, munnen er avslappet: <i lang="nb">skole, komme</i>. Ikke en tydelig [ɛ].</p>
+      <p><b>-en</b> etter t, d, s, n, l — ofte bare n uten vokal: <i lang="nb">hesten</i> ≈ «hest-n». Etter k, g, p — svak e og n: <i lang="nb">fisken</i>.</p>
+      <p><b>-ende</b>: d lyder ikke — <i lang="nb">femtende</i>.</p>
+      <p><b>Trykklett o, a, i, u</b> blir ikke til [a] eller [i]: <i lang="nb">kontor, lampa</i>.</p>
+      <p class="small">Merker ved emnene: <span class="mark ok">med vurdering</span> — appen vurderer lyden; <span class="mark ear">sammenlign på gehør</span> — vurderes ikke ennå, sammenlign deg selv med forbildet.</p>
+    </div>
+  </div>
+  <section class="band" aria-label="Lydstripe: er det en vokal i endelsen -en">
+    <div class="wrap">
+      <p style="font-weight:600;max-width:740px">Hvor er vokalen i endelsen? Trykk på et ord — en markør går langs stripen.</p>
+      <div class="strips" data-group="en">
+        <div class="srow"><span><button class="say" data-w="hesten" data-s="s-hesten" lang="nb">hesten</button> <span class="small">norsk</span></span><svg class="strip" id="s-hesten" data-f="w_hesten.mp3" viewBox="0 0 560 64" role="img" aria-label="hesten: rett etter t kommer summingen av n, nesten ingen vokal"></svg></div>
+        <div class="srow"><span><button class="say" data-w="fisken" data-s="s-fisken" lang="nb">fisken</button> <span class="small">norsk</span></span><svg class="strip" id="s-fisken" data-f="w_fisken.mp3" viewBox="0 0 560 64" role="img" aria-label="fisken: etter k en kort svak vokal, så n"></svg></div>
+        <div class="srow"><span><button class="acc" data-a="r_hesten.mp3" data-s="s-rhesten">[ˈxɛstɛn] <small>russ.</small></button></span><svg class="strip" id="s-rhesten" data-f="r_hesten.mp3" viewBox="0 0 560 64" role="img" aria-label="hesten med aksent: lang vokal i endelsen"></svg></div>
+      </div>
+      <p class="key"><span><i style="background:var(--t1)"></i>vokal</span><span><i style="background:var(--mut)"></i>summing av n</span><span><i style="background:var(--line)"></i>sus: h, s, t, k, f</span><span>tomt — stillhet</span></p>
+      <ul class="how col">
+        <li><b>hesten</b>: etter pausen i <i lang="nb">t</i> kommer summingen av <i lang="nb">n</i> nesten med en gang. Det er ingen vokal, eller den så vidt skimtes — stavelsen bæres av <i lang="nb">n</i> alene.</li>
+        <li><b>fisken</b>: etter <i lang="nb">k</i> en kort, svak vokal, så <i lang="nb">n</i>. Det er også riktig.</li>
+        <li><b>[ˈxɛstɛn]</b> med aksent: en lang, tydelig [ɛ] i endelsen. Det er feilen.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="col">
+    <h2>1. Svak e<span class="mark ear">sammenlign på gehør</span></h2>
+    <p>Bokstaven <i lang="nb">e</i> uten trykk — på slutten av ord og i endelser — lyder kort og svakt. Tungen og leppene er avslappet, munnen åpnes nesten ikke. Den trykksterke stavelsen er sterk, og endelsen sies liksom i forbifarten: <b>SKO</b>-le, <b>KOM</b>-me. Lyden kalles schwa, tegnet er [ə].</p>
+    <p class="words"><button class="say" data-w="skole" lang="nb">skole</button><button class="say" data-w="komme" lang="nb">komme</button><button class="say" data-w="lampe" lang="nb">lampe</button><button class="say" data-w="fiske" lang="nb">fiske</button><button class="say" data-w="kaffe" lang="nb">kaffe</button></p>
+    <p>Slik lyder også e i endelsene <b>-er</b>, <b>-el</b>, <b>-en</b>:</p>
+    <p class="words"><button class="say" data-w="sitter" lang="nb">sitter</button><button class="say" data-w="vinter" lang="nb">vinter</button><button class="say" data-w="onkel" lang="nb">onkel</button><button class="say" data-w="sykkel" lang="nb">sykkel</button><button class="say" data-w="fisken" lang="nb">fisken</button></p>
+    <p>Det er en av de vanligste lydene i språket — den finnes i hvert tredje ord: <i lang="nb">ikke, mange, alle, bare</i>.</p>
+    <div class="err">
+      <p><b>Feil.</b> En full, tydelig [ɛ] — særlig hos ukrainsktalende: på ukrainsk svekkes ikke trykklette vokaler. Endelsen får et ekstra trykk, og ordet høres ut som det blir sagt «stavelse for stavelse». Russisktalende sier av og til en lyd nær [i] i stedet for svak e.</p>
+      <p><span class="lab">med aksent</span><button class="acc" data-a="u_komme.mp3">[ˈkɔmːɛ] <small>ukr.</small></button><button class="acc" data-a="r_komme.mp3">[ˈkomːɛ] <small>russ.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">Appen skiller ennå ikke svak e fra full [ɛ] — sammenlign på gehør.</p>
+
+    <h2>2. -en: svak e eller bare n<span class="mark ear">sammenlign på gehør</span></h2>
+    <p>I endelsen <b>-en</b> forsvinner vokalen ofte helt. Etter <i lang="nb">t, d, s, n, l</i> står tungespissen allerede der <i lang="nb">n</i> trenger den — på tannkjøttet bak overtennene. Derfor bæres stavelsen av <i lang="nb">n</i> alene: lang, klangfull, gjennom nesen. En slik n kalles stavelsesbærende, tegnet er [n̩].</p>
+    <p class="words"><button class="say" data-w="hesten" lang="nb">hesten</button><button class="say" data-w="nesten" lang="nb">nesten</button><button class="say" data-w="gutten" lang="nb">gutten</button><button class="say" data-w="siden" lang="nb">siden</button><button class="say" data-w="uten" lang="nb">uten</button><button class="say" data-w="tusen" lang="nb">tusen</button><button class="say" data-w="skolen" lang="nb">skolen</button><button class="say" data-w="mannen" lang="nb">mannen</button></p>
+    <p>Etter <i lang="nb">k, g, p</i> hører man som regel svak e og så <i lang="nb">n</i>:</p>
+    <p class="words"><button class="say" data-w="fisken" lang="nb">fisken</button><button class="say" data-w="dagen" lang="nb">dagen</button></p>
+    <p><b>Begge deler er riktig.</b> Feil er bare en full, tydelig [ɛn].</p>
+    <p><b>Slik sier du det.</b> Si <i lang="nb">t</i>, og uten å løfte tungespissen fra tannkjøttet bak tennene slipper du stemmen ut gjennom nesen: «hest-n». Munnen åpnes ikke, tungen beveger seg ikke.</p>
+    <p>Etter <i lang="nb">r</i> er det det samme, bare at tungespissen er bøyd bakover (slike lyder står under fanen «Nye konsonanter»): <i lang="nb">verden</i> [ˈvæɖɳ̩]. I <i lang="nb">morgen</i> lyder heller ikke <i lang="nb">g</i>: [ˈmoːɳ̩].</p>
+    <p class="words"><button class="say" data-w="verden" lang="nb">verden</button><button class="say" data-w="morgen" lang="nb">morgen</button></p>
+    <p class="small">Sjeldnere forsvinner e på samme måte foran <i lang="nb">l</i> — i ord på -else: <i lang="nb">følelse</i> [ˈføːll̩sə]. Her finnes det ikke noe lydeksempel ennå: talesyntesen sa ikke ordet riktig.</p>
+    <div class="err">
+      <p><b>Feil.</b> Full vokal i endelsen: [ˈxɛstɛn], [ˈnɛstɛn], [ˈvɛrdɛn]. Ordet får en ekstra tydelig stavelse.</p>
+      <p><span class="lab">med aksent</span><button class="acc" data-a="r_hesten.mp3">[ˈxɛstɛn] <small>russ.</small></button><button class="acc" data-a="u_hesten.mp3">[ˈɦɛstɛn] <small>ukr.</small></button><button class="acc" data-a="r_nesten.mp3">[ˈnɛstɛn] <small>russ.</small></button><button class="acc" data-a="r_verden.mp3">[ˈvɛrdɛn] <small>russ.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">Appen deler en slik stavelse i «e + n» og merker ennå ikke en full [ɛ] — sammenlign på gehør.</p>
+
+    <h2>3. -ende: d er stum<span class="mark ear">sammenlign på gehør</span></h2>
+    <p>I endelsen <b>-ende</b> lyder ikke bokstaven <i lang="nb">d</i>, og <i lang="nb">e</i> foran den er svak eller forsvinner, som i -en. Igjen av endelsen blir «n-e»: <i lang="nb">femtende</i> lyder som femt-n-e.</p>
+    <p class="words"><button class="say" data-w="femtende" lang="nb">femtende</button><button class="say" data-w="spennende" lang="nb">spennende</button></p>
+    <div class="err">
+      <p><b>Feil.</b> Å lese hver bokstav: [ˈfɛmtɛndɛ], [ˈspɛnːɛndɛ] — med tydelige [ɛ] og med <i lang="nb">d</i>.</p>
+      <p><span class="lab">med aksent</span><button class="acc" data-a="r_femtende.mp3">[ˈfɛmtɛndɛ] <small>russ.</small></button><button class="acc" data-a="r_spennende.mp3">[ˈspɛnːɛndɛ] <small>russ.</small></button></p>
+    </div>
+
+    <h2>4. De andre vokalene lyder fullt uten trykk<span class="mark ear">sammenlign på gehør</span></h2>
+    <p>På russisk lyder trykklett «о» som «а»: «молоко» uttales [məlɐˈko]. Trykklett «е» og «я» lyder nesten som [i], og «а» på slutten av ordet som en svak [ə] («мама» [ˈmamə]). På norsk svekkes bare <i lang="nb">e</i> slik. Trykklett <i lang="nb">o, a, i, u</i> beholder sin egen lyd.</p>
+    <p><b>o</b> uten trykk lyder som en kort [u] eller som [o] — men ikke som [a]:</p>
+    <p class="words"><button class="say" data-w="kontor" lang="nb">kontor</button><button class="say" data-w="hotell" lang="nb">hotell</button><button class="say" data-w="tomat" lang="nb">tomat</button><button class="say" data-w="politi" lang="nb">politi</button><button class="say" data-w="problem" lang="nb">problem</button></p>
+    <p><b>a</b> på slutten av ordet er en full [a]. Betydningen avhenger av den:</p>
+    <p><span class="pair"><button class="say" data-w="lampe" lang="nb">lampe</button><span class="dash">—</span><button class="say" data-w="lampa" lang="nb">lampa</button></span><span class="gloss">ubestemt — bestemt form</span><br><span class="pair"><button class="say" data-w="hytte" lang="nb">hytte</button><span class="dash">—</span><button class="say" data-w="hytta" lang="nb">hytta</button></span><span class="gloss">ubestemt — bestemt form</span></p>
+    <p class="small">Hvis du svekker a på slutten, blir <i lang="nb">lampa</i> til <i lang="nb">lampe</i>. Det russiske ordet «лампа» lyder akkurat slik: den siste «а» er svak.</p>
+    <div class="err">
+      <p><b>Feil — bare hos russisktalende.</b> Trykklett o lyder som [a], a på slutten som en svak [ə]: [kanˈtor], [taˈmat], [paliˈti]; <i lang="nb">lampa</i> lyder som russisk «лампа».</p>
+      <p><span class="lab">med aksent</span><button class="acc" data-a="r_kontor.mp3">[kanˈtor] <small>russ.</small></button><button class="acc" data-a="r_tomat.mp3">[taˈmat] <small>russ.</small></button><button class="acc" data-a="r_hotell.mp3">[xaˈtɛl] <small>russ.</small></button><button class="acc" data-a="r_politi.mp3">[paliˈti] <small>russ.</small></button><button class="acc" data-a="r_lampa.mp3">[ˈlampə] <small>russ.</small></button></p>
+      <p class="small" style="margin:6px 0 0">Ukrainsktalende gjør ikke denne feilen: på ukrainsk svekkes ikke trykklette vokaler.</p>
+    </div>
+
+    <h2>5. Test deg selv</h2>
+    <p>Svak e eller full a? Hør på ordet og velg hvilket du hørte. Ubestemt form ender på -e, bestemt form på -a: den siste vokalen avgjør alt.</p>
+    <div class="quiz" id="tq" data-pairs="lampe,lampa;hytte,hytta;flaske,flaska">
+      <div class="head"><b class="pq-num"></b><span class="small pq-score"></span></div>
+      <div class="row"><button class="say big pq-play">Hør</button></div>
+      <div class="row pq-choices"></div>
+      <p class="fb pq-fb" aria-live="polite"></p>
+      <div class="row pq-after" hidden></div>
+      <button class="next pq-next" hidden>Neste</button>
+    </div>
+  </div></div>
+</main>
+
+<main id="konsonanter" hidden>
+  <div class="wrap">
+    <h1>Nye konsonanter: kj, sj, ng, r foran konsonant, h</h1>
+    <p class="lead">Norsk har konsonanter som russisk og ukrainsk ikke har. Oftest er det ikke selve lyden som er vanskelig, men lesingen: <b>kj</b>, <b>sj</b>, <b>ng</b>, <b>rs</b> er én lyd, ikke to bokstaver etter hverandre. Å lese dem bokstav for bokstav er hovedfeilen.</p>
+    <div class="sum">
+      <p><b>Kort fortalt</b></p>
+      <p><b lang="nb">kj</b> — en myk susing midt i munnen, som en hvisket [j]: <i lang="nb">kino</i>. Ikke [k].</p>
+      <p><b lang="nb">sj</b> — nesten [ʃ], leppene litt runde: <i lang="nb">sju, ski</i>. Uten «s-k» og uten «s-j».</p>
+      <p><b lang="nb">ng</b> — én nasal lyd, ingen [g] etter: <i lang="nb">ting</i>.</p>
+      <p><b lang="nb">r + s, t, d, n, l</b> — én lyd, tungespissen bøyd bakover: <i lang="nb">norsk, kart, barn</i>. Ingen egen [r] høres.</p>
+      <p><b lang="nb">h</b> — bare en utpust, uten sus i halsen: <i lang="nb">han</i>.</p>
+      <p class="small">Merker ved emnene: <span class="mark ok">med vurdering</span> — appen vurderer lyden; <span class="mark ear">sammenlign på gehør</span> — vurderes ikke ennå, sammenlign deg selv med forbildet.</p>
+    </div>
+  </div>
+  <section class="band" aria-label="Munnkart: hvor i munnen de nye konsonantene lages">
+    <div class="wrap">
+      <div class="two">
+        <div class="card"><svg id="cmap" viewBox="0 0 360 284" role="img" aria-label="Munnen fra siden: hvor kj, sj, ng, retroflekser og h lages, og hvor vanen drar dem"></svg></div>
+        <div>
+          <p style="font-weight:600;margin-bottom:6px">Munnen fra siden: leppene til venstre, halsen til høyre. I farge — der den norske lyden lages. Velg en lyd: du hører et ord, og en pil viser hvor vanen drar lyden.</p>
+          <p class="small">Øverst er ganen: bak overtennene tannkjøttet, så den harde ganen, så den bløte ganen. En skisse, ikke en måling.</p>
+          <div class="row" role="group" aria-label="Lyd på kartet" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">
+            <button class="ck" data-k="kj" lang="nb" aria-pressed="true">kj</button><button class="ck" data-k="sj" lang="nb" aria-pressed="false">sj</button><button class="ck" data-k="ng" lang="nb" aria-pressed="false">ng</button><button class="ck" data-k="rs" lang="nb" aria-pressed="false" aria-label="r foran konsonant">rs</button><button class="ck" data-k="h" lang="nb" aria-pressed="false">h</button>
+          </div>
+          <div class="vpanel" id="cpanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="col">
+    <h2>1. kj — myk susing<span class="mark ok">med vurdering</span></h2>
+    <p>Løft midten av tungen mot den harde ganen, og senk tungespissen bak de nedre tennene. Slipp luften gjennom den smale åpningen mellom tungen og ganen. Leppene er avslappet. Ingen stemme — bare susing. Det er lyden i tysk <i>ich</i>.</p>
+    <p>Lyden [j] hjelper: si «ja» og hold på [j], og gjør så det samme hviskende, uten stemme. En susende, hvisket [j] er <i lang="nb">kj</i>.</p>
+    <p class="words"><button class="say" data-w="kino" lang="nb">kino</button><button class="say" data-w="kyss" lang="nb">kyss</button><button class="say" data-w="kjøre" lang="nb">kjøre</button><button class="say" data-w="kjøpe" lang="nb">kjøpe</button><button class="say" data-w="kirke" lang="nb">kirke</button><button class="say" data-w="tjern" lang="nb">tjern</button></p>
+    <p>Den skrives på flere måter:</p>
+    <table class="read">
+      <thead><tr><th>Skrives</th><th>Eksempler</th></tr></thead>
+      <tbody>
+        <tr><td><b>kj</b></td><td><i lang="nb">kjøre, kjøpe</i></td></tr>
+        <tr><td><b>tj</b></td><td><i lang="nb">tjern, tjue</i></td></tr>
+        <tr><td><b>k</b> foran <b>i, y, ei, øy</b></td><td><i lang="nb">kino, kyss, kirke</i></td></tr>
+      </tbody>
+    </table>
+    <div class="err">
+      <p><b>Feil.</b> Å lese <i lang="nb">k</i> som bokstav: <i lang="nb">kino</i> som [ˈkʲino]. Eller å si [xʲ] eller [ɕː] (russisk «хь», «щ»). Myk [xʲ] er nærmest, men den lages lenger bak, ved den bløte ganen, og lyder grovere. [ɕː] lages med fremre del av tungen, og det er midten som trengs.</p>
+      <p><span class="lab">med aksent</span><button class="acc" data-a="r_kino.mp3">[ˈkʲino] <small>russ.</small></button><button class="acc" data-a="r_hino.mp3">[ˈxʲino] <small>russ.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">[k] i stedet for kj merker appen sikkert. Myk [tʲ] i stedet for kj merker den nesten ikke.</p>
+
+    <h2>2. sj — nesten [ʃ]<span class="mark ok">med vurdering</span></h2>
+    <p>Lyden ligger nær russisk «ш» eller engelsk <i>sh</i>. Fremre del av tungen er løftet mot tannkjøttet bak overtennene, leppene er litt runde. Det er <b>én</b> lyd: i <i lang="nb">skj</i> og <i lang="nb">sk</i> hører du verken [k] eller [j].</p>
+    <p class="words"><button class="say" data-w="sju" lang="nb">sju</button><button class="say" data-w="ski" lang="nb">ski</button><button class="say" data-w="sjø" lang="nb">sjø</button><button class="say" data-w="skjorte" lang="nb">skjorte</button><button class="say" data-w="stasjon" lang="nb">stasjon</button><button class="say" data-w="kanskje" lang="nb">kanskje</button></p>
+    <table class="read">
+      <thead><tr><th>Skrives</th><th>Eksempler</th></tr></thead>
+      <tbody>
+        <tr><td><b>sj</b>, <b>skj</b></td><td><i lang="nb">sju, sjø, skjorte, kanskje</i></td></tr>
+        <tr><td><b>sk</b> foran <b>i, y, ei, øy</b></td><td><i lang="nb">ski</i></td></tr>
+        <tr><td><b>-sjon</b> i lånord</td><td><i lang="nb">stasjon</i></td></tr>
+        <tr><td><b>s</b> foran <b>l</b> — i østnorsk</td><td><i lang="nb">slik, Oslo</i></td></tr>
+      </tbody>
+    </table>
+    <p class="words"><button class="say" data-w="slik" lang="nb">slik</button><button class="say" data-w="Oslo" lang="nb">Oslo</button></p>
+    <p>Foran andre vokaler leses <i lang="nb">sk</i> bokstav for bokstav. Sammenlign:</p>
+    <p><span class="pair"><button class="say" data-w="ski" lang="nb">ski</button><span class="dash">—</span><button class="say" data-w="sko" lang="nb">sko</button></span></p>
+    <p>kj og sj er forskjellige lyder. Den eneste forskjellen er hvilken del av tungen som arbeider: midten for kj, fremre del for sj.</p>
+    <p><span class="pair"><button class="say" data-w="kjenne" lang="nb">kjenne</button><span class="dash">—</span><button class="say" data-w="skjenne" lang="nb">skjenne</button></span></p>
+    <div class="err">
+      <p><b>Feil.</b> Å lese bokstav for bokstav: [ˈskʲortɛ], [skʲi], [sʲu]. En hard [ʂ] (russisk «ш») er en liten feil: mange nordmenn sier noe nær den selv. Men egne [s], [k] eller [j] er en virkelig feil.</p>
+      <p><span class="lab">med aksent</span><button class="acc" data-a="r_skjorte.mp3">[ˈskʲortɛ] <small>russ.</small></button><button class="acc" data-a="r_ski.mp3">[skʲi] <small>russ.</small></button><button class="acc" data-a="r_sju.mp3">[sʲu] <small>russ.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">[s] i stedet for sj og [sk] i stedet for skj merker appen.</p>
+
+    <h2>3. ng — én lyd, uten [g]<span class="mark ear">sammenlign på gehør</span></h2>
+    <p><i lang="nb">ng</i> er én nasal lyd. Bakre del av tungen er presset mot den bløte ganen, som for [k], og luften går gjennom nesen. Etter den lyder ingen [g].</p>
+    <p class="words"><button class="say" data-w="ting" lang="nb">ting</button><button class="say" data-w="lang" lang="nb">lang</button><button class="say" data-w="sang" lang="nb">sang</button><button class="say" data-w="penger" lang="nb">penger</button><button class="say" data-w="synge" lang="nb">synge</button></p>
+    <p>Foran <i lang="nb">k</i> skrives den samme lyden med bare <i lang="nb">n</i>, og [k] etter den høres: <button class="say" data-w="bank" lang="nb">bank</button></p>
+    <p>Med en vanlig [n] blir det et annet ord:</p>
+    <p><span class="pair"><button class="say" data-w="ting" lang="nb">ting</button><span class="dash">—</span><button class="say" data-w="tinn" lang="nb">tinn</button></span><br><span class="pair"><button class="say" data-w="sang" lang="nb">sang</button><span class="dash">—</span><button class="say" data-w="sann" lang="nb">sann</button></span><br><span class="pair"><button class="say" data-w="lang" lang="nb">lang</button><span class="dash">—</span><button class="say" data-w="land" lang="nb">land</button></span><span class="gloss">(d lyder ikke)</span></p>
+    <p><b>Slik sier du det.</b> Si [k] og ikke slipp tungen fra ganen. Slipp nå stemmen ut gjennom nesen — da får du <i lang="nb">ng</i>.</p>
+    <div class="err">
+      <p><b>Feil.</b> [n] og så [g]: [tʲinɡ], [ˈpʲɛnɡɛr]. Eller bare [n] — da lyder <i lang="nb">ting</i> som <i lang="nb">tinn</i>.</p>
+      <p><span class="lab">med aksent</span><button class="acc" data-a="r_ting.mp3">[tʲinɡ] <small>russ.</small></button><button class="acc" data-a="r_penger.mp3">[ˈpʲɛnɡɛr] <small>russ.</small></button></p>
+    </div>
+
+    <h2>4. r foran konsonant — én lyd<span class="mark ear">sammenlign på gehør</span></h2>
+    <p>På østnorsk smelter <i lang="nb">r</i> sammen med en etterfølgende <i lang="nb">s, t, d, n</i> eller <i lang="nb">l</i> til én lyd. Tungespissen er bøyd opp og bakover, bak tannkjøttet, og konsonanten lages der, i én bevegelse. Ingen egen [r] høres. Slike lyder kalles retroflekse.</p>
+    <table class="read">
+      <thead><tr><th>Skrives</th><th>Lyder</th><th>Eksempler</th></tr></thead>
+      <tbody>
+        <tr><td><b>rs</b></td><td>mørk «sj» <span class="ipa mut">[ʂ]</span></td><td><button class="say" data-w="norsk" lang="nb">norsk</button><button class="say" data-w="mars" lang="nb">mars</button></td></tr>
+        <tr><td><b>rt</b></td><td>t med bøyd tunge <span class="ipa mut">[ʈ]</span></td><td><button class="say" data-w="kart" lang="nb">kart</button><button class="say" data-w="først" lang="nb">først</button></td></tr>
+        <tr><td><b>rd</b></td><td>d med bøyd tunge <span class="ipa mut">[ɖ]</span></td><td><button class="say" data-w="fordi" lang="nb">fordi</button></td></tr>
+        <tr><td><b>rn</b></td><td>n med bøyd tunge <span class="ipa mut">[ɳ]</span></td><td><button class="say" data-w="barn" lang="nb">barn</button><button class="say" data-w="tjern" lang="nb">tjern</button></td></tr>
+        <tr><td><b>rl</b></td><td>l med bøyd tunge <span class="ipa mut">[ɭ]</span></td><td><button class="say" data-w="Karl" lang="nb">Karl</button><button class="say" data-w="farlig" lang="nb">farlig</button></td></tr>
+      </tbody>
+    </table>
+    <p>En god nyhet om <i lang="nb">rs</i>: russisk og ukrainsk hard «ш» [ʂ] ligger allerede nær den.</p>
+    <p>Det samme skjer over ordgrensen, når ett ord ender på <i lang="nb">r</i> og det neste begynner med <i lang="nb">s, t, d, n, l</i>:</p>
+    <p class="words"><button class="say" data-a="p_har_du.mp3" lang="nb">har du</button><button class="say" data-a="p_er_snill.mp3" lang="nb">er snill</button><button class="say" data-a="p_hvor_er_du.mp3" lang="nb">Hvor er du?</button></p>
+    <p>Forskjellen fra en vanlig konsonant er liten, men hørbar:</p>
+    <p><span class="pair"><button class="say" data-w="katt" lang="nb">katt</button><span class="dash">—</span><button class="say" data-w="kart" lang="nb">kart</button></span></p>
+    <p><b>Slik sier du det.</b> Si «r-t» fortere og fortere, til [r] forsvinner inn i [t] og bare den bøyde tungespissen er igjen.</p>
+    <div class="err">
+      <p><b>Feil.</b> En rullende [r] og så en egen konsonant: [norsk], [kart], [barn], [xar du].</p>
+      <p><span class="lab">med aksent</span><button class="acc" data-a="r_norsk.mp3">[norsk] <small>russ.</small></button><button class="acc" data-a="r_kart.mp3">[kart] <small>russ.</small></button><button class="acc" data-a="r_barn.mp3">[barn] <small>russ.</small></button><button class="acc" data-a="r_har_du.mp3">[xar du] <small>russ.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">Appen godtar foreløpig [r] + [s] som riktig lyd — sammenlign på gehør. På Vestlandet og Sørlandet er r skarre-r, og der smelter ikke lydene sammen; i østnorsk, som du lærer her, gjør de det.</p>
+
+    <h2>5. h — bare en utpust<span class="mark part">med vurdering · i noen ord</span></h2>
+    <p>Norsk <i lang="nb">h</i> er en lett utpust, som når du puster på et glass så det dugger. Tungen gjør ingenting, og det er ingen sus i halsen. Russisk «х» [x] er noe annet: en skraping mellom tungen og den bløte ganen. Ukrainsk «г» [ɦ] ligger nærmere norsk <i lang="nb">h</i> — den kommer også fra halsen, bare med stemme.</p>
+    <p class="words"><button class="say" data-w="han" lang="nb">han</button><button class="say" data-w="hun" lang="nb">hun</button><button class="say" data-w="hus" lang="nb">hus</button><button class="say" data-w="ha" lang="nb">ha</button><button class="say" data-w="hei" lang="nb">hei</button><button class="say" data-w="høst" lang="nb">høst</button></p>
+    <p>Foran <i lang="nb">v</i> og <i lang="nb">j</i> lyder ikke bokstaven <i lang="nb">h</i>: <i lang="nb">hva, hjem</i> — se fanen <a href="#lesing">«Lesing»</a>.</p>
+    <div class="err">
+      <p><b>Feil.</b> Russisk skrapende [x]: [xan], [xun]. Ukrainsktalende sier oftere sin egen [ɦ] — den er nærmere, men stemmen i den er for mye.</p>
+      <p><span class="lab">med aksent</span><button class="acc" data-a="r_han.mp3">[xan] <small>russ.</small></button><button class="acc" data-a="r_hun.mp3">[xun] <small>russ.</small></button><button class="acc" data-a="u_han.mp3">[ɦan] <small>ukr.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">Appen vurderer h i et ord som sies alene, og ikke i alle ord. I en setning sammenligner du på gehør.</p>
+
+    <h2>6. Test deg selv</h2>
+    <p>Hør på ordet og velg hvilket du hørte.</p>
+    <div class="quiz" id="kq" data-pairs="kjenne,skjenne;ting,tinn;sang,sann;lang,land;katt,kart;ski,sko">
+      <div class="head"><b class="pq-num"></b><span class="small pq-score"></span></div>
+      <div class="row"><button class="say big pq-play">Hør</button></div>
+      <div class="row pq-choices"></div>
+      <p class="fb pq-fb" aria-live="polite"></p>
+      <div class="row pq-after" hidden></div>
+      <button class="next pq-next" hidden>Neste</button>
+    </div>
+  </div></div>
+</main>
+
+<main id="kjente" hidden>
+  <div class="wrap">
+    <h1>Kjente konsonanter som lyder annerledes</h1>
+    <p class="lead">p, t, k, l, r, s finnes også på russisk og ukrainsk — men der lyder de annerledes. Forskjellen endrer sjelden betydningen av ordet, men det er nettopp den aksenten består av. Og disse lydene finnes i nesten hvert ord: r og konsonanter foran i og e i hvert tredje, lys l i hvert sjette, aspirasjon i hvert åttende.</p>
+    <div class="sum">
+      <p><b>Kort fortalt</b></p>
+      <p><b lang="nb">p, t, k</b> i begynnelsen av en trykksterk stavelse er aspirert: et lett pust etter lyden.</p>
+      <p><b lang="nb">l</b> er lys: tungen ligger flatt — verken hard, mørk [ɫ] eller myk [lʲ].</p>
+      <p><b lang="nb">r</b> er ett kort slag med tungen, ikke en rulling.</p>
+      <p><b lang="nb">b, d, g, v</b> er stemte også på slutten av ordet: <i lang="nb">dag</i>, ikke [dak].</p>
+      <p><b lang="nb">s</b> er alltid ustemt; norsk har ingen [z].</p>
+      <p><b lang="nb">t, d, n, l</b> blir ikke myke foran <b lang="nb">i</b> og <b lang="nb">e</b>: <i lang="nb">ti</i>, ikke [tʲi].</p>
+      <p class="small">Merker ved emnene: <span class="mark ok">med vurdering</span> — appen vurderer lyden; <span class="mark ear">sammenlign på gehør</span> — vurderes ikke ennå, sammenlign deg selv med forbildet.</p>
+    </div>
+  </div>
+  <section class="band" aria-label="Lydstripe: s eller [z] mellom vokaler, stemt eller ustemt på slutten">
+    <div class="wrap">
+      <p style="font-weight:600;max-width:740px">Slik ser forskjellen ut i et opptak. Trykk på et ord — en markør går langs stripen.</p>
+      <h3 style="margin-top:14px">s mellom vokaler: sus, ikke stemme</h3>
+      <div class="strips" data-group="sz">
+        <div class="srow"><span><button class="say" data-w="musikk" data-s="s-musikk" lang="nb">musikk</button> <span class="small">norsk</span></span><svg class="strip" id="s-musikk" data-f="w_musikk.mp3" viewBox="0 0 560 64" role="img" aria-label="musikk: suset av s mellom vokalene"></svg></div>
+        <div class="srow"><span><button class="acc" data-a="r_musikk.mp3" data-s="s-rmusikk">[ˈmuzʲik] <small>russ.</small></button></span><svg class="strip" id="s-rmusikk" data-f="r_musikk.mp3" viewBox="0 0 560 64" role="img" aria-label="musikk med aksent: stemme mellom vokalene — lyden [z]"></svg></div>
+      </div>
+      <h3 style="margin-top:18px">g på slutten: stemme, ikke sus</h3>
+      <div class="strips" data-group="fin">
+        <div class="srow"><span><button class="say" data-w="lag" data-s="s-lag" lang="nb">lag</button></span><svg class="strip" id="s-lag" data-f="w_lag.mp3" viewBox="0 0 560 64" role="img" aria-label="lag: stemmen i g på slutten"></svg></div>
+        <div class="srow"><span><button class="say" data-w="lak" data-s="s-lak" lang="nb">lak</button></span><svg class="strip" id="s-lak" data-f="w_lak.mp3" viewBox="0 0 560 64" role="img" aria-label="lak: stillhet og suset av k på slutten"></svg></div>
+        <div class="srow"><span><button class="acc" data-a="r_lag.mp3" data-s="s-rlag">[lak] <small>russ.</small></button></span><svg class="strip" id="s-rlag" data-f="r_lag.mp3" viewBox="0 0 560 64" role="img" aria-label="lag med aksent: stillhet og sus på slutten, som i lak"></svg></div>
+      </div>
+      <p class="key"><span><i style="background:var(--t1)"></i>vokal</span><span><i style="background:var(--mut)"></i>stemme uten vokal: l, m, [z], g</span><span><i style="background:var(--line)"></i>sus: s, k</span><span>tomt — stillhet</span></p>
+      <ul class="how col">
+        <li><b>musikk</b>: mellom <i lang="nb">u</i> og <i lang="nb">i</i> er det grå sus av <i lang="nb">s</i>, ingen stemme. I [ˈmuzʲik] er det stemme på det stedet — det er [z].</li>
+        <li><b>lag</b>: helt på slutten et mørkt felt, stemme: det er <i lang="nb">g</i>. <i lang="nb">lak</i> slutter annerledes: stillhet og det lyse suset av <i lang="nb">k</i>. [lak] med aksent slutter akkurat som <i lang="nb">lak</i>: den russiske vanen gjør slutten ustemt, og det blir et annet ord.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="col">
+    <h2>1. Aspirert p, t, k<span class="mark ear">sammenlign på gehør</span></h2>
+    <p>I begynnelsen av en trykksterk stavelse kommer det et kort pust etter <i lang="nb">p, t, k</i>: omtrent [pʰ], [tʰ], [kʰ]. Hold håndflaten foran munnen og si <i lang="nb">ta</i> — håndflaten kjenner en luftstrøm. Russisk og ukrainsk «та» har ingen.</p>
+    <p class="words"><button class="say" data-w="ta" lang="nb">ta</button><button class="say" data-w="tid" lang="nb">tid</button><button class="say" data-w="på" lang="nb">på</button><button class="say" data-w="kan" lang="nb">kan</button><button class="say" data-w="katt" lang="nb">katt</button></p>
+    <p>Etter <i lang="nb">s</i> er det ingen aspirasjon: <button class="say" data-w="stå" lang="nb">stå</button><button class="say" data-w="sko" lang="nb">sko</button></p>
+    <p>Hvorfor det er viktig: en nordmann skiller <i lang="nb">p, t, k</i> fra <i lang="nb">b, d, g</i> først og fremst på pustet. Uten det kan <i lang="nb">pil</i> høres ut som <i lang="nb">bil</i>:</p>
+    <p><span class="pair"><button class="say" data-w="pil" lang="nb">pil</button><span class="dash">—</span><button class="say" data-w="bil" lang="nb">bil</button></span><br><span class="pair"><button class="say" data-w="kul" lang="nb">kul</button><span class="dash">—</span><button class="say" data-w="gul" lang="nb">gul</button></span><br><span class="pair"><button class="say" data-w="to" lang="nb">to</button><span class="dash">—</span><button class="say" data-w="do" lang="nb">do</button></span></p>
+    <div class="err">
+      <p><b>Feil.</b> <i lang="nb">p, t, k</i> uten pust, som på russisk: [ta], [pʲil], [kan].</p>
+      <p><span class="lab">med aksent</span><button class="acc" data-a="r_ta.mp3">[ta] <small>russ.</small></button><button class="acc" data-a="r_pil.mp3">[pʲil] <small>russ.</small></button><button class="acc" data-a="r_kan.mp3">[kan] <small>russ.</small></button></p>
+    </div>
+
+    <h2>2. Lys l<span class="mark part">med vurdering · i noen ord</span></h2>
+    <p>Norsk <i lang="nb">l</i> er lys. Tungespissen er på tannkjøttet bak overtennene, og resten av tungen ligger flatt. I russisk hard «л» (<i>лапа, стол</i>) er bakre del av tungen løftet mot den bløte ganen — derfor lyder den «mørkt». Men myk «ль» [lʲ] er heller ikke riktig: norsk l ligger midt imellom, nær <i>l</i> i engelsk <i>let</i>.</p>
+    <p class="words"><button class="say" data-w="skal" lang="nb">skal</button><button class="say" data-w="til" lang="nb">til</button><button class="say" data-w="vil" lang="nb">vil</button><button class="say" data-w="ball" lang="nb">ball</button><button class="say" data-w="sol" lang="nb">sol</button><button class="say" data-w="lang" lang="nb">lang</button></p>
+    <p class="small">Det merkes mest på slutten av ordet og foran a, o, u — der er russisk «л» mørkest. <i lang="nb">rl</i> er en annen lyd, se <a href="#konsonanter">«Nye konsonanter»</a>.</p>
+    <div class="err">
+      <p><b>Feil.</b> Hard, mørk [ɫ]: [skaɫ], [baɫ].</p>
+      <p><span class="lab">med aksent</span><button class="acc" data-a="r_skal.mp3">[skaɫ] <small>russ.</small></button><button class="acc" data-a="r_ball.mp3">[baɫ] <small>russ.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">Appen vurderer l i et ord som sies alene, og ikke i alle ord. I en setning sammenligner du på gehør.</p>
+
+    <h2>3. r — ett slag<span class="mark ear">sammenlign på gehør</span></h2>
+    <p>Østnorsk <i lang="nb">r</i> er ett raskt slag med tungespissen mot tannkjøttet bak overtennene, ikke en lang rulling. Én berøring — og rett videre til neste lyd.</p>
+    <p class="words"><button class="say" data-w="rød" lang="nb">rød</button><button class="say" data-w="rar" lang="nb">rar</button><button class="say" data-w="bror" lang="nb">bror</button><button class="say" data-w="år" lang="nb">år</button><button class="say" data-w="fra" lang="nb">fra</button></p>
+    <p><b>Slik sier du det.</b> Si «da-da-da» veldig fort: [d] blir til ett lett slag. Det er norsk <i lang="nb">r</i>.</p>
+    <p class="small">Foran <i lang="nb">s, t, d, n, l</i> smelter r sammen med konsonanten — se <a href="#konsonanter">«Nye konsonanter»</a>. På Vestlandet og Sørlandet bruker mange skarre-r — det er også riktig.</p>
+    <div class="err">
+      <p><b>Feil.</b> En rulling med flere slag, særlig på slutten av ordet: [brorː], [orː]. Det lyder tungt og for langt.</p>
+      <p><span class="lab">med aksent</span><button class="acc" data-a="r_bror.mp3">[brorː] <small>russ.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">Appen vurderer ikke r: selv folk med norsk som morsmål får lav vurdering på den i en tredjedel av tilfellene.</p>
+
+    <h2>4. b, d, g, v er stemte også på slutten<span class="mark ear">sammenlign på gehør</span></h2>
+    <p>På russisk blir en stemt konsonant på slutten av ordet ustemt: «дуб» uttales [dup]. Ikke på norsk: <i lang="nb">dag</i> slutter på <i lang="nb">g</i>, <i lang="nb">jobb</i> på <i lang="nb">b</i>. Og ordet avhenger av det:</p>
+    <p><span class="pair"><button class="say" data-w="lag" lang="nb">lag</button><span class="dash">—</span><button class="say" data-w="lak" lang="nb">lak</button></span><br><span class="pair"><button class="say" data-w="sag" lang="nb">sag</button><span class="dash">—</span><button class="say" data-w="sak" lang="nb">sak</button></span></p>
+    <p class="words"><button class="say" data-w="dag" lang="nb">dag</button><button class="say" data-w="jobb" lang="nb">jobb</button><button class="say" data-w="liv" lang="nb">liv</button><button class="say" data-w="lyd" lang="nb">lyd</button></p>
+    <div class="err">
+      <p><b>Feil — bare hos russisktalende.</b> Å gjøre slutten ustemt: [dak], [jop], [lak] i stedet for <i lang="nb">lag</i>.</p>
+      <p><span class="lab">med aksent</span><button class="acc" data-a="r_dag.mp3">[dak] <small>russ.</small></button><button class="acc" data-a="r_jobb.mp3">[jop] <small>russ.</small></button><button class="acc" data-a="r_lag.mp3">[lak] <small>russ.</small></button></p>
+      <p class="small" style="margin:6px 0 0">Ukrainsktalende gjør ikke denne feilen: på ukrainsk blir stemte konsonanter på slutten ikke ustemte.</p>
+    </div>
+
+    <h2>5. s — alltid ustemt<span class="mark ear">sammenlign på gehør</span></h2>
+    <p>Norsk <i lang="nb">s</i> er alltid ustemt, som russisk «с». Lyden [z] finnes ikke på norsk i det hele tatt — selv bokstaven <i lang="nb">z</i> leses som <i lang="nb">s</i>. Mellom vokaler får vanen fra russisk, engelsk eller tysk deg til å si [z]: ikke gjør det.</p>
+    <p class="words"><button class="say" data-w="musikk" lang="nb">musikk</button><button class="say" data-w="pasient" lang="nb">pasient</button><button class="say" data-w="desember" lang="nb">desember</button><button class="say" data-w="rose" lang="nb">rose</button></p>
+    <div class="err">
+      <p><b>Feil.</b> [z] mellom vokaler: [ˈmuzʲik], [ˈrozʲɛ].</p>
+      <p><span class="lab">med aksent</span><button class="acc" data-a="r_musikk.mp3">[ˈmuzʲik] <small>russ.</small></button><button class="acc" data-a="r_rose.mp3">[ˈrozʲɛ] <small>russ.</small></button></p>
+    </div>
+
+    <h2>6. Foran i og e — ingen myk uttale<span class="mark ear">sammenlign på gehør</span></h2>
+    <p>På russisk blir en konsonant myk foran «и» og «е»: «ти» uttales [tʲi]. På norsk forblir <i lang="nb">t, d, n, l</i> harde foran <i lang="nb">i</i> og <i lang="nb">e</i>. Si konsonanten slik du sier den foran «ы» i «ты», og gå rett til norsk <i lang="nb">i</i>.</p>
+    <p class="words"><button class="say" data-w="ti" lang="nb">ti</button><button class="say" data-w="ni" lang="nb">ni</button><button class="say" data-w="vi" lang="nb">vi</button><button class="say" data-w="det" lang="nb">det</button><button class="say" data-w="med" lang="nb">med</button><button class="say" data-w="dyr" lang="nb">dyr</button></p>
+    <p>Dette er en av de vanligste forskjellene: <i lang="nb">det, til, med, vi, de</i> finnes i nesten hver setning.</p>
+    <div class="err">
+      <p><b>Feil.</b> Russisktalende gjør konsonanten myk foran <i lang="nb">i</i> og <i lang="nb">e</i>: [tʲi], [nʲi], [mʲe]. Ukrainsktalende bare foran <i lang="nb">i</i>: foran «е» er ukrainske konsonanter harde uansett.</p>
+      <p><span class="lab">med aksent</span><button class="acc" data-a="r_ti.mp3">[tʲi] <small>russ.</small></button><button class="acc" data-a="r_ni.mp3">[nʲi] <small>russ.</small></button><button class="acc" data-a="r_med.mp3">[mʲe] <small>russ.</small></button><button class="acc" data-a="u_ti.mp3">[tʲi] <small>ukr.</small></button></p>
+    </div>
+
+    <h2>7. Test deg selv</h2>
+    <p>Ustemt eller stemt? Hør på ordet og velg hvilket du hørte. I begynnelsen av ordet lytter du etter pustet, på slutten — om det er stemme.</p>
+    <div class="quiz" id="jq" data-pairs="pil,bil;kul,gul;to,do;lag,lak;sag,sak">
+      <div class="head"><b class="pq-num"></b><span class="small pq-score"></span></div>
+      <div class="row"><button class="say big pq-play">Hør</button></div>
+      <div class="row pq-choices"></div>
+      <p class="fb pq-fb" aria-live="polite"></p>
+      <div class="row pq-after" hidden></div>
+      <button class="next pq-next" hidden>Neste</button>
+    </div>
+  </div></div>
+</main>
+
+<main id="lesing" hidden>
+  <div class="wrap">
+    <h1>Slik leser du etter skrivemåten</h1>
+    <p class="lead">Norsk rettskriving ligger nærmere uttalen enn engelsk, men den leses heller ikke bokstav for bokstav. Noen få regler dekker de fleste ord: hvilke bokstaver som lyder annerledes enn det latinske alfabetet antyder, og hvilke som ikke lyder i det hele tatt.</p>
+    <div class="sum">
+      <p><b>Kort fortalt</b></p>
+      <p><b>Alfabetet</b> har 29 bokstaver: de latinske og <b lang="nb">æ, ø, å</b> til slutt.</p>
+      <p><b lang="nb">o</b> lyder oftest som russisk «у» [u]: <i lang="nb">bok, sol</i>. Noen ganger som <b lang="nb">å</b>, omtrent [o]: <i lang="nb">sove, tog</i>.</p>
+      <p><b lang="nb">e</b> foran <b lang="nb">r</b> er den brede <b lang="nb">æ</b>: <i lang="nb">er, her</i>.</p>
+      <p><b>Stumme:</b> h i hv- og hj-, d i -nd, -ld, -rd, t i -et, g i -ig, v i -lv, g i og.</p>
+      <p><b>Én lyd</b> av to eller tre bokstaver: kj, sj, skj, ng, rs, ei, øy, au, eg i jeg — se fanene «Nye konsonanter» og «Diftonger».</p>
+      <p class="small">Merker ved emnene: <span class="mark ok">med vurdering</span> — appen vurderer lyden; <span class="mark ear">sammenlign på gehør</span> — vurderes ikke ennå, sammenlign deg selv med forbildet.</p>
+    </div>
+  </div>
+  <section class="band" aria-label="Alfabetet: navnet på hver bokstav med lyd">
+    <div class="wrap">
+      <p style="font-weight:600;max-width:740px">Alfabetet. Trykk på en bokstav — du hører navnet slik nordmenn sier det.</p>
+      <div class="abc" role="group" aria-label="Bokstavene i alfabetet">
+        <button class="ab" data-a="l_a.mp3" lang="nb"><b>A a</b><small>a</small></button><button class="ab" data-a="l_b.mp3" lang="nb"><b>B b</b><small>be</small></button><button class="ab" data-a="l_c.mp3" lang="nb"><b>C c</b><small>se</small></button><button class="ab" data-a="l_d.mp3" lang="nb"><b>D d</b><small>de</small></button><button class="ab" data-a="l_e.mp3" lang="nb"><b>E e</b><small>e</small></button><button class="ab" data-a="l_f.mp3" lang="nb"><b>F f</b><small>eff</small></button><button class="ab" data-a="l_g.mp3" lang="nb"><b>G g</b><small>ge</small></button><button class="ab" data-a="l_h.mp3" lang="nb"><b>H h</b><small>hå</small></button><button class="ab" data-a="l_i.mp3" lang="nb"><b>I i</b><small>i</small></button><button class="ab" data-a="l_j.mp3" lang="nb"><b>J j</b><small>je</small></button><button class="ab" data-a="l_k.mp3" lang="nb"><b>K k</b><small>kå</small></button><button class="ab" data-a="l_l.mp3" lang="nb"><b>L l</b><small>ell</small></button><button class="ab" data-a="l_m.mp3" lang="nb"><b>M m</b><small>emm</small></button><button class="ab" data-a="l_n.mp3" lang="nb"><b>N n</b><small>enn</small></button><button class="ab" data-a="l_o.mp3" lang="nb"><b>O o</b><small>o</small></button><button class="ab" data-a="l_p.mp3" lang="nb"><b>P p</b><small>pe</small></button><button class="ab" data-a="l_q.mp3" lang="nb"><b>Q q</b><small>ku</small></button><button class="ab" data-a="l_r.mp3" lang="nb"><b>R r</b><small>ærr</small></button><button class="ab" data-a="l_s.mp3" lang="nb"><b>S s</b><small>ess</small></button><button class="ab" data-a="l_t.mp3" lang="nb"><b>T t</b><small>te</small></button><button class="ab" data-a="l_u.mp3" lang="nb"><b>U u</b><small>u</small></button><button class="ab" data-a="l_v.mp3" lang="nb"><b>V v</b><small>ve</small></button><button class="ab" data-a="l_w.mp3" lang="nb"><b>W w</b><small>dobbelt-ve</small></button><button class="ab" data-a="l_x.mp3" lang="nb"><b>X x</b><small>eks</small></button><a class="ab" href="#vokaler" lang="nb" title="Lyden y — under fanen «Vokaler»"><b>Y y</b><small>y → «Vokaler»</small></a><button class="ab" data-a="l_z.mp3" lang="nb"><b>Z z</b><small>sett</small></button><button class="ab" data-a="w_ae.mp3" lang="nb"><b>Æ æ</b><small>æ</small></button><button class="ab" data-a="l_o_.mp3" lang="nb"><b>Ø ø</b><small>ø</small></button><button class="ab" data-a="w_aa.mp3" lang="nb"><b>Å å</b><small>å</small></button>
+      </div>
+      <ul class="how col">
+        <li>Navnene på vokalene er lyden deres: <i lang="nb">a, e, i, u, y, æ, ø, å</i>. Unntatt <i lang="nb">o</i>: bokstaven heter [u].</li>
+        <li><i lang="nb">h</i> heter «hå», <i lang="nb">k</i> — «kå»: å i dem er omtrent [o].</li>
+        <li><i lang="nb">c, q, w, x, z</i> finnes bare i lånord og navn. <i lang="nb">z</i> leses som <i lang="nb">s</i>, <i lang="nb">w</i> som <i lang="nb">v</i>, <i lang="nb">c</i> som <i lang="nb">s</i> eller <i lang="nb">k</i>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="col">
+    <h2>1. o — [u] eller [o]<span class="mark part">med vurdering · i noen ord</span></h2>
+    <p>Bokstaven <i lang="nb">o</i> lyder oftest som russisk «у» [u] — nettopp den russiske, ikke norsk <i lang="nb">u</i> (om den — under fanen <a href="#vokaler">«Vokaler»</a>).</p>
+    <p class="words"><button class="say" data-w="bok" lang="nb">bok</button><button class="say" data-w="sol" lang="nb">sol</button><button class="say" data-w="god" lang="nb">god</button><button class="say" data-w="to" lang="nb">to</button><button class="say" data-w="mor" lang="nb">mor</button><button class="say" data-w="skole" lang="nb">skole</button></p>
+    <p>Men i en del ord lyder <i lang="nb">o</i> som <i lang="nb">å</i> — omtrent russisk «о» [o]:</p>
+    <p class="words"><button class="say" data-w="sove" lang="nb">sove</button><button class="say" data-w="tog" lang="nb">tog</button><button class="say" data-w="kopp" lang="nb">kopp</button></p>
+    <p>Det finnes ingen sikker regel for hva som er hva: foran to konsonanter kan det gå begge veier — <button class="say" data-w="ost" lang="nb">ost</button> med [u], <i lang="nb">kopp</i> med [o]. Lær lyden sammen med ordet.</p>
+    <p>Bokstaven <i lang="nb">å</i> er alltid [o], lang eller kort:</p>
+    <p class="words"><button class="say" data-w="båt" lang="nb">båt</button><button class="say" data-w="tå" lang="nb">tå</button><button class="say" data-w="sål" lang="nb">sål</button></p>
+    <p>Derfor skiller <i lang="nb">o</i> og <i lang="nb">å</i> ord fra hverandre:</p>
+    <p><span class="pair"><button class="say" data-w="to" lang="nb">to</button><span class="dash">—</span><button class="say" data-w="tå" lang="nb">tå</button></span><br><span class="pair"><button class="say" data-w="sol" lang="nb">sol</button><span class="dash">—</span><button class="say" data-w="sål" lang="nb">sål</button></span></p>
+    <div class="err">
+      <p><b>Feil.</b> Å lese <i lang="nb">o</i> som [o] overalt: <i lang="nb">bok</i> som [bok], <i lang="nb">sol</i> som [soɫ], og <i lang="nb">sol</i> blir til <i lang="nb">sål</i>.</p>
+      <p><span class="lab">med aksent</span><button class="acc" data-a="r_bok.mp3">[bok] <small>russ.</small></button><button class="acc" data-a="r_sol.mp3">[soɫ] <small>russ.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">Appen merker [o] der det skal være [u], men ikke i alle ord. Der det ikke er noen vurdering, sammenligner du på gehør.</p>
+
+    <h2>2. e foran r — den brede æ<span class="mark ok">lang — med vurdering</span></h2>
+    <p>Foran <i lang="nb">r</i> lyder bokstaven <i lang="nb">e</i> ofte som <i lang="nb">æ</i> — bredere enn [e], nesten [a]:</p>
+    <p class="words"><button class="say" data-w="er" lang="nb">er</button><button class="say" data-w="her" lang="nb">her</button><button class="say" data-w="der" lang="nb">der</button></p>
+    <p class="small">Mer om dette, med unntakene (<i lang="nb">ser, mer</i>) — under fanen <a href="#vokaler">«Vokaler»</a>, avsnitt 4.</p>
+
+    <h2>3. Bokstaver som ikke lyder<span class="mark ear">sammenlign på gehør</span></h2>
+    <p>Den vanligste lesefeilen er å uttale hver bokstav. I disse kombinasjonene er én bokstav stum:</p>
+    <table class="read">
+      <thead><tr><th>Skrives</th><th>Lyder ikke</th><th>Eksempler</th></tr></thead>
+      <tbody>
+        <tr><td><b>hv-</b> først i ordet</td><td>h</td><td><button class="say" data-w="hva" lang="nb">hva</button><button class="say" data-w="hvor" lang="nb">hvor</button><button class="say" data-w="hvem" lang="nb">hvem</button><button class="say" data-w="hvit" lang="nb">hvit</button></td></tr>
+        <tr><td><b>hj-</b> først i ordet</td><td>h</td><td><button class="say" data-w="hjem" lang="nb">hjem</button><button class="say" data-w="hjelp" lang="nb">hjelp</button></td></tr>
+        <tr><td><b>-nd</b>, <b>-ld</b> på slutten</td><td>d</td><td><button class="say" data-w="land" lang="nb">land</button><button class="say" data-w="sand" lang="nb">sand</button><button class="say" data-w="kveld" lang="nb">kveld</button></td></tr>
+        <tr><td><b>-rd</b> i en del ord</td><td>d</td><td><button class="say" data-w="bord" lang="nb">bord</button><button class="say" data-w="gård" lang="nb">gård</button></td></tr>
+        <tr><td><b>-et</b> — bestemt form av intetkjønnsord</td><td>t</td><td><button class="say" data-w="barnet" lang="nb">barnet</button><button class="say" data-w="toget" lang="nb">toget</button><button class="say" data-w="landet" lang="nb">landet</button></td></tr>
+        <tr><td><b>-ig</b>, <b>-lig</b></td><td>g</td><td><button class="say" data-w="viktig" lang="nb">viktig</button><button class="say" data-w="hyggelig" lang="nb">hyggelig</button><button class="say" data-w="ferdig" lang="nb">ferdig</button></td></tr>
+        <tr><td><b>-lv</b></td><td>v</td><td><button class="say" data-w="tolv" lang="nb">tolv</button><button class="say" data-w="halv" lang="nb">halv</button></td></tr>
+        <tr><td>vanlige ord</td><td>d, g, t</td><td><button class="say" data-w="god" lang="nb">god</button><button class="say" data-w="med" lang="nb">med</button><button class="say" data-w="og" lang="nb">og</button><button class="say" data-w="det" lang="nb">det</button></td></tr>
+      </tbody>
+    </table>
+    <p><i lang="nb">og</i> lyder som <i lang="nb">å</i> — omtrent [o]: for øret er de det samme.</p>
+    <div class="err">
+      <p><b>Feil.</b> Å lese hver bokstav: [xva], [xʲɛlp], [lant], [ˈbarnʲɛt], [ˈvʲiktʲiɡ], [toɫf], [ok].</p>
+      <p><span class="lab">med aksent</span><button class="acc" data-a="r_hva.mp3">[xva] <small>russ.</small></button><button class="acc" data-a="r_hjelp.mp3">[xʲɛlp] <small>russ.</small></button><button class="acc" data-a="r_land.mp3">[lant] <small>russ.</small></button><button class="acc" data-a="r_barnet.mp3">[ˈbarnʲɛt] <small>russ.</small></button><button class="acc" data-a="r_viktig.mp3">[ˈvʲiktʲiɡ] <small>russ.</small></button><button class="acc" data-a="r_tolv.mp3">[toɫf] <small>russ.</small></button><button class="acc" data-a="r_og.mp3">[ok] <small>russ.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">En ekstra lyd merker appen ikke alltid: den sammenligner med det som skal høres, og leter ikke etter det som er for mye.</p>
+
+    <h2>4. Bokstaver som lyder annerledes</h2>
+    <p>En samletabell. Mer om hver — via lenken i siste kolonne.</p>
+    <table class="read">
+      <thead><tr><th>Skrives</th><th>Lyder</th><th>Eksempler</th><th>Mer om det</th></tr></thead>
+      <tbody>
+        <tr><td><b>o</b></td><td>[u], noen ganger [o]</td><td><i lang="nb">bok, sove</i></td><td>her, avsnitt 1</td></tr>
+        <tr><td><b>å</b></td><td>[o]</td><td><i lang="nb">båt</i></td><td>her, avsnitt 1</td></tr>
+        <tr><td><b>u</b>, <b>y</b>, <b>ø</b>, <b>æ</b></td><td>lydene finnes ikke på russisk</td><td><i lang="nb">du, by, før, vær</i></td><td><a href="#vokaler">Vokaler</a></td></tr>
+        <tr><td><b>e</b> foran <b>r</b></td><td>æ</td><td><i lang="nb">er, her</i></td><td><a href="#vokaler">Vokaler</a></td></tr>
+        <tr><td><b>e</b> uten trykk</td><td>svak e</td><td><i lang="nb">skole</i></td><td><a href="#trykklett">Trykklette stavelser</a></td></tr>
+        <tr><td>dobbel konsonant</td><td>vokalen foran er kort</td><td><i lang="nb">takk</i></td><td><a href="#vokaler">Vokaler</a></td></tr>
+        <tr><td><b>ei</b>, <b>øy</b>, <b>au</b>; <b>eg</b> i <i lang="nb">jeg, meg, deg, seg</i></td><td>diftong</td><td><i lang="nb">nei, jeg</i></td><td><a href="#diftonger">Diftonger</a></td></tr>
+        <tr><td><b>kj</b>, <b>tj</b>; <b>k</b> foran <b>i, y, ei, øy</b></td><td>kj</td><td><i lang="nb">kino</i></td><td><a href="#konsonanter">Nye konsonanter</a></td></tr>
+        <tr><td><b>sj</b>, <b>skj</b>; <b>sk</b> foran <b>i, y, ei, øy</b>; <b>sl</b></td><td>sj</td><td><i lang="nb">ski, slik</i></td><td><a href="#konsonanter">Nye konsonanter</a></td></tr>
+        <tr><td><b>ng</b></td><td>én lyd, ng</td><td><i lang="nb">ting</i></td><td><a href="#konsonanter">Nye konsonanter</a></td></tr>
+        <tr><td><b>rs, rt, rd, rn, rl</b></td><td>én lyd</td><td><i lang="nb">norsk</i></td><td><a href="#konsonanter">Nye konsonanter</a></td></tr>
+        <tr><td><b>gj</b>; <b>g</b> foran <b>i, y, ei, øy</b></td><td>j [j]</td><td><button class="say" data-w="gjest" lang="nb">gjest</button><button class="say" data-w="gi" lang="nb">gi</button><button class="say" data-w="geit" lang="nb">geit</button></td><td>her</td></tr>
+        <tr><td><b>hv</b>, <b>hj</b></td><td>v, j</td><td><i lang="nb">hva, hjem</i></td><td>her, avsnitt 3</td></tr>
+      </tbody>
+    </table>
+
+    <h2>5. Test deg selv</h2>
+    <p>Hør på ordet og velg hvilket du hørte. Her avgjør lyden bak bokstaven alt: o eller å, d eller ng.</p>
+    <div class="quiz" id="lq" data-pairs="to,tå;sol,sål;land,lang;sand,sang">
+      <div class="head"><b class="pq-num"></b><span class="small pq-score"></span></div>
+      <div class="row"><button class="say big pq-play">Hør</button></div>
+      <div class="row pq-choices"></div>
+      <p class="fb pq-fb" aria-live="polite"></p>
+      <div class="row pq-after" hidden></div>
+      <button class="next pq-next" hidden>Neste</button>
+    </div>
+  </div></div>
+</main>
+
+<main id="tonemer" hidden>
+  <div class="wrap">
+    <h1>Tonemer: et norsk ord har en melodi</h1>
+    <p class="lead">Hvis et norsk ord har enda en stavelse etter den trykksterke, følger stemmen én av to melodier. Disse melodiene kalles tonemer: tonem 1 og tonem 2. Noen ganger er det bare melodien som skiller ett ord fra et annet.</p>
+    <div class="sum">
+      <p><b>Kort fortalt</b></p>
+      <p><span class="tn t1">tonem 1</span> Den trykksterke stavelsen ligger lavt, den neste høyere. <b>Et trinn opp.</b></p>
+      <p><span class="tn t2">tonem 2</span> Den trykksterke stavelsen ligger høyt, den neste lavere. <b>Et trinn ned.</b></p>
+      <p class="mut">Trykket ligger på samme stavelse i begge tonemene. Bare tonehøyden endrer seg.</p>
+    </div>
+  </div>
+  <section class="band" aria-label="Et ordpar med forskjellig melodi">
+    <div class="wrap">
+      <p style="font-weight:600;max-width:740px">Hør på paret. Ordene har de samme lydene: <i lang="nb">d</i> i <i lang="nb">bønder</i> uttales ikke. Bare melodien skiller dem.</p>
+      <div class="two">
+        <div class="card c1">
+          <div class="head"><span><button class="say big" data-w="bønder" data-v="v-hero1" lang="nb">bønder</button><button class="hum" data-h="bønder" data-v="v-hero1" aria-label="bønder: bare melodien">melodi</button></span><span class="gloss">som driver gård · <span class="tn t1">tonem 1</span></span></div>
+          <svg class="viewer" id="v-hero1" data-word="bønder" viewBox="0 0 340 172" role="img" aria-label="Melodien i bønder: den trykksterke stavelsen lavere, den neste høyere"></svg>
+        </div>
+        <div class="card c2">
+          <div class="head"><span><button class="say big" data-w="bønner" data-v="v-hero2" lang="nb">bønner</button><button class="hum" data-h="bønner" data-v="v-hero2" aria-label="bønner: bare melodien">melodi</button></span><span class="gloss">grønnsak · <span class="tn t2">tonem 2</span></span></div>
+          <svg class="viewer" id="v-hero2" data-word="bønner" viewBox="0 0 340 172" role="img" aria-label="Melodien i bønner: den trykksterke stavelsen høyere, den neste lavere"></svg>
+        </div>
+      </div>
+      <ul class="how col">
+        <li><b>Linjen</b> er tonehøyden i opptaket. Jo høyere linjen er, desto høyere er stemmen. Tiden går fra venstre mot høyre. Der det ikke er stemme (de ustemte <i lang="nb">s, t, k</i>), brytes linjen.</li>
+        <li><b>De to prikkene</b> er stedene der tonemet høres: begynnelsen av den trykksterke stavelsen og den neste stavelsen. I <i lang="nb">bønder</i> ligger den andre prikken høyere — det er tonem 1. I <i lang="nb">bønner</i> ligger den andre prikken lavere — det er tonem 2.</li>
+        <li><b>Stigningen på slutten</b> finnes i begge tonemene: slik lyder et ord som sies alene. Den forteller ikke hvilket tonem det er — se på de to prikkene.</li>
+        <li><b>«♪ melodi»</b> spiller bare melodien i opptaket, uten lyder, som om ordet ble nynnet.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="col">
+    <h2>1. Melodi er tonehøyden i stemmen</h2>
+    <p>Ikke styrke og ikke lengde, men tonehøyde: stemmen går høyere og lavere, som i en sang. Du bruker melodi hver dag. Si høyt:</p>
+    <div class="two">
+      <div class="card"><svg viewBox="0 0 320 120" id="ru-stmt" role="img" aria-label="Du kom hjem. — stemmen går ned på slutten"></svg><p class="small" style="margin:0">Utsagn: stemmen går ned på slutten.</p></div>
+      <div class="card"><svg viewBox="0 0 320 120" id="ru-q" role="img" aria-label="Du kom hjem? — på hjem går stemmen kraftig opp"></svg><p class="small" style="margin:0">Spørsmål: på «hjem» går stemmen kraftig opp.</p></div>
+    </div>
+    <p style="margin-top:14px">De samme ordene, en annen melodi. På russisk og ukrainsk er det bare slik melodien i hele setningen endrer seg. Det gjør den på norsk også — men i tillegg har ordet sin egen melodi. Den hører til ordet, akkurat som trykket. På russisk skiller <b>зáмок</b> «slott» og <b>замóк</b> «lås» seg ved hvor trykket ligger, på norsk skiller <i lang="nb">bønder</i> og <i lang="nb">bønner</i> seg ved melodien.</p>
+
+    <h2>2. De to melodiene nærmere</h2>
+    <p>Øverst på kortet er en skisse, under er eksempler. Trykk på et ord: du hører det, og under det vises den virkelige melodien.</p>
+    <div class="two">
+      <div class="card c1">
+        <h3>Tonem 1 — et trinn opp</h3>
+        <svg class="ideal" data-key="t1" viewBox="0 0 340 130" role="img" aria-label="Skisse av tonem 1: første stavelse lavt, andre høyere"></svg>
+        <p><button class="hum" data-i="t1" aria-label="Skisse av tonem 1: nynn">mm-MM</button></p>
+        <p>Den trykksterke stavelsen ligger lavt: stemmen stiger ikke på den, noen ganger synker den til og med litt. På neste stavelse går stemmen opp, eller i hvert fall ikke lavere.</p>
+        <p class="small">Det ligner et bekreftende «mhm»: lavt, så høyere. Bare at i det norske ordet er det den første, lave stavelsen som har trykket.</p>
+        <p class="words"><button class="say" data-w="hjemmet" data-v="v-c1" lang="nb">hjemmet</button><button class="say" data-w="kaffe" data-v="v-c1" lang="nb">kaffe</button><button class="say" data-w="onkel" data-v="v-c1" lang="nb">onkel</button><button class="say" data-w="vinter" data-v="v-c1" lang="nb">vinter</button><button class="say" data-w="kino" data-v="v-c1" lang="nb">kino</button><button class="say" data-w="sitter" data-v="v-c1" lang="nb">sitter</button></p>
+        <svg class="viewer" id="v-c1" data-word="hjemmet" viewBox="0 0 340 172" role="img" aria-label="Melodien i det valgte ordet"></svg>
+        <p class="cap" id="v-c1-cap"></p>
+      </div>
+      <div class="card c2">
+        <h3>Tonem 2 — et trinn ned</h3>
+        <svg class="ideal" data-key="t2" viewBox="0 0 340 130" role="img" aria-label="Skisse av tonem 2: første stavelse høyt og fallende, andre lavere, så en stigning"></svg>
+        <p><button class="hum" data-i="t2" aria-label="Skisse av tonem 2: nynn">MM-mm</button></p>
+        <p>Den trykksterke stavelsen begynner høyt, og stemmen glir ned fra den. Neste stavelse ligger lavt. Så stiger stemmen igjen: på slutten av ordet eller først på neste ord.</p>
+        <p class="small">Det ligner når du roper på noen langt borte: «Ma‑ri!» — første stavelse høyt, andre lavere.</p>
+        <p class="words"><button class="say" data-w="skolen" data-v="v-c2" lang="nb">skolen</button><button class="say" data-w="lampe" data-v="v-c2" lang="nb">lampe</button><button class="say" data-w="søster" data-v="v-c2" lang="nb">søster</button><button class="say" data-w="mamma" data-v="v-c2" lang="nb">mamma</button><button class="say" data-w="jenta" data-v="v-c2" lang="nb">jenta</button><button class="say" data-w="fiske" data-v="v-c2" lang="nb">fiske</button></p>
+        <svg class="viewer" id="v-c2" data-word="skolen" viewBox="0 0 340 172" role="img" aria-label="Melodien i det valgte ordet"></svg>
+        <p class="cap" id="v-c2-cap"></p>
+      </div>
+    </div>
+    <div class="callout">
+      <p>I begge tonemene ligger trykket på samme stavelse: den er sterkere og tydeligere enn de andre. Bare tonehøyden endrer seg.</p>
+      <p style="margin:0">Mest uvant er tonem 1: den trykksterke stavelsen er lav, og den neste lyder høyere. For et russisk øre virker det som om trykket har «flyttet seg» til andre stavelse. Det har det ikke — stemmen stiger bare etter den trykksterke stavelsen.</p>
+    </div>
+
+    <h2>3. Lytt til trinnet til neste stavelse</h2>
+    <p>Lytt ikke til hele ordet, men til trinnet fra den trykksterke stavelsen til den neste. Går stemmen <b style="color:var(--t1)">opp</b>, er det tonem 1, <b style="color:var(--t2)">ned</b> — tonem 2. Hvis du ikke hører det, trykk på «♪» — melodien uten lyder.</p>
+    <table class="pairs"><tbody>
+      <tr><td><button class="say" data-w="bønder" lang="nb">bønder</button><button class="hum" data-h="bønder" aria-label="bønder: bare melodien"></button> <span class="tn t1">1 ↗</span></td><td><button class="say" data-w="bønner" lang="nb">bønner</button><button class="hum" data-h="bønner" aria-label="bønner: bare melodien"></button> <span class="tn t2">2 ↘</span></td><td class="g">samme lyder</td></tr>
+      <tr><td><button class="say" data-w="fisken" lang="nb">fisken</button><button class="hum" data-h="fisken" aria-label="fisken: bare melodien"></button> <span class="tn t1">1 ↗</span></td><td><button class="say" data-w="fisker" lang="nb">fisker</button><button class="hum" data-h="fisker" aria-label="fisker: bare melodien"></button> <span class="tn t2">2 ↘</span></td><td class="g">bestemt form — flertall</td></tr>
+      <tr><td><button class="say" data-w="hesten" lang="nb">hesten</button><button class="hum" data-h="hesten" aria-label="hesten: bare melodien"></button> <span class="tn t1">1 ↗</span></td><td><button class="say" data-w="hester" lang="nb">hester</button><button class="hum" data-h="hester" aria-label="hester: bare melodien"></button> <span class="tn t2">2 ↘</span></td><td class="g">bestemt form — flertall</td></tr>
+    </tbody></table>
+    <p class="small">I det andre og tredje paret er også den siste lyden forskjellig (<i lang="nb">n</i> eller <i lang="nb">r</i>), men lytt til melodien først.</p>
+
+    <h2>4. Nynn melodien</h2>
+    <p>Det er lettest å høre og gjenta en melodi uten ord, med lukket munn.</p>
+    <ol>
+      <li>Hør: <button class="hum" data-i="t1" aria-label="Tonem 1: mm-MM">tonem 1 · mm-MM</button><button class="hum" data-i="t2" aria-label="Tonem 2: MM-mm">tonem 2 · MM-mm</button></li>
+      <li>Nynn etter, to-tre ganger hver.</li>
+      <li>Legg et ord på melodien: <i lang="nb">bønder</i> på «mm-MM», <i lang="nb">bønner</i> på «MM-mm».</li>
+      <li>Sammenlign med forbildet: <button class="say" data-w="bønder" lang="nb">bønder</button><button class="say" data-w="bønner" lang="nb">bønner</button></li>
+    </ol>
+
+    <h2>5. Test deg selv</h2>
+    <p>Hør på ordet og velg melodien. Hvis det er vanskelig, trykk på «bare melodien».</p>
+    <div class="quiz" id="quiz">
+      <div class="head"><b id="q-num">Ord 1 av 8</b><span class="small" id="q-score">Riktig: 0</span></div>
+      <div class="row"><button class="say big" id="q-play">Hør</button><button class="hum" id="q-hum">bare melodien</button></div>
+      <div class="row"><button class="choice c1" id="q-a1">Trinn opp · tonem 1</button><button class="choice c2" id="q-a2">Trinn ned · tonem 2</button></div>
+      <p class="fb" id="q-fb" aria-live="polite"></p>
+      <svg class="viewer" id="v-q" viewBox="0 0 340 172" role="img" aria-label="Melodien i ordet fra testen" hidden></svg>
+      <button class="next" id="q-next" hidden>Neste</button>
+    </div>
+
+    <h2>6. Slik finner du tonemet i et ord</h2>
+    <p>Skrivemåten viser ikke tonemet, men det finnes sikre holdepunkter.</p>
+    <ol class="rules">
+      <li><b>Enstavelsesord + endelsen -en eller -et</b> (bestemt form) — <span class="tn t1">tonem 1</span><br><span class="mut">hest → hesten, fisk → fisken, dag → dagen, gutt → gutten, stol → stolen, hjem → hjemmet</span><div class="words"><button class="say" data-w="hesten" lang="nb">hesten</button><button class="say" data-w="fisken" lang="nb">fisken</button><button class="say" data-w="dagen" lang="nb">dagen</button><button class="say" data-w="gutten" lang="nb">gutten</button><button class="say" data-w="stolen" lang="nb">stolen</button></div></li>
+      <li><b>Nesten alle tostavelsesord på -e eller -a</b> — <span class="tn t2">tonem 2</span>, i alle formene sine<br><span class="mut">skole → skolen, lampe, jenta, mamma</span><div class="words"><button class="say" data-w="skole" lang="nb">skole</button><button class="say" data-w="skolen" lang="nb">skolen</button><button class="say" data-w="lampe" lang="nb">lampe</button><button class="say" data-w="jenta" lang="nb">jenta</button><button class="say" data-w="mamma" lang="nb">mamma</button></div>Unntak er lånord: <i lang="nb">kaffe</i> — <span class="tn t1">tonem 1</span> <button class="say" data-w="kaffe" lang="nb">kaffe</button></li>
+      <li><b>Flertall på -er av et enstavelsesord</b> — <span class="tn t2">tonem 2</span><br><span class="mut">hest → hester, fisk → fisker, stol → stoler</span><div class="words"><button class="say" data-w="hester" lang="nb">hester</button><button class="say" data-w="fisker" lang="nb">fisker</button><button class="say" data-w="stoler" lang="nb">stoler</button></div>Unntak er når vokalen endrer seg i flertall: <span class="mut">fot → føtter, bonde → bønder</span> — <span class="tn t1">tonem 1</span><div class="words"><button class="say" data-w="føtter" lang="nb">føtter</button><button class="say" data-w="bønder" lang="nb">bønder</button></div></li>
+      <li><b>Verb.</b> Infinitiv på -e har <span class="tn t2">tonem 2</span>: <button class="say" data-w="sove" lang="nb">sove</button><button class="say" data-w="fiske" lang="nb">fiske</button><br>Presens på -er avhenger av verbet. Hvis vokalen endrer seg i preteritum (<span class="mut">synge — sang, sitte — satt, sove — sov</span>), er det <span class="tn t1">tonem 1</span>: <button class="say" data-w="synger" lang="nb">synger</button><button class="say" data-w="sitter" lang="nb">sitter</button><button class="say" data-w="sover" lang="nb">sover</button><br>Hvis preteritum ender på -et eller -te (<span class="mut">kaste — kastet</span>), er det <span class="tn t2">tonem 2</span>: <button class="say" data-w="kaster" lang="nb">kaster</button></li>
+      <li><b>Resten lærer du sammen med ordet.</b><br><span class="tn t1">tonem 1</span> <button class="say" data-w="onkel" lang="nb">onkel</button><button class="say" data-w="sykkel" lang="nb">sykkel</button><button class="say" data-w="kino" lang="nb">kino</button><button class="say" data-w="vinter" lang="nb">vinter</button><button class="say" data-w="middag" lang="nb">middag</button><br><span class="tn t2">tonem 2</span> <button class="say" data-w="søster" lang="nb">søster</button></li>
+    </ol>
+
+    <h2>7. Der det ikke er tonem</h2>
+    <p>Du må bare velge melodi når ordet har enda en stavelse etter den trykksterke: stemmen trenger en stavelse å gå opp eller ned til. Derfor er det ikke tonem</p>
+    <p>i enstavelsesord — <button class="say" data-w="hus" lang="nb">hus</button><button class="say" data-w="bil" lang="nb">bil</button><br>i ord med trykk på siste stavelse — <button class="say" data-w="banan" lang="nb">banan</button><button class="say" data-w="hotell" lang="nb">hotell</button></p>
+
+    <h2>8. Hvorfor øvelsen bruker en hel setning</h2>
+    <p>I økten sies et ord med tonem i setningen <i lang="nb">Nå sier jeg … igjen</i>. Et ord som sies alene, har også en slutt-melodi — den stigningen du så på bildene. I setningen flytter stigningen seg til <i lang="nb">igjen</i>, og trinnet inne i ordet høres renere.</p>
+    <p><button class="say" data-f="bønder" lang="nb">… bønder …</button><button class="say" data-f="bønner" lang="nb">… bønner …</button></p>
+    <p>Enda et par med de samme lydene — <i lang="nb">hjemmet</i> og <i lang="nb">hjemme</i>:</p>
+    <p><button class="say" data-f="hjemmet" lang="nb">… hjemmet …</button><button class="say" data-f="hjemme" lang="nb">… hjemme …</button></p>
+
+    <h2>9. En vanlig feil</h2>
+    <p>Russisk- og ukrainsktalende markerer den trykksterke stavelsen med styrke, ikke med tonehøyde, og sier alle ord med samme melodi. Oftest forsvinner tonem 2 på grunn av dette: <i lang="nb">bønner</i> lyder som <i lang="nb">bønder</i>.</p>
+    <p>Ikke gjør den trykksterke stavelsen sterkere. For tonem 2 begynner du den høyere og lar stemmen falle til neste stavelse. For tonem 1 er det omvendt: begynn lavt og gå opp.</p>
+
+    <h2>10. Hvor viktig er det</h2>
+    <p>Det er få ord som bare skilles av melodien, og i tale skiller meningen i setningen dem nesten alltid. Men på melodien hører en nordmann aksent med en gang. Med riktige tonemer høres talen norsk ut selv om lydene ikke er perfekte.</p>
+    <p>Her beskrives østnorsk (Oslo), og alle forbildene følger den. Andre steder, for eksempel i Bergen, lyder tonemene annerledes, men nesten alle dialekter har to melodier.</p>
+  </div></div>
+</main>
+
+<main id="diftonger" hidden>
+  <div class="wrap">
+    <h1>Diftonger: to vokaler i én stavelse</h1>
+    <p class="lead">En diftong er to vokallyder etter hverandre, uten konsonant mellom, sagt i én bevegelse i én stavelse: stemmen stopper ikke, og tungen og leppene glir jevnt fra den første vokalen til den andre. Den første vokalen er hovedvokalen — lengre og sterkere, den andre er en kort glidning. Norsk har tre hoveddiftonger: <b>ei</b>, <b>øy</b>, <b>au</b>, og to til finnes i lånord.</p>
+  </div>
+  <section class="band" aria-label="Munnkart med pilene for diftongene">
+    <div class="wrap">
+      <div class="two">
+        <div class="card"><svg id="vmap" viewBox="0 0 360 270" role="img" aria-label="Kart over tungestillingen: pilene for ei, øy og au går nedenfra og opp"></svg></div>
+        <div>
+          <p style="font-weight:600">Munnkart: hvor tungen er, og hva leppene gjør. Alle norske diftonger går nedenfra og opp: munnen er først mer åpen og nesten lukket mot slutten.</p>
+          <p class="small">Til venstre — tungen fremme, til høyre — bak. Øverst er munnen nesten lukket, nederst åpen. Ring betyr runde lepper, prikk betyr ikke runde.</p>
+          <p><span class="dot" style="background:var(--t1)"></span><button class="say big" data-w="nei" lang="nb">nei</button> ei: fra bred [æ] til [i]</p>
+          <p><span class="dot" style="background:var(--t2)"></span><button class="say big" data-w="øy" lang="nb">øy</button> øy: fra ø til y, runde lepper</p>
+          <p><span class="dot" style="background:var(--t3)"></span><button class="say big" data-w="sau" lang="nb">sau</button> au: fra bred [æ] til norsk u</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="col">
+    <h2>1. Derfor er det ikke russisk «ай»</h2>
+    <p>På russisk og ukrainsk er «ай», «ей», «ой» en vokal pluss konsonanten [j], som i «чай» [tɕaj]. I en norsk diftong er begge lydene vokaler: den andre blir ikke til [j], den viser bare hvor stemmen glir. Og norske diftonger begynner bredere enn bokstavene antyder.</p>
+    <p>En diftong er <b>én stavelse</b>. <i lang="nb">nei</i> er én bevegelse, ikke «ne-i».</p>
+
+    <h2>2. De tre hoveddiftongene</h2>
+    <div class="card c1" style="margin-bottom:14px">
+      <h3>ei <span class="ipa mut">[æɪ]</span></h3>
+      <p>Begynnelsen er en bred [æ], som norsk <i lang="nb">æ</i>: munnen er merkbart mer åpen enn for russisk «е». Slutten går mot [i].</p>
+      <p class="words"><button class="say" data-w="nei" lang="nb">nei</button><button class="say" data-w="hei" lang="nb">hei</button><button class="say" data-w="vei" lang="nb">vei</button><button class="say" data-w="stein" lang="nb">stein</button><button class="say" data-w="geit" lang="nb">geit</button></p>
+      <p>Slik lyder også <b>eg</b> i de vanligste ordene og <b>egn</b>:</p>
+      <p class="words"><button class="say" data-w="jeg" lang="nb">jeg</button><button class="say" data-w="meg" lang="nb">meg</button><button class="say" data-w="deg" lang="nb">deg</button><button class="say" data-w="seg" lang="nb">seg</button><button class="say" data-w="regn" lang="nb">regn</button><button class="say" data-w="tegn" lang="nb">tegn</button></p>
+      <p class="mut" style="margin:0">En vanlig feil: å begynne med en trang [e] ([nʲej]) eller å lese <i lang="nb">jeg</i> bokstav for bokstav — [jɛɡ].</p>
+    </div>
+    <div class="card c2" style="margin-bottom:14px">
+      <h3>øy <span class="ipa mut">[œʏ]</span></h3>
+      <p>Begynnelsen er <i lang="nb">ø</i>, slutten er <i lang="nb">y</i>. Leppene er runde fra begynnelse til slutt, bare tungen beveger seg.</p>
+      <p class="words"><button class="say" data-w="øy" lang="nb">øy</button><button class="say" data-w="høy" lang="nb">høy</button><button class="say" data-w="støy" lang="nb">støy</button><button class="say" data-w="nøye" lang="nb">nøye</button></p>
+      <p>Slik lyder også <b>øg</b> i <button class="say" data-w="døgn" lang="nb">døgn</button></p>
+      <p class="mut" style="margin:0">En vanlig feil: [oj] eller [joj] — leppene åpner seg mot slutten, og [j] høres i stedet for <i lang="nb">y</i>.</p>
+    </div>
+    <div class="card c3">
+      <h3>au <span class="ipa mut">[æʉ]</span></h3>
+      <p>Begynnelsen er den samme brede [æ] som i <i lang="nb">ei</i>. Slutten er norsk <i lang="nb">u</i>: tungen midt i munnen, leppene runde, liten åpning.</p>
+      <p class="words"><button class="say" data-w="sau" lang="nb">sau</button><button class="say" data-w="tau" lang="nb">tau</button><button class="say" data-w="august" lang="nb">august</button></p>
+      <p>Slik lyder også <b>eu</b> i <button class="say" data-w="europa" lang="nb">Europa</button></p>
+      <p class="mut" style="margin:0">En vanlig feil: russisk «ау» [au] — å begynne med [a] og slutte med russisk [u]. Norsk <i lang="nb">au</i> ligger nærmere [æu].</p>
+    </div>
+
+    <h2>3. To til — i lånord</h2>
+    <p><b>ai</b> <span class="ipa mut">[ɑɪ]</span> — <button class="say" data-w="hai" lang="nb">hai</button><button class="say" data-w="mai" lang="nb">mai</button><button class="say" data-w="kai" lang="nb">kai</button><br><b>oi</b> <span class="ipa mut">[ɔʏ]</span> — <button class="say" data-w="konvoi" lang="nb">konvoi</button></p>
+
+    <h2>4. Slik leser du etter skrivemåten</h2>
+    <table class="read">
+      <thead><tr><th>Skrives</th><th>Lyder</th><th>Eksempler</th></tr></thead>
+      <tbody>
+        <tr><td><b>ei</b></td><td>ei</td><td><i lang="nb">nei, stein, geit</i></td></tr>
+        <tr><td><b>eg</b> — bare i jeg, meg, deg, seg</td><td>ei</td><td><i lang="nb">jeg, meg</i></td></tr>
+        <tr><td><b>egn</b></td><td>ei + n</td><td><i lang="nb">regn, tegn</i></td></tr>
+        <tr><td><b>øy</b></td><td>øy</td><td><i lang="nb">øy, høy, nøye</i></td></tr>
+        <tr><td><b>øg</b> — i døgn</td><td>øy</td><td><i lang="nb">døgn</i></td></tr>
+        <tr><td><b>au</b></td><td>au</td><td><i lang="nb">sau, tau</i></td></tr>
+        <tr><td><b>eu</b></td><td>au</td><td><i lang="nb">Europa</i></td></tr>
+        <tr><td><b>ai</b>, <b>oi</b></td><td>ai, oi</td><td><i lang="nb">hai, konvoi</i></td></tr>
+      </tbody>
+    </table>
+    <p class="small">I andre ord leses <b>eg</b> bokstav for bokstav: <i lang="nb">egg, vegg, legge</i>.</p>
+
+    <h2>5. Er det en diftong i ordet?</h2>
+    <p>Tre raske sjekker.</p>
+    <ol class="rules">
+      <li><b>Står vokalene ved siden av hverandre?</b> Hvis det er en konsonant mellom vokalene, er det ingen diftong. I <i lang="nb">femtende</i> er det tre <i lang="nb">e</i>-er, men mellom dem står det alltid konsonanter: <span class="spell" lang="nb">f<b>e</b>mt<b>e</b>nd<b>e</b></span>. Det er tre stavelser med en enkel vokal i hver: «fem-te-ne». <button class="say" data-w="femtende" lang="nb">femtende</button><br>Sammenlign: i <span class="spell" lang="nb">n<b>ei</b></span> står de to vokalene helt inntil hverandre — det er en diftong. <button class="say" data-w="nei" lang="nb">nei</button><br><span class="small"><i lang="nb">d</i> etter <i lang="nb">n</i> i <i lang="nb">femtende</i> lyder ikke, og den midterste <i lang="nb">e</i> blir nesten svelget i rask tale.</span></li>
+      <li><b>Er det et par fra tabellen over?</b> Bare <b>ei</b>, <b>øy</b>, <b>au</b>, sjeldnere <b>ai</b>, <b>oi</b>, <b>eu</b>, og dessuten <b>eg</b>, <b>egn</b>, <b>øg</b> i enkelte ord gir diftong. Andre par av vokalbokstaver gjør det ikke.</li>
+      <li><b>Hvor mange stavelser?</b> En diftong er alltid én stavelse. Hvis to vokalbokstaver ved siden av hverandre leses hver for seg, er det to stavelser og ikke en diftong. Det skjer i lånord:<div class="words"><button class="say" data-w="teater" lang="nb">teater</button> <span class="mut">te-<b>a</b>-ter</span></div><div class="words"><button class="say" data-w="museum" lang="nb">museum</button> <span class="mut">mu-<b>se</b>-um — her er <i lang="nb">eu</i> ingen diftong, men i <i lang="nb">Europa</i> er det det</span></div><div class="words"><button class="say" data-w="radio" lang="nb">radio</button> <span class="mut"><b>ra</b>-di-o</span></div><div class="words"><button class="say" data-w="poeng" lang="nb">poeng</button> <span class="mut">po-<b>eng</b></span></div></li>
+    </ol>
+
+    <h2>6. Slik sier du det</h2>
+    <ol>
+      <li>Si den første vokalen — tydelig og litt lengre.</li>
+      <li>Uten å stoppe stemmen lar du tungen (og leppene) gli jevnt til den andre.</li>
+      <li>Den andre er kort: ikke bli værende på den, og ikke gjør den til [j].</li>
+    </ol>
+
+    <h2>7. Sjekk på gehør</h2>
+    <p>Appen vurderer ennå ikke diftonger for seg. Sammenlign deg selv med forbildet på gehør.</p>
+  </div></div>
+</main>
+
+<div class="wrap"><footer class="small">Eksemplene er laget med talesyntese og kontrollert med talegjenkjenning og uttaleordboken NB Uttale (østnorsk). Knappene «med aksent» viser en typisk feil: ordet leses av en russisk eller ukrainsk stemme.</footer></div>
+<script>
+{
+const D = {"words":{"bønder":{"f":"w_bo_nder.mp3","h":"m_bo_nder.mp3","t":1,"d":930,"s":10,"p":[null,null,null,null,null,null,null,null,null,null,null,null,0.0,-1.2,-1.1,-1.0,-0.8,-1.3,-1.7,null,3.1,3.1,2.8,2.5,2.5,2.2,2.1,2.0,0.3,0.4,0.2,0.0,-0.4,-0.6,-0.8,-0.9,-1.0,-1.4,-2.0,-2.2,-2.3,-2.4,-2.4,-2.3,-2.2,-2.6,-2.7,-2.5,-2.0,-1.6,-1.3,0.0,0.7,1.1,2.1,3.3,4.4,5.6,6.8,8.4,9.3,9.7,10.1,10.2,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"y":["bøn","der"],"v":[[203,110],[523,50]],"on":2.35,"po":5.03},"bønner":{"f":"w_bo_nner.mp3","h":"m_bo_nner.mp3","t":2,"d":881,"s":10,"p":[null,null,null,null,null,null,null,null,null,null,null,null,null,-0.7,-0.4,0.0,0.1,0.2,1.4,2.7,3.7,4.5,4.5,4.5,4.5,4.4,3.9,3.0,2.4,2.1,1.6,1.0,0.2,-0.6,-1.2,-1.8,-2.2,-2.5,-2.8,-2.9,-2.8,-3.1,-3.5,-3.6,-3.7,-3.5,-3.2,-2.8,-2.4,-2.2,-1.7,-1.2,-0.6,0.4,1.4,2.4,3.5,5.1,6.5,7.2,7.5,7.6,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"y":["bøn","ner"],"v":[[211,90],[491,70]],"on":4.16,"po":1.91},"hjemmet":{"f":"w_hjemmet.mp3","h":"m_hjemmet.mp3","t":1,"d":793,"s":10,"p":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,-0.6,-0.3,0.1,0.4,1.0,1.8,2.4,2.9,3.1,3.0,2.6,2.1,1.9,1.7,1.3,0.5,-0.3,-0.4,-0.7,-1.2,-1.8,-2.5,-2.8,-3.1,-3.2,-3.3,-3.3,-3.4,-3.5,-3.5,-3.5,-3.3,-2.7,-1.6,-0.9,-0.5,-0.0,0.6,1.5,3.5,4.8,6.0,7.2,7.5,7.8,7.8,7.8,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"y":["hjem","met"],"v":[[250,50],[490,190]],"on":0.93,"po":5.37},"hesten":{"f":"w_hesten.mp3","h":"m_hesten.mp3","t":1,"d":845,"s":10,"p":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.1,-0.2,-0.5,-0.9,-1.7,-3.0,-3.4,-3.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-1.0,-0.9,-0.5,-0.6,-0.1,0.5,1.1,1.8,2.7,4.1,5.5,6.6,7.3,7.7,8.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"y":["hes","ten"],"v":[[170,60],[410,90]],"on":-1.31,"po":-0.33},"hester":{"f":"w_hester.mp3","h":"m_hester.mp3","t":2,"d":863,"s":10,"p":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.9,0.9,0.6,0.1,-0.6,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-3.0,-3.9,-3.5,-2.9,-2.5,-1.8,-0.3,1.1,2.0,2.4,2.9,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"y":["hes","ter"],"v":[[153,60],[463,90]],"on":0.11,"po":-2.54},"dagen":{"f":"w_dagen.mp3","h":"m_dagen.mp3","t":1,"d":898,"s":10,"p":[null,null,null,null,null,null,null,null,null,null,null,null,null,-0.6,-0.3,0.1,-0.0,-0.3,-0.7,null,null,null,2.2,1.5,0.6,0.1,-0.1,-0.4,-0.8,-1.2,-1.4,-1.6,-1.9,-2.1,-2.1,-2.1,-2.9,-2.4,-2.4,-2.5,-2.8,-3.4,-3.5,-3.9,-4.4,-4.0,null,null,null,null,2.5,2.5,3.2,3.9,4.1,4.9,6.0,7.0,9.0,9.7,10.4,11.2,11.7,12.1,12.1,11.8,11.2,10.5,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"y":["da","gen"],"v":[[262,110],[502,90]],"on":-1.49,"po":6.53},"gutten":{"f":"w_gutten.mp3","h":"m_gutten.mp3","t":1,"d":787,"s":10,"p":[null,null,null,null,null,null,null,null,null,null,null,null,-4.6,-4.3,-4.2,-4.8,-4.7,null,null,0.6,0.1,-0.5,-1.1,-1.5,-2.0,-2.3,-3.6,-4.0,-3.4,-2.9,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2.9,1.3,0.3,0.3,0.9,1.6,2.3,3.3,4.7,6.2,7.3,8.1,8.5,8.8,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"y":["gut","ten"],"v":[[207,70],[387,110]],"on":-2.17,"po":1.47},"kaffe":{"f":"w_kaffe.mp3","h":"m_kaffe.mp3","t":1,"d":750,"s":10,"p":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-0.2,-0.2,-0.8,-2.1,-3.5,-4.2,-4.2,-4.3,-4.0,-3.7,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.0,0.1,0.4,0.8,1.4,2.5,3.7,4.8,6.3,7.2,7.4,7.5,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"y":["kaf","fe"],"v":[[150,90],[450,190]],"on":-1.45,"po":3.1},"onkel":{"f":"w_onkel.mp3","h":"m_onkel.mp3","t":1,"d":833,"s":10,"p":[null,null,null,null,null,null,null,null,null,null,null,-1.3,-0.6,-0.1,-0.0,-0.5,-0.9,-1.4,-1.5,-1.6,-2.1,-2.4,-2.9,-3.4,-4.0,-4.6,-5.3,-4.6,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2.8,2.4,2.1,2.5,2.6,3.5,4.1,5.5,6.5,7.2,8.2,8.8,8.9,8.8,8.4,7.9,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"y":["on","kel"],"v":[[33,130],[433,70]],"on":-0.59,"po":2.83},"sykkel":{"f":"w_sykkel.mp3","h":"m_sykkel.mp3","t":1,"d":860,"s":10,"p":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.9,0.1,-0.7,-1.8,-3.0,-3.8,-4.9,-5.9,-6.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-1.1,-1.5,-1.6,-1.3,-0.5,0.4,1.3,2.6,4.0,4.9,6.0,7.0,7.5,7.6,7.5,7.6,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"y":["syk","kel"],"v":[[240,70],[460,90]],"on":-2.4,"po":-0.53},"vinter":{"f":"w_vinter.mp3","h":"m_vinter.mp3","t":1,"d":925,"s":10,"p":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,-2.4,-2.2,-1.9,-2.2,-2.4,-1.7,0.3,0.8,0.8,0.7,0.4,0.0,-0.2,-1.1,-1.3,-1.3,-1.5,-2.0,-2.7,-3.3,-3.7,-3.8,-3.8,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,3.4,3.6,4.6,6.0,7.1,7.9,8.4,8.7,8.9,8.8,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"y":["vin","ter"],"v":[[210,50],[490,70]],"on":0.21,"po":5.32},"kino":{"f":"w_kino.mp3","h":"m_kino.mp3","t":1,"d":843,"s":10,"p":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2.4,2.1,1.6,1.0,0.4,0.0,-0.1,-0.5,-0.9,-1.3,-1.6,-1.8,-2.2,-2.8,-3.2,-2.8,-2.6,-2.5,-2.5,-2.4,-2.0,-1.6,-0.9,-0.5,-0.3,0.2,0.8,1.9,3.2,4.3,5.2,6.0,6.8,7.5,8.1,8.6,8.9,9.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"y":["ki","no"],"v":[[250,130],[490,230]],"on":1.29,"po":5.2},"middag":{"f":"w_middag.mp3","h":"m_middag.mp3","t":1,"d":880,"s":10,"p":[null,null,null,null,null,null,null,null,null,null,null,null,-0.3,-0.5,-0.3,-0.1,0.0,0.1,0.5,0.6,0.5,0.5,0.4,0.3,0.1,-0.3,-1.5,-2.5,-2.7,-3.0,-3.5,-4.0,-4.3,-4.5,null,null,null,null,null,-0.8,-1.2,-1.5,-1.7,-1.7,-1.6,-1.2,-0.5,0.5,1.5,2.4,3.1,3.9,4.6,5.3,6.0,6.3,6.1,6.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"y":["mid","dag"],"v":[[190,90],[410,110]],"on":0.34,"po":0.99},"mannen":{"f":"w_mannen.mp3","h":"m_mannen.mp3","t":1,"d":810,"s":10,"p":[null,null,null,null,null,null,null,null,null,null,null,null,-0.2,0.0,0.2,0.3,0.5,0.5,0.2,0.1,0.0,0.0,-0.1,-0.3,-0.4,-0.7,-1.0,-1.4,-1.7,-1.8,-1.9,-2.2,-2.3,-2.4,-2.5,-2.4,-2.3,-2.2,-2.1,-1.9,-1.7,-1.4,-0.7,-0.2,0.2,0.9,1.6,2.4,3.3,4.3,5.5,6.5,7.6,8.6,9.1,9.4,9.3,9.2,8.9,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"y":["man","nen"],"v":[[190,70],[330,190]],"on":-0.2,"po":0.01},"fisken":{"f":"w_fisken.mp3","h":"m_fisken.mp3","t":1,"d":939,"s":10,"p":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.1,-0.2,-0.8,-1.4,-2.3,-3.5,-4.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-2.2,-1.9,-1.4,-0.9,-0.6,-0.3,0.9,2.6,3.8,4.5,5.0,5.6,6.0,6.2,6.0,5.7,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"y":["fis","ken"],"v":[[230,60],[520,90]],"on":-1.83,"po":-0.46},"skole":{"f":"w_skole.mp3","h":"m_skole.mp3","t":2,"d":914,"s":10,"p":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,5.1,5.0,5.0,4.9,4.5,3.8,3.2,2.5,1.7,0.9,-0.0,-1.1,-2.1,-3.1,-4.1,-4.7,-5.2,-5.6,-5.9,null,null,null,null,null,null,null,-5.9,-5.7,-4.8,-3.9,-3.2,-3.0,-2.2,-1.2,-0.0,1.4,4.5,5.0,5.1,5.2,6.2,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"y":["sko","le"],"v":[[320,150],[600,190]],"on":4.14,"po":0.68},"skolen":{"f":"w_skolen.mp3","h":"m_skolen.mp3","t":2,"d":962,"s":10,"p":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,7.7,7.0,6.7,6.5,6.0,5.5,4.8,4.0,3.1,2.3,1.5,0.5,-0.4,-1.2,-1.9,-2.4,-2.8,-3.0,-3.0,-2.9,-2.9,-3.2,-3.2,-3.0,-2.9,-2.8,-2.7,-2.5,-2.2,-1.7,-1.2,-0.8,-0.3,0.4,1.1,1.9,2.5,3.6,5.2,6.7,7.2,7.2,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"y":["sko","len"],"v":[[318,190],[598,70]],"on":6.26,"po":0.06},"lampe":{"f":"w_lampe.mp3","h":"m_lampe.mp3","t":2,"d":871,"s":10,"p":[null,null,null,null,null,null,null,null,null,null,null,-1.2,-1.2,-0.6,-0.3,-0.1,0.5,1.1,3.0,3.8,3.9,3.9,3.9,3.7,3.2,2.3,1.3,1.1,0.7,0.1,-0.7,-1.5,-2.0,-2.8,-3.5,-4.3,-5.2,-6.0,-6.9,-7.6,null,null,null,null,null,null,null,null,null,null,1.1,0.4,0.3,0.3,0.2,0.2,0.2,0.2,0.0,-0.3,-0.9,-2.0,-2.6,-4.5,-5.4,-6.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"y":["lam","pe"],"v":[[197,70],[477,210]],"on":3.47,"po":0.08},"søster":{"f":"w_so_ster.mp3","h":"m_so_ster.mp3","t":2,"d":890,"s":10,"p":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,1.4,1.1,0.8,0.8,0.4,-0.2,-1.2,-2.5,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-4.4,-4.4,-4.2,-3.6,-2.9,-2.0,-0.8,0.7,1.6,2.1,2.5,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"y":["søs","ter"],"v":[[220,70],[480,90]],"on":0.09,"po":-3.21},"fiske":{"f":"w_fiske.mp3","h":"m_fiske.mp3","t":2,"d":838,"s":10,"p":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,1.2,1.1,1.1,0.8,0.2,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-4.0,-4.1,-4.2,-3.9,-3.5,-2.8,-1.5,-0.3,0.8,2.2,3.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"y":["fis","ke"],"v":[[200,70],[520,190]],"on":0.92,"po":-2.83},"føtter":{"f":"w_fo_tter.mp3","h":"m_fo_tter.mp3","t":1,"d":910,"s":10,"p":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.5,-0.3,-1.4,-2.5,-3.4,-4.6,-4.5,-4.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-0.2,-0.4,-0.1,0.3,2.0,3.8,4.9,5.6,6.2,6.7,6.9,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"y":["føt","ter"],"v":[[230,90],[490,90]],"on":-0.26,"po":0.35},"synger":{"f":"w_synger.mp3","h":"m_synger.mp3","t":1,"d":930,"s":10,"p":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,3.5,2.7,2.3,1.9,1.3,0.8,0.2,0.2,-0.0,-0.4,-0.9,-1.5,-2.0,-2.3,-2.5,-2.7,-2.8,-2.9,-3.1,-3.2,-3.3,-3.4,-3.3,-3.1,-2.8,-2.1,-1.1,-0.3,0.4,1.3,2.5,3.6,4.7,6.4,7.8,8.4,8.9,9.2,9.4,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"y":["syn","ger"],"v":[[230,50],[500,90]],"on":2.5,"po":3.08},"sitter":{"f":"w_sitter.mp3","h":"m_sitter.mp3","t":1,"d":860,"s":10,"p":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-0.6,-1.3,-2.7,-3.7,-4.2,-5.4,-6.2,-4.9,-4.2,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-0.2,-0.0,0.5,2.0,3.6,4.7,5.4,6.0,6.6,6.4,5.9,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"y":["sit","ter"],"v":[[240,50],[440,90]],"on":-3.19,"po":1.27},"sover":{"f":"w_sover.mp3","h":"m_sover.mp3","t":1,"d":879,"s":10,"p":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,3.4,3.3,2.4,1.5,1.1,0.5,-0.4,-1.0,-1.3,-1.4,-2.5,-2.7,-2.0,-2.2,-2.6,-2.9,-3.0,-2.9,-2.8,null,null,null,-4.8,-4.6,-2.7,-1.1,-0.4,0.6,1.9,3.0,3.8,4.7,5.5,7.1,8.5,9.0,9.3,9.6,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"y":["so","ver"],"v":[[240,130],[500,70]],"on":0.77,"po":5.06},"sove":{"f":"w_sove.mp3","h":"m_sove.mp3","t":2,"d":935,"s":10,"p":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,4.6,4.5,4.3,4.1,3.9,3.7,3.4,2.9,2.4,1.8,1.2,0.4,-0.4,-1.3,-2.0,-2.6,-3.0,-3.4,-3.8,-4.0,-4.3,-4.8,-5.2,-5.3,-5.2,-4.7,-3.6,-2.2,-1.2,-0.4,0.3,0.8,1.3,1.7,1.9,2.0,2.0,2.0,1.8,1.4,0.7,-0.1,-1.2,-2.6,-4.5,-6.3,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"y":["so","ve"],"v":[[251,150],[571,210]],"on":4.01,"po":1.35},"kaster":{"f":"w_kaster.mp3","h":"m_kaster.mp3","t":2,"d":856,"s":10,"p":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,-0.3,0.4,0.7,0.7,0.5,0.2,-0.6,-1.4,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-3.7,-3.6,-3.2,-2.6,-1.7,-0.5,0.9,1.8,2.3,2.6,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"y":["kas","ter"],"v":[[146,70],[466,70]],"on":0.38,"po":-2.58},"stolen":{"f":"w_stolen.mp3","h":"m_stolen.mp3","t":1,"d":917,"s":10,"p":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2.2,1.3,0.6,0.3,0.3,0.3,0.2,0.0,-0.2,-0.3,-0.5,-0.7,-0.9,-1.2,-1.4,-1.6,-1.8,-1.9,-1.8,-1.6,-1.6,-1.9,-2.1,-1.9,-1.5,-0.8,-0.1,0.6,1.6,2.6,3.5,4.4,5.4,6.5,7.7,8.9,9.5,10.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"y":["sto","len"],"v":[[320,150],[580,50]],"on":0.25,"po":4.89},"stoler":{"f":"w_stoler.mp3","h":"m_stoler.mp3","t":2,"d":969,"s":10,"p":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,5.5,5.3,4.8,4.4,4.0,3.6,3.0,2.4,1.7,1.0,0.3,-0.6,-1.6,-2.4,-3.0,-3.5,-3.9,-4.0,-4.0,-4.6,null,null,null,null,null,null,null,-5.5,-5.2,-3.7,-2.5,-2.2,-1.4,-0.4,0.4,1.6,3.1,4.7,5.7,6.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"y":["sto","ler"],"v":[[300,170],[580,70]],"on":3.79,"po":0.0},"fisker":{"f":"w_fisker.mp3","h":"m_fisker.mp3","t":2,"d":929,"s":10,"p":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.8,0.9,1.1,1.2,0.7,-0.3,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-5.0,-4.7,-4.5,-4.1,-3.4,-2.2,-0.9,0.2,1.0,1.5,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"y":["fis","ker"],"v":[[220,60],[530,110]],"on":0.9,"po":-2.78},"mamma":{"f":"w_mamma.mp3","h":"m_mamma.mp3","t":2,"d":736,"s":10,"p":[null,null,null,null,null,null,null,null,null,null,null,null,0.8,1.0,1.2,1.7,2.4,3.1,3.2,3.2,3.2,3.2,3.0,2.8,2.3,0.9,0.5,-0.2,-0.8,-1.7,-2.6,-3.1,-3.6,-4.0,-4.5,-4.7,-4.7,-4.7,-4.6,-4.5,-4.2,-3.6,-3.2,-3.0,-2.2,-1.0,-1.0,-0.7,0.4,1.8,3.3,4.8,4.9,4.9,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"y":["mam","ma"],"v":[[186,50],[426,210]],"on":2.9,"po":0.37},"jenta":{"f":"w_jenta.mp3","h":"m_jenta.mp3","t":2,"d":896,"s":10,"p":[null,null,null,null,null,null,null,null,null,null,-0.8,-1.4,-1.9,-2.0,-2.0,-1.7,-0.9,-0.1,1.0,2.3,3.3,4.0,4.4,4.6,4.5,4.4,4.2,3.4,2.2,2.0,2.0,1.5,0.8,-0.0,-0.7,-1.4,-2.1,-2.9,-4.0,-5.0,-6.1,null,null,null,null,null,null,null,null,null,null,2.5,1.7,1.3,1.1,1.1,0.9,0.7,0.5,0.3,-0.1,-0.5,-1.1,-2.0,-3.0,-3.9,-4.6,-5.3,-5.9,-6.3,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"y":["jen","ta"],"v":[[235,70],[515,230]],"on":2.83,"po":-0.3}},"plain":{"kake":"w_kake.mp3","morgen":"w_morgen.mp3","hus":"w_hus.mp3","bil":"w_bil.mp3","banan":"w_banan.mp3","hotell":"w_hotell.mp3","nei":"w_nei.mp3","hei":"w_hei.mp3","vei":"w_vei.mp3","stein":"w_stein.mp3","geit":"w_geit.mp3","jeg":"w_jeg.mp3","meg":"w_meg.mp3","deg":"w_deg.mp3","seg":"w_seg.mp3","regn":"w_regn.mp3","tegn":"w_tegn.mp3","øy":"w_o_y.mp3","høy":"w_ho_y.mp3","støy":"w_sto_y.mp3","nøye":"w_no_ye.mp3","døgn":"w_do_gn.mp3","sau":"w_sau.mp3","tau":"w_tau.mp3","august":"w_august.mp3","europa":"w_europa.mp3","hai":"w_hai.mp3","mai":"w_mai.mp3","kai":"w_kai.mp3","konvoi":"w_konvoi.mp3","femtende":"w_femtende.mp3","teater":"w_teater.mp3","museum":"w_museum.mp3","radio":"w_radio.mp3","poeng":"w_poeng.mp3","by":"w_by.mp3","bu":"w_bu.mp3","bo":"w_bo.mp3","lys":"w_lys.mp3","lus":"w_lus.mp3","ny":"w_ny.mp3","du":"w_du.mp3","ut":"w_ut.mp3","bru":"w_bru.mp3","hund":"w_hund.mp3","søt":"w_so_t.mp3","brød":"w_bro_d.mp3","før":"w_fo_r.mp3","øl":"w_o_l.mp3","her":"w_her.mp3","er":"w_er.mp3","der":"w_der.mp3","hver":"w_hver.mp3","sterk":"w_sterk.mp3","ferdig":"w_ferdig.mp3","se":"w_se.mp3","sær":"w_saer.mp3","tre":"w_tre.mp3","ser":"w_ser.mp3","mer":"w_mer.mp3","lin":"w_lin.mp3","lyn":"w_lyn.mp3","lun":"w_lun.mp3","tak":"w_tak.mp3","takk":"w_takk.mp3","mat":"w_mat.mp3","matt":"w_matt.mp3","fin":"w_fin.mp3","finn":"w_finn.mp3","pen":"w_pen.mp3","penn":"w_penn.mp3","hat":"w_hat.mp3","hatt":"w_hatt.mp3","han":"w_han.mp3","skal":"w_skal.mp3","vil":"w_vil.mp3","til":"w_til.mp3","fem":"w_fem.mp3","hjem":"w_hjem.mp3","komme":"w_komme.mp3","siden":"w_siden.mp3","uten":"w_uten.mp3","tusen":"w_tusen.mp3","teksten":"w_teksten.mp3","nesten":"w_nesten.mp3","verden":"w_verden.mp3","spennende":"w_spennende.mp3","kontor":"w_kontor.mp3","tomat":"w_tomat.mp3","politi":"w_politi.mp3","problem":"w_problem.mp3","hos":"w_hos.mp3","do":"w_do.mp3","uka":"w_uka.mp3","hytte":"w_hytte.mp3","hytta":"w_hytta.mp3","kaka":"w_kaka.mp3","lampa":"w_lampa.mp3","flaske":"w_flaske.mp3","flaska":"w_flaska.mp3","nytt":"w_nytt.mp3","sør":"w_so_r.mp3","vær":"w_vaer.mp3","kyss":"w_kyss.mp3","sju":"w_sju.mp3","ski":"w_ski.mp3","sky":"w_sky.mp3","sjø":"w_sjo_.mp3","stasjon":"w_stasjon.mp3","slik":"w_slik.mp3","skinn":"w_skinn.mp3","ting":"w_ting.mp3","tinn":"w_tinn.mp3","sang":"w_sang.mp3","sann":"w_sann.mp3","lang":"w_lang.mp3","land":"w_land.mp3","bank":"w_bank.mp3","norsk":"w_norsk.mp3","kart":"w_kart.mp3","katt":"w_katt.mp3","barn":"w_barn.mp3","mars":"w_mars.mp3","først":"w_fo_rst.mp3","fordi":"w_fordi.mp3","sort":"w_sort.mp3","hun":"w_hun.mp3","ha":"w_ha.mp3","høst":"w_ho_st.mp3","ta":"w_ta.mp3","tid":"w_tid.mp3","på":"w_paa.mp3","kan":"w_kan.mp3","to":"w_to.mp3","pil":"w_pil.mp3","kul":"w_kul.mp3","gul":"w_gul.mp3","stå":"w_staa.mp3","sko":"w_sko.mp3","ball":"w_ball.mp3","sol":"w_sol.mp3","rød":"w_ro_d.mp3","rar":"w_rar.mp3","bror":"w_bror.mp3","år":"w_aar.mp3","dag":"w_dag.mp3","jobb":"w_jobb.mp3","liv":"w_liv.mp3","lyd":"w_lyd.mp3","lag":"w_lag.mp3","lak":"w_lak.mp3","sag":"w_sag.mp3","sak":"w_sak.mp3","pasient":"w_pasient.mp3","desember":"w_desember.mp3","musikk":"w_musikk.mp3","ti":"w_ti.mp3","ni":"w_ni.mp3","vi":"w_vi.mp3","det":"w_det.mp3","med":"w_med.mp3","dyr":"w_dyr.mp3","bok":"w_bok.mp3","god":"w_god.mp3","mor":"w_mor.mp3","tå":"w_taa.mp3","båt":"w_baat.mp3","sål":"w_saal.mp3","tog":"w_tog.mp3","kopp":"w_kopp.mp3","ost":"w_ost.mp3","hva":"w_hva.mp3","hvor":"w_hvor.mp3","hvem":"w_hvem.mp3","hvit":"w_hvit.mp3","hjelp":"w_hjelp.mp3","gi":"w_gi.mp3","gjest":"w_gjest.mp3","kveld":"w_kveld.mp3","sand":"w_sand.mp3","barnet":"w_barnet.mp3","og":"w_og.mp3","tolv":"w_tolv.mp3","halv":"w_halv.mp3","bord":"w_bord.mp3","gård":"w_gaard.mp3","kjøre":"w_kjo_re.mp3","kirke":"w_kirke.mp3","kjøpe":"w_kjo_pe.mp3","kjære":"w_kjaere.mp3","kjenne":"w_kjenne.mp3","skjenne":"w_skjenne.mp3","skjorte":"w_skjorte.mp3","Oslo":"w_Oslo.mp3","kanskje":"w_kanskje.mp3","penger":"w_penger.mp3","synge":"w_synge.mp3","første":"w_fo_rste.mp3","rose":"w_rose.mp3","viktig":"w_viktig.mp3","hyggelig":"w_hyggelig.mp3","Karl":"w_Karl.mp3","tjern":"w_tjern.mp3","fra":"w_fra.mp3","toget":"w_toget.mp3","landet":"w_landet.mp3","farlig":"w_farlig.mp3","æ":"w_ae.mp3","å":"w_aa.mp3"},"frames":{"bønder":"f_bo_nder.mp3","bønner":"f_bo_nner.mp3","hjemmet":"f_hjemmet.mp3","hjemme":"f_hjemme.mp3"},"strips":{"r_hesten.mp3":{"step":10,"durMs":1137,"c":"                    ----------nVVVVVVVVV----------    ---VVVVVVVVVVV---nnn----                                    ","l":"000000000000000000012233334446898888887767777877520000457888887777766555444332100000000000000000000000000000000000"},"r_lag.mp3":{"step":10,"durMs":924,"c":"                    -VVVnnnnnnVVVVVVVVVVVVVV-      --------                                  ","l":"000000000000000000016788888888988888888877653100001444333321000000000000000000000000000000000"},"r_musikk.mp3":{"step":10,"durMs":1187,"c":"                    --nnVVVVVVVVnnnnnnnnnnnnnnnnnnVVVVVVVVV--    -----VVVVVVV------                                    ","l":"00000000000000000000267777777777788888898888888766666677776531100365677776655554432100000000000000000000000000000000000"},"w_fin.mp3":{"step":10,"durMs":712,"c":"             ----------VVVVVVVVVVVnnnnnnnnnnnnnnn-                      ","l":"000000000000122333445557898888888888888888777665420000000000000000000000"},"w_finn.mp3":{"step":10,"durMs":695,"c":"             ------------VVVVVVVnnnnnnnnnnnnnnn--                     ","l":"0000000000001222333344447888988878888777777665432100000000000000000000"},"w_fisken.mp3":{"step":10,"durMs":939,"c":"             ----------VVVVVnn--------------       ---VVVVVVnnnnnnnnnn--                      ","l":"0000000000001222333455578988877777788887876200000005668888887888777654321000000000000000000000"},"w_hesten.mp3":{"step":10,"durMs":845,"c":"            -----VVVVVVVV------------        nnnnnVVVnnnnnnn--                       ","l":"0000000000013456788898887778888887742000000004688888887776653200000000000000000000000"},"w_lag.mp3":{"step":10,"durMs":780,"c":"            -nnnnnnnVVVVVVVVVVV-----VVVVnnnnnnn---------                      ","l":"000000000000456667777787788888888898887655544443234422221111000000000000000000"},"w_lak.mp3":{"step":10,"durMs":819,"c":"            -nnnnnnnVVVVV------VVV-              ----------                       ","l":"0000000000013566677788888889887664310000000000000333333222211000000000000000000000"},"w_musikk.mp3":{"step":10,"durMs":880,"c":"           -nnnnnnVVVVnnnV------------VVVVVV---            ---------                    ","l":"0000000000036777888888887667778887777557889874210000000000034333322211000000000000000000"},"w_pen.mp3":{"step":10,"durMs":637,"c":"          ---VVVVVVVVVVVVVVVVVnnnnnnnnnnn--                     ","l":"0000000000456788888888898888887888877766542000000000000000000000"},"w_penn.mp3":{"step":10,"durMs":605,"c":"          ----VVVVVVVVVnnnnnnnnnnnnnnn--                     ","l":"0000000000466778888988777777777766655432000000000000000000000"}},"ideal":{"t1":{"f":"i_t1.mp3","parts":[[0,260,-1.0,-2.0,1.0],[260,330,-2.0,1.5,0.25],[330,650,1.5,6.0,1.0]]},"t2":{"f":"i_t2.mp3","parts":[[0,260,5.0,0.5,1.0],[260,330,0.5,-2.5,0.25],[330,480,-2.5,-2.5,1.0],[480,650,-2.5,2.5,1.0]]}}};
+const L = {"higher":"høyere","lower":"lavere","stepUp":"↗ trinn opp","stepDown":"↘ trinn ned","capT1":"andre prikk høyere — tonem 1","capT2":"andre prikk lavere — tonem 2","stressed":"trykksterk","next":"neste","noSound":"Ingen lyd ennå","noMelody":"Ingen melodi ennå","noRecording":"intet opptak ennå","phrase":["Du","kom","hjem"],"mouthClosed":"munnen nesten lukket","mouthOpen":"munnen åpen","tongueFront":"tungen fremme","tongueBack":"tungen bak","nose":"nese","teeth":"tenner","ridge":"tannkjøtt","hardPalate":"hard gane","softPalate":"bløt gane","throat":"hals","wordOf":"Ord {n} av {of}","right":"Riktig: {n}","yes":"Riktig: ","no":"Nei: ","toneFb1":"{w} — tonem 1, trinn opp.","toneFb2":"{w} — tonem 2, trinn ned.","pairFb":"du hørte {w}. Sammenlign:","total":"Resultat: {n} av {of}. En gang til","further":"Neste","norwegian":"norsk","accent":"med aksent","who":{"ru":"russ.","uk":"ukr.","ruUk":"russ., ukr.","ukNear":"ukr. nærmere"},"vt":{"y":{"text":"Tungen som for [i], leppene runde som for [u].","err":"Russisktalende trekker tungen bakover — [ju], [u]. Ukrainsktalende runder ikke leppene — [i]."},"u":{"text":"Tungen midt i munnen, leppene samlet til en liten ring.","err":"Russisk [u] langt bak: du lyder som do — «toalett»."},"ø":{"text":"Tungen som for [e], leppene runde.","err":"[o] eller [jo]: tungen går bakover sammen med leppene."},"æ":{"text":"Bredere enn [e], nesten [a]: kjeven er senket.","err":"Russisk [ɛ]: munnen er for lite åpen."},"e":{"text":"Trangere enn [ɛ], nærmere [i]: munnen er bare litt åpen.","err":"Åpen [ɛ]: forskjellen fra æ forsvinner.","name":"lang e"}},"ct":{"kj":{"text":"Midten av tungen mot den harde ganen, spissen nede. En susende, hvisket [j].","err":"Å lese k som bokstav — [ˈkʲino], eller å si [xʲ] (lenger bak og grovere) eller [ɕː] (med fremre del av tungen)."},"sj":{"text":"Fremre del av tungen mot tannkjøttet, leppene litt runde. Nesten [ʃ].","err":"Å lese bokstav for bokstav: [s] + [k] eller [j] — [skʲi], [sʲu]. En hard [ʂ] er en liten feil."},"rs":{"text":"Tungespissen bøyd opp og bakover, bak tannkjøttet. r og konsonanten er én lyd.","err":"En rullende [r] ved tannkjøttet, så en egen konsonant: [norsk]."},"ng":{"text":"Bakre del av tungen presset mot den bløte ganen, som for [k]. Luften går gjennom nesen.","err":"[n] ved tannkjøttet og så [g]: [tʲinɡ]."},"h":{"text":"Bare en utpust fra halsen. Tungen er fri, ingen sus.","err":"Russisk [x] — en skraping ved den bløte ganen. Ukrainsk [ɦ] kommer også fra halsen, så den er nærmere."}},"vr":{"i":"[i]","u":"[u]","e":"[ɛ]","o":"[o]","a":"[a]"},"cg":{"kh":"[k], [xʲ]","shch":"[ɕː]","sk":"[s] + [k]","ng":"[n] + [g]","rs":"[r] + [s]","x":"[x]","h":"[ɦ]"}};
+const fill = (t, v) => t.replace(/\{(\w+)\}/g, (_, k) => v[k]);
+const $ = (id) => document.getElementById(id);
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// One player for the page: a new sound stops the one before. onTick(ms|null) moves a viewer's playhead.
+let cur = null;
+function stop() {
+  if (!cur) return;
+  cur.audio.pause();
+  cur.btn?.classList.remove('on');
+  cur.onTick?.(null);
+  cur = null;
+}
+function play(src, btn, onTick) {
+  stop();
+  const audio = new Audio('audio/' + src);
+  const me = { audio, btn, onTick };
+  cur = me;
+  btn?.classList.add('on');
+  const done = () => { if (cur === me) { btn?.classList.remove('on'); onTick?.(null); cur = null; } };
+  audio.addEventListener('ended', done);
+  audio.addEventListener('error', done);
+  if (onTick) {
+    const step = () => { if (cur !== me) return; onTick(audio.currentTime * 1000); requestAnimationFrame(step); };
+    audio.addEventListener('playing', () => requestAnimationFrame(step), { once: true });
+  }
+  audio.play().catch(done);
+}
+
+// ---- the melody viewer: real pitch line, the two measured points, the step between them
+const X0 = 46, X1 = 326, YT = 18, YB = 122;
+const tone = (t) => (t === 1 ? 'var(--t1)' : 'var(--t2)');
+const viewers = {};
+function drawWord(svg, word) {
+  const w = D.words[word];
+  if (!w) { svg.innerHTML = ''; return; }
+  // Each word fills the staff (at least a 10-semitone window), so its step is easy to see.
+  const vals = w.p.filter((v) => v !== null);
+  let lo = Math.min(...vals) - 1, hi = Math.max(...vals) + 1;
+  if (hi - lo < 10) { const m = (hi + lo) / 2; lo = m - 5; hi = m + 5; }
+  const yOf = (st) => YB - (Math.max(lo, Math.min(hi, st)) - lo) / (hi - lo) * (YB - YT);
+  const xOf = (ms) => X0 + (ms / w.d) * (X1 - X0);
+  const col = tone(w.t);
+  const runs = [];
+  let run = null;
+  w.p.forEach((v, i) => {
+    if (v === null) { run = null; return; }
+    if (!run) { run = []; runs.push(run); }
+    run.push([xOf(i * w.s), yOf(v)]);
+  });
+  const path = runs.filter((r) => r.length > 1).map((r) => 'M' + r.map(([x, y]) => x.toFixed(1) + ',' + y.toFixed(1)).join('L')).join('');
+  const [v0, v1] = w.v;
+  const ax = xOf(v0[0] + 40), ay = yOf(w.on), bx = xOf(v1[0] + v1[1] / 2), by = yOf(w.po);
+  const up = w.po > w.on;
+  const id = svg.id;
+  let s = '';
+  for (const y of [YT, (YT + YB) / 2, YB]) s += `<line x1="${X0}" y1="${y}" x2="${X1}" y2="${y}" style="stroke:var(--line);stroke-width:1.5"/>`;
+  s += `<text x="0" y="${YT + 5}" font-size="12" style="fill:var(--mut)">${L.higher}</text><text x="0" y="${YB + 4}" font-size="12" style="fill:var(--mut)">${L.lower}</text>`;
+  for (const v of [v0, v1]) s += `<rect x="${xOf(v[0]).toFixed(1)}" y="${YT - 6}" width="${Math.max(4, xOf(v[0] + v[1]) - xOf(v[0])).toFixed(1)}" height="${YB - YT + 12}" rx="4" style="fill:var(--band)"/>`;
+  s += `<defs><clipPath id="${id}-clip"><rect id="${id}-reveal" x="0" y="0" width="340" height="172"/></clipPath></defs>`;
+  s += `<path d="${path}" fill="none" style="stroke:${col};stroke-width:3;opacity:.28" stroke-linecap="round" stroke-linejoin="round"/>`;
+  s += `<path d="${path}" fill="none" clip-path="url(#${id}-clip)" style="stroke:${col};stroke-width:4.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  s += `<path d="M${ax.toFixed(1)},${ay.toFixed(1)} H${bx.toFixed(1)} V${by.toFixed(1)}" fill="none" style="stroke:var(--ink);stroke-width:2" stroke-dasharray="4 4"/>`;
+  s += `<circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="7" style="fill:${col};stroke:var(--bg);stroke-width:2.5"/><circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="7" style="fill:${col};stroke:var(--bg);stroke-width:2.5"/>`;
+  s += `<text x="${X0 + 4}" y="${YT + 2}" font-size="15" font-weight="800" style="fill:${col};paint-order:stroke;stroke:var(--bg);stroke-width:5px">${up ? L.stepUp : L.stepDown}</text>`;
+  for (const [v, txt, wt, fs] of [[v0, w.y[0], 800, 19], [v1, w.y[1], 400, 17]]) s += `<text x="${xOf(v[0] + v[1] / 2).toFixed(1)}" y="${YB + 36}" text-anchor="middle" font-size="${fs}" font-weight="${wt}" style="fill:var(--ink)">${txt}</text>`;
+  s += `<line id="${id}-head" x1="0" y1="${YT - 8}" x2="0" y2="${YB + 8}" style="stroke:var(--ink);stroke-width:2" visibility="hidden"/>`;
+  svg.innerHTML = s;
+  viewers[id] = { word, xOf };
+  const cap = $(id + '-cap');
+  if (cap) cap.textContent = `${word}: ${up ? L.capT1 : L.capT2}.`;
+}
+function tickFor(svgId) {
+  return (ms) => {
+    const v = viewers[svgId];
+    const head = $(svgId + '-head'), reveal = $(svgId + '-reveal');
+    if (!v || !head || !reveal) return;
+    if (ms === null) { head.setAttribute('visibility', 'hidden'); reveal.setAttribute('width', 340); return; }
+    if (REDUCED) return;
+    const x = v.xOf(ms);
+    head.setAttribute('x1', x); head.setAttribute('x2', x); head.setAttribute('visibility', 'visible');
+    reveal.setAttribute('width', Math.max(0, x));
+  };
+}
+document.querySelectorAll('svg.viewer[data-word]').forEach((svg) => drawWord(svg, svg.dataset.word));
+
+// ---- ideal melodies (schematic): the same curve the ideal hum plays
+function drawIdeal(svg, key) {
+  const parts = D.ideal[key].parts;
+  const end = parts[parts.length - 1][1];
+  const xOf = (ms) => X0 + 10 + (ms / end) * (X1 - X0 - 20);
+  const y = (st) => 100 - (st + 4) / 12 * 82;
+  const col = key === 't1' ? 'var(--t1)' : 'var(--t2)';
+  let s = '';
+  for (const yy of [18, 59, 100]) s += `<line x1="${X0}" y1="${yy}" x2="${X1}" y2="${yy}" style="stroke:var(--line);stroke-width:1.5"/>`;
+  s += `<text x="0" y="23" font-size="12" style="fill:var(--mut)">${L.higher}</text><text x="0" y="104" font-size="12" style="fill:var(--mut)">${L.lower}</text>`;
+  for (const [a, b, s0, s1, loud] of parts) {
+    s += `<line x1="${xOf(a).toFixed(1)}" y1="${y(s0).toFixed(1)}" x2="${xOf(b).toFixed(1)}" y2="${y(s1).toFixed(1)}" style="stroke:${col};stroke-width:${loud > 0.5 ? 6 : 2}" stroke-linecap="round" ${loud > 0.5 ? '' : 'stroke-dasharray="2 6"'}/>`;
+  }
+  const at = (ms) => { for (const [a, b, s0, s1] of parts) if (ms >= a && ms <= b) return s0 + (s1 - s0) * (ms - a) / (b - a); return 0; };
+  const [ta, tb] = key === 't1' ? [40, 490] : [40, 405];
+  s += `<path d="M${xOf(ta).toFixed(1)},${y(at(ta)).toFixed(1)} H${xOf(tb).toFixed(1)} V${y(at(tb)).toFixed(1)}" fill="none" style="stroke:var(--ink);stroke-width:2" stroke-dasharray="4 4"/>`;
+  s += `<circle cx="${xOf(ta).toFixed(1)}" cy="${y(at(ta)).toFixed(1)}" r="7" style="fill:${col};stroke:var(--bg);stroke-width:2.5"/><circle cx="${xOf(tb).toFixed(1)}" cy="${y(at(tb)).toFixed(1)}" r="7" style="fill:${col};stroke:var(--bg);stroke-width:2.5"/>`;
+  s += `<text x="${xOf(130).toFixed(1)}" y="124" text-anchor="middle" font-size="16" font-weight="800" style="fill:var(--ink)">${L.stressed}</text><text x="${xOf(490).toFixed(1)}" y="124" text-anchor="middle" font-size="16" style="fill:var(--ink)">${L.next}</text>`;
+  svg.innerHTML = s;
+}
+document.querySelectorAll('svg.ideal').forEach((svg) => drawIdeal(svg, svg.dataset.key));
+
+// ---- buttons
+for (const b of document.querySelectorAll('button[data-w]')) {
+  const w = b.dataset.w;
+  const src = D.words[w]?.f || D.plain[w];
+  if (!src) { b.disabled = true; b.title = L.noSound; continue; }
+  b.addEventListener('click', () => {
+    const vid = b.dataset.v;
+    if (vid && D.words[w]) {
+      const svg = $(vid);
+      if (svg.dataset.word !== w || !viewers[vid]) { svg.dataset.word = w; drawWord(svg, w); }
+      for (const o of document.querySelectorAll(`button.say[data-v="${vid}"]`)) o.classList.toggle('sel', o === b);
+      play(src, b, tickFor(vid));
+    } else play(src, b, b.dataset.s ? stripTick(b.dataset.s) : null);
+  });
+}
+for (const b of document.querySelectorAll('button[data-h]')) {
+  const w = D.words[b.dataset.h];
+  if (!w?.h) { b.disabled = true; b.title = L.noMelody; continue; }
+  b.addEventListener('click', () => play(w.h, b, b.dataset.v ? tickFor(b.dataset.v) : null));
+}
+for (const b of document.querySelectorAll('button[data-i]')) b.addEventListener('click', () => play(D.ideal[b.dataset.i].f, b));
+for (const b of document.querySelectorAll('button[data-f]')) {
+  const f = D.frames[b.dataset.f];
+  if (!f) { b.disabled = true; b.title = L.noSound; continue; }
+  b.addEventListener('click', () => play(f, b));
+}
+
+// ---- Russian phrase melodies (drawn only)
+function phrase(svg, rise) {
+  const syl = [...L.phrase.slice(0, -1), L.phrase[L.phrase.length - 1] + (rise ? '?' : '.')];
+  const xs = [60, 150, 250];
+  const path = rise ? 'M40,64 C90,62 150,66 200,66 C228,66 236,40 262,22' : 'M40,60 C90,58 150,58 200,60 C230,62 250,80 280,92';
+  svg.innerHTML = `<path d="${path}" fill="none" style="stroke:var(--ink);stroke-width:5" stroke-linecap="round"/>` +
+    syl.map((s, i) => `<text x="${xs[i]}" y="112" text-anchor="middle" font-size="18" font-weight="${i === 2 ? 800 : 400}" style="fill:var(--ink)">${s}</text>`).join('');
+}
+phrase($('ru-stmt'), false);
+phrase($('ru-q'), true);
+
+// ---- vowel map with the diphthong glides
+function vmap(svg) {
+  const pts = [['i', 52, 44, 0], ['y', 80, 44, 1], ['u', 184, 44, 1], ['o', 304, 44, 1], ['e', 84, 108, 0], ['ø', 112, 108, 1], ['æ', 130, 202, 0], ['a', 282, 222, 0], ['å', 300, 150, 1]];
+  const arrows = [['ei', 'var(--t1)', 'M128,196 C104,150 74,96 58,54', 86, 150], ['øy', 'var(--t2)', 'M120,150 C112,118 96,82 84,56', 140, 130], ['au', 'var(--t3)', 'M140,194 C158,150 172,100 182,58', 180, 152]];
+  const defs = arrows.map(([n, c], i) => `<marker id="ah${i}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:${c}"/></marker>`).join('');
+  svg.innerHTML = `<defs>${defs}</defs>` +
+    `<path d="M40,30 L322,30 L322,232 L118,232 Z" fill="none" style="stroke:var(--line);stroke-width:2"/>` +
+    `<text x="181" y="8" text-anchor="middle" font-size="13" style="fill:var(--mut)">${L.mouthClosed}</text>` +
+    `<text x="220" y="256" text-anchor="middle" font-size="13" style="fill:var(--mut)">${L.mouthOpen}</text>` +
+    `<text x="18" y="131" text-anchor="middle" font-size="13" style="fill:var(--mut)" transform="rotate(-90 18 131)">${L.tongueFront}</text>` +
+    `<text x="342" y="131" text-anchor="middle" font-size="13" style="fill:var(--mut)" transform="rotate(90 342 131)">${L.tongueBack}</text>` +
+    arrows.map(([n, c, d], i) => `<path d="${d}" fill="none" style="stroke:${c};stroke-width:5" stroke-linecap="round" marker-end="url(#ah${i})"/>`).join('') +
+    pts.map(([l, x, y, r]) => (r ? `<circle cx="${x}" cy="${y}" r="9" style="fill:var(--bg);stroke:var(--ink);stroke-width:2"/>` : `<circle cx="${x}" cy="${y}" r="5" style="fill:var(--ink)"/>`) +
+      `<text x="${x}" y="${y - 14}" text-anchor="middle" font-size="16" font-weight="800" style="fill:var(--ink)">${l}</text>`).join('') +
+    arrows.map(([n, c, d, lx, ly]) => `<text x="${lx}" y="${ly}" text-anchor="middle" font-size="15" font-weight="800" style="fill:${c};paint-order:stroke;stroke:var(--bg);stroke-width:4px">${n}</text>`).join('');
+}
+vmap($('vmap'));
+
+// ---- quiz: four words of each toneme with a clear step; the melody line after the answer
+const POOL1 = ['hjemmet', 'dagen', 'gutten', 'kaffe', 'onkel', 'vinter', 'kino', 'sitter', 'sover', 'stolen'].filter((w) => D.words[w]);
+const POOL2 = ['skolen', 'skole', 'lampe', 'søster', 'fiske', 'kaster', 'stoler', 'fisker', 'mamma', 'jenta'].filter((w) => D.words[w]);
+const q = { order: [], i: 0, right: 0, done: false };
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function deal() { q.order = shuffle([...shuffle(POOL1.slice()).slice(0, 4), ...shuffle(POOL2.slice()).slice(0, 4)]); q.i = 0; q.right = 0; show(); }
+function show() {
+  q.done = false;
+  $('q-num').textContent = fill(L.wordOf, { n: q.i + 1, of: q.order.length });
+  $('q-score').textContent = fill(L.right, { n: q.right });
+  $('q-fb').textContent = ''; $('q-fb').className = 'fb';
+  for (const id of ['q-a1', 'q-a2']) { $(id).disabled = false; $(id).classList.remove('picked'); }
+  $('q-next').hidden = true;
+  $('v-q').hidden = true;
+}
+function answer(t) {
+  if (q.done || !q.order.length) return;
+  q.done = true;
+  const w = q.order[q.i];
+  const real = D.words[w].t;
+  const good = t === real;
+  if (good) q.right++;
+  $('q-a' + t).classList.add('picked');
+  $('q-a1').disabled = true; $('q-a2').disabled = true;
+  $('q-fb').className = 'fb ' + (good ? 'good' : 'bad');
+  $('q-fb').textContent = (good ? L.yes : L.no) + fill(real === 1 ? L.toneFb1 : L.toneFb2, { w });
+  $('q-score').textContent = fill(L.right, { n: q.right });
+  $('v-q').hidden = false;
+  drawWord($('v-q'), w);
+  const last = q.i === q.order.length - 1;
+  $('q-next').textContent = last ? fill(L.total, { n: q.right, of: q.order.length }) : L.further;
+  $('q-next').hidden = false;
+}
+$('q-play').addEventListener('click', () => { const w = q.order[q.i]; if (w) play(D.words[w].f, $('q-play'), q.done ? tickFor('v-q') : null); });
+$('q-hum').addEventListener('click', () => { const w = q.order[q.i]; if (w && D.words[w].h) play(D.words[w].h, $('q-hum'), q.done ? tickFor('v-q') : null); });
+$('q-a1').addEventListener('click', () => answer(1));
+$('q-a2').addEventListener('click', () => answer(2));
+$('q-next').addEventListener('click', () => { stop(); if (q.i === q.order.length - 1) deal(); else { q.i++; show(); } });
+if (POOL1.length && POOL2.length) deal(); else $('quiz').hidden = true;
+
+// ---- accent clips (a ru / uk voice reading Cyrillic): a file of their own, optionally with a strip
+for (const b of document.querySelectorAll('button[data-a]')) {
+  b.addEventListener('click', () => play(b.dataset.a, b, b.dataset.s ? stripTick(b.dataset.s) : null));
+}
+
+// ---- sound strips: 10 ms frames of a clip, height = loudness, colour = vowel / nasal hum / noise.
+// Strips of one group share a time scale, so the same width is the same length of time.
+const SX0 = 4, SX1 = 556, SMID = 32, SAMP = 28;
+const strips = {};
+const SCOL = { V: 'var(--t1)', n: 'var(--mut)', '-': 'var(--line)' };
+function drawStrip(svg, fromMs, toMs) {
+  const d = D.strips?.[svg.dataset.f];
+  if (!d) { svg.innerHTML = `<text x="${SX0}" y="${SMID + 5}" font-size="14" style="fill:var(--mut)">${L.noRecording}</text>`; return; }
+  const xOf = (ms) => SX0 + ((ms - fromMs) / (toMs - fromMs)) * (SX1 - SX0);
+  const w = Math.max(1, xOf(d.step) - xOf(0) - 0.6);
+  let s = `<line x1="${SX0}" y1="${SMID}" x2="${SX1}" y2="${SMID}" style="stroke:var(--line);stroke-width:1"/>`;
+  for (let k = 0; k < d.c.length; k++) {
+    const c = d.c[k];
+    if (c === ' ' || k * d.step < fromMs || k * d.step > toMs) continue;
+    const h = Math.max(2, (Number(d.l[k]) / 9) * SAMP);
+    s += `<rect x="${xOf(k * d.step).toFixed(1)}" y="${(SMID - h).toFixed(1)}" width="${w.toFixed(1)}" height="${(2 * h).toFixed(1)}" rx="1" style="fill:${SCOL[c] || 'var(--line)'}"/>`;
+  }
+  s += `<line id="${svg.id}-head" x1="0" y1="0" x2="0" y2="64" style="stroke:var(--ink);stroke-width:2" visibility="hidden"/>`;
+  svg.innerHTML = s;
+  strips[svg.id] = { xOf };
+}
+function stripTick(svgId) {
+  return (ms) => {
+    const v = strips[svgId], head = $(svgId + '-head');
+    if (!v || !head) return;
+    if (ms === null || REDUCED) { head.setAttribute('visibility', 'hidden'); return; }
+    const x = Math.max(SX0, Math.min(SX1, v.xOf(ms)));
+    head.setAttribute('x1', x); head.setAttribute('x2', x); head.setAttribute('visibility', 'visible');
+  };
+}
+// One window per group: from the earliest sound to the latest of its strips, 30 ms of air on each side.
+for (const g of document.querySelectorAll('.strips')) {
+  const svgs = [...g.querySelectorAll('svg.strip')];
+  const spans = svgs.map((s) => D.strips?.[s.dataset.f]).filter(Boolean).map((d) => {
+    const on = [...d.c].map((c, k) => (c === ' ' ? null : k * d.step)).filter((x) => x !== null);
+    return [Math.min(...on), Math.max(...on) + d.step];
+  });
+  const from = Math.max(0, Math.min(...spans.map((x) => x[0])) - 30), to = Math.max(...spans.map((x) => x[1])) + 30;
+  svgs.forEach((s) => drawStrip(s, from, to));
+}
+
+// ---- vowel map: Norwegian vowels in colour, the learner's own in grey, the habit's pull as an arrow
+const VN = [
+  ['i', 54, 44, 0], ['y', 86, 44, 1], ['u', 178, 44, 1], ['o', 304, 44, 1],
+  ['e', 86, 98, 0], ['ø', 116, 98, 1], ['å', 298, 124, 1], ['æ', 130, 196, 0], ['a', 280, 222, 0],
+];
+// The learner's own vowels in grey, by code; their letters come from the language (ru «и» is uk «і»).
+const VR = [['i', 60, 66], ['u', 286, 68], ['e', 104, 150], ['o', 280, 152], ['a', 200, 226]];
+const VT = {
+  y: { at: 'y', name: 'y', say: 'by', to: [['u', 'ru'], ['i', 'uk']], acc: [['r_by.mp3', 'бю', 'ru'], ['u_by.mp3', 'бі', 'uk']] },
+  u: { at: 'u', name: 'u', say: 'du', to: [['u', '']], acc: [['r_du.mp3', 'ду', 'ru']] },
+  'ø': { at: 'ø', name: 'ø', say: 'før', to: [['o', '']], acc: [['r_fo_r.mp3', 'фёр', 'ru']] },
+  'æ': { at: 'æ', name: 'æ', say: 'her', to: [['e', '']], acc: [['r_her.mp3', 'хэр', 'ru']] },
+  e: { at: 'e', name: L.vt.e.name, say: 'se', to: [['e', '']], acc: [['r_se.mp3', 'сэ', 'ru']] },
+};
+for (const k in VT) Object.assign(VT[k], { text: L.vt[k].text, err: L.vt[k].err });
+function vmap2(svg, key) {
+  const t = VT[key];
+  const at = VN.find((p) => p[0] === t.at);
+  const grey = Object.fromEntries(VR.map(([l, x, y]) => [l, [x, y]]));
+  let s = `<defs><marker id="ah-err" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--t2)"/></marker></defs>`;
+  s += `<path d="M40,30 L322,30 L322,232 L118,232 Z" fill="none" style="stroke:var(--line);stroke-width:2"/>`;
+  s += `<text x="181" y="12" text-anchor="middle" font-size="13" style="fill:var(--mut)">${L.mouthClosed}</text>`;
+  s += `<text x="220" y="256" text-anchor="middle" font-size="13" style="fill:var(--mut)">${L.mouthOpen}</text>`;
+  s += `<text x="18" y="131" text-anchor="middle" font-size="13" style="fill:var(--mut)" transform="rotate(-90 18 131)">${L.tongueFront}</text>`;
+  s += `<text x="342" y="131" text-anchor="middle" font-size="13" style="fill:var(--mut)" transform="rotate(90 342 131)">${L.tongueBack}</text>`;
+  for (const [l, x, y] of VR) s += `<text x="${x}" y="${y + 5}" text-anchor="middle" font-size="17" font-style="italic" style="fill:var(--mut);opacity:.85">${L.vr[l]}</text>`;
+  // The pull of the habit: from the Norwegian vowel to the learner's own.
+  for (const [l, who] of t.to) {
+    const [gx, gy] = grey[l];
+    const dx = gx - at[1], dy = gy - at[2], len = Math.hypot(dx, dy);
+    const ax = at[1] + dx / len * 14, ay = at[2] + dy / len * 14, bx = gx - dx / len * 14, by = gy - dy / len * 14;
+    s += `<path d="M${ax.toFixed(1)},${ay.toFixed(1)} L${bx.toFixed(1)},${by.toFixed(1)}" style="stroke:var(--t2);stroke-width:3" stroke-dasharray="6 5" marker-end="url(#ah-err)"/>`;
+    // Who makes it: under the learner's own vowel, clear of the Norwegian points.
+    if (who) s += `<text x="${gx}" y="${gy + 24}" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--t2);paint-order:stroke;stroke:var(--bg);stroke-width:4px">${L.who[who]}</text>`;
+  }
+  for (const [l, x, y, r] of VN) {
+    const on = l === t.at, key2 = Object.keys(VT).find((k) => VT[k].at === l);
+    const col = on ? 'var(--t1)' : 'var(--ink)';
+    s += `<g class="${key2 ? 'pt' : ''}" ${key2 ? `data-k="${key2}"` : ''}>`;
+    if (key2) s += `<circle cx="${x}" cy="${y - 6}" r="20" style="fill:transparent"/>`;
+    s += r ? `<circle cx="${x}" cy="${y}" r="${on ? 11 : 9}" style="fill:var(--bg);stroke:${col};stroke-width:${on ? 3 : 2}"/>` : `<circle cx="${x}" cy="${y}" r="${on ? 7 : 5}" style="fill:${col}"/>`;
+    s += `<text x="${x}" y="${y - 15}" text-anchor="middle" font-size="${on ? 20 : 16}" font-weight="800" style="fill:${col}">${l}</text></g>`;
+  }
+  svg.innerHTML = s;
+  for (const g of svg.querySelectorAll('.pt')) g.addEventListener('click', () => pickVowel(g.dataset.k, true));
+}
+function pickVowel(key, sound) {
+  const t = VT[key];
+  vmap2($('vmap2'), key);
+  for (const b of document.querySelectorAll('.vk')) b.setAttribute('aria-pressed', String(b.dataset.k === key));
+  const acc = t.acc.map(([f, l, who]) => `<button class="acc" data-a2="${f}">${l} <small>${L.who[who]}</small></button>`).join('');
+  $('vpanel').innerHTML = `<h3 lang="nb">${t.name}</h3><p style="margin:0 0 6px">${t.text}</p>` +
+    `<p style="margin:0"><span class="lab">${L.norwegian}</span><button class="say" data-w2="${t.say}" lang="nb">${t.say}</button></p>` +
+    `<p style="margin:0"><span class="lab">${L.accent}</span>${acc}</p><p class="small" style="margin:6px 0 0">${t.err}</p>`;
+  const nb = $('vpanel').querySelector('[data-w2]');
+  nb.addEventListener('click', () => play(D.plain[t.say] || D.words[t.say]?.f, nb));
+  for (const b of $('vpanel').querySelectorAll('[data-a2]')) b.addEventListener('click', () => play(b.dataset.a2, b));
+  if (sound) nb.click();
+}
+for (const b of document.querySelectorAll('.vk')) b.addEventListener('click', () => pickVowel(b.dataset.k, true));
+pickVowel('y', false);
+
+
+// ---- consonant map: the mouth from the side (lips left, throat right); where a Norwegian consonant is made,
+// in colour; the learner's habit as a red arrow to a grey Russian / Ukrainian sound. A sketch, not a measurement.
+const CP = { ridge: [80, 110], post: [112, 94], retro: [142, 84], hard: [198, 76], soft: [278, 100], throat: [310, 252] };
+const CN = [['kj', 'hard'], ['sj', 'post'], ['rs', 'retro'], ['ng', 'soft'], ['h', 'throat']];
+// The learner's own consonants in grey, by code; their letters come from the language.
+const CG = { kh: [262, 168], shch: [176, 156], sk: [66, 168], ng: [92, 176], rs: [104, 168], x: [238, 150], h: [232, 246] };
+const CT = {
+  kj: { name: 'kj [ç]', say: 'kino', to: [['kh', 'ruUk'], ['shch', '']], acc: [['r_kino.mp3', 'кино', 'ru'], ['r_hino.mp3', 'хино', 'ru']] },
+  sj: { name: 'sj [ʂ ~ ʃ]', say: 'sju', to: [['sk', '']], acc: [['r_ski.mp3', 'ски', 'ru'], ['r_sju.mp3', 'сью', 'ru']] },
+  rs: { name: 'rs, rt, rd, rn, rl', say: 'norsk', to: [['rs', '']], acc: [['r_norsk.mp3', 'норск', 'ru']] },
+  ng: { name: 'ng [ŋ]', say: 'ting', to: [['ng', '']], nose: true, acc: [['r_ting.mp3', 'тинг', 'ru']] },
+  h: { name: 'h [h]', say: 'han', to: [['x', 'ru']], near: ['h', 'ukNear'], acc: [['r_han.mp3', 'хан', 'ru'], ['u_han.mp3', 'ган', 'uk']] },
+};
+for (const k in CT) Object.assign(CT[k], { text: L.ct[k].text, err: L.ct[k].err });
+function cmap(svg, key) {
+  const t = CT[key];
+  const at = CP[CN.find((c) => c[0] === key)[1]];
+  let s = `<defs><marker id="ah-cerr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--t2)"/></marker>` +
+    `<marker id="ah-air" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--t1)"/></marker></defs>`;
+  const st = 'fill:none;stroke:var(--mut);stroke-width:2;stroke-linecap:round';
+  // Nose above the palate, the palate (teeth → ridge → hard → soft palate → uvula), the back of the throat, lips, lower teeth, jaw.
+  s += `<path d="M28,84 C90,38 236,32 304,70" style="${st};stroke-dasharray:4 5;opacity:.7"/><text x="166" y="30" text-anchor="middle" font-size="13" style="fill:var(--mut)">${L.nose}</text>`;
+  s += `<path d="M12,116 C18,120 22,126 26,132" style="${st}"/><path d="M12,198 C18,192 22,188 28,186" style="${st}"/>`;
+  s += `<path d="M28,126 L28,140 L38,140 L40,128" style="${st}"/><path d="M30,184 L30,172 L40,172 L42,184" style="${st}"/>`;
+  s += `<path d="M40,128 C52,122 62,112 78,110 C94,110 98,100 118,92 C144,82 170,76 198,76 C234,76 262,86 284,104 C294,112 300,124 302,138" style="fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round"/>`;
+  s += `<path d="M302,138 C304,148 300,152 296,148" style="${st}"/><path d="M326,100 C332,150 332,210 326,252" style="${st}"/>`;
+  s += `<path d="M42,184 C90,216 170,232 240,222 C270,218 290,234 294,252" style="${st};opacity:.55"/>`;
+  s += `<line x1="294" y1="256" x2="326" y2="256" style="stroke:var(--mut);stroke-width:4;stroke-linecap:round"/>`;
+  for (const [l, x, y] of [[L.teeth, 30, 114], [L.ridge, 78, 96], [L.hardPalate, 198, 62], [L.softPalate, 278, 84], [L.throat, 310, 278]]) {
+    s += `<text x="${x}" y="${y}" text-anchor="middle" font-size="12" style="fill:var(--mut)">${l}</text>`;
+  }
+  if (t.nose) s += `<path d="M280,92 C284,80 288,72 292,64" style="stroke:var(--t1);stroke-width:2.5;fill:none" stroke-dasharray="4 4" marker-end="url(#ah-air)"/>`;
+  if (key === 'h') s += `<path d="M310,240 C312,200 312,170 306,150" style="stroke:var(--t1);stroke-width:2.5;fill:none" stroke-dasharray="4 4" marker-end="url(#ah-air)"/>`;
+  // The habit's pull: from the Norwegian place to the learner's own sound.
+  for (const [l, who] of t.to) {
+    const [gx, gy] = CG[l];
+    const dx = gx - at[0], dy = gy - at[1], len = Math.hypot(dx, dy);
+    const ax = at[0] + dx / len * 12, ay = at[1] + dy / len * 12, bx = gx - dx / len * 16, by = gy - dy / len * 16;
+    s += `<path d="M${ax.toFixed(1)},${ay.toFixed(1)} L${bx.toFixed(1)},${by.toFixed(1)}" style="stroke:var(--t2);stroke-width:3" stroke-dasharray="6 5" marker-end="url(#ah-cerr)"/>`;
+    s += `<text x="${gx}" y="${gy + 6}" text-anchor="middle" font-size="17" font-style="italic" style="fill:var(--mut)">${L.cg[l]}</text>`;
+    if (who) s += `<text x="${gx}" y="${gy + 24}" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--t2);paint-order:stroke;stroke:var(--bg);stroke-width:4px">${L.who[who]}</text>`;
+  }
+  if (t.near) {
+    const [l, who] = t.near, [gx, gy] = CG[l];
+    s += `<text x="${gx}" y="${gy + 6}" text-anchor="middle" font-size="17" font-style="italic" style="fill:var(--mut)">${L.cg[l]}</text><text x="${gx}" y="${gy + 24}" text-anchor="middle" font-size="13" style="fill:var(--mut)">${L.who[who]}</text>`;
+  }
+  for (const [k, p] of CN) {
+    const [x, y] = CP[p], on = k === key, col = on ? 'var(--t1)' : 'var(--ink)';
+    const ly = p === 'throat' ? y - 14 : y + 24;
+    const lx = x;
+    s += `<g class="pt" data-k="${k}"><circle cx="${x}" cy="${y}" r="18" style="fill:transparent"/>`;
+    s += `<circle cx="${x}" cy="${y}" r="${on ? 7 : 5}" style="fill:${col}"/>`;
+    s += `<text x="${lx}" y="${ly}" text-anchor="middle" font-size="${on ? 19 : 15}" font-weight="800" style="fill:${col}">${k}</text></g>`;
+  }
+  svg.innerHTML = s;
+  for (const g of svg.querySelectorAll('.pt')) g.addEventListener('click', () => pickCons(g.dataset.k, true));
+}
+function pickCons(key, sound) {
+  const t = CT[key];
+  cmap($('cmap'), key);
+  for (const b of document.querySelectorAll('.ck')) b.setAttribute('aria-pressed', String(b.dataset.k === key));
+  const acc = t.acc.map(([f, l, who]) => `<button class="acc" data-a2="${f}">${l} <small>${L.who[who]}</small></button>`).join('');
+  $('cpanel').innerHTML = `<h3 lang="nb">${t.name}</h3><p style="margin:0 0 6px">${t.text}</p>` +
+    `<p style="margin:0"><span class="lab">${L.norwegian}</span><button class="say" data-w2="${t.say}" lang="nb">${t.say}</button></p>` +
+    `<p style="margin:0"><span class="lab">${L.accent}</span>${acc}</p><p class="small" style="margin:6px 0 0">${t.err}</p>`;
+  const nb = $('cpanel').querySelector('[data-w2]');
+  nb.addEventListener('click', () => play(D.plain[t.say] || D.words[t.say]?.f, nb));
+  for (const b of $('cpanel').querySelectorAll('[data-a2]')) b.addEventListener('click', () => play(b.dataset.a2, b));
+  if (sound) nb.click();
+}
+for (const b of document.querySelectorAll('.ck')) b.addEventListener('click', () => pickCons(b.dataset.k, true));
+pickCons('kj', false);
+
+// ---- pair quizzes: one word of a pair plays, pick which one
+function pairQuiz(root) {
+  const pairs = root.dataset.pairs.split(';').map((p) => p.split(',')).filter((p) => p.every((w) => D.plain[w] || D.words[w]));
+  if (!pairs.length) { root.hidden = true; return; }
+  const el = (c) => root.querySelector('.' + c);
+  const src = (w) => D.plain[w] || D.words[w]?.f;
+  const st = { items: [], i: 0, right: 0, done: false };
+  function deal() {
+    const pool = shuffle(pairs.slice());
+    st.items = Array.from({ length: 8 }, (_, k) => {
+      const p = pool[k % pool.length];
+      return { pair: Math.random() < 0.5 ? p : [p[1], p[0]], word: p[Math.floor(Math.random() * 2)] };
+    });
+    st.i = 0; st.right = 0; show();
+  }
+  function show() {
+    st.done = false;
+    const it = st.items[st.i];
+    el('pq-num').textContent = fill(L.wordOf, { n: st.i + 1, of: st.items.length });
+    el('pq-score').textContent = fill(L.right, { n: st.right });
+    el('pq-fb').textContent = ''; el('pq-fb').className = 'fb pq-fb';
+    el('pq-choices').innerHTML = it.pair.map((w) => `<button class="choice" data-c="${w}" lang="nb">${w}</button>`).join('');
+    for (const b of el('pq-choices').querySelectorAll('button')) b.addEventListener('click', () => answer(b));
+    el('pq-after').hidden = true; el('pq-after').innerHTML = '';
+    el('pq-next').hidden = true;
+  }
+  function answer(b) {
+    if (st.done) return;
+    st.done = true;
+    const it = st.items[st.i];
+    const good = b.dataset.c === it.word;
+    if (good) st.right++;
+    b.classList.add('picked');
+    for (const o of el('pq-choices').querySelectorAll('button')) o.disabled = true;
+    el('pq-fb').className = 'fb pq-fb ' + (good ? 'good' : 'bad');
+    el('pq-fb').textContent = (good ? L.yes : L.no) + fill(L.pairFb, { w: it.word });
+    el('pq-after').innerHTML = it.pair.map((w) => `<button class="say" data-q="${w}" lang="nb">${w}</button>`).join('');
+    for (const o of el('pq-after').querySelectorAll('button')) o.addEventListener('click', () => play(src(o.dataset.q), o));
+    el('pq-after').hidden = false;
+    el('pq-score').textContent = fill(L.right, { n: st.right });
+    const last = st.i === st.items.length - 1;
+    el('pq-next').textContent = last ? fill(L.total, { n: st.right, of: st.items.length }) : L.further;
+    el('pq-next').hidden = false;
+  }
+  el('pq-play').addEventListener('click', () => play(src(st.items[st.i].word), el('pq-play')));
+  el('pq-next').addEventListener('click', () => { stop(); if (st.i === st.items.length - 1) deal(); else { st.i++; show(); } });
+  deal();
+}
+document.querySelectorAll('.quiz[data-pairs]').forEach(pairQuiz);
+
+// ---- tabs: in the popup's order
+const TABS = ['vokaler', 'trykklett', 'diftonger', 'konsonanter', 'kjente', 'lesing', 'tonemer'];
+function route() {
+  stop();
+  const want = location.hash.slice(1);
+  const id = TABS.includes(want) ? want : TABS[0];
+  for (const m of TABS) {
+    $(m).hidden = m !== id;
+    const tab = $('tab-' + m);
+    if (m === id) { tab.setAttribute('aria-current', 'page'); tab.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } else tab.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
+route();
+}
+</script>
+</body>
+</html>

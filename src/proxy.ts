@@ -76,6 +76,10 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   // robots.txt and sitemap.xml live at the root — the locale middleware would redirect them to /en/….
+  // So do the pronunciation theory pages (public/pronunciation-theory/<version>/, plan 91-pronunciation, Ф6):
+  // static files the theory pop-up opens in an iframe, the same for every locale.
   // /api is matched only to stamp the correlation id (see the early return above).
-  matcher: ['/((?!_next/static|_next/image|favicon\\.ico|robots\\.txt|sitemap\\.xml).*)'],
+  matcher: [
+    '/((?!_next/static|_next/image|favicon\\.ico|robots\\.txt|sitemap\\.xml|pronunciation-theory/).*)',
+  ],
 };

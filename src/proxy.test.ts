@@ -70,6 +70,15 @@ describe('proxy — the correlation id (OQ-43)', () => {
     expect(re.test('/_next/static/chunk.js')).toBe(false);
     expect(re.test('/robots.txt')).toBe(false);
   });
+
+  it('leaves the pronunciation theory pages to the static files (plan 91-pronunciation, Ф6)', () => {
+    const [matcher] = config.matcher;
+    const re = new RegExp(`^${matcher}$`);
+    expect(re.test('/pronunciation-theory/29e53e7d2c/en.html')).toBe(false);
+    expect(re.test('/pronunciation-theory/29e53e7d2c/audio/w_pen.mp3')).toBe(false);
+    // A page whose name merely starts the same way is still a locale route.
+    expect(re.test('/pronunciation-theory-guide')).toBe(true);
+  });
 });
 
 describe('proxy — renewing an expired session (plan 91, block 1.5)', () => {

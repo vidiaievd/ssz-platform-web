@@ -1,0 +1,121 @@
+{
+ "lang": "nb",
+ "title": "Uttaleteori",
+ "navLabel": "Emner",
+ "tabs": {
+  "vokaler": "Vokaler",
+  "trykklett": "Trykklette stavelser",
+  "diftonger": "Diftonger",
+  "konsonanter": "Nye konsonanter",
+  "kjente": "Kjente konsonanter",
+  "lesing": "Lesing",
+  "tonemer": "Tonemer"
+ },
+ "footer": "Eksemplene er laget med talesyntese og kontrollert med talegjenkjenning og uttaleordboken NB Uttale (østnorsk). Knappene «med aksent» viser en typisk feil: ordet leses av en russisk eller ukrainsk stemme.",
+ "js": {
+  "higher": "høyere",
+  "lower": "lavere",
+  "stepUp": "↗ trinn opp",
+  "stepDown": "↘ trinn ned",
+  "capT1": "andre prikk høyere — tonem 1",
+  "capT2": "andre prikk lavere — tonem 2",
+  "stressed": "trykksterk",
+  "next": "neste",
+  "noSound": "Ingen lyd ennå",
+  "noMelody": "Ingen melodi ennå",
+  "noRecording": "intet opptak ennå",
+  "phrase": [
+   "Du",
+   "kom",
+   "hjem"
+  ],
+  "mouthClosed": "munnen nesten lukket",
+  "mouthOpen": "munnen åpen",
+  "tongueFront": "tungen fremme",
+  "tongueBack": "tungen bak",
+  "nose": "nese",
+  "teeth": "tenner",
+  "ridge": "tannkjøtt",
+  "hardPalate": "hard gane",
+  "softPalate": "bløt gane",
+  "throat": "hals",
+  "wordOf": "Ord {n} av {of}",
+  "right": "Riktig: {n}",
+  "yes": "Riktig: ",
+  "no": "Nei: ",
+  "toneFb1": "{w} — tonem 1, trinn opp.",
+  "toneFb2": "{w} — tonem 2, trinn ned.",
+  "pairFb": "du hørte {w}. Sammenlign:",
+  "total": "Resultat: {n} av {of}. En gang til",
+  "further": "Neste",
+  "norwegian": "norsk",
+  "accent": "med aksent",
+  "who": {
+   "ru": "russ.",
+   "uk": "ukr.",
+   "ruUk": "russ., ukr.",
+   "ukNear": "ukr. nærmere"
+  },
+  "vt": {
+   "y": {
+    "text": "Tungen som for [i], leppene runde som for [u].",
+    "err": "Russisktalende trekker tungen bakover — [ju], [u]. Ukrainsktalende runder ikke leppene — [i]."
+   },
+   "u": {
+    "text": "Tungen midt i munnen, leppene samlet til en liten ring.",
+    "err": "Russisk [u] langt bak: du lyder som do — «toalett»."
+   },
+   "ø": {
+    "text": "Tungen som for [e], leppene runde.",
+    "err": "[o] eller [jo]: tungen går bakover sammen med leppene."
+   },
+   "æ": {
+    "text": "Bredere enn [e], nesten [a]: kjeven er senket.",
+    "err": "Russisk [ɛ]: munnen er for lite åpen."
+   },
+   "e": {
+    "text": "Trangere enn [ɛ], nærmere [i]: munnen er bare litt åpen.",
+    "err": "Åpen [ɛ]: forskjellen fra æ forsvinner.",
+    "name": "lang e"
+   }
+  },
+  "ct": {
+   "kj": {
+    "text": "Midten av tungen mot den harde ganen, spissen nede. En susende, hvisket [j].",
+    "err": "Å lese k som bokstav — [ˈkʲino], eller å si [xʲ] (lenger bak og grovere) eller [ɕː] (med fremre del av tungen)."
+   },
+   "sj": {
+    "text": "Fremre del av tungen mot tannkjøttet, leppene litt runde. Nesten [ʃ].",
+    "err": "Å lese bokstav for bokstav: [s] + [k] eller [j] — [skʲi], [sʲu]. En hard [ʂ] er en liten feil."
+   },
+   "rs": {
+    "text": "Tungespissen bøyd opp og bakover, bak tannkjøttet. r og konsonanten er én lyd.",
+    "err": "En rullende [r] ved tannkjøttet, så en egen konsonant: [norsk]."
+   },
+   "ng": {
+    "text": "Bakre del av tungen presset mot den bløte ganen, som for [k]. Luften går gjennom nesen.",
+    "err": "[n] ved tannkjøttet og så [g]: [tʲinɡ]."
+   },
+   "h": {
+    "text": "Bare en utpust fra halsen. Tungen er fri, ingen sus.",
+    "err": "Russisk [x] — en skraping ved den bløte ganen. Ukrainsk [ɦ] kommer også fra halsen, så den er nærmere."
+   }
+  },
+  "vr": {
+   "i": "[i]",
+   "u": "[u]",
+   "e": "[ɛ]",
+   "o": "[o]",
+   "a": "[a]"
+  },
+  "cg": {
+   "kh": "[k], [xʲ]",
+   "shch": "[ɕː]",
+   "sk": "[s] + [k]",
+   "ng": "[n] + [g]",
+   "rs": "[r] + [s]",
+   "x": "[x]",
+   "h": "[ɦ]"
+  }
+ }
+}

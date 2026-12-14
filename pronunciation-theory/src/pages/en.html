@@ -1,0 +1,801 @@
+<main id="vokaler" hidden>
+  <div class="wrap">
+    <h1>Vowels: new sounds and length</h1>
+    <p class="lead">Norwegian has nine vowel letters: a, e, i, o, u, y, æ, ø, å. Russian and Ukrainian have no separate vowels like y, u, ø and æ — they have to be learned from scratch. And almost every stressed vowel is either long or short, which changes the word: <i lang="nb">tak</i> means “roof”, <i lang="nb">takk</i> means “thank you”.</p>
+    <div class="sum">
+      <p><b>In short</b></p>
+      <p><b lang="nb">y</b> — the tongue as for [i], the lips as for [u].</p>
+      <p><b lang="nb">u</b> — between [u] and [ju]: the tongue in the middle of the mouth. The Russian «у» [u] is spelled <b lang="nb">o</b> in Norwegian.</p>
+      <p><b lang="nb">ø</b> — the tongue as for [e], the lips rounded.</p>
+      <p><b lang="nb">æ</b> — wider than [e], almost [a]. <b lang="nb">e</b> before <b lang="nb">r</b> often sounds the same: <i lang="nb">er, her</i>.</p>
+      <p><b>Long e</b> — narrower than the Russian «э» [ɛ], closer to [i].</p>
+      <p><b>A long vowel</b> is one and a half to two times longer than a short one. After a short vowel, the consonant is held long.</p>
+      <p class="small">Topic labels: <span class="mark ok">scored</span> — in the pronunciation session and the reading trainer the app scores this sound; <span class="mark ear">compare by ear</span> — not scored yet, compare yourself with the model.</p>
+    </div>
+  </div>
+  <section class="band" aria-label="Mouth map: Norwegian vowels and typical mistakes">
+    <div class="wrap">
+      <div class="two">
+        <div class="card"><svg id="vmap2" viewBox="0 0 360 270" role="img" aria-label="Mouth map: Norwegian vowels in colour, Russian and Ukrainian ones in grey"></svg></div>
+        <div>
+          <p style="font-weight:600;margin-bottom:6px">Mouth map: where the tongue is and what the lips do. Norwegian vowels in colour, Russian and Ukrainian ones in grey. Choose a sound: you will hear a word, and an arrow shows where habit pulls it.</p>
+          <p class="small">Left — tongue at the front, right — at the back. Top — mouth almost closed, bottom — open. A ring means rounded lips, a dot means spread lips. A sketch, not a measurement.</p>
+          <div class="row" role="group" aria-label="Sound on the map" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">
+            <button class="vk" data-k="y" lang="nb" aria-pressed="true">y</button><button class="vk" data-k="u" lang="nb" aria-pressed="false">u</button><button class="vk" data-k="ø" lang="nb" aria-pressed="false">ø</button><button class="vk" data-k="æ" lang="nb" aria-pressed="false">æ</button><button class="vk" data-k="e" lang="nb" aria-pressed="false" aria-label="long e">eː</button>
+          </div>
+          <div class="vpanel" id="vpanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="col">
+    <h2>1. y — [i] with round lips<span class="mark part">scored · in some words</span></h2>
+    <p>Say a long [i]. Without moving your tongue, round your lips and push them slightly forward, as for [u]. That is <i lang="nb">y</i>. The tongue stays high and at the front — only the lips change.</p>
+    <p class="words"><button class="say" data-w="by" lang="nb">by</button><button class="say" data-w="lys" lang="nb">lys</button><button class="say" data-w="ny" lang="nb">ny</button><button class="say" data-w="nytt" lang="nb">nytt</button> <span class="gloss">town · light · new · new, neuter (short y)</span></p>
+    <p>Listen to the ladder: first the lips round, then the tongue moves back.</p>
+    <p class="words"><button class="say" data-w="lin" lang="nb">lin</button> <span class="mut">→ round lips →</span> <button class="say" data-w="lyn" lang="nb">lyn</button> <span class="mut">→ tongue to the middle →</span> <button class="say" data-w="lun" lang="nb">lun</button></p>
+    <p class="small">linen · lightning · cosy</p>
+    <div class="err">
+      <p><b>Mistake.</b> Russian speakers often say [ju] or [u] (Russian «ю», «у»): the tongue moves back together with the lips, and <i lang="nb">by</i> sounds like [bʲu]. Ukrainian speakers more often say [i] (Ukrainian «і»): the lips do not round.</p>
+      <p><span class="lab">with an accent</span><button class="acc" data-a="r_by.wav">[bʲu] <small>Rus.</small></button><button class="acc" data-a="u_by.wav">[bi] <small>Ukr.</small></button><button class="acc" data-a="r_lys.wav">[lʲus] <small>Rus.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">The app does not score y in every word: in some words it mixes it up with i and u itself. Where there is no score, compare by ear.</p>
+
+    <h2>2. u — between [u] and [ju]<span class="mark ok">scored</span></h2>
+    <p>The Norwegian <i lang="nb">u</i> is not the Russian «у» [u]. The tongue is in the middle of the mouth: not at the front, as for [i], and not at the back, as for [u]. The lips are rounded and drawn together into a small ring, but not pushed out into a tube. It helps to say «ю» [ju] without the [j] at the start.</p>
+    <p class="words"><button class="say" data-w="du" lang="nb">du</button><button class="say" data-w="hus" lang="nb">hus</button><button class="say" data-w="ut" lang="nb">ut</button><button class="say" data-w="bru" lang="nb">bru</button><button class="say" data-w="hund" lang="nb">hund</button> <span class="gloss">you · house · out · bridge · dog (short u)</span></p>
+    <p>Norwegian does have the Russian [u] too, but it is spelled <b lang="nb">o</b>. So with a Russian [u] the word changes:</p>
+    <p><span class="pair"><button class="say" data-w="du" lang="nb">du</button><span class="dash">—</span><button class="say" data-w="do" lang="nb">do</button></span><span class="gloss">you — toilet</span><br><span class="pair"><button class="say" data-w="hus" lang="nb">hus</button><span class="dash">—</span><button class="say" data-w="hos" lang="nb">hos</button></span><span class="gloss">house — at (someone’s)</span><br><span class="pair"><button class="say" data-w="bu" lang="nb">bu</button><span class="dash">—</span><button class="say" data-w="bo" lang="nb">bo</button></span><span class="gloss">storehouse — to live</span></p>
+    <div class="err">
+      <p><b>Mistake.</b> The back Russian [u] with pushed-out lips: <i lang="nb">du</i> sounds like [du], that is, like <i lang="nb">do</i>. The opposite happens too — a full [ju] with a [j] at the start.</p>
+      <p><span class="lab">with an accent</span><button class="acc" data-a="r_du.wav">[du] <small>Rus.</small></button><button class="acc" data-a="r_hus.wav">[xus] <small>Rus.</small></button></p>
+    </div>
+
+    <h2>3. ø — [e] with round lips<span class="mark ok">scored</span></h2>
+    <p>Say [e]. Without moving your tongue, round your lips. The tongue stays at the front. A short <i lang="nb">ø</i> is a little wider: the mouth is open a bit more.</p>
+    <p class="words"><button class="say" data-w="søt" lang="nb">søt</button><button class="say" data-w="brød" lang="nb">brød</button><button class="say" data-w="før" lang="nb">før</button><button class="say" data-w="øl" lang="nb">øl</button><button class="say" data-w="søster" lang="nb">søster</button> <span class="gloss">sweet · bread · before · beer · sister (short ø)</span></p>
+    <p>A pair where only the lips differ:</p>
+    <p><span class="pair"><button class="say" data-w="ser" lang="nb">ser</button><span class="dash">—</span><button class="say" data-w="sør" lang="nb">sør</button></span><span class="gloss">sees — south</span></p>
+    <div class="err">
+      <p><b>Mistake.</b> [o] or [jo] (Russian «о», «ё»): the tongue moves back together with the lips. <i lang="nb">før</i> sounds like [fʲor], <i lang="nb">søt</i> like [sʲot].</p>
+      <p><span class="lab">with an accent</span><button class="acc" data-a="r_fo_r.wav">[fʲor] <small>Rus.</small></button><button class="acc" data-a="r_so_t.wav">[sʲot] <small>Rus.</small></button></p>
+    </div>
+
+    <h2>4. æ — wider than [e]<span class="mark ok">long — scored</span> <span class="mark ear">short — compare by ear</span></h2>
+    <p>Start with [e] and drop your jaw until the mouth is open almost as for [a]. The tongue stays at the front, the lips are not rounded.</p>
+    <p class="words"><button class="say" data-w="vær" lang="nb">vær</button> <span class="gloss">weather</span> <span class="mut">— and in <i lang="nb">være, lærer, ærlig</i></span></p>
+    <p>The same sound is very often spelled <b lang="nb">e</b> before <b lang="nb">r</b>:</p>
+    <p class="words"><button class="say" data-w="er" lang="nb">er</button><button class="say" data-w="her" lang="nb">her</button><button class="say" data-w="der" lang="nb">der</button><button class="say" data-w="hver" lang="nb">hver</button> <span class="gloss">is · here · there · every</span></p>
+    <p>And almost always when another consonant follows the <i lang="nb">r</i> — then the <i lang="nb">æ</i> is short:</p>
+    <p class="words"><button class="say" data-w="sterk" lang="nb">sterk</button><button class="say" data-w="ferdig" lang="nb">ferdig</button><button class="say" data-w="verden" lang="nb">verden</button> <span class="gloss">strong · finished · world</span></p>
+    <p>But not everywhere: <i lang="nb">ser, mer, fler</i> keep the ordinary long <i lang="nb">e</i> (see the next section).</p>
+    <p class="words"><button class="say" data-w="ser" lang="nb">ser</button><button class="say" data-w="mer" lang="nb">mer</button> <span class="gloss">sees · more</span></p>
+    <p>Two different e’s in the same frame:</p>
+    <p><span class="pair"><button class="say" data-w="se" lang="nb">se</button><span class="dash">—</span><button class="say" data-w="sær" lang="nb">sær</button></span><span class="gloss">to see — odd</span></p>
+    <div class="err">
+      <p><b>Mistake.</b> The Russian «э» [ɛ]: the mouth is open too little. <i lang="nb">her</i> sounds like [xɛr], <i lang="nb">er</i> like [ɛr].</p>
+      <p><span class="lab">with an accent</span><button class="acc" data-a="r_er.wav">[ɛr] <small>Rus.</small></button><button class="acc" data-a="r_her.wav">[xɛr] <small>Rus.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">The app scores the long æ. Not the short one: even native speakers often get a low score on it, so compare it by ear.</p>
+
+    <h2>5. Long e — narrower than [ɛ]<span class="mark ear">compare by ear</span></h2>
+    <p>The long Norwegian <i lang="nb">e</i> is narrow: the mouth is open less than for the Russian «э» [ɛ], and the sound is closer to [i]. The lips are slightly spread, as in a smile.</p>
+    <p class="words"><button class="say" data-w="se" lang="nb">se</button><button class="say" data-w="tre" lang="nb">tre</button><button class="say" data-w="pen" lang="nb">pen</button><button class="say" data-w="ser" lang="nb">ser</button> <span class="gloss">to see · three · pretty · sees</span></p>
+    <p>A short <i lang="nb">e</i> is an ordinary [ɛ]:</p>
+    <p class="words"><button class="say" data-w="penn" lang="nb">penn</button><button class="say" data-w="fem" lang="nb">fem</button><button class="say" data-w="hjem" lang="nb">hjem</button> <span class="gloss">pen · five · home</span></p>
+    <div class="err">
+      <p><b>Mistake.</b> An open [ɛ] in the long e: <i lang="nb">se</i> sounds like [sɛ], and the difference between <i lang="nb">e</i> and <i lang="nb">æ</i> disappears.</p>
+      <p><span class="lab">with an accent</span><button class="acc" data-a="r_se.wav">[sɛ] <small>Rus.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">For this sound the app scores only the length. It cannot tell a narrow e from [ɛ] — compare by ear.</p>
+
+    <h2>6. Long and short vowels<span class="mark ok">scored · word said alone</span></h2>
+    <p>A stressed syllable in a Norwegian word always has one of two shapes: a <b>long vowel</b> — or a <b>short vowel followed by a long consonant</b>. There is no in-between length as in Russian. A long vowel is one and a half to two times longer than a short one.</p>
+    <table class="pairs"><tbody>
+      <tr><td><span class="pair"><button class="say" data-w="tak" lang="nb">tak</button><span class="dash">—</span><button class="say" data-w="takk" lang="nb">takk</button></span></td><td class="g">roof — thank you</td></tr>
+      <tr><td><span class="pair"><button class="say" data-w="mat" lang="nb">mat</button><span class="dash">—</span><button class="say" data-w="matt" lang="nb">matt</button></span></td><td class="g">food — matt, tired</td></tr>
+      <tr><td><span class="pair"><button class="say" data-w="hat" lang="nb">hat</button><span class="dash">—</span><button class="say" data-w="hatt" lang="nb">hatt</button></span></td><td class="g">hatred — hat</td></tr>
+      <tr><td><span class="pair"><button class="say" data-w="fin" lang="nb">fin</button><span class="dash">—</span><button class="say" data-w="finn" lang="nb">finn</button></span></td><td class="g">fine, nice — find!</td></tr>
+      <tr><td><span class="pair"><button class="say" data-w="pen" lang="nb">pen</button><span class="dash">—</span><button class="say" data-w="penn" lang="nb">penn</button></span></td><td class="g">pretty — pen</td></tr>
+    </tbody></table>
+    <p style="margin-top:14px">This is how it looks in a recording. Press a word and a cursor runs along the strip.</p>
+    <div class="strips" data-group="len">
+      <div class="srow"><span><button class="say" data-w="pen" data-s="s-pen" lang="nb">pen</button></span><svg class="strip" id="s-pen" data-f="w_pen.wav" viewBox="0 0 560 64" role="img" aria-label="pen: long vowel, short n"></svg></div>
+      <div class="srow"><span><button class="say" data-w="penn" data-s="s-penn" lang="nb">penn</button></span><svg class="strip" id="s-penn" data-f="w_penn.wav" viewBox="0 0 560 64" role="img" aria-label="penn: short vowel, long n"></svg></div>
+      <div class="srow"><span><button class="say" data-w="fin" data-s="s-fin" lang="nb">fin</button></span><svg class="strip" id="s-fin" data-f="w_fin.wav" viewBox="0 0 560 64" role="img" aria-label="fin: long vowel"></svg></div>
+      <div class="srow"><span><button class="say" data-w="finn" data-s="s-finn" lang="nb">finn</button></span><svg class="strip" id="s-finn" data-f="w_finn.wav" viewBox="0 0 560 64" role="img" aria-label="finn: short vowel"></svg></div>
+    </div>
+    <p class="key"><span><i style="background:var(--t1)"></i>vowel</span><span><i style="background:var(--mut)"></i>hum of n</span><span><i style="background:var(--line)"></i>noise: p, f</span></p>
+    <p style="margin-top:10px">In <i lang="nb">pen</i> the vowel is long and the <i lang="nb">n</i> short. In <i lang="nb">penn</i> it is the other way round: a short vowel and a long <i lang="nb">n</i>. In <i lang="nb">fin</i> and <i lang="nb">finn</i> the vowel is also longer in the first word. A long vowel often sounds different as well: <i lang="nb">pen</i> has a narrow e, <i lang="nb">penn</i> an ordinary [ɛ].</p>
+    <h3 style="margin-top:22px">How to tell from the spelling</h3>
+    <ol class="rules">
+      <li><b>A double consonant — the vowel before it is short:</b> <i lang="nb">takk, matt, penn, nytt</i>.</li>
+      <li><b>One consonant at the end of a word or between vowels — usually long:</b> <i lang="nb">tak, mat, pen, lese, gate</i>.</li>
+      <li><b>Exceptions are short, frequent words:</b> their vowel is short even though there is one consonant.<div class="words"><button class="say" data-w="han" lang="nb">han</button><button class="say" data-w="skal" lang="nb">skal</button><button class="say" data-w="vil" lang="nb">vil</button><button class="say" data-w="til" lang="nb">til</button></div></li>
+      <li><b>m is not doubled at the end of a word:</b> <i lang="nb">fem, hjem, som</i> — the vowel is short.</li>
+    </ol>
+    <div class="err">
+      <p><b>Mistake.</b> All stressed vowels get the same medium length, and double consonants are not held: <i lang="nb">tak</i> and <i lang="nb">takk</i> sound the same — [tak]. Hold a long vowel boldly: to a Russian ear it seems too long, to a Norwegian it sounds normal.</p>
+      <p><span class="lab">with an accent</span><button class="acc" data-a="r_tak.wav">[tak] <small>Rus.</small></button><button class="acc" data-a="r_fin.wav">[fʲin] <small>Rus.</small></button></p>
+    </div>
+    <p style="margin-top:12px">Exercise: read the pairs and tap the table on every vowel — two taps for a long one, one for a short one.</p>
+    <p class="small">The app scores length in a word said alone. Not yet in a phrase: there, compare by ear.</p>
+
+    <h2>7. Test yourself</h2>
+    <p>Listen to the word and choose which one you heard.</p>
+    <div class="quiz" id="vq" data-pairs="tak,takk;mat,matt;hat,hatt;fin,finn;pen,penn;lyn,lun;by,bu;bu,bo;ser,sør;du,do">
+      <div class="head"><b class="pq-num"></b><span class="small pq-score"></span></div>
+      <div class="row"><button class="say big pq-play">Listen</button></div>
+      <div class="row pq-choices"></div>
+      <p class="fb pq-fb" aria-live="polite"></p>
+      <div class="row pq-after" hidden></div>
+      <button class="next pq-next" hidden>Next</button>
+    </div>
+  </div></div>
+</main>
+
+<main id="trykklett" hidden>
+  <div class="wrap">
+    <h1>Unstressed syllables: the weak e and a syllable with no vowel</h1>
+    <p class="lead">The stressed syllable of a Norwegian word is strong and clear. The letter e in an unstressed syllable is the opposite: a short, weak sound. Sometimes there is no vowel there at all, and the syllable is carried by an n alone. The other unstressed vowels — a, i, o, u — keep their full sound, with no Russian “akanye” (unstressed o turning into a).</p>
+    <div class="sum">
+      <p><b>In short</b></p>
+      <p><b>Unstressed e</b> — a short, weak sound with a relaxed mouth: <i lang="nb">skole, komme</i>. Not a clear [ɛ].</p>
+      <p><b>-en</b> after t, d, s, n, l — often just an n with no vowel: <i lang="nb">hesten</i> ≈ “hest-n”. After k, g, p — a weak e and then n: <i lang="nb">fisken</i>.</p>
+      <p><b>-ende</b>: the d is silent — <i lang="nb">femtende</i>.</p>
+      <p><b>Unstressed o, a, i, u</b> do not turn into [a] or [i]: <i lang="nb">kontor, lampa</i>.</p>
+      <p class="small">Topic labels: <span class="mark ok">scored</span> — the app scores the sound; <span class="mark ear">compare by ear</span> — not scored yet, compare yourself with the model.</p>
+    </div>
+  </div>
+  <section class="band" aria-label="Sound strip: is there a vowel in the ending -en">
+    <div class="wrap">
+      <p style="font-weight:600;max-width:740px">Where is the vowel in the ending? Press a word and a cursor runs along the strip.</p>
+      <div class="strips" data-group="en">
+        <div class="srow"><span><button class="say" data-w="hesten" data-s="s-hesten" lang="nb">hesten</button> <span class="small">Norwegian</span></span><svg class="strip" id="s-hesten" data-f="w_hesten.wav" viewBox="0 0 560 64" role="img" aria-label="hesten: right after t comes the hum of n, almost no vowel"></svg></div>
+        <div class="srow"><span><button class="say" data-w="fisken" data-s="s-fisken" lang="nb">fisken</button> <span class="small">Norwegian</span></span><svg class="strip" id="s-fisken" data-f="w_fisken.wav" viewBox="0 0 560 64" role="img" aria-label="fisken: after k a short weak vowel, then n"></svg></div>
+        <div class="srow"><span><button class="acc" data-a="r_hesten.wav" data-s="s-rhesten">[ˈxɛstɛn] <small>Rus.</small></button></span><svg class="strip" id="s-rhesten" data-f="r_hesten.wav" viewBox="0 0 560 64" role="img" aria-label="hesten with an accent: a long vowel in the ending"></svg></div>
+      </div>
+      <p class="key"><span><i style="background:var(--t1)"></i>vowel</span><span><i style="background:var(--mut)"></i>hum of n</span><span><i style="background:var(--line)"></i>noise: h, s, t, k, f</span><span>empty — silence</span></p>
+      <ul class="how col">
+        <li><b>hesten</b>: after the pause of <i lang="nb">t</i> the hum of <i lang="nb">n</i> comes almost at once. There is no vowel, or it barely flickers — the syllable is carried by the <i lang="nb">n</i> alone.</li>
+        <li><b>fisken</b>: after <i lang="nb">k</i> a short weak vowel, then <i lang="nb">n</i>. This is correct too.</li>
+        <li><b>[ˈxɛstɛn]</b> with an accent: a long, clear [ɛ] in the ending. That is the mistake.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="col">
+    <h2>1. The weak e<span class="mark ear">compare by ear</span></h2>
+    <p>The letter <i lang="nb">e</i> without stress — at the end of a word and in endings — sounds short and weak. The tongue and lips are relaxed, the mouth hardly opens. The stressed syllable is strong, the ending is said in passing: <b>SKO</b>-le, <b>KOM</b>-me. This sound is called schwa, written [ə].</p>
+    <p class="words"><button class="say" data-w="skole" lang="nb">skole</button><button class="say" data-w="komme" lang="nb">komme</button><button class="say" data-w="lampe" lang="nb">lampe</button><button class="say" data-w="fiske" lang="nb">fiske</button><button class="say" data-w="kaffe" lang="nb">kaffe</button> <span class="gloss">school · to come · lamp · to fish · coffee</span></p>
+    <p>The e in the endings <b>-er</b>, <b>-el</b>, <b>-en</b> sounds the same:</p>
+    <p class="words"><button class="say" data-w="sitter" lang="nb">sitter</button><button class="say" data-w="vinter" lang="nb">vinter</button><button class="say" data-w="onkel" lang="nb">onkel</button><button class="say" data-w="sykkel" lang="nb">sykkel</button><button class="say" data-w="fisken" lang="nb">fisken</button></p>
+    <p>It is one of the most frequent sounds of the language — it is in every third word: <i lang="nb">ikke, mange, alle, bare</i>.</p>
+    <div class="err">
+      <p><b>Mistake.</b> A full, clear [ɛ] — especially for Ukrainian speakers: Ukrainian does not weaken unstressed vowels. The ending gets a second stress, and the word sounds “syllable by syllable”. Russian speakers sometimes replace the weak e with a sound close to [i].</p>
+      <p><span class="lab">with an accent</span><button class="acc" data-a="u_komme.wav">[ˈkɔmːɛ] <small>Ukr.</small></button><button class="acc" data-a="r_komme.wav">[ˈkomːɛ] <small>Rus.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">The app cannot yet tell a weak e from a full [ɛ] — compare by ear.</p>
+
+    <h2>2. -en: a weak e or just n<span class="mark ear">compare by ear</span></h2>
+    <p>In the ending <b>-en</b> the vowel often disappears completely. After <i lang="nb">t, d, s, n, l</i> the tip of the tongue is already where <i lang="nb">n</i> needs it — on the ridge behind the upper teeth. So the syllable is carried by the <i lang="nb">n</i> alone: long, resonant, through the nose. Such an n is called syllabic, written [n̩].</p>
+    <p class="words"><button class="say" data-w="hesten" lang="nb">hesten</button><button class="say" data-w="nesten" lang="nb">nesten</button><button class="say" data-w="gutten" lang="nb">gutten</button><button class="say" data-w="siden" lang="nb">siden</button><button class="say" data-w="uten" lang="nb">uten</button><button class="say" data-w="tusen" lang="nb">tusen</button><button class="say" data-w="skolen" lang="nb">skolen</button><button class="say" data-w="mannen" lang="nb">mannen</button></p>
+    <p>After <i lang="nb">k, g, p</i> you usually hear a weak e and then <i lang="nb">n</i>:</p>
+    <p class="words"><button class="say" data-w="fisken" lang="nb">fisken</button><button class="say" data-w="dagen" lang="nb">dagen</button> <span class="gloss">the fish · the day</span></p>
+    <p><b>Both ways are correct.</b> The only mistake is a full, clear [ɛn].</p>
+    <p><b>How to say it.</b> Say <i lang="nb">t</i> and, without lifting the tip of your tongue from the ridge behind the teeth, let your voice out through the nose: “hest-n”. The mouth does not open, the tongue does not move.</p>
+    <p>After <i lang="nb">r</i> it is the same, only the tip of the tongue is curled back (these sounds are in the “New consonants” tab): <i lang="nb">verden</i> [ˈvæɖɳ̩]. In <i lang="nb">morgen</i> the <i lang="nb">g</i> is silent as well: [ˈmoːɳ̩].</p>
+    <p class="words"><button class="say" data-w="verden" lang="nb">verden</button><button class="say" data-w="morgen" lang="nb">morgen</button> <span class="gloss">world · morning</span></p>
+    <p class="small">Less often the e before <i lang="nb">l</i> disappears the same way — in words ending in -else: <i lang="nb">følelse</i> [ˈføːll̩sə] “feeling”. There is no sound example yet: the synthesis did not say this word right.</p>
+    <div class="err">
+      <p><b>Mistake.</b> A full vowel in the ending: [ˈxɛstɛn], [ˈnɛstɛn], [ˈvɛrdɛn]. The word gets an extra clear syllable.</p>
+      <p><span class="lab">with an accent</span><button class="acc" data-a="r_hesten.wav">[ˈxɛstɛn] <small>Rus.</small></button><button class="acc" data-a="u_hesten.wav">[ˈɦɛstɛn] <small>Ukr.</small></button><button class="acc" data-a="r_nesten.wav">[ˈnɛstɛn] <small>Rus.</small></button><button class="acc" data-a="r_verden.wav">[ˈvɛrdɛn] <small>Rus.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">The app splits such a syllable into “e + n” and does not yet notice a full [ɛ] — compare by ear.</p>
+
+    <h2>3. -ende: the d is silent<span class="mark ear">compare by ear</span></h2>
+    <p>In the ending <b>-ende</b> the letter <i lang="nb">d</i> is not pronounced, and the <i lang="nb">e</i> before it is weak or disappears, as in -en. What is left of the ending is “n-e”: <i lang="nb">femtende</i> sounds like femt-n-e.</p>
+    <p class="words"><button class="say" data-w="femtende" lang="nb">femtende</button><button class="say" data-w="spennende" lang="nb">spennende</button> <span class="gloss">fifteenth · exciting</span></p>
+    <div class="err">
+      <p><b>Mistake.</b> Reading every letter: [ˈfɛmtɛndɛ], [ˈspɛnːɛndɛ] — with clear [ɛ] and a <i lang="nb">d</i>.</p>
+      <p><span class="lab">with an accent</span><button class="acc" data-a="r_femtende.wav">[ˈfɛmtɛndɛ] <small>Rus.</small></button><button class="acc" data-a="r_spennende.wav">[ˈspɛnːɛndɛ] <small>Rus.</small></button></p>
+    </div>
+
+    <h2>4. Other vowels keep their full sound without stress<span class="mark ear">compare by ear</span></h2>
+    <p>In Russian an unstressed «о» sounds like «а»: «молоко» is said [məlɐˈko]. Unstressed «е» and «я» sound almost like [i], and a final «а» like a weak [ə] («мама» [ˈmamə]). In Norwegian only <i lang="nb">e</i> weakens like that. Unstressed <i lang="nb">o, a, i, u</i> keep their own sound.</p>
+    <p><b>o</b> without stress sounds like a short [u] or like [o] — but not like [a]:</p>
+    <p class="words"><button class="say" data-w="kontor" lang="nb">kontor</button><button class="say" data-w="hotell" lang="nb">hotell</button><button class="say" data-w="tomat" lang="nb">tomat</button><button class="say" data-w="politi" lang="nb">politi</button><button class="say" data-w="problem" lang="nb">problem</button> <span class="gloss">office · hotel · tomato · police · problem</span></p>
+    <p><b>a</b> at the end of a word is a full [a]. The meaning depends on it:</p>
+    <p><span class="pair"><button class="say" data-w="lampe" lang="nb">lampe</button><span class="dash">—</span><button class="say" data-w="lampa" lang="nb">lampa</button></span><span class="gloss">a lamp — the lamp</span><br><span class="pair"><button class="say" data-w="hytte" lang="nb">hytte</button><span class="dash">—</span><button class="say" data-w="hytta" lang="nb">hytta</button></span><span class="gloss">a cabin — the cabin</span></p>
+    <p class="small">If you weaken the final a, <i lang="nb">lampa</i> turns into <i lang="nb">lampe</i>. The Russian word «лампа» sounds exactly like that: its last «а» is weak.</p>
+    <div class="err">
+      <p><b>Mistake — Russian speakers only.</b> Unstressed o sounds like [a], a final a like a weak [ə]: [kanˈtor], [taˈmat], [paliˈti]; <i lang="nb">lampa</i> sounds like the Russian «лампа».</p>
+      <p><span class="lab">with an accent</span><button class="acc" data-a="r_kontor.wav">[kanˈtor] <small>Rus.</small></button><button class="acc" data-a="r_tomat.wav">[taˈmat] <small>Rus.</small></button><button class="acc" data-a="r_hotell.wav">[xaˈtɛl] <small>Rus.</small></button><button class="acc" data-a="r_politi.wav">[paliˈti] <small>Rus.</small></button><button class="acc" data-a="r_lampa.wav">[ˈlampə] <small>Rus.</small></button></p>
+      <p class="small" style="margin:6px 0 0">Ukrainian speakers do not make this mistake: Ukrainian does not weaken unstressed vowels.</p>
+    </div>
+
+    <h2>5. Test yourself</h2>
+    <p>A weak e or a full a? Listen to the word and choose which one you heard. The indefinite form ends in -e, the definite one in -a: the last vowel decides everything.</p>
+    <div class="quiz" id="tq" data-pairs="lampe,lampa;hytte,hytta;flaske,flaska">
+      <div class="head"><b class="pq-num"></b><span class="small pq-score"></span></div>
+      <div class="row"><button class="say big pq-play">Listen</button></div>
+      <div class="row pq-choices"></div>
+      <p class="fb pq-fb" aria-live="polite"></p>
+      <div class="row pq-after" hidden></div>
+      <button class="next pq-next" hidden>Next</button>
+    </div>
+    <p class="small">lamp · cabin · bottle — and the same with “the”.</p>
+  </div></div>
+</main>
+
+<main id="konsonanter" hidden>
+  <div class="wrap">
+    <h1>New consonants: kj, sj, ng, r before a consonant, h</h1>
+    <p class="lead">Norwegian has consonants that Russian and Ukrainian do not have. Most often the difficulty is not the sound itself but the reading: <b>kj</b>, <b>sj</b>, <b>ng</b>, <b>rs</b> are one sound, not two letters in a row. Reading them letter by letter is the main mistake.</p>
+    <div class="sum">
+      <p><b>In short</b></p>
+      <p><b lang="nb">kj</b> — a soft hiss in the middle of the mouth, like a whispered [j]: <i lang="nb">kino</i>. Not [k].</p>
+      <p><b lang="nb">sj</b> — almost [ʃ], the lips slightly rounded: <i lang="nb">sju, ski</i>. No “s-k” and no “s-j”.</p>
+      <p><b lang="nb">ng</b> — one nasal sound, no [g] after it: <i lang="nb">ting</i>.</p>
+      <p><b lang="nb">r + s, t, d, n, l</b> — one sound, the tip of the tongue curled back: <i lang="nb">norsk, kart, barn</i>. No separate [r] is heard.</p>
+      <p><b lang="nb">h</b> — just a breath, with no noise in the throat: <i lang="nb">han</i>.</p>
+      <p class="small">Topic labels: <span class="mark ok">scored</span> — the app scores the sound; <span class="mark ear">compare by ear</span> — not scored yet, compare yourself with the model.</p>
+    </div>
+  </div>
+  <section class="band" aria-label="Mouth map: where in the mouth the new consonants are made">
+    <div class="wrap">
+      <div class="two">
+        <div class="card"><svg id="cmap" viewBox="0 0 360 284" role="img" aria-label="The mouth from the side: where kj, sj, ng, the retroflexes and h are made, and where habit pulls them"></svg></div>
+        <div>
+          <p style="font-weight:600;margin-bottom:6px">The mouth from the side: lips on the left, throat on the right. In colour — where the Norwegian sound is made. Choose a sound: you will hear a word, and an arrow shows where habit pulls it.</p>
+          <p class="small">At the top is the palate: behind the upper teeth the ridge, then the hard palate, then the soft palate. A sketch, not a measurement.</p>
+          <div class="row" role="group" aria-label="Sound on the map" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">
+            <button class="ck" data-k="kj" lang="nb" aria-pressed="true">kj</button><button class="ck" data-k="sj" lang="nb" aria-pressed="false">sj</button><button class="ck" data-k="ng" lang="nb" aria-pressed="false">ng</button><button class="ck" data-k="rs" lang="nb" aria-pressed="false" aria-label="r before a consonant">rs</button><button class="ck" data-k="h" lang="nb" aria-pressed="false">h</button>
+          </div>
+          <div class="vpanel" id="cpanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="col">
+    <h2>1. kj — a soft hiss<span class="mark ok">scored</span></h2>
+    <p>Raise the middle of your tongue to the hard palate and put the tip down behind the lower teeth. Let the air through the narrow gap between the tongue and the palate. The lips are relaxed. No voice — just a hiss. It is the sound of German <i>ich</i>.</p>
+    <p>The sound [j] helps: say “yes” and hold the [j], then do the same in a whisper, without voice. A hissing, whispered [j] is <i lang="nb">kj</i>.</p>
+    <p class="words"><button class="say" data-w="kino" lang="nb">kino</button><button class="say" data-w="kyss" lang="nb">kyss</button><button class="say" data-w="kjøre" lang="nb">kjøre</button><button class="say" data-w="kjøpe" lang="nb">kjøpe</button><button class="say" data-w="kirke" lang="nb">kirke</button><button class="say" data-w="tjern" lang="nb">tjern</button> <span class="gloss">cinema · kiss · to drive · to buy · church · forest lake</span></p>
+    <p>It is spelled in several ways:</p>
+    <table class="read">
+      <thead><tr><th>Spelled</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td><b>kj</b></td><td><i lang="nb">kjøre, kjøpe</i></td></tr>
+        <tr><td><b>tj</b></td><td><i lang="nb">tjern, tjue</i></td></tr>
+        <tr><td><b>k</b> before <b>i, y, ei, øy</b></td><td><i lang="nb">kino, kyss, kirke</i></td></tr>
+      </tbody>
+    </table>
+    <div class="err">
+      <p><b>Mistake.</b> Reading the <i lang="nb">k</i> as a letter: <i lang="nb">kino</i> as [ˈkʲino]. Or saying [xʲ] or [ɕː] (Russian «хь», «щ»). The soft [xʲ] is the closest, but it is made further back, at the soft palate, and sounds rougher. [ɕː] is made with the front of the tongue, and the middle is needed.</p>
+      <p><span class="lab">with an accent</span><button class="acc" data-a="r_kino.wav">[ˈkʲino] <small>Rus.</small></button><button class="acc" data-a="r_hino.wav">[ˈxʲino] <small>Rus.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">The app reliably notices [k] instead of kj. A soft [tʲ] instead of kj it hardly notices.</p>
+
+    <h2>2. sj — almost [ʃ]<span class="mark ok">scored</span></h2>
+    <p>The sound is close to the Russian «ш» or the English <i>sh</i>. The front of the tongue is raised to the ridge behind the upper teeth, the lips are slightly rounded. It is <b>one</b> sound: in <i lang="nb">skj</i> and <i lang="nb">sk</i> you hear neither [k] nor [j].</p>
+    <p class="words"><button class="say" data-w="sju" lang="nb">sju</button><button class="say" data-w="ski" lang="nb">ski</button><button class="say" data-w="sjø" lang="nb">sjø</button><button class="say" data-w="skjorte" lang="nb">skjorte</button><button class="say" data-w="stasjon" lang="nb">stasjon</button><button class="say" data-w="kanskje" lang="nb">kanskje</button> <span class="gloss">seven · skis · sea · shirt · station · maybe</span></p>
+    <table class="read">
+      <thead><tr><th>Spelled</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td><b>sj</b>, <b>skj</b></td><td><i lang="nb">sju, sjø, skjorte, kanskje</i></td></tr>
+        <tr><td><b>sk</b> before <b>i, y, ei, øy</b></td><td><i lang="nb">ski</i></td></tr>
+        <tr><td><b>-sjon</b> in loanwords</td><td><i lang="nb">stasjon</i></td></tr>
+        <tr><td><b>s</b> before <b>l</b> — in the eastern standard</td><td><i lang="nb">slik, Oslo</i></td></tr>
+      </tbody>
+    </table>
+    <p class="words"><button class="say" data-w="slik" lang="nb">slik</button><button class="say" data-w="Oslo" lang="nb">Oslo</button> <span class="gloss">so, such · Oslo</span></p>
+    <p>Before other vowels <i lang="nb">sk</i> is read letter by letter. Compare:</p>
+    <p><span class="pair"><button class="say" data-w="ski" lang="nb">ski</button><span class="dash">—</span><button class="say" data-w="sko" lang="nb">sko</button></span><span class="gloss">skis — shoe</span></p>
+    <p>kj and sj are different sounds. The only difference is which part of the tongue works: the middle for kj, the front for sj.</p>
+    <p><span class="pair"><button class="say" data-w="kjenne" lang="nb">kjenne</button><span class="dash">—</span><button class="say" data-w="skjenne" lang="nb">skjenne</button></span><span class="gloss">to know (someone) — to scold</span></p>
+    <div class="err">
+      <p><b>Mistake.</b> Reading letter by letter: [ˈskʲortɛ], [skʲi], [sʲu]. A hard [ʂ] (Russian «ш») is a small mistake: many Norwegians say something close to it themselves. Separate [s], [k] or [j], though, are a real mistake.</p>
+      <p><span class="lab">with an accent</span><button class="acc" data-a="r_skjorte.wav">[ˈskʲortɛ] <small>Rus.</small></button><button class="acc" data-a="r_ski.wav">[skʲi] <small>Rus.</small></button><button class="acc" data-a="r_sju.wav">[sʲu] <small>Rus.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">The app notices [s] instead of sj and [sk] instead of skj.</p>
+
+    <h2>3. ng — one sound, no [g]<span class="mark ear">compare by ear</span></h2>
+    <p><i lang="nb">ng</i> is one nasal sound, as in English <i>sing</i>. The back of the tongue is pressed against the soft palate, as for [k], and the air goes through the nose. No [g] is heard after it.</p>
+    <p class="words"><button class="say" data-w="ting" lang="nb">ting</button><button class="say" data-w="lang" lang="nb">lang</button><button class="say" data-w="sang" lang="nb">sang</button><button class="say" data-w="penger" lang="nb">penger</button><button class="say" data-w="synge" lang="nb">synge</button> <span class="gloss">thing · long · song · money · to sing</span></p>
+    <p>Before <i lang="nb">k</i> the same sound is spelled with a single <i lang="nb">n</i>, and the [k] after it is heard: <button class="say" data-w="bank" lang="nb">bank</button></p>
+    <p>With a plain [n] you get a different word:</p>
+    <p><span class="pair"><button class="say" data-w="ting" lang="nb">ting</button><span class="dash">—</span><button class="say" data-w="tinn" lang="nb">tinn</button></span><span class="gloss">thing — tin</span><br><span class="pair"><button class="say" data-w="sang" lang="nb">sang</button><span class="dash">—</span><button class="say" data-w="sann" lang="nb">sann</button></span><span class="gloss">song — true</span><br><span class="pair"><button class="say" data-w="lang" lang="nb">lang</button><span class="dash">—</span><button class="say" data-w="land" lang="nb">land</button></span><span class="gloss">long — country (the d is silent)</span></p>
+    <p><b>How to say it.</b> Say [k] and do not release the tongue from the palate. Now let your voice out through the nose — that is <i lang="nb">ng</i>.</p>
+    <div class="err">
+      <p><b>Mistake.</b> [n] and then [g]: [tʲinɡ], [ˈpʲɛnɡɛr]. Or a plain [n] — then <i lang="nb">ting</i> sounds like <i lang="nb">tinn</i>.</p>
+      <p><span class="lab">with an accent</span><button class="acc" data-a="r_ting.wav">[tʲinɡ] <small>Rus.</small></button><button class="acc" data-a="r_penger.wav">[ˈpʲɛnɡɛr] <small>Rus.</small></button></p>
+    </div>
+
+    <h2>4. r before a consonant — one sound<span class="mark ear">compare by ear</span></h2>
+    <p>In Eastern Norwegian <i lang="nb">r</i> merges with a following <i lang="nb">s, t, d, n</i> or <i lang="nb">l</i> into one sound. The tip of the tongue is curled up and back, behind the ridge, and the consonant is made there, in a single movement. No separate [r] is heard. These sounds are called retroflex.</p>
+    <table class="read">
+      <thead><tr><th>Spelled</th><th>Sounds</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td><b>rs</b></td><td>a dark “sh” <span class="ipa mut">[ʂ]</span></td><td><button class="say" data-w="norsk" lang="nb">norsk</button><button class="say" data-w="mars" lang="nb">mars</button></td></tr>
+        <tr><td><b>rt</b></td><td>t with a curled tongue <span class="ipa mut">[ʈ]</span></td><td><button class="say" data-w="kart" lang="nb">kart</button><button class="say" data-w="først" lang="nb">først</button></td></tr>
+        <tr><td><b>rd</b></td><td>d with a curled tongue <span class="ipa mut">[ɖ]</span></td><td><button class="say" data-w="fordi" lang="nb">fordi</button></td></tr>
+        <tr><td><b>rn</b></td><td>n with a curled tongue <span class="ipa mut">[ɳ]</span></td><td><button class="say" data-w="barn" lang="nb">barn</button><button class="say" data-w="tjern" lang="nb">tjern</button></td></tr>
+        <tr><td><b>rl</b></td><td>l with a curled tongue <span class="ipa mut">[ɭ]</span></td><td><button class="say" data-w="Karl" lang="nb">Karl</button><button class="say" data-w="farlig" lang="nb">farlig</button></td></tr>
+      </tbody>
+    </table>
+    <p class="small">Norwegian · March · map · first · because · child · forest lake · Karl · dangerous</p>
+    <p>Good news about <i lang="nb">rs</i>: the hard Russian and Ukrainian «ш» [ʂ] is already close to it.</p>
+    <p>The same happens across a word boundary, when one word ends in <i lang="nb">r</i> and the next begins with <i lang="nb">s, t, d, n, l</i>:</p>
+    <p class="words"><button class="say" data-a="p_har_du.wav" lang="nb">har du</button><button class="say" data-a="p_er_snill.wav" lang="nb">er snill</button><button class="say" data-a="p_hvor_er_du.wav" lang="nb">Hvor er du?</button> <span class="gloss">do you have · is kind · Where are you?</span></p>
+    <p>The difference from an ordinary consonant is small but audible:</p>
+    <p><span class="pair"><button class="say" data-w="katt" lang="nb">katt</button><span class="dash">—</span><button class="say" data-w="kart" lang="nb">kart</button></span><span class="gloss">cat — map</span></p>
+    <p><b>How to say it.</b> Say “r-t” faster and faster until the [r] disappears into the [t] and only the curled tongue tip is left.</p>
+    <div class="err">
+      <p><b>Mistake.</b> A rolled [r], then a separate consonant: [norsk], [kart], [barn], [xar du].</p>
+      <p><span class="lab">with an accent</span><button class="acc" data-a="r_norsk.wav">[norsk] <small>Rus.</small></button><button class="acc" data-a="r_kart.wav">[kart] <small>Rus.</small></button><button class="acc" data-a="r_barn.wav">[barn] <small>Rus.</small></button><button class="acc" data-a="r_har_du.wav">[xar du] <small>Rus.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">The app still accepts [r] + [s] as the right sound — compare by ear. In western and southern Norway the r is uvular (in the throat) and there is no merging; the eastern standard you learn here has it.</p>
+
+    <h2>5. h — just a breath<span class="mark part">scored · in some words</span></h2>
+    <p>The Norwegian <i lang="nb">h</i> is a light breath, as when you breathe on glass to fog it. The tongue does nothing, there is no noise in the throat — as in English <i>house</i>. The Russian «х» [x] is different: a rasp between the tongue and the soft palate. The Ukrainian «г» [ɦ] is closer to the Norwegian <i lang="nb">h</i> — it also comes from the throat, only with voice.</p>
+    <p class="words"><button class="say" data-w="han" lang="nb">han</button><button class="say" data-w="hun" lang="nb">hun</button><button class="say" data-w="hus" lang="nb">hus</button><button class="say" data-w="ha" lang="nb">ha</button><button class="say" data-w="hei" lang="nb">hei</button><button class="say" data-w="høst" lang="nb">høst</button> <span class="gloss">he · she · house · to have · hi · autumn</span></p>
+    <p>Before <i lang="nb">v</i> and <i lang="nb">j</i> the letter <i lang="nb">h</i> is silent: <i lang="nb">hva, hjem</i> — see the <a href="#lesing">“Reading”</a> tab.</p>
+    <div class="err">
+      <p><b>Mistake.</b> The Russian rasping [x]: [xan], [xun]. Ukrainian speakers more often say their own [ɦ] — that is closer, but its voice is too much.</p>
+      <p><span class="lab">with an accent</span><button class="acc" data-a="r_han.wav">[xan] <small>Rus.</small></button><button class="acc" data-a="r_hun.wav">[xun] <small>Rus.</small></button><button class="acc" data-a="u_han.wav">[ɦan] <small>Ukr.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">The app scores h in a word said alone, and not in every word. In a phrase, compare by ear.</p>
+
+    <h2>6. Test yourself</h2>
+    <p>Listen to the word and choose which one you heard.</p>
+    <div class="quiz" id="kq" data-pairs="kjenne,skjenne;ting,tinn;sang,sann;lang,land;katt,kart;ski,sko">
+      <div class="head"><b class="pq-num"></b><span class="small pq-score"></span></div>
+      <div class="row"><button class="say big pq-play">Listen</button></div>
+      <div class="row pq-choices"></div>
+      <p class="fb pq-fb" aria-live="polite"></p>
+      <div class="row pq-after" hidden></div>
+      <button class="next pq-next" hidden>Next</button>
+    </div>
+  </div></div>
+</main>
+
+<main id="kjente" hidden>
+  <div class="wrap">
+    <h1>Familiar consonants that sound different</h1>
+    <p class="lead">p, t, k, l, r, s exist in Russian and Ukrainian too — but there they sound different. Such a difference rarely changes the meaning of a word, yet it is what an accent is made of. And these sounds are in almost every word: r and softening in every third, the clear l in every sixth, aspiration in every eighth.</p>
+    <div class="sum">
+      <p><b>In short</b></p>
+      <p><b lang="nb">p, t, k</b> at the start of a stressed syllable are aspirated: a light puff of air after the sound.</p>
+      <p><b lang="nb">l</b> is clear: the tongue lies flat — neither a hard dark [ɫ] nor a soft [lʲ].</p>
+      <p><b lang="nb">r</b> is one short tap of the tongue, not a roll.</p>
+      <p><b lang="nb">b, d, g, v</b> stay voiced at the end of a word: <i lang="nb">dag</i>, not [dak].</p>
+      <p><b lang="nb">s</b> is always voiceless; Norwegian has no [z].</p>
+      <p><b lang="nb">t, d, n, l</b> are not softened before <b lang="nb">i</b> and <b lang="nb">e</b>: <i lang="nb">ti</i>, not [tʲi].</p>
+      <p class="small">Topic labels: <span class="mark ok">scored</span> — the app scores the sound; <span class="mark ear">compare by ear</span> — not scored yet, compare yourself with the model.</p>
+    </div>
+  </div>
+  <section class="band" aria-label="Sound strip: s or [z] between vowels, voiced or voiceless at the end">
+    <div class="wrap">
+      <p style="font-weight:600;max-width:740px">This is how the difference looks in a recording. Press a word and a cursor runs along the strip.</p>
+      <h3 style="margin-top:14px">s between vowels: noise, not voice</h3>
+      <div class="strips" data-group="sz">
+        <div class="srow"><span><button class="say" data-w="musikk" data-s="s-musikk" lang="nb">musikk</button> <span class="small">Norwegian</span></span><svg class="strip" id="s-musikk" data-f="w_musikk.wav" viewBox="0 0 560 64" role="img" aria-label="musikk: the noise of s between the vowels"></svg></div>
+        <div class="srow"><span><button class="acc" data-a="r_musikk.wav" data-s="s-rmusikk">[ˈmuzʲik] <small>Rus.</small></button></span><svg class="strip" id="s-rmusikk" data-f="r_musikk.wav" viewBox="0 0 560 64" role="img" aria-label="musikk with an accent: voice between the vowels — the sound [z]"></svg></div>
+      </div>
+      <h3 style="margin-top:18px">g at the end: voice, not noise</h3>
+      <div class="strips" data-group="fin">
+        <div class="srow"><span><button class="say" data-w="lag" data-s="s-lag" lang="nb">lag</button> <span class="small">team</span></span><svg class="strip" id="s-lag" data-f="w_lag.wav" viewBox="0 0 560 64" role="img" aria-label="lag: the voice of g at the end"></svg></div>
+        <div class="srow"><span><button class="say" data-w="lak" data-s="s-lak" lang="nb">lak</button> <span class="small">varnish</span></span><svg class="strip" id="s-lak" data-f="w_lak.wav" viewBox="0 0 560 64" role="img" aria-label="lak: silence and the noise of k at the end"></svg></div>
+        <div class="srow"><span><button class="acc" data-a="r_lag.wav" data-s="s-rlag">[lak] <small>Rus.</small></button></span><svg class="strip" id="s-rlag" data-f="r_lag.wav" viewBox="0 0 560 64" role="img" aria-label="lag with an accent: silence and noise at the end, as in lak"></svg></div>
+      </div>
+      <p class="key"><span><i style="background:var(--t1)"></i>vowel</span><span><i style="background:var(--mut)"></i>voice with no vowel: l, m, [z], g</span><span><i style="background:var(--line)"></i>noise: s, k</span><span>empty — silence</span></p>
+      <ul class="how col">
+        <li><b>musikk</b>: between <i lang="nb">u</i> and <i lang="nb">i</i> there is the grey noise of <i lang="nb">s</i>, no voice. In [ˈmuzʲik] there is voice in that place — that is [z].</li>
+        <li><b>lag</b>: at the very end a dark band, voice: that is the <i lang="nb">g</i>. <i lang="nb">lak</i> ends differently: silence and the light noise of <i lang="nb">k</i>. [lak] with an accent ends just like <i lang="nb">lak</i>: the Russian habit devoices the end, and you get a different word.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="col">
+    <h2>1. Aspirated p, t, k<span class="mark ear">compare by ear</span></h2>
+    <p>At the start of a stressed syllable <i lang="nb">p, t, k</i> are followed by a short puff of air: roughly [pʰ], [tʰ], [kʰ], as in English <i>pin, top, cat</i>. Hold your palm in front of your mouth and say <i lang="nb">ta</i> — your palm will feel a stream of air. The Russian and Ukrainian «та» has none.</p>
+    <p class="words"><button class="say" data-w="ta" lang="nb">ta</button><button class="say" data-w="tid" lang="nb">tid</button><button class="say" data-w="på" lang="nb">på</button><button class="say" data-w="kan" lang="nb">kan</button><button class="say" data-w="katt" lang="nb">katt</button> <span class="gloss">to take · time · on · can · cat</span></p>
+    <p>After <i lang="nb">s</i> there is no aspiration: <button class="say" data-w="stå" lang="nb">stå</button><button class="say" data-w="sko" lang="nb">sko</button> <span class="gloss">to stand · shoe</span></p>
+    <p>Why it matters: a Norwegian tells <i lang="nb">p, t, k</i> from <i lang="nb">b, d, g</i> above all by the puff of air. Without it <i lang="nb">pil</i> may sound like <i lang="nb">bil</i>:</p>
+    <p><span class="pair"><button class="say" data-w="pil" lang="nb">pil</button><span class="dash">—</span><button class="say" data-w="bil" lang="nb">bil</button></span><span class="gloss">arrow — car</span><br><span class="pair"><button class="say" data-w="kul" lang="nb">kul</button><span class="dash">—</span><button class="say" data-w="gul" lang="nb">gul</button></span><span class="gloss">cool — yellow</span><br><span class="pair"><button class="say" data-w="to" lang="nb">to</button><span class="dash">—</span><button class="say" data-w="do" lang="nb">do</button></span><span class="gloss">two — toilet</span></p>
+    <div class="err">
+      <p><b>Mistake.</b> <i lang="nb">p, t, k</i> with no puff of air, as in Russian: [ta], [pʲil], [kan].</p>
+      <p><span class="lab">with an accent</span><button class="acc" data-a="r_ta.wav">[ta] <small>Rus.</small></button><button class="acc" data-a="r_pil.wav">[pʲil] <small>Rus.</small></button><button class="acc" data-a="r_kan.wav">[kan] <small>Rus.</small></button></p>
+    </div>
+
+    <h2>2. The clear l<span class="mark part">scored · in some words</span></h2>
+    <p>The Norwegian <i lang="nb">l</i> is clear. The tip of the tongue is on the ridge behind the upper teeth, and the body of the tongue lies flat. In the hard Russian «л» (<i>лапа, стол</i>) the back of the tongue is raised towards the soft palate — that is why it sounds “dark”. But the soft «ль» [lʲ] is not right either: the Norwegian l is in between, close to the <i>l</i> in English <i>let</i>.</p>
+    <p class="words"><button class="say" data-w="skal" lang="nb">skal</button><button class="say" data-w="til" lang="nb">til</button><button class="say" data-w="vil" lang="nb">vil</button><button class="say" data-w="ball" lang="nb">ball</button><button class="say" data-w="sol" lang="nb">sol</button><button class="say" data-w="lang" lang="nb">lang</button> <span class="gloss">shall · to · wants · ball · sun · long</span></p>
+    <p class="small">It is most noticeable at the end of a word and before a, o, u — that is where the Russian «л» is darkest. <i lang="nb">rl</i> is a different sound, see <a href="#konsonanter">“New consonants”</a>.</p>
+    <div class="err">
+      <p><b>Mistake.</b> A hard, dark [ɫ]: [skaɫ], [baɫ].</p>
+      <p><span class="lab">with an accent</span><button class="acc" data-a="r_skal.wav">[skaɫ] <small>Rus.</small></button><button class="acc" data-a="r_ball.wav">[baɫ] <small>Rus.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">The app scores l in a word said alone, and not in every word. In a phrase, compare by ear.</p>
+
+    <h2>3. r — one tap<span class="mark ear">compare by ear</span></h2>
+    <p>The Eastern Norwegian <i lang="nb">r</i> is one quick tap of the tongue tip on the ridge behind the upper teeth, not a long roll. One touch — and straight on to the next sound.</p>
+    <p class="words"><button class="say" data-w="rød" lang="nb">rød</button><button class="say" data-w="rar" lang="nb">rar</button><button class="say" data-w="bror" lang="nb">bror</button><button class="say" data-w="år" lang="nb">år</button><button class="say" data-w="fra" lang="nb">fra</button> <span class="gloss">red · odd · brother · year · from</span></p>
+    <p><b>How to say it.</b> Say “da-da-da” very fast: the [d] turns into one light tap. That is the Norwegian <i lang="nb">r</i> — like the <i>tt</i> in American English <i>better</i>.</p>
+    <p class="small">Before <i lang="nb">s, t, d, n, l</i> the r merges with the consonant — see <a href="#konsonanter">“New consonants”</a>. In western and southern Norway many people use an r in the throat — that is correct too.</p>
+    <div class="err">
+      <p><b>Mistake.</b> A roll of several taps, especially at the end of a word: [brorː], [orː]. It sounds heavy and too long.</p>
+      <p><span class="lab">with an accent</span><button class="acc" data-a="r_bror.wav">[brorː] <small>Rus.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">The app does not score r: even native speakers get a low score for it a third of the time.</p>
+
+    <h2>4. b, d, g, v stay voiced at the end<span class="mark ear">compare by ear</span></h2>
+    <p>In Russian a voiced consonant at the end of a word becomes voiceless: «дуб» is said [dup]. Not in Norwegian: <i lang="nb">dag</i> ends in <i lang="nb">g</i>, <i lang="nb">jobb</i> in <i lang="nb">b</i>. And the word depends on it:</p>
+    <p><span class="pair"><button class="say" data-w="lag" lang="nb">lag</button><span class="dash">—</span><button class="say" data-w="lak" lang="nb">lak</button></span><span class="gloss">team — varnish</span><br><span class="pair"><button class="say" data-w="sag" lang="nb">sag</button><span class="dash">—</span><button class="say" data-w="sak" lang="nb">sak</button></span><span class="gloss">saw — matter, case</span></p>
+    <p class="words"><button class="say" data-w="dag" lang="nb">dag</button><button class="say" data-w="jobb" lang="nb">jobb</button><button class="say" data-w="liv" lang="nb">liv</button><button class="say" data-w="lyd" lang="nb">lyd</button> <span class="gloss">day · job · life · sound</span></p>
+    <div class="err">
+      <p><b>Mistake — Russian speakers only.</b> Devoicing the end: [dak], [jop], [lak] instead of <i lang="nb">lag</i>.</p>
+      <p><span class="lab">with an accent</span><button class="acc" data-a="r_dag.wav">[dak] <small>Rus.</small></button><button class="acc" data-a="r_jobb.wav">[jop] <small>Rus.</small></button><button class="acc" data-a="r_lag.wav">[lak] <small>Rus.</small></button></p>
+      <p class="small" style="margin:6px 0 0">Ukrainian speakers do not make this mistake: Ukrainian does not devoice final consonants.</p>
+    </div>
+
+    <h2>5. s — always voiceless<span class="mark ear">compare by ear</span></h2>
+    <p>The Norwegian <i lang="nb">s</i> is always voiceless, like the Russian «с». Norwegian has no [z] sound at all — even the letter <i lang="nb">z</i> is read as <i lang="nb">s</i>. Between vowels a habit from Russian, English or German makes you want to say [z]: don’t.</p>
+    <p class="words"><button class="say" data-w="musikk" lang="nb">musikk</button><button class="say" data-w="pasient" lang="nb">pasient</button><button class="say" data-w="desember" lang="nb">desember</button><button class="say" data-w="rose" lang="nb">rose</button> <span class="gloss">music · patient · December · rose</span></p>
+    <div class="err">
+      <p><b>Mistake.</b> [z] between vowels: [ˈmuzʲik], [ˈrozʲɛ].</p>
+      <p><span class="lab">with an accent</span><button class="acc" data-a="r_musikk.wav">[ˈmuzʲik] <small>Rus.</small></button><button class="acc" data-a="r_rose.wav">[ˈrozʲɛ] <small>Rus.</small></button></p>
+    </div>
+
+    <h2>6. No softening before i and e<span class="mark ear">compare by ear</span></h2>
+    <p>In Russian a consonant before «и» and «е» becomes soft: «ти» is said [tʲi]. In Norwegian <i lang="nb">t, d, n, l</i> before <i lang="nb">i</i> and <i lang="nb">e</i> stay hard. Say the consonant as you would before «ы» in «ты», and go straight to the Norwegian <i lang="nb">i</i>.</p>
+    <p class="words"><button class="say" data-w="ti" lang="nb">ti</button><button class="say" data-w="ni" lang="nb">ni</button><button class="say" data-w="vi" lang="nb">vi</button><button class="say" data-w="det" lang="nb">det</button><button class="say" data-w="med" lang="nb">med</button><button class="say" data-w="dyr" lang="nb">dyr</button> <span class="gloss">ten · nine · we · it · with · animal</span></p>
+    <p>This is one of the most frequent differences: <i lang="nb">det, til, med, vi, de</i> occur in almost every sentence.</p>
+    <div class="err">
+      <p><b>Mistake.</b> Russian speakers soften before <i lang="nb">i</i> and <i lang="nb">e</i>: [tʲi], [nʲi], [mʲe]. Ukrainian speakers only before <i lang="nb">i</i>: before «е» Ukrainian consonants are hard anyway.</p>
+      <p><span class="lab">with an accent</span><button class="acc" data-a="r_ti.wav">[tʲi] <small>Rus.</small></button><button class="acc" data-a="r_ni.wav">[nʲi] <small>Rus.</small></button><button class="acc" data-a="r_med.wav">[mʲe] <small>Rus.</small></button><button class="acc" data-a="u_ti.wav">[tʲi] <small>Ukr.</small></button></p>
+    </div>
+
+    <h2>7. Test yourself</h2>
+    <p>Voiceless or voiced? Listen to the word and choose which one you heard. At the start of a word listen for the puff of air, at the end — whether there is voice.</p>
+    <div class="quiz" id="jq" data-pairs="pil,bil;kul,gul;to,do;lag,lak;sag,sak">
+      <div class="head"><b class="pq-num"></b><span class="small pq-score"></span></div>
+      <div class="row"><button class="say big pq-play">Listen</button></div>
+      <div class="row pq-choices"></div>
+      <p class="fb pq-fb" aria-live="polite"></p>
+      <div class="row pq-after" hidden></div>
+      <button class="next pq-next" hidden>Next</button>
+    </div>
+    <p class="small">arrow — car · cool — yellow · two — toilet · team — varnish · saw — matter</p>
+  </div></div>
+</main>
+
+<main id="lesing" hidden>
+  <div class="wrap">
+    <h1>How to read from the spelling</h1>
+    <p class="lead">Norwegian spelling is closer to the sound than English spelling, but it is not read letter by letter either. A few rules cover most words: which letters sound different from what the Latin alphabet suggests, and which are not pronounced at all.</p>
+    <div class="sum">
+      <p><b>In short</b></p>
+      <p><b>The alphabet</b> has 29 letters: the Latin ones and <b lang="nb">æ, ø, å</b> at the end.</p>
+      <p><b lang="nb">o</b> most often sounds like the Russian «у» [u]: <i lang="nb">bok, sol</i>. Sometimes like <b lang="nb">å</b>, roughly [o]: <i lang="nb">sove, tog</i>.</p>
+      <p><b lang="nb">e</b> before <b lang="nb">r</b> is the wide <b lang="nb">æ</b>: <i lang="nb">er, her</i>.</p>
+      <p><b>Silent:</b> h in hv- and hj-, d in -nd, -ld, -rd, t in -et, g in -ig, v in -lv, g in og.</p>
+      <p><b>One sound</b> from two or three letters: kj, sj, skj, ng, rs, ei, øy, au, eg in jeg — see the “New consonants” and “Diphthongs” tabs.</p>
+      <p class="small">Topic labels: <span class="mark ok">scored</span> — the app scores the sound; <span class="mark ear">compare by ear</span> — not scored yet, compare yourself with the model.</p>
+    </div>
+  </div>
+  <section class="band" aria-label="The alphabet: the name of every letter with sound">
+    <div class="wrap">
+      <p style="font-weight:600;max-width:740px">The alphabet. Press a letter to hear its name as Norwegians say it.</p>
+      <div class="abc" role="group" aria-label="Letters of the alphabet">
+        <button class="ab" data-a="l_a.wav" lang="nb"><b>A a</b><small>a</small></button><button class="ab" data-a="l_b.wav" lang="nb"><b>B b</b><small>be</small></button><button class="ab" data-a="l_c.wav" lang="nb"><b>C c</b><small>se</small></button><button class="ab" data-a="l_d.wav" lang="nb"><b>D d</b><small>de</small></button><button class="ab" data-a="l_e.wav" lang="nb"><b>E e</b><small>e</small></button><button class="ab" data-a="l_f.wav" lang="nb"><b>F f</b><small>eff</small></button><button class="ab" data-a="l_g.wav" lang="nb"><b>G g</b><small>ge</small></button><button class="ab" data-a="l_h.wav" lang="nb"><b>H h</b><small>hå</small></button><button class="ab" data-a="l_i.wav" lang="nb"><b>I i</b><small>i</small></button><button class="ab" data-a="l_j.wav" lang="nb"><b>J j</b><small>je</small></button><button class="ab" data-a="l_k.wav" lang="nb"><b>K k</b><small>kå</small></button><button class="ab" data-a="l_l.wav" lang="nb"><b>L l</b><small>ell</small></button><button class="ab" data-a="l_m.wav" lang="nb"><b>M m</b><small>emm</small></button><button class="ab" data-a="l_n.wav" lang="nb"><b>N n</b><small>enn</small></button><button class="ab" data-a="l_o.wav" lang="nb"><b>O o</b><small>o</small></button><button class="ab" data-a="l_p.wav" lang="nb"><b>P p</b><small>pe</small></button><button class="ab" data-a="l_q.wav" lang="nb"><b>Q q</b><small>ku</small></button><button class="ab" data-a="l_r.wav" lang="nb"><b>R r</b><small>ærr</small></button><button class="ab" data-a="l_s.wav" lang="nb"><b>S s</b><small>ess</small></button><button class="ab" data-a="l_t.wav" lang="nb"><b>T t</b><small>te</small></button><button class="ab" data-a="l_u.wav" lang="nb"><b>U u</b><small>u</small></button><button class="ab" data-a="l_v.wav" lang="nb"><b>V v</b><small>ve</small></button><button class="ab" data-a="l_w.wav" lang="nb"><b>W w</b><small>dobbelt-ve</small></button><button class="ab" data-a="l_x.wav" lang="nb"><b>X x</b><small>eks</small></button><a class="ab" href="#vokaler" lang="nb" title="The sound y — in the “Vowels” tab"><b>Y y</b><small>y → “Vowels”</small></a><button class="ab" data-a="l_z.wav" lang="nb"><b>Z z</b><small>sett</small></button><button class="ab" data-a="w_ae.wav" lang="nb"><b>Æ æ</b><small>æ</small></button><button class="ab" data-a="l_o_.wav" lang="nb"><b>Ø ø</b><small>ø</small></button><button class="ab" data-a="w_aa.wav" lang="nb"><b>Å å</b><small>å</small></button>
+      </div>
+      <ul class="how col">
+        <li>The names of the vowels are their sounds: <i lang="nb">a, e, i, u, y, æ, ø, å</i>. Except <i lang="nb">o</i>: the letter is called [u].</li>
+        <li><i lang="nb">h</i> is called “hå”, <i lang="nb">k</i> — “kå”: the å in them is roughly [o].</li>
+        <li><i lang="nb">c, q, w, x, z</i> occur only in loanwords and names. <i lang="nb">z</i> is read as <i lang="nb">s</i>, <i lang="nb">w</i> as <i lang="nb">v</i>, <i lang="nb">c</i> as <i lang="nb">s</i> or <i lang="nb">k</i>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="col">
+    <h2>1. o — [u] or [o]<span class="mark part">scored · in some words</span></h2>
+    <p>The letter <i lang="nb">o</i> most often sounds like the Russian «у» [u] — the Russian one, not the Norwegian <i lang="nb">u</i> (that one is in the <a href="#vokaler">“Vowels”</a> tab).</p>
+    <p class="words"><button class="say" data-w="bok" lang="nb">bok</button><button class="say" data-w="sol" lang="nb">sol</button><button class="say" data-w="god" lang="nb">god</button><button class="say" data-w="to" lang="nb">to</button><button class="say" data-w="mor" lang="nb">mor</button><button class="say" data-w="skole" lang="nb">skole</button> <span class="gloss">book · sun · good · two · mother · school</span></p>
+    <p>But in some words <i lang="nb">o</i> sounds like <i lang="nb">å</i> — roughly the Russian «о» [o]:</p>
+    <p class="words"><button class="say" data-w="sove" lang="nb">sove</button><button class="say" data-w="tog" lang="nb">tog</button><button class="say" data-w="kopp" lang="nb">kopp</button> <span class="gloss">to sleep · train · cup</span></p>
+    <p>There is no reliable rule for which is which: before two consonants it goes both ways — <button class="say" data-w="ost" lang="nb">ost</button> with [u], <i lang="nb">kopp</i> with [o]. Learn the sound together with the word.</p>
+    <p>The letter <i lang="nb">å</i> is always [o], long or short:</p>
+    <p class="words"><button class="say" data-w="båt" lang="nb">båt</button><button class="say" data-w="tå" lang="nb">tå</button><button class="say" data-w="sål" lang="nb">sål</button> <span class="gloss">boat · toe · sole</span></p>
+    <p>That is why <i lang="nb">o</i> and <i lang="nb">å</i> tell words apart:</p>
+    <p><span class="pair"><button class="say" data-w="to" lang="nb">to</button><span class="dash">—</span><button class="say" data-w="tå" lang="nb">tå</button></span><span class="gloss">two — toe</span><br><span class="pair"><button class="say" data-w="sol" lang="nb">sol</button><span class="dash">—</span><button class="say" data-w="sål" lang="nb">sål</button></span><span class="gloss">sun — sole</span></p>
+    <div class="err">
+      <p><b>Mistake.</b> Reading <i lang="nb">o</i> as [o] everywhere: <i lang="nb">bok</i> as [bok], <i lang="nb">sol</i> as [soɫ], and <i lang="nb">sol</i> becomes <i lang="nb">sål</i>.</p>
+      <p><span class="lab">with an accent</span><button class="acc" data-a="r_bok.wav">[bok] <small>Rus.</small></button><button class="acc" data-a="r_sol.wav">[soɫ] <small>Rus.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">The app notices [o] where [u] is needed, but not in every word. Where there is no score, compare by ear.</p>
+
+    <h2>2. e before r — the wide æ<span class="mark ok">long — scored</span></h2>
+    <p>Before <i lang="nb">r</i> the letter <i lang="nb">e</i> often sounds like <i lang="nb">æ</i> — wider than [e], almost [a]:</p>
+    <p class="words"><button class="say" data-w="er" lang="nb">er</button><button class="say" data-w="her" lang="nb">her</button><button class="say" data-w="der" lang="nb">der</button> <span class="gloss">is · here · there</span></p>
+    <p class="small">In detail, with the exceptions (<i lang="nb">ser, mer</i>) — in the <a href="#vokaler">“Vowels”</a> tab, section 4.</p>
+
+    <h2>3. Silent letters<span class="mark ear">compare by ear</span></h2>
+    <p>The most frequent reading mistake is to pronounce every letter. In these combinations one letter is silent:</p>
+    <table class="read">
+      <thead><tr><th>Spelled</th><th>Silent</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td><b>hv-</b> at the start of a word</td><td>h</td><td><button class="say" data-w="hva" lang="nb">hva</button><button class="say" data-w="hvor" lang="nb">hvor</button><button class="say" data-w="hvem" lang="nb">hvem</button><button class="say" data-w="hvit" lang="nb">hvit</button></td></tr>
+        <tr><td><b>hj-</b> at the start of a word</td><td>h</td><td><button class="say" data-w="hjem" lang="nb">hjem</button><button class="say" data-w="hjelp" lang="nb">hjelp</button></td></tr>
+        <tr><td><b>-nd</b>, <b>-ld</b> at the end</td><td>d</td><td><button class="say" data-w="land" lang="nb">land</button><button class="say" data-w="sand" lang="nb">sand</button><button class="say" data-w="kveld" lang="nb">kveld</button></td></tr>
+        <tr><td><b>-rd</b> in some words</td><td>d</td><td><button class="say" data-w="bord" lang="nb">bord</button><button class="say" data-w="gård" lang="nb">gård</button></td></tr>
+        <tr><td><b>-et</b> — “the” on neuter nouns</td><td>t</td><td><button class="say" data-w="barnet" lang="nb">barnet</button><button class="say" data-w="toget" lang="nb">toget</button><button class="say" data-w="landet" lang="nb">landet</button></td></tr>
+        <tr><td><b>-ig</b>, <b>-lig</b></td><td>g</td><td><button class="say" data-w="viktig" lang="nb">viktig</button><button class="say" data-w="hyggelig" lang="nb">hyggelig</button><button class="say" data-w="ferdig" lang="nb">ferdig</button></td></tr>
+        <tr><td><b>-lv</b></td><td>v</td><td><button class="say" data-w="tolv" lang="nb">tolv</button><button class="say" data-w="halv" lang="nb">halv</button></td></tr>
+        <tr><td>frequent words</td><td>d, g, t</td><td><button class="say" data-w="god" lang="nb">god</button><button class="say" data-w="med" lang="nb">med</button><button class="say" data-w="og" lang="nb">og</button><button class="say" data-w="det" lang="nb">det</button></td></tr>
+      </tbody>
+    </table>
+    <p class="small">what · where · who · white · home · help · country · sand · evening · table · farm · the child · the train · the country · important · pleasant · finished · twelve · half · good · with · and · it</p>
+    <p><i lang="nb">og</i> “and” sounds like <i lang="nb">å</i> — roughly [o]: to the ear they are the same.</p>
+    <div class="err">
+      <p><b>Mistake.</b> Reading every letter: [xva], [xʲɛlp], [lant], [ˈbarnʲɛt], [ˈvʲiktʲiɡ], [toɫf], [ok].</p>
+      <p><span class="lab">with an accent</span><button class="acc" data-a="r_hva.wav">[xva] <small>Rus.</small></button><button class="acc" data-a="r_hjelp.wav">[xʲɛlp] <small>Rus.</small></button><button class="acc" data-a="r_land.wav">[lant] <small>Rus.</small></button><button class="acc" data-a="r_barnet.wav">[ˈbarnʲɛt] <small>Rus.</small></button><button class="acc" data-a="r_viktig.wav">[ˈvʲiktʲiɡ] <small>Rus.</small></button><button class="acc" data-a="r_tolv.wav">[toɫf] <small>Rus.</small></button><button class="acc" data-a="r_og.wav">[ok] <small>Rus.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">The app may not notice an extra sound: it compares with what should be heard and does not look for anything extra.</p>
+
+    <h2>4. Letters that sound different</h2>
+    <p>A summary table. Details — follow the link in the last column.</p>
+    <table class="read">
+      <thead><tr><th>Spelled</th><th>Sounds</th><th>Examples</th><th>Details</th></tr></thead>
+      <tbody>
+        <tr><td><b>o</b></td><td>[u], sometimes [o]</td><td><i lang="nb">bok, sove</i></td><td>here, section 1</td></tr>
+        <tr><td><b>å</b></td><td>[o]</td><td><i lang="nb">båt</i></td><td>here, section 1</td></tr>
+        <tr><td><b>u</b>, <b>y</b>, <b>ø</b>, <b>æ</b></td><td>no such sounds in Russian</td><td><i lang="nb">du, by, før, vær</i></td><td><a href="#vokaler">Vowels</a></td></tr>
+        <tr><td><b>e</b> before <b>r</b></td><td>æ</td><td><i lang="nb">er, her</i></td><td><a href="#vokaler">Vowels</a></td></tr>
+        <tr><td><b>e</b> without stress</td><td>weak e</td><td><i lang="nb">skole</i></td><td><a href="#trykklett">Unstressed syllables</a></td></tr>
+        <tr><td>double consonant</td><td>the vowel before it is short</td><td><i lang="nb">takk</i></td><td><a href="#vokaler">Vowels</a></td></tr>
+        <tr><td><b>ei</b>, <b>øy</b>, <b>au</b>; <b>eg</b> in <i lang="nb">jeg, meg, deg, seg</i></td><td>diphthong</td><td><i lang="nb">nei, jeg</i></td><td><a href="#diftonger">Diphthongs</a></td></tr>
+        <tr><td><b>kj</b>, <b>tj</b>; <b>k</b> before <b>i, y, ei, øy</b></td><td>kj</td><td><i lang="nb">kino</i></td><td><a href="#konsonanter">New consonants</a></td></tr>
+        <tr><td><b>sj</b>, <b>skj</b>; <b>sk</b> before <b>i, y, ei, øy</b>; <b>sl</b></td><td>sj</td><td><i lang="nb">ski, slik</i></td><td><a href="#konsonanter">New consonants</a></td></tr>
+        <tr><td><b>ng</b></td><td>one sound, ng</td><td><i lang="nb">ting</i></td><td><a href="#konsonanter">New consonants</a></td></tr>
+        <tr><td><b>rs, rt, rd, rn, rl</b></td><td>one sound</td><td><i lang="nb">norsk</i></td><td><a href="#konsonanter">New consonants</a></td></tr>
+        <tr><td><b>gj</b>; <b>g</b> before <b>i, y, ei, øy</b></td><td>j [j]</td><td><button class="say" data-w="gjest" lang="nb">gjest</button><button class="say" data-w="gi" lang="nb">gi</button><button class="say" data-w="geit" lang="nb">geit</button></td><td>here</td></tr>
+        <tr><td><b>hv</b>, <b>hj</b></td><td>v, j</td><td><i lang="nb">hva, hjem</i></td><td>here, section 3</td></tr>
+      </tbody>
+    </table>
+    <p class="small">guest · to give · goat</p>
+
+    <h2>5. Test yourself</h2>
+    <p>Listen to the word and choose which one you heard. Here everything depends on the sound hidden behind the letter: o or å, d or ng.</p>
+    <div class="quiz" id="lq" data-pairs="to,tå;sol,sål;land,lang;sand,sang">
+      <div class="head"><b class="pq-num"></b><span class="small pq-score"></span></div>
+      <div class="row"><button class="say big pq-play">Listen</button></div>
+      <div class="row pq-choices"></div>
+      <p class="fb pq-fb" aria-live="polite"></p>
+      <div class="row pq-after" hidden></div>
+      <button class="next pq-next" hidden>Next</button>
+    </div>
+    <p class="small">two — toe · sun — sole · country — long · sand — song</p>
+  </div></div>
+</main>
+
+<main id="tonemer" hidden>
+  <div class="wrap">
+    <h1>Tonemes: a Norwegian word has a melody</h1>
+    <p class="lead">If a Norwegian word has another syllable after the stressed one, the voice follows one of two melodies. These melodies are called tonemes: toneme 1 and toneme 2. Sometimes the melody is the only thing that tells one word from another.</p>
+    <div class="sum">
+      <p><b>In short</b></p>
+      <p><span class="tn t1">toneme 1</span> The stressed syllable is low, the next one higher. <b>A step up.</b></p>
+      <p><span class="tn t2">toneme 2</span> The stressed syllable is high, the next one lower. <b>A step down.</b></p>
+      <p class="mut">The stress falls on the same syllable in both tonemes. Only the pitch of the voice changes.</p>
+    </div>
+  </div>
+  <section class="band" aria-label="A pair of words with different melodies">
+    <div class="wrap">
+      <p style="font-weight:600;max-width:740px">Listen to the pair. These words have the same sounds: the <i lang="nb">d</i> in <i lang="nb">bønder</i> is not pronounced. Only the melody tells them apart.</p>
+      <div class="two">
+        <div class="card c1">
+          <div class="head"><span><button class="say big" data-w="bønder" data-v="v-hero1" lang="nb">bønder</button><button class="hum" data-h="bønder" data-v="v-hero1" aria-label="bønder: melody only">melody</button></span><span class="gloss">farmers · <span class="tn t1">toneme 1</span></span></div>
+          <svg class="viewer" id="v-hero1" data-word="bønder" viewBox="0 0 340 172" role="img" aria-label="Melody of bønder: the stressed syllable lower, the next one higher"></svg>
+        </div>
+        <div class="card c2">
+          <div class="head"><span><button class="say big" data-w="bønner" data-v="v-hero2" lang="nb">bønner</button><button class="hum" data-h="bønner" data-v="v-hero2" aria-label="bønner: melody only">melody</button></span><span class="gloss">beans · <span class="tn t2">toneme 2</span></span></div>
+          <svg class="viewer" id="v-hero2" data-word="bønner" viewBox="0 0 340 172" role="img" aria-label="Melody of bønner: the stressed syllable higher, the next one lower"></svg>
+        </div>
+      </div>
+      <ul class="how col">
+        <li><b>The line</b> is the pitch of the voice in the recording. The higher the line, the higher the voice. Time runs from left to right. Where there is no voice (the voiceless <i lang="nb">s, t, k</i>), the line breaks.</li>
+        <li><b>The two dots</b> are where the toneme can be heard: the start of the stressed syllable and the next syllable. In <i lang="nb">bønder</i> the second dot is higher — that is toneme 1. In <i lang="nb">bønner</i> the second dot is lower — that is toneme 2.</li>
+        <li><b>The rise at the end</b> is there in both tonemes: that is how a word said alone sounds. It does not tell you the toneme — look at the two dots.</li>
+        <li><b>“♪ melody”</b> plays only the melody of the recording, with no sounds, as if the word were hummed.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="col">
+    <h2>1. Melody is the pitch of the voice</h2>
+    <p>Not loudness and not length, but pitch: the voice goes higher and lower, as in a song. You use melody every day. Say aloud:</p>
+    <div class="two">
+      <div class="card"><svg viewBox="0 0 320 120" id="ru-stmt" role="img" aria-label="You came home. — the voice falls at the end"></svg><p class="small" style="margin:0">A statement: the voice falls at the end.</p></div>
+      <div class="card"><svg viewBox="0 0 320 120" id="ru-q" role="img" aria-label="You came home? — the voice shoots up on home"></svg><p class="small" style="margin:0">A question: on “home” the voice shoots up.</p></div>
+    </div>
+    <p style="margin-top:14px">The same words, a different melody. In English, Russian and Ukrainian this is how the melody of a whole phrase changes. In Norwegian a word has its own melody as well. It belongs to the word just like stress does. In Russian <b>зáмок</b> “castle” and <b>замóк</b> “lock” differ by where the stress is; in Norwegian <i lang="nb">bønder</i> and <i lang="nb">bønner</i> differ by melody.</p>
+
+    <h2>2. The two melodies in detail</h2>
+    <p>At the top of each card is a sketch, below it examples. Press a word: you will hear it, and its real melody appears underneath.</p>
+    <div class="two">
+      <div class="card c1">
+        <h3>Toneme 1 — a step up</h3>
+        <svg class="ideal" data-key="t1" viewBox="0 0 340 130" role="img" aria-label="Sketch of toneme 1: the first syllable low, the second higher"></svg>
+        <p><button class="hum" data-i="t1" aria-label="Sketch of toneme 1: hum it">mm-MM</button></p>
+        <p>The stressed syllable is low: the voice does not rise on it, sometimes it even dips a little. On the next syllable the voice goes up, or at least does not go lower.</p>
+        <p class="small">It is like an agreeing “uh-huh”: low, then higher. Only in the Norwegian word the stressed syllable is the first, low one.</p>
+        <p class="words"><button class="say" data-w="hjemmet" data-v="v-c1" lang="nb">hjemmet</button><button class="say" data-w="kaffe" data-v="v-c1" lang="nb">kaffe</button><button class="say" data-w="onkel" data-v="v-c1" lang="nb">onkel</button><button class="say" data-w="vinter" data-v="v-c1" lang="nb">vinter</button><button class="say" data-w="kino" data-v="v-c1" lang="nb">kino</button><button class="say" data-w="sitter" data-v="v-c1" lang="nb">sitter</button></p>
+        <svg class="viewer" id="v-c1" data-word="hjemmet" viewBox="0 0 340 172" role="img" aria-label="Melody of the chosen word"></svg>
+        <p class="cap" id="v-c1-cap"></p>
+      </div>
+      <div class="card c2">
+        <h3>Toneme 2 — a step down</h3>
+        <svg class="ideal" data-key="t2" viewBox="0 0 340 130" role="img" aria-label="Sketch of toneme 2: the first syllable high and falling, the second lower, then a rise"></svg>
+        <p><button class="hum" data-i="t2" aria-label="Sketch of toneme 2: hum it">MM-mm</button></p>
+        <p>The stressed syllable starts high, and the voice slides down from it. The next syllable is low. Then the voice rises again: at the end of the word or already on the next word.</p>
+        <p class="small">It is like calling someone from far away: “Ma‑ry!” — the first syllable high, the second lower.</p>
+        <p class="words"><button class="say" data-w="skolen" data-v="v-c2" lang="nb">skolen</button><button class="say" data-w="lampe" data-v="v-c2" lang="nb">lampe</button><button class="say" data-w="søster" data-v="v-c2" lang="nb">søster</button><button class="say" data-w="mamma" data-v="v-c2" lang="nb">mamma</button><button class="say" data-w="jenta" data-v="v-c2" lang="nb">jenta</button><button class="say" data-w="fiske" data-v="v-c2" lang="nb">fiske</button></p>
+        <svg class="viewer" id="v-c2" data-word="skolen" viewBox="0 0 340 172" role="img" aria-label="Melody of the chosen word"></svg>
+        <p class="cap" id="v-c2-cap"></p>
+      </div>
+    </div>
+    <div class="callout">
+      <p>In both tonemes the stress falls on the same syllable: it is stronger and clearer than the others. Only the pitch of the voice changes.</p>
+      <p style="margin:0">Toneme 1 is the most unusual: its stressed syllable is low and the next one sounds higher. To a Russian or English ear it seems that the stress has “moved” to the second syllable. It has not — the voice simply rises after the stressed syllable.</p>
+    </div>
+
+    <h2>3. Listen to the step to the next syllable</h2>
+    <p>Do not listen to the whole word, listen to the step from the stressed syllable to the next. If the voice goes <b style="color:var(--t1)">up</b>, it is toneme 1; <b style="color:var(--t2)">down</b> — toneme 2. If you cannot hear it, press “♪” for the melody without sounds.</p>
+    <table class="pairs"><tbody>
+      <tr><td><button class="say" data-w="bønder" lang="nb">bønder</button><button class="hum" data-h="bønder" aria-label="bønder: melody only"></button> <span class="tn t1">1 ↗</span></td><td><button class="say" data-w="bønner" lang="nb">bønner</button><button class="hum" data-h="bønner" aria-label="bønner: melody only"></button> <span class="tn t2">2 ↘</span></td><td class="g">farmers — beans · the same sounds</td></tr>
+      <tr><td><button class="say" data-w="fisken" lang="nb">fisken</button><button class="hum" data-h="fisken" aria-label="fisken: melody only"></button> <span class="tn t1">1 ↗</span></td><td><button class="say" data-w="fisker" lang="nb">fisker</button><button class="hum" data-h="fisker" aria-label="fisker: melody only"></button> <span class="tn t2">2 ↘</span></td><td class="g">the fish — fish (plural)</td></tr>
+      <tr><td><button class="say" data-w="hesten" lang="nb">hesten</button><button class="hum" data-h="hesten" aria-label="hesten: melody only"></button> <span class="tn t1">1 ↗</span></td><td><button class="say" data-w="hester" lang="nb">hester</button><button class="hum" data-h="hester" aria-label="hester: melody only"></button> <span class="tn t2">2 ↘</span></td><td class="g">the horse — horses</td></tr>
+    </tbody></table>
+    <p class="small">In the second and third pairs the last sound differs too (<i lang="nb">n</i> or <i lang="nb">r</i>), but listen to the melody first.</p>
+
+    <h2>4. Hum the melody</h2>
+    <p>A melody is easiest to hear and repeat without words, with your mouth closed.</p>
+    <ol>
+      <li>Listen: <button class="hum" data-i="t1" aria-label="Toneme 1: mm-MM">toneme 1 · mm-MM</button><button class="hum" data-i="t2" aria-label="Toneme 2: MM-mm">toneme 2 · MM-mm</button></li>
+      <li>Hum along, two or three times each.</li>
+      <li>Put a word on the melody: <i lang="nb">bønder</i> on “mm-MM”, <i lang="nb">bønner</i> on “MM-mm”.</li>
+      <li>Compare with the model: <button class="say" data-w="bønder" lang="nb">bønder</button><button class="say" data-w="bønner" lang="nb">bønner</button></li>
+    </ol>
+
+    <h2>5. Test yourself</h2>
+    <p>Listen to the word and choose the melody. If it is hard, press “melody only”.</p>
+    <div class="quiz" id="quiz">
+      <div class="head"><b id="q-num">Word 1 of 8</b><span class="small" id="q-score">Correct: 0</span></div>
+      <div class="row"><button class="say big" id="q-play">Listen</button><button class="hum" id="q-hum">melody only</button></div>
+      <div class="row"><button class="choice c1" id="q-a1">Step up · toneme 1</button><button class="choice c2" id="q-a2">Step down · toneme 2</button></div>
+      <p class="fb" id="q-fb" aria-live="polite"></p>
+      <svg class="viewer" id="v-q" viewBox="0 0 340 172" role="img" aria-label="Melody of the test word" hidden></svg>
+      <button class="next" id="q-next" hidden>Next</button>
+    </div>
+
+    <h2>6. How to tell a word’s toneme</h2>
+    <p>The spelling does not show the toneme, but there are reliable hints.</p>
+    <ol class="rules">
+      <li><b>A one-syllable word + the ending -en or -et</b> (“the”) — <span class="tn t1">toneme 1</span><br><span class="mut">hest → hesten, fisk → fisken, dag → dagen, gutt → gutten, stol → stolen, hjem → hjemmet</span><div class="words"><button class="say" data-w="hesten" lang="nb">hesten</button><button class="say" data-w="fisken" lang="nb">fisken</button><button class="say" data-w="dagen" lang="nb">dagen</button><button class="say" data-w="gutten" lang="nb">gutten</button><button class="say" data-w="stolen" lang="nb">stolen</button></div></li>
+      <li><b>Almost all two-syllable words ending in -e or -a</b> — <span class="tn t2">toneme 2</span>, in all their forms<br><span class="mut">skole → skolen, lampe, jenta, mamma</span><div class="words"><button class="say" data-w="skole" lang="nb">skole</button><button class="say" data-w="skolen" lang="nb">skolen</button><button class="say" data-w="lampe" lang="nb">lampe</button><button class="say" data-w="jenta" lang="nb">jenta</button><button class="say" data-w="mamma" lang="nb">mamma</button></div>The exceptions are loanwords: <i lang="nb">kaffe</i> — <span class="tn t1">toneme 1</span> <button class="say" data-w="kaffe" lang="nb">kaffe</button></li>
+      <li><b>A plural in -er from a one-syllable word</b> — <span class="tn t2">toneme 2</span><br><span class="mut">hest → hester, fisk → fisker, stol → stoler</span><div class="words"><button class="say" data-w="hester" lang="nb">hester</button><button class="say" data-w="fisker" lang="nb">fisker</button><button class="say" data-w="stoler" lang="nb">stoler</button></div>The exception is when the vowel changes in the plural: <span class="mut">fot → føtter, bonde → bønder</span> — <span class="tn t1">toneme 1</span><div class="words"><button class="say" data-w="føtter" lang="nb">føtter</button><button class="say" data-w="bønder" lang="nb">bønder</button></div></li>
+      <li><b>Verbs.</b> The infinitive in -e is <span class="tn t2">toneme 2</span>: <button class="say" data-w="sove" lang="nb">sove</button><button class="say" data-w="fiske" lang="nb">fiske</button><br>The present tense in -er depends on the verb. If the vowel changes in the past tense (<span class="mut">synge — sang, sitte — satt, sove — sov</span>), it is <span class="tn t1">toneme 1</span>: <button class="say" data-w="synger" lang="nb">synger</button><button class="say" data-w="sitter" lang="nb">sitter</button><button class="say" data-w="sover" lang="nb">sover</button><br>If the past tense ends in -et or -te (<span class="mut">kaste — kastet</span>), it is <span class="tn t2">toneme 2</span>: <button class="say" data-w="kaster" lang="nb">kaster</button></li>
+      <li><b>The rest is learned together with the word.</b><br><span class="tn t1">toneme 1</span> <button class="say" data-w="onkel" lang="nb">onkel</button><button class="say" data-w="sykkel" lang="nb">sykkel</button><button class="say" data-w="kino" lang="nb">kino</button><button class="say" data-w="vinter" lang="nb">vinter</button><button class="say" data-w="middag" lang="nb">middag</button><br><span class="tn t2">toneme 2</span> <button class="say" data-w="søster" lang="nb">søster</button></li>
+    </ol>
+
+    <h2>7. Where there is no toneme</h2>
+    <p>You only choose a melody when the word has another syllable after the stressed one: the voice needs a syllable to step up or down to. So there is no toneme</p>
+    <p>in one-syllable words — <button class="say" data-w="hus" lang="nb">hus</button><button class="say" data-w="bil" lang="nb">bil</button><br>in words stressed on the last syllable — <button class="say" data-w="banan" lang="nb">banan</button><button class="say" data-w="hotell" lang="nb">hotell</button></p>
+
+    <h2>8. Why the exercise uses a whole phrase</h2>
+    <p>In the session a toneme word is said in the phrase <i lang="nb">Nå sier jeg … igjen</i> — “Now I say … again”. A word said alone also carries the melody of an ending — the rise you saw in the pictures. In the phrase that rise moves to <i lang="nb">igjen</i>, and the step inside the word is heard more cleanly.</p>
+    <p><button class="say" data-f="bønder" lang="nb">… bønder …</button><button class="say" data-f="bønner" lang="nb">… bønner …</button></p>
+    <p>Another pair with the same sounds — <i lang="nb">hjemmet</i> (“the home”) and <i lang="nb">hjemme</i> (“at home”):</p>
+    <p><button class="say" data-f="hjemmet" lang="nb">… hjemmet …</button><button class="say" data-f="hjemme" lang="nb">… hjemme …</button></p>
+
+    <h2>9. A frequent mistake</h2>
+    <p>Russian and Ukrainian speakers (and English speakers too) mark the stressed syllable with loudness rather than pitch, and say every word with the same melody. Most often this makes toneme 2 disappear: <i lang="nb">bønner</i> sounds like <i lang="nb">bønder</i>.</p>
+    <p>Do not make the stressed syllable louder. For toneme 2, start it higher and let your voice fall to the next syllable. For toneme 1 it is the other way round: start low and go up.</p>
+
+    <h2>10. How much it matters</h2>
+    <p>There are few words that differ by melody alone, and in speech the meaning of the sentence almost always tells them apart. But a Norwegian hears an accent from the melody at once. With the right tonemes your speech sounds Norwegian even when the sounds are not perfect.</p>
+    <p>This page describes the eastern standard (Oslo); all the models follow it. Elsewhere, for example in Bergen, the tonemes sound different, but almost all dialects have two melodies.</p>
+  </div></div>
+</main>
+
+<main id="diftonger" hidden>
+  <div class="wrap">
+    <h1>Diphthongs: two vowels in one syllable</h1>
+    <p class="lead">A diphthong is two vowel sounds in a row, with no consonant between them, said in one movement within one syllable: the voice does not stop, and the tongue and lips glide smoothly from the first vowel to the second. The first vowel is the main one — longer and louder; the second is a short glide. Norwegian has three main diphthongs: <b>ei</b>, <b>øy</b>, <b>au</b>, and two more occur in loanwords.</p>
+  </div>
+  <section class="band" aria-label="Mouth map with the diphthong arrows">
+    <div class="wrap">
+      <div class="two">
+        <div class="card"><svg id="vmap" viewBox="0 0 360 270" role="img" aria-label="Map of the tongue position: the arrows of ei, øy and au go from bottom to top"></svg></div>
+        <div>
+          <p style="font-weight:600">Mouth map: where the tongue is and what the lips do. All Norwegian diphthongs go from bottom to top: the mouth is open wider at first and almost closes towards the end.</p>
+          <p class="small">Left — tongue at the front, right — at the back. Top — mouth almost closed, bottom — open. A ring means rounded lips, a dot means spread lips.</p>
+          <p><span class="dot" style="background:var(--t1)"></span><button class="say big" data-w="nei" lang="nb">nei</button> ei: from a wide [æ] to [i]</p>
+          <p><span class="dot" style="background:var(--t2)"></span><button class="say big" data-w="øy" lang="nb">øy</button> øy: from ø to y, round lips</p>
+          <p><span class="dot" style="background:var(--t3)"></span><button class="say big" data-w="sau" lang="nb">sau</button> au: from a wide [æ] to the Norwegian u</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="col">
+    <h2>1. Why this is not the Russian «ай»</h2>
+    <p>In Russian and Ukrainian «ай», «ей», «ой» are a vowel plus the consonant [j], as in «чай» [tɕaj]. In a Norwegian diphthong both sounds are vowels: the second does not turn into [j], it only shows where the voice glides. And Norwegian diphthongs start wider than the letters suggest.</p>
+    <p>A diphthong is <b>one syllable</b>. <i lang="nb">nei</i> is one movement, not “ne-i”.</p>
+
+    <h2>2. The three main diphthongs</h2>
+    <div class="card c1" style="margin-bottom:14px">
+      <h3>ei <span class="ipa mut">[æɪ]</span></h3>
+      <p>The start is a wide [æ], like the Norwegian <i lang="nb">æ</i>: the mouth is open noticeably wider than for the Russian «е». The end goes towards [i].</p>
+      <p class="words"><button class="say" data-w="nei" lang="nb">nei</button><button class="say" data-w="hei" lang="nb">hei</button><button class="say" data-w="vei" lang="nb">vei</button><button class="say" data-w="stein" lang="nb">stein</button><button class="say" data-w="geit" lang="nb">geit</button></p>
+      <p><b>eg</b> in the most frequent words and <b>egn</b> sound the same:</p>
+      <p class="words"><button class="say" data-w="jeg" lang="nb">jeg</button><button class="say" data-w="meg" lang="nb">meg</button><button class="say" data-w="deg" lang="nb">deg</button><button class="say" data-w="seg" lang="nb">seg</button><button class="say" data-w="regn" lang="nb">regn</button><button class="say" data-w="tegn" lang="nb">tegn</button></p>
+      <p class="mut" style="margin:0">A frequent mistake: starting with a narrow [e] ([nʲej]) or reading <i lang="nb">jeg</i> letter by letter — [jɛɡ].</p>
+    </div>
+    <div class="card c2" style="margin-bottom:14px">
+      <h3>øy <span class="ipa mut">[œʏ]</span></h3>
+      <p>The start is <i lang="nb">ø</i>, the end is <i lang="nb">y</i>. The lips stay round from start to finish; only the tongue moves.</p>
+      <p class="words"><button class="say" data-w="øy" lang="nb">øy</button><button class="say" data-w="høy" lang="nb">høy</button><button class="say" data-w="støy" lang="nb">støy</button><button class="say" data-w="nøye" lang="nb">nøye</button></p>
+      <p><b>øg</b> in <button class="say" data-w="døgn" lang="nb">døgn</button> sounds the same</p>
+      <p class="mut" style="margin:0">A frequent mistake: [oj] or [joj] — the lips open towards the end, and [j] is heard instead of <i lang="nb">y</i>.</p>
+    </div>
+    <div class="card c3">
+      <h3>au <span class="ipa mut">[æʉ]</span></h3>
+      <p>The start is the same wide [æ] as in <i lang="nb">ei</i>. The end is the Norwegian <i lang="nb">u</i>: the tongue in the middle of the mouth, the lips rounded, a small opening.</p>
+      <p class="words"><button class="say" data-w="sau" lang="nb">sau</button><button class="say" data-w="tau" lang="nb">tau</button><button class="say" data-w="august" lang="nb">august</button></p>
+      <p><b>eu</b> in <button class="say" data-w="europa" lang="nb">Europa</button> sounds the same</p>
+      <p class="mut" style="margin:0">A frequent mistake: the Russian «ау» [au] — starting with [a] and ending with the Russian [u]. The Norwegian <i lang="nb">au</i> is closer to [æu].</p>
+    </div>
+
+    <h2>3. Two more — in loanwords</h2>
+    <p><b>ai</b> <span class="ipa mut">[ɑɪ]</span> — <button class="say" data-w="hai" lang="nb">hai</button><button class="say" data-w="mai" lang="nb">mai</button><button class="say" data-w="kai" lang="nb">kai</button><br><b>oi</b> <span class="ipa mut">[ɔʏ]</span> — <button class="say" data-w="konvoi" lang="nb">konvoi</button></p>
+
+    <h2>4. How to read from the spelling</h2>
+    <table class="read">
+      <thead><tr><th>Spelled</th><th>Sounds</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td><b>ei</b></td><td>ei</td><td><i lang="nb">nei, stein, geit</i></td></tr>
+        <tr><td><b>eg</b> — only in jeg, meg, deg, seg</td><td>ei</td><td><i lang="nb">jeg, meg</i></td></tr>
+        <tr><td><b>egn</b></td><td>ei + n</td><td><i lang="nb">regn, tegn</i></td></tr>
+        <tr><td><b>øy</b></td><td>øy</td><td><i lang="nb">øy, høy, nøye</i></td></tr>
+        <tr><td><b>øg</b> — in døgn</td><td>øy</td><td><i lang="nb">døgn</i></td></tr>
+        <tr><td><b>au</b></td><td>au</td><td><i lang="nb">sau, tau</i></td></tr>
+        <tr><td><b>eu</b></td><td>au</td><td><i lang="nb">Europa</i></td></tr>
+        <tr><td><b>ai</b>, <b>oi</b></td><td>ai, oi</td><td><i lang="nb">hai, konvoi</i></td></tr>
+      </tbody>
+    </table>
+    <p class="small">In other words <b>eg</b> is read letter by letter: <i lang="nb">egg, vegg, legge</i>.</p>
+
+    <h2>5. Is there a diphthong in the word?</h2>
+    <p>Three quick checks.</p>
+    <ol class="rules">
+      <li><b>Are the vowels next to each other?</b> If there is a consonant between the vowels, there is no diphthong. <i lang="nb">femtende</i> has three <i lang="nb">e</i>’s, but there are always consonants between them: <span class="spell" lang="nb">f<b>e</b>mt<b>e</b>nd<b>e</b></span>. That is three syllables, each with a plain vowel: “fem-te-ne”. <button class="say" data-w="femtende" lang="nb">femtende</button><br>Compare: in <span class="spell" lang="nb">n<b>ei</b></span> the two vowels stand right next to each other — that is a diphthong. <button class="say" data-w="nei" lang="nb">nei</button><br><span class="small">The <i lang="nb">d</i> after <i lang="nb">n</i> in <i lang="nb">femtende</i> is silent, and the middle <i lang="nb">e</i> is almost swallowed in fast speech.</span></li>
+      <li><b>Is it a pair from the table above?</b> Only <b>ei</b>, <b>øy</b>, <b>au</b>, less often <b>ai</b>, <b>oi</b>, <b>eu</b>, and also <b>eg</b>, <b>egn</b>, <b>øg</b> in certain words make a diphthong. Other pairs of vowel letters do not.</li>
+      <li><b>How many syllables?</b> A diphthong is always one syllable. If two vowel letters next to each other are read separately, that is two syllables, not a diphthong. This happens in loanwords:<div class="words"><button class="say" data-w="teater" lang="nb">teater</button> <span class="mut">te-<b>a</b>-ter</span></div><div class="words"><button class="say" data-w="museum" lang="nb">museum</button> <span class="mut">mu-<b>se</b>-um — here <i lang="nb">eu</i> is not a diphthong, but in <i lang="nb">Europa</i> it is</span></div><div class="words"><button class="say" data-w="radio" lang="nb">radio</button> <span class="mut"><b>ra</b>-di-o</span></div><div class="words"><button class="say" data-w="poeng" lang="nb">poeng</button> <span class="mut">po-<b>eng</b></span></div></li>
+    </ol>
+
+    <h2>6. How to say it</h2>
+    <ol>
+      <li>Say the first vowel — firmly and a little longer.</li>
+      <li>Without stopping your voice, glide the tongue (and lips) smoothly to the second.</li>
+      <li>The second is short: do not linger on it and do not turn it into [j].</li>
+    </ol>
+
+    <h2>7. Check by ear</h2>
+    <p>The app does not yet score diphthongs separately. Compare yourself with the model by ear.</p>
+  </div></div>
+</main>
