@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 
+import { TheoryButton } from '@/features/pronunciation-theory';
 import { PronunciationSession } from '@/features/student/pronunciation';
 
 /** `nb:kj`-shaped, as the engine's own validator wants it; anything else is ignored. */
@@ -23,6 +24,8 @@ export default async function StudentPronunciationPage({
         {t('title')}
       </h1>
       <p className="mt-1.5 max-w-xl text-[14.5px] text-(--ssz-text-secondary)">{t('subtitle')}</p>
+      {/* The whole theory, from the tab the learner left it on (plan 91-pronunciation, Ф6 / T3). */}
+      <TheoryButton className="mt-3" />
 
       <div className="mt-6">
         <PronunciationSession atomId={atomId} />

@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 
+import { tabOfAtom, useTheory } from '@/features/pronunciation-theory';
 import { cn } from '@/lib/utils';
 
 import { DualWave, type DualWaveProps } from './dual-wave';
@@ -62,11 +63,15 @@ export interface WordViewProps extends DualWaveProps {
 export function WordView({ onOpenSound, ...wave }: WordViewProps) {
   const t = useTranslations('ExerciseRunner.readAloud.trainer');
   const locale = useLocale();
-  // A tile opens its sound's card in a new tab, so the step the learner is on stays (plan 91, Ф4).
+  const theory = useTheory();
+  // A tile opens the theory of its sound over the step, with the sound's card a link away (plan 91-pronunciation,
+  // Ф6 / T3); a sound the theory does not name opens its card in a new tab, so the step stays (Ф4).
   const openCard =
     onOpenSound ??
     ((atomId: string) =>
-      window.open(`/${locale}/student/pronunciation/sound/${encodeURIComponent(atomId)}`, '_blank', 'noopener'));
+      tabOfAtom(atomId) !== null
+        ? theory.open({ atomId, withCard: true })
+        : window.open(`/${locale}/student/pronunciation/sound/${encodeURIComponent(atomId)}`, '_blank', 'noopener'));
   const chosen = useSyncExternalStore(
     subscribe,
     () => memory ?? readWordView(),
@@ -96,6 +101,7 @@ export function WordView({ onOpenSound, ...wave }: WordViewProps) {
         onOpenSound={openCard}
         disabled={wave.disabled}
       />
+      {theory.element}
     </div>
   );
 }

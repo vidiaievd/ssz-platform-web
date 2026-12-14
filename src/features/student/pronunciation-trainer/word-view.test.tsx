@@ -4,6 +4,7 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import common from '../../../../messages/en/Common.json';
 import exerciseRunner from '../../../../messages/en/ExerciseRunner.json';
 import type { WaveTrack } from './dual-wave';
 import { growOf, startsSyllable, toneOf } from './sound-tiles';
@@ -34,7 +35,10 @@ const attempt: WaveTrack = {
 
 function show(props: Partial<React.ComponentProps<typeof WordView>> = {}) {
   return render(
-    <NextIntlClientProvider locale="en" messages={{ ExerciseRunner: exerciseRunner }}>
+    <NextIntlClientProvider
+      locale="en"
+      messages={{ Common: common, ExerciseRunner: exerciseRunner }}
+    >
       <WordView
         reference={reference}
         attempt={attempt}
@@ -137,17 +141,34 @@ describe('WordView (plan 91, Ф4 / W1)', () => {
     expect(tiles.map((t) => t.hasAttribute('data-syllable-start'))).toEqual([false, false, true]);
   });
 
-  it('a named tile opens its card in a new tab by default', () => {
+  it('a named tile opens the theory on its sound’s tab, the card a link away (Ф6 / T3)', () => {
     const open = vi.fn();
     vi.stubGlobal('open', open);
     const named: WaveTrack = { ...attempt, marks: [{ ...attempt.marks[0]!, atomId: 'nb:kj' }] };
     show({ attempt: named });
     fireEvent.click(within(screen.getByTestId('tiles-try')).getByRole('button'));
-    expect(open).toHaveBeenCalledWith(
+    expect(open).not.toHaveBeenCalled();
+    expect(screen.getByTestId('theory-frame').getAttribute('src')).toMatch(
+      /\/en\.html#konsonanter$/,
+    );
+    expect(screen.getByTestId('theory-card-link').getAttribute('href')).toBe(
       '/en/student/pronunciation/sound/nb%3Akj',
+    );
+    vi.unstubAllGlobals();
+  });
+
+  it('a tile of a sound the theory does not name opens its card in a new tab', () => {
+    const open = vi.fn();
+    vi.stubGlobal('open', open);
+    const named: WaveTrack = { ...attempt, marks: [{ ...attempt.marks[0]!, atomId: 'nb:ng' }] };
+    show({ attempt: named });
+    fireEvent.click(within(screen.getByTestId('tiles-try')).getByRole('button'));
+    expect(open).toHaveBeenCalledWith(
+      '/en/student/pronunciation/sound/nb%3Ang',
       '_blank',
       'noopener',
     );
+    expect(screen.queryByTestId('theory-dialog')).toBeNull();
     vi.unstubAllGlobals();
   });
 });

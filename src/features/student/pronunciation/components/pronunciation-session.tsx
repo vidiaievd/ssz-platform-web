@@ -2,6 +2,7 @@
 
 import { useFormatter, useTranslations } from 'next-intl';
 
+import { TheoryButton } from '@/features/pronunciation-theory';
 import { Link } from '@/lib/i18n/navigation';
 import { cn } from '@/lib/utils';
 
@@ -308,7 +309,11 @@ function StepCard({
 
   return (
     <section className={cardClass}>
-      <p className="text-xs font-bold tracking-[0.06em] text-(--ssz-text-muted) uppercase">{t(key)}</p>
+      <div className="flex items-start justify-between gap-3">
+        <p className="text-xs font-bold tracking-[0.06em] text-(--ssz-text-muted) uppercase">{t(key)}</p>
+        {/* The theory of this step's sound, over the step: closing it leaves the learner here (plan 91-pronunciation, Ф6 / T3). */}
+        <TheoryButton atomId={instruction?.atomId ?? `${LANGUAGE}:${step.family}`} />
+      </div>
       {tonePair !== null ? (
         <div className="flex flex-wrap gap-x-8 gap-y-2" data-testid="tone-pair">
           {tonePair.map((word, i) => (

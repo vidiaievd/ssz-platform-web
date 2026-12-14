@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Dialog as DialogPrimitive } from 'radix-ui';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
+import { TheoryButton, teachesTheory } from '@/features/pronunciation-theory';
 import type { RecorderPort } from '@/features/student/exercises/recorder';
 import { PrecheckPanel, type PrecheckResult } from '@/features/student/precheck';
 import type { SentenceAnswer } from '@/features/student/prosody';
@@ -524,6 +525,10 @@ export function PronunciationTrainer({
             <DialogPrimitive.Title className="m-0 text-base font-semibold text-(--ssz-text-primary)">
               {t('title')}
             </DialogPrimitive.Title>
+            {/* The pronunciation theory over the trainer (plan 91-pronunciation, Ф6 / T3). */}
+            {load.state === 'ready' && teachesTheory(load.data.language) && (
+              <TheoryButton className="ml-auto" />
+            )}
           </div>
           <div className="flex-1 overflow-y-auto">
             <div className="mx-auto w-full max-w-[680px] p-4">{body}</div>

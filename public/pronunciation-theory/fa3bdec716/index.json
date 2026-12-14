@@ -1,5 +1,5 @@
 {
- "version": "832fd585a3",
+ "version": "fa3bdec716",
  "locales": [
   "ru",
   "uk",
@@ -15,6 +15,71 @@
   "lesing",
   "tonemer"
  ],
+ "names": {
+  "ru": {
+   "title": "Теория произношения",
+   "tabs": {
+    "vokaler": "Гласные",
+    "trykklett": "Безударные слоги",
+    "diftonger": "Дифтонги",
+    "konsonanter": "Новые согласные",
+    "kjente": "Знакомые согласные",
+    "lesing": "Чтение",
+    "tonemer": "Тонемы"
+   }
+  },
+  "uk": {
+   "title": "Теорія вимови",
+   "tabs": {
+    "vokaler": "Голосні",
+    "trykklett": "Ненаголошені склади",
+    "diftonger": "Дифтонги",
+    "konsonanter": "Нові приголосні",
+    "kjente": "Знайомі приголосні",
+    "lesing": "Читання",
+    "tonemer": "Тонеми"
+   }
+  },
+  "nb": {
+   "title": "Uttaleteori",
+   "tabs": {
+    "vokaler": "Vokaler",
+    "trykklett": "Trykklette stavelser",
+    "diftonger": "Diftonger",
+    "konsonanter": "Nye konsonanter",
+    "kjente": "Kjente konsonanter",
+    "lesing": "Lesing",
+    "tonemer": "Tonemer"
+   }
+  },
+  "en": {
+   "title": "Pronunciation theory",
+   "tabs": {
+    "vokaler": "Vowels",
+    "trykklett": "Unstressed syllables",
+    "diftonger": "Diphthongs",
+    "konsonanter": "New consonants",
+    "kjente": "Familiar consonants",
+    "lesing": "Reading",
+    "tonemer": "Tonemes"
+   }
+  }
+ },
+ "atomTabs": {
+  "nb:ae": "vokaler",
+  "nb:h": "konsonanter",
+  "nb:kj": "konsonanter",
+  "nb:l": "kjente",
+  "nb:oe": "vokaler",
+  "nb:r": "kjente",
+  "nb:retroflex": "konsonanter",
+  "nb:schwa": "trykklett",
+  "nb:sj": "konsonanter",
+  "nb:tone": "tonemer",
+  "nb:uu": "vokaler",
+  "nb:vowel_length": "vokaler",
+  "nb:y": "vokaler"
+ },
  "files": [
   "audio/f_bo_nder.mp3",
   "audio/f_bo_nner.mp3",

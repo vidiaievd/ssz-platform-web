@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import common from '../../../../../messages/en/Common.json';
 import messages from '../../../../../messages/en/Pronunciation.json';
 import { markSessionOpen } from '../open-session-mark';
 import { resetSoundNames } from '../use-sound-names';
@@ -46,7 +47,7 @@ const SESSION = {
 
 function renderScreen(atomId?: string) {
   return render(
-    <NextIntlClientProvider locale="en" messages={{ Pronunciation: messages }}>
+    <NextIntlClientProvider locale="en" messages={{ Common: common, Pronunciation: messages }}>
       <PronunciationSession atomId={atomId} />
     </NextIntlClientProvider>,
   );
@@ -157,6 +158,12 @@ describe('PronunciationSession', () => {
     renderScreen();
     await userEvent.click(screen.getByRole('button', { name: 'Start a session' }));
     expect((await screen.findByTestId('step-alone')).textContent).toBe(messages.step.alone);
+    // «Theory» opens over the step on the tab of the step's sound (plan 91-pronunciation, Ф6 / T3).
+    await userEvent.click(screen.getByRole('button', { name: common.pronunciationTheory.open }));
+    expect(screen.getByTestId('theory-frame').getAttribute('src')).toMatch(/\/en\.html#konsonanter$/);
+    // Closed, the learner is back on the step.
+    await userEvent.keyboard('{Escape}');
+    expect(screen.queryByTestId('theory-dialog')).toBeNull();
     expect(screen.queryByTestId('step-frame')).toBeNull();
     expect(screen.getByRole('button', { name: 'Listen: kino' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'The word alone: kino' })).toBeNull();

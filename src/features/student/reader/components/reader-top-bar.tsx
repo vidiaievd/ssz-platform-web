@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/lib/i18n/navigation';
 import { cn } from '@/lib/utils';
 import { Avatar } from '@/components/ui/avatar';
+import { TheoryButton } from '@/features/pronunciation-theory';
 import type { MaterialKind } from '@/lib/content/lesson-types';
 
 export interface ReaderTopBarProps {
@@ -20,6 +21,8 @@ export interface ReaderTopBarProps {
   itemTitle: string;
   avatarName?: string;
   avatarSrc?: string;
+  /** A Norwegian course: «Theory» opens the pronunciation theory over the lesson (plan 91-pronunciation, Ф6 / T3). */
+  theory?: boolean;
 }
 
 function Crumb({
@@ -65,6 +68,7 @@ export function ReaderTopBar({
   itemTitle,
   avatarName,
   avatarSrc,
+  theory = false,
 }: ReaderTopBarProps) {
   const t = useTranslations('Learning.reader.topbar');
   const tSidebar = useTranslations('Learning.reader.sidebar');
@@ -89,6 +93,7 @@ export function ReaderTopBar({
         </Crumb>
       </div>
       <div className="flex shrink-0 items-center gap-2">
+        {theory && <TheoryButton />}
         <ThemeToggle />
         <Avatar name={avatarName} src={avatarSrc} size="sm" />
       </div>

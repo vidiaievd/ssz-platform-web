@@ -24,9 +24,13 @@ the LAME encoder delay (measured 14.12: decodeAudioData length and onset equal t
 strips and F0 lines, timed on the WAV, stay in step with the cursor. ffmpeg runs file to file in build-cache/
 (the snap ffmpeg cannot write to a pipe here); an mp3 is reused while its WAV's hash is the same.
 
-Version = the first 10 hex of a hash over the output (paths and bytes): a new build is a new path, so every
-file may be cached forever. The old version directory is removed; the version goes to
+Version = the first 10 hex of a hash over the output (paths and bytes) and the atom table: a new build is a new
+path, so every file may be cached forever. The old version directory is removed; the version goes to
 src/features/pronunciation-theory/version.ts and to index.json beside the pages (VoxOrd's sync reads it).
+
+Atom → tab (src/atoms.json): which tab explains a sound atom of the platform (`nb:kj` → `konsonanter`); a sound tile
+and a sound card open the theory there. It goes to the constant and to index.json with each language's tab names,
+so the web and VoxOrd read one table.
 """
 import hashlib, io, json, os, re, shutil, statistics, subprocess, sys, wave
 
@@ -171,6 +175,17 @@ def mp3_of(wav_bytes):
     return open(out, 'rb').read()
 
 
+ATOM = re.compile(r'^[a-z]{2,3}:[a-z_]+$')
+
+
+def load_atoms():
+    atoms = json.load(open(f'{SRC}/atoms.json'))
+    bad = [f'{k} → {v}' for k, v in atoms.items() if not ATOM.match(k) or v not in TABS]
+    if bad:
+        sys.exit('atoms.json: ' + ', '.join(bad))
+    return dict(sorted(atoms.items()))
+
+
 def build():
     """Everything the version directory holds: {relative path: bytes}."""
     analysis = json.load(open(f'{AUD}/analysis.json'))
@@ -245,14 +260,29 @@ def build():
         out[f'audio/{name[:-4]}.mp3'] = mp3_of(wav)
     for name in sorted(os.listdir(f'{ROOT}/fonts')):
         out[f'fonts/{name}'] = open(f'{ROOT}/fonts/{name}', 'rb').read()
-    return out
+    names = {loc: {'title': strings[loc]['title'], 'tabs': {k: strings[loc]['tabs'][k] for k in TABS}} for loc in LOCALES}
+    return out, names
 
 
-def version_of(files):
+def version_of(files, atoms):
     h = hashlib.sha256()
     for path in sorted(files):
         h.update(path.encode() + b'\0' + hashlib.sha256(files[path]).digest())
+    h.update(b'atoms\0' + json.dumps(atoms, sort_keys=True).encode())
     return h.hexdigest()[:10]
+
+
+def ts_obj(x, pad='  '):
+    """A prettier-shaped TS literal: single quotes, trailing commas, one key per line."""
+    if isinstance(x, dict):
+        key = lambda k: k if re.match(r'^[A-Za-z_$][\w$]*$', k) else ts_str(k)
+        inner = ''.join(f'{pad}{key(k)}: {ts_obj(v, pad + "  ")},\n' for k, v in x.items())
+        return '{\n' + inner + pad[:-2] + '}'
+    return ts_str(x)
+
+
+def ts_str(s):
+    return "'" + s.replace('\\', '\\\\').replace("'", "\\'") + "'"
 
 
 def committed_version():
@@ -261,8 +291,9 @@ def committed_version():
 
 
 def main():
-    files = build()
-    version = version_of(files)
+    atoms = load_atoms()
+    files, names = build()
+    version = version_of(files, atoms)
     size = sum(len(b) for b in files.values())
     print(f'version {version}: {len(files)} files, {size / 1e6:.2f} MB')
     if '--check' in sys.argv[1:]:
@@ -281,7 +312,7 @@ def main():
     for path, body in files.items():
         os.makedirs(os.path.dirname(f'{target}/{path}'), exist_ok=True)
         open(f'{target}/{path}', 'wb').write(body)
-    index = {'version': version, 'locales': LOCALES, 'tabs': TABS, 'files': sorted(files)}
+    index = {'version': version, 'locales': LOCALES, 'tabs': TABS, 'names': names, 'atomTabs': atoms, 'files': sorted(files)}
     open(f'{target}/index.json', 'w').write(json.dumps(index, ensure_ascii=False, indent=1) + '\n')
     os.makedirs(os.path.dirname(VERSION_TS), exist_ok=True)
     open(VERSION_TS, 'w').write(
@@ -289,7 +320,11 @@ def main():
         '// The pages live at /pronunciation-theory/<version>/<locale>.html; a new build is a new path.\n'
         f"export const PRONUNCIATION_THEORY_VERSION = '{version}';\n"
         f"export const PRONUNCIATION_THEORY_LOCALES = [{', '.join(repr(x) for x in LOCALES)}] as const;\n"
-        f"export const PRONUNCIATION_THEORY_TABS = [{', '.join(repr(x) for x in TABS)}] as const;\n")
+        f"export const PRONUNCIATION_THEORY_TABS = [{', '.join(repr(x) for x in TABS)}] as const;\n"
+        '/** Which tab explains a sound atom (src/atoms.json). */\n'
+        f"export const PRONUNCIATION_THEORY_ATOM_TABS: Record<string, (typeof PRONUNCIATION_THEORY_TABS)[number]> = {ts_obj(atoms)};\n"
+        '/** The page title and tab names of each language (src/strings/<locale>.json). */\n'
+        f"export const PRONUNCIATION_THEORY_NAMES = {ts_obj(names)} as const;\n")
     print('written', os.path.relpath(target, WEB), 'and', os.path.relpath(VERSION_TS, WEB))
 
 

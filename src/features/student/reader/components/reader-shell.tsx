@@ -14,6 +14,7 @@ import {
 } from '@/features/learning';
 import { LANG_EMOJI } from '@/features/student/course-home';
 import { SchoolStatusBanner, SchoolWritableProvider } from '@/features/school-lifecycle';
+import { teachesTheory } from '@/features/pronunciation-theory';
 
 import { cn } from '@/lib/utils';
 
@@ -362,6 +363,7 @@ export function ReaderShell({
           unitTitle={activeUnit?.title}
           itemKind={activeKind}
           itemTitle={activeTitle}
+          theory={teachesTheory(courseInfo.targetLanguage)}
         />
         <ReaderRailProvider value={railValue}>
           <div className="flex flex-1 overflow-hidden">

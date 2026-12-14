@@ -49,6 +49,15 @@ describe('ReaderTopBar', () => {
     expect(screen.getByText('Reading · En vanlig arbeidsdag')).toBeInTheDocument();
   });
 
+  it('offers the pronunciation theory in a Norwegian course only (plan 91-pronunciation, Ф6 / T3)', () => {
+    const { unmount } = renderTopBar();
+    expect(screen.queryByRole('button', { name: 'Theory' })).toBeNull();
+    unmount();
+    renderTopBar({ theory: true });
+    fireEvent.click(screen.getByRole('button', { name: 'Theory' }));
+    expect(screen.getByTestId('theory-frame').getAttribute('src')).toMatch(/\/en\.html\?theme=light#vokaler$/);
+  });
+
   it('falls back to the unit position when the course has no grouping', () => {
     renderTopBar();
 

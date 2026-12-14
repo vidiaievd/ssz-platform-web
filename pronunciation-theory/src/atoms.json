@@ -1,0 +1,15 @@
+{
+ "nb:y": "vokaler",
+ "nb:uu": "vokaler",
+ "nb:oe": "vokaler",
+ "nb:ae": "vokaler",
+ "nb:vowel_length": "vokaler",
+ "nb:schwa": "trykklett",
+ "nb:kj": "konsonanter",
+ "nb:sj": "konsonanter",
+ "nb:retroflex": "konsonanter",
+ "nb:h": "konsonanter",
+ "nb:l": "kjente",
+ "nb:r": "kjente",
+ "nb:tone": "tonemer"
+}

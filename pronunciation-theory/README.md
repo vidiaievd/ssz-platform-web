@@ -14,6 +14,7 @@ WebView (its sync script copies the build into the APK's assets) — both from t
 | `src/shell.html` | CSS + JS of the page; no human-language text in the JS — it reads `L` (`__L__`) |
 | `src/pages/<locale>.html` | the seven `<main>` tabs of one language |
 | `src/strings/<locale>.json` | tab names, title, footer and the JS strings (`js`) of one language |
+| `src/atoms.json` | which tab explains a sound atom of the platform (`nb:kj` → `konsonanter`): sound tiles and cards open the theory there |
 | `audio/*.wav` | masters: words, accent clips (`r_` / `u_`), letters, phrases, hums; 16 kHz mono |
 | `audio/manifest.json`, `analysis.json`, `strips.json` | which word has which clip; F0 lines of the toneme words; sound strips |
 | `fonts/` | Onest (SIL OFL 1.1, `OFL.txt`): cyrillic, latin, latin-ext — no request to Google |
@@ -31,12 +32,14 @@ node pronunciation-theory/scripts/robot.mjs <shots dir> [ru,uk,nb,en] [tab,tab]
 
 Needs python3 with numpy and ffmpeg with libmp3lame; mp3s are cached in `build-cache/` (not in git) by the WAV's hash.
 Output: `public/pronunciation-theory/<version>/{ru,uk,nb,en}.html`, `audio/*.mp3`, `fonts/`, `index.json`; the version
-(hash of the output) also goes to `src/features/pronunciation-theory/version.ts`. A new build is a new path, the old one
-is removed; Next serves the folder with `Cache-Control: immutable` (`next.config.ts`) and `src/proxy.ts` leaves it alone.
+(hash of the output and the atom table) also goes to `src/features/pronunciation-theory/version.ts`, with the atom → tab
+table and every language's title and tab names; `index.json` carries the same (`atomTabs`, `names`) for VoxOrd.
+A new build is a new path, the old one is removed; Next serves the folder with `Cache-Control: immutable` (`next.config.ts`) and `src/proxy.ts` leaves it alone.
 Commit the sources, the output and the constant together.
 
 The page takes `?theme=light|dark` (the app's theme; without it the system's) and `#<tab>` (`vokaler`, `trykklett`,
-`diftonger`, `konsonanter`, `kjente`, `lesing`, `tonemer`).
+`diftonger`, `konsonanter`, `kjente`, `lesing`, `tonemer`). In the web it opens only through
+`@/features/pronunciation-theory` (`TheoryButton`, `useTheory`) — a pop-up with the page in an iframe.
 
 The build stops when a language lacks a hook of the ru page in some tab (`id`, `data-w`, `data-a`, `data-f`, `data-s`,
 `data-k`, `data-pairs`, `data-v`, `data-h`, `data-i`, `data-word`, `data-key`, `data-group`) or a ru string key, when a word
