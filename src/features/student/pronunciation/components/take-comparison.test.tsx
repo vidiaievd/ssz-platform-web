@@ -7,6 +7,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { FeedbackWord } from '@/features/student/precheck';
 
 import exerciseRunner from '../../../../../messages/en/ExerciseRunner.json';
+import common from '../../../../../messages/en/Common.json';
 import messages from '../../../../../messages/en/Pronunciation.json';
 import type { WordReference } from '../use-word-clips';
 import { TakeComparison } from './take-comparison';
@@ -63,7 +64,7 @@ function setup(
   render(
     <NextIntlClientProvider
       locale="en"
-      messages={{ Pronunciation: messages, ExerciseRunner: exerciseRunner }}
+      messages={{ Common: common, Pronunciation: messages, ExerciseRunner: exerciseRunner }}
     >
       <TakeComparison
         recording={{

@@ -24,5 +24,10 @@
     "search": "Search languages…",
     "empty": "No language found."
   },
-  "close": "Close"
+  "close": "Close",
+  "pronunciationTheory": {
+    "open": "Theory",
+    "openTab": "Theory: {tab}",
+    "card": "Sound card"
+  }
 }

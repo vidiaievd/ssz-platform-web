@@ -24,5 +24,10 @@
     "search": "Søk etter språk…",
     "empty": "Fant ikke språket."
   },
-  "close": "Lukk"
+  "close": "Lukk",
+  "pronunciationTheory": {
+    "open": "Teori",
+    "openTab": "Teori: {tab}",
+    "card": "Lydkort"
+  }
 }

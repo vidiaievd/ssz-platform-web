@@ -12,6 +12,7 @@ import {
 import {
   AUTO_STOP_POLL_MS,
   createAutoStop,
+  createBackgroundEar,
   FRAME_TIMING,
 } from '@/features/student/pronunciation-trainer/auto-stop';
 
@@ -26,6 +27,11 @@ import {
  * the take is handed over; no voice at all → it is thrown away unsent and the take limit is not
  * touched. The button still stops it by hand. A browser whose meter never moves is never called
  * silent (the auto-stop's own rule) — its take stops at the ceiling or by hand.
+ *
+ * Between takes the open stream keeps listening (`createBackgroundEar`): what it heard is the
+ * background the next take's voice is judged against — a TV in its pause at «record» still
+ * talked a moment before (plan 91, pronunciation phase 8). The session opens the stream when it
+ * starts (`listen`), so the first take has a room to be judged against too.
  */
 
 export interface TakeRecorder {
@@ -37,6 +43,11 @@ export interface TakeRecorder {
   mic: MicFailure | null;
   /** The last take had no voice in it and was thrown away. */
   silent: boolean;
+  /**
+   * Open the microphone without a take, so the room is heard before the first one — called when
+   * the learner starts the session. A refusal is kept quiet here: «Record» asks again and says it.
+   */
+  listen(): Promise<void>;
   begin(): Promise<void>;
   end(): Promise<void>;
 }
@@ -64,6 +75,9 @@ export function useTakeRecorder({
   const hand = useRef(onCapture);
   const clock = useRef(now);
   const make = useRef(createPort);
+  const [ear] = useState(createBackgroundEar);
+  /** What the ear had heard when the take began. */
+  const background = useRef<number[]>([]);
   useEffect(() => {
     hand.current = onCapture;
     clock.current = now;
@@ -79,6 +93,20 @@ export function useTakeRecorder({
     [],
   );
 
+  const listen = useCallback(async () => {
+    if (busy.current || port.current?.isOpen()) return;
+    busy.current = true;
+    try {
+      port.current ??= make.current();
+      if ((await port.current.open()) !== 'ok') {
+        port.current.close();
+        port.current = null;
+      }
+    } finally {
+      busy.current = false;
+    }
+  }, []);
+
   const begin = useCallback(async () => {
     if (busy.current) return;
     busy.current = true;
@@ -93,6 +121,7 @@ export function useTakeRecorder({
         setMic(opened);
         return;
       }
+      background.current = ear.heard(clock.current());
       port.current.start();
       setHeard(false);
       setLevels(flatLevels());
@@ -100,7 +129,7 @@ export function useTakeRecorder({
     } finally {
       busy.current = false;
     }
-  }, []);
+  }, [ear]);
 
   const end = useCallback(async () => {
     const active = port.current;
@@ -130,16 +159,27 @@ export function useTakeRecorder({
     auto.current = { end, giveUp };
   });
 
+  // Between takes: the room, for the next take's background.
+  useEffect(() => {
+    if (recording) return;
+    const timer = setInterval(() => {
+      const active = port.current;
+      if (active === null || !active.isOpen()) return;
+      ear.hear(active.loudness(), clock.current());
+    }, AUTO_STOP_POLL_MS);
+    return () => clearInterval(timer);
+  }, [recording, ear]);
+
   useEffect(() => {
     if (!recording) return;
-    const judge = createAutoStop(FRAME_TIMING);
+    const judge = createAutoStop(FRAME_TIMING, background.current);
     const began = clock.current();
     const timer = setInterval(() => {
       const active = port.current;
       if (active === null) return;
       const bars = active.levels();
       setLevels(bars);
-      const verdict = judge.feed(Math.max(0, ...bars), clock.current() - began);
+      const verdict = judge.feed(active.loudness(), clock.current() - began);
       setHeard(judge.heard());
       if (verdict === 'go') return;
       clearInterval(timer);
@@ -149,5 +189,5 @@ export function useTakeRecorder({
     return () => clearInterval(timer);
   }, [recording]);
 
-  return { recording, heard, levels, mic, silent, begin, end };
+  return { recording, heard, levels, mic, silent, listen, begin, end };
 }

@@ -1,0 +1,121 @@
+{
+ "lang": "en",
+ "title": "Pronunciation theory",
+ "navLabel": "Topics",
+ "tabs": {
+  "vokaler": "Vowels",
+  "trykklett": "Unstressed syllables",
+  "diftonger": "Diphthongs",
+  "konsonanter": "New consonants",
+  "kjente": "Familiar consonants",
+  "lesing": "Reading",
+  "tonemer": "Tonemes"
+ },
+ "footer": "The examples are voiced by speech synthesis and checked by speech recognition and the NB Uttale pronunciation dictionary (eastern standard). The “with an accent” buttons play a typical mistake: the word is read by a Russian or Ukrainian voice.",
+ "js": {
+  "higher": "higher",
+  "lower": "lower",
+  "stepUp": "↗ step up",
+  "stepDown": "↘ step down",
+  "capT1": "second dot higher — toneme 1",
+  "capT2": "second dot lower — toneme 2",
+  "stressed": "stressed",
+  "next": "next",
+  "noSound": "No sound yet",
+  "noMelody": "No melody yet",
+  "noRecording": "no recording yet",
+  "phrase": [
+   "You",
+   "came",
+   "home"
+  ],
+  "mouthClosed": "mouth almost closed",
+  "mouthOpen": "mouth open",
+  "tongueFront": "tongue at the front",
+  "tongueBack": "tongue at the back",
+  "nose": "nose",
+  "teeth": "teeth",
+  "ridge": "ridge",
+  "hardPalate": "hard palate",
+  "softPalate": "soft palate",
+  "throat": "throat",
+  "wordOf": "Word {n} of {of}",
+  "right": "Correct: {n}",
+  "yes": "Correct: ",
+  "no": "No: ",
+  "toneFb1": "{w} — toneme 1, a step up.",
+  "toneFb2": "{w} — toneme 2, a step down.",
+  "pairFb": "you heard {w}. Compare:",
+  "total": "Result: {n} of {of}. Once more",
+  "further": "Next",
+  "norwegian": "Norwegian",
+  "accent": "with an accent",
+  "who": {
+   "ru": "Rus.",
+   "uk": "Ukr.",
+   "ruUk": "Rus., Ukr.",
+   "ukNear": "Ukr. closer"
+  },
+  "vt": {
+   "y": {
+    "text": "The tongue as for [i], the lips rounded as for [u].",
+    "err": "Russian speakers pull the tongue back — [ju], [u]. Ukrainian speakers do not round the lips — [i]."
+   },
+   "u": {
+    "text": "The tongue in the middle of the mouth, the lips drawn into a small ring.",
+    "err": "A back Russian [u]: du sounds like do, “toilet”."
+   },
+   "ø": {
+    "text": "The tongue as for [e], the lips rounded.",
+    "err": "[o] or [jo]: the tongue moves back together with the lips."
+   },
+   "æ": {
+    "text": "Wider than [e], almost [a]: the jaw is lowered.",
+    "err": "The Russian [ɛ]: the mouth is open too little."
+   },
+   "e": {
+    "text": "Narrower than [ɛ], closer to [i]: the mouth is open only a little.",
+    "err": "An open [ɛ]: the difference from æ disappears.",
+    "name": "long e"
+   }
+  },
+  "ct": {
+   "kj": {
+    "text": "The middle of the tongue at the hard palate, the tip down. A hissing, whispered [j].",
+    "err": "Reading the k as a letter — [ˈkʲino], or saying [xʲ] (further back and rougher) or [ɕː] (with the front of the tongue)."
+   },
+   "sj": {
+    "text": "The front of the tongue at the ridge, the lips slightly rounded. Almost [ʃ].",
+    "err": "Reading letter by letter: [s] + [k] or [j] — [skʲi], [sʲu]. A hard [ʂ] is a small mistake."
+   },
+   "rs": {
+    "text": "The tip of the tongue curled up and back, behind the ridge. The r and the consonant are one sound.",
+    "err": "A rolled [r] at the ridge, then a separate consonant: [norsk]."
+   },
+   "ng": {
+    "text": "The back of the tongue pressed against the soft palate, as for [k]. The air goes through the nose.",
+    "err": "[n] at the ridge and then [g]: [tʲinɡ]."
+   },
+   "h": {
+    "text": "Just a breath from the throat. The tongue is free, no noise.",
+    "err": "The Russian [x] — a rasp at the soft palate. The Ukrainian [ɦ] also comes from the throat, so it is closer."
+   }
+  },
+  "vr": {
+   "i": "[i]",
+   "u": "[u]",
+   "e": "[ɛ]",
+   "o": "[o]",
+   "a": "[a]"
+  },
+  "cg": {
+   "kh": "[k], [xʲ]",
+   "shch": "[ɕː]",
+   "sk": "[s] + [k]",
+   "ng": "[n] + [g]",
+   "rs": "[r] + [s]",
+   "x": "[x]",
+   "h": "[ɦ]"
+  }
+ }
+}

@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="__LANG__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+/* Onest (SIL OFL 1.1, fonts/OFL.txt): our own copy, no request to Google — offline in the app, nothing about the reader leaves. */
+@font-face{font-family:Onest;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/onest-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:Onest;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/onest-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:Onest;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/onest-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* VOICE everyday learning: calm, plain words, one step at a time, never a lecture
+   IDEA a phonetics textbook page with a music staff: a word is sung on three lines, two dots mark its toneme
+   PICTURE the real pitch line of bønder and bønner, drawn as the word plays, with the step between two dots
+   COLOUR white / deep night; ink; toneme 1 fjord blue, toneme 2 flag red, third diphthong amber
+   TYPE Onest 800 titles, Onest 400/600 text (Cyrillic and ø æ å); LAYOUT tabs, title, full-width staff band, then one reading column
+   TABS vowels: a mouth map with the learner's own vowels in grey and the error as an arrow; unstressed: a strip of the
+   recording (height = loudness, colour = vowel / nasal hum / noise) that shows where the ending has a vowel and where none */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1322);--ink:light-dark(#141a26,#e9edf7);--mut:light-dark(#566175,#9ba7be);--line:light-dark(#dfe4ee,#2a3652);--panel:light-dark(#f3f5fa,#131b2e);--band:light-dark(#e9eefb,#1a2540);--t1:light-dark(#1f4fd1,#86a9ff);--t2:light-dark(#c8102e,#ff7b8b);--t3:light-dark(#a8650a,#f2b453);--ok:light-dark(#1d7a46,#6fd39b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Onest,system-ui,sans-serif;overflow-x:clip}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:4px;max-width:1040px;margin:0 auto;padding:8px max(4vw,16px)}
+.tabs a{flex:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;color:var(--mut);text-decoration:none;font-weight:600}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--t1);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+.col{max-width:740px}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:28px 0 12px;font-weight:800;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;margin:48px 0 10px;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:19px;margin:0 0 6px;font-weight:800}
+p{margin:0 0 12px}
+.lead{font-size:19px;max-width:700px;margin-bottom:18px}
+.mut{color:var(--mut)}
+.small{font-size:14.5px;color:var(--mut)}
+.band{background:var(--panel);border-block:1px solid var(--line);padding:22px 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:680px){.two{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card.c1{border-top:5px solid var(--t1)}
+.card.c2{border-top:5px solid var(--t2)}
+.card.c3{border-top:5px solid var(--t3)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.gloss{color:var(--mut);font-size:15px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:Onest,system-ui,sans-serif}
+.say,.hum{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 12px;margin:3px 4px 3px 0;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:600 16px Onest,system-ui,sans-serif;cursor:pointer;vertical-align:middle}
+.say::before{content:"";width:0;height:0;border-left:10px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent;opacity:.8}
+.hum{font-weight:400;color:var(--mut);padding:0 14px}
+.hum::before{content:"♪";font-size:18px;line-height:1}
+.say:hover,.hum:hover{border-color:var(--mut)}
+.say.on,.hum.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.say.sel{box-shadow:0 0 0 2px var(--ink) inset}
+.say:disabled,.hum:disabled{opacity:.45;cursor:default}
+.say.big{font-size:20px;min-height:52px;padding:0 20px 0 16px}
+.tn{display:inline-block;padding:1px 9px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;color:var(--bg);vertical-align:1px}
+.tn.t1{background:var(--t1)}
+.tn.t2{background:var(--t2)}
+.words{margin:8px 0 4px}
+.sum{border:2px solid var(--ink);border-radius:16px;padding:14px 18px;margin:0 0 22px;max-width:740px}
+.sum p{margin:6px 0}
+.callout{border-left:4px solid var(--ink);padding:4px 0 4px 16px;margin:18px 0}
+.how{margin:14px 0 0;padding-left:20px;font-size:15.5px}
+.how li{margin-bottom:6px}
+.pairs{width:100%;border-collapse:collapse;margin:8px 0}
+.pairs td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.pairs td.g{color:var(--mut);font-size:15px}
+@media(max-width:680px){.pairs tr{display:grid;grid-template-columns:1fr;padding:6px 0;border-bottom:1px solid var(--line)}.pairs td{border:0;padding:2px 0}}
+ol.rules{padding-left:22px}
+ol.rules>li{margin-bottom:20px}
+.viewer{margin-top:10px}
+.cap{font-size:14px;color:var(--mut);margin:4px 0 0;min-height:22px}
+.quiz{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:10px}
+.quiz .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.choice{min-height:52px;padding:0 18px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Onest,system-ui,sans-serif;cursor:pointer}
+.choice.c1{border-color:var(--t1)}
+.choice.c2{border-color:var(--t2)}
+.choice:disabled{cursor:default;opacity:.55}
+.choice.picked{opacity:1;box-shadow:0 0 0 3px var(--ink) inset}
+.fb{min-height:26px;font-weight:600;margin:0}
+.fb.good{color:var(--ok)}
+.fb.bad{color:var(--t2)}
+.next{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font:600 16px Onest,system-ui,sans-serif;cursor:pointer}
+table.read{width:100%;border-collapse:collapse}
+table.read th{text-align:left;font-size:14px;color:var(--mut);font-weight:600;padding:6px 8px 6px 0;border-bottom:1px solid var(--line)}
+table.read td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+@media(max-width:600px){table.read thead{display:none}table.read tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}table.read td{border:0;padding:2px 0}}
+.ipa{font-weight:600;white-space:nowrap}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.spell{font-weight:600;letter-spacing:.14em;color:var(--mut);white-space:nowrap}
+.spell b{color:var(--t2);font-weight:800}
+.mark{display:inline-block;font-size:13px;line-height:1.5;font-weight:600;letter-spacing:0;padding:1px 10px;border-radius:999px;border:1.5px solid;white-space:nowrap;vertical-align:4px}
+h2 .mark{margin-left:8px}
+.mark.ok{color:var(--ok)}
+.mark.part{color:var(--t3)}
+.mark.ear{color:var(--mut)}
+.acc{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 12px;margin:3px 4px 3px 0;border:1.5px dashed var(--mut);border-radius:999px;background:var(--bg);color:var(--ink);font:400 16px Onest,system-ui,sans-serif;cursor:pointer;vertical-align:middle}
+.acc::before{content:"";width:0;height:0;border-left:9px solid var(--t2);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.acc small{font-size:12px;color:var(--mut)}
+.acc:hover{border-color:var(--ink)}
+.acc.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.acc.on small{color:var(--bg)}
+.lab{display:inline-block;min-width:92px;font-size:14px;color:var(--mut)}
+.err{background:var(--panel);border-radius:12px;padding:10px 14px;margin:10px 0 0}
+.err p{margin:0 0 4px}
+.pair{display:inline-flex;align-items:center;flex-wrap:wrap;gap:2px 0;margin:0 14px 4px 0}
+.pair .dash{color:var(--mut);margin:0 4px 0 0}
+.strips{display:grid;gap:6px;margin:6px 0 4px}
+.srow{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);align-items:center;gap:12px}
+@media(max-width:600px){.srow{grid-template-columns:minmax(0,1fr);gap:0}}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mut);margin:6px 0 0}
+.key i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+.vk,.ck{min-width:56px;min-height:48px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 20px Onest,system-ui,sans-serif;cursor:pointer}
+.vk[aria-pressed=true],.ck[aria-pressed=true]{border-color:var(--t1);box-shadow:0 0 0 2px var(--t1) inset}
+.vpanel{min-height:150px}
+.vpanel h3{margin-top:10px}
+#vmap2 .pt,#cmap .pt{cursor:pointer}
+.abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin:12px 0 4px}
+.ab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:66px;padding:6px 4px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:400 13px/1.2 Onest,system-ui,sans-serif;cursor:pointer;text-decoration:none;text-align:center}
+.ab b{font-size:21px;font-weight:800;letter-spacing:.02em}
+.ab small{color:var(--mut);font-size:13px}
+.ab:hover{border-color:var(--mut)}
+.ab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ab.on small{color:var(--bg)}
+footer{margin:56px 0 40px;padding-top:14px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+</style>
+<script>
+// The app passes its theme (?theme=light|dark); without it the page follows the system.
+{ const t = new URLSearchParams(location.search).get('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; }
+</script>
+</head>
+<body>
+<nav class="top" aria-label="__NAV_LABEL__"><div class="tabs">__NAV__</div></nav>
+
+__PAGE__
+
+<div class="wrap"><footer class="small">__FOOTER__</footer></div>
+<script>
+{
+const D = __DATA__;
+const L = __L__;
+const fill = (t, v) => t.replace(/\{(\w+)\}/g, (_, k) => v[k]);
+const $ = (id) => document.getElementById(id);
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// One player for the page: a new sound stops the one before. onTick(ms|null) moves a viewer's playhead.
+let cur = null;
+function stop() {
+  if (!cur) return;
+  cur.audio.pause();
+  cur.btn?.classList.remove('on');
+  cur.onTick?.(null);
+  cur = null;
+}
+function play(src, btn, onTick) {
+  stop();
+  const audio = new Audio('__AUDIO__' + src);
+  const me = { audio, btn, onTick };
+  cur = me;
+  btn?.classList.add('on');
+  const done = () => { if (cur === me) { btn?.classList.remove('on'); onTick?.(null); cur = null; } };
+  audio.addEventListener('ended', done);
+  audio.addEventListener('error', done);
+  if (onTick) {
+    const step = () => { if (cur !== me) return; onTick(audio.currentTime * 1000); requestAnimationFrame(step); };
+    audio.addEventListener('playing', () => requestAnimationFrame(step), { once: true });
+  }
+  audio.play().catch(done);
+}
+
+// ---- the melody viewer: real pitch line, the two measured points, the step between them
+const X0 = 46, X1 = 326, YT = 18, YB = 122;
+const tone = (t) => (t === 1 ? 'var(--t1)' : 'var(--t2)');
+const viewers = {};
+function drawWord(svg, word) {
+  const w = D.words[word];
+  if (!w) { svg.innerHTML = ''; return; }
+  // Each word fills the staff (at least a 10-semitone window), so its step is easy to see.
+  const vals = w.p.filter((v) => v !== null);
+  let lo = Math.min(...vals) - 1, hi = Math.max(...vals) + 1;
+  if (hi - lo < 10) { const m = (hi + lo) / 2; lo = m - 5; hi = m + 5; }
+  const yOf = (st) => YB - (Math.max(lo, Math.min(hi, st)) - lo) / (hi - lo) * (YB - YT);
+  const xOf = (ms) => X0 + (ms / w.d) * (X1 - X0);
+  const col = tone(w.t);
+  const runs = [];
+  let run = null;
+  w.p.forEach((v, i) => {
+    if (v === null) { run = null; return; }
+    if (!run) { run = []; runs.push(run); }
+    run.push([xOf(i * w.s), yOf(v)]);
+  });
+  const path = runs.filter((r) => r.length > 1).map((r) => 'M' + r.map(([x, y]) => x.toFixed(1) + ',' + y.toFixed(1)).join('L')).join('');
+  const [v0, v1] = w.v;
+  const ax = xOf(v0[0] + 40), ay = yOf(w.on), bx = xOf(v1[0] + v1[1] / 2), by = yOf(w.po);
+  const up = w.po > w.on;
+  const id = svg.id;
+  let s = '';
+  for (const y of [YT, (YT + YB) / 2, YB]) s += `<line x1="${X0}" y1="${y}" x2="${X1}" y2="${y}" style="stroke:var(--line);stroke-width:1.5"/>`;
+  s += `<text x="0" y="${YT + 5}" font-size="12" style="fill:var(--mut)">${L.higher}</text><text x="0" y="${YB + 4}" font-size="12" style="fill:var(--mut)">${L.lower}</text>`;
+  for (const v of [v0, v1]) s += `<rect x="${xOf(v[0]).toFixed(1)}" y="${YT - 6}" width="${Math.max(4, xOf(v[0] + v[1]) - xOf(v[0])).toFixed(1)}" height="${YB - YT + 12}" rx="4" style="fill:var(--band)"/>`;
+  s += `<defs><clipPath id="${id}-clip"><rect id="${id}-reveal" x="0" y="0" width="340" height="172"/></clipPath></defs>`;
+  s += `<path d="${path}" fill="none" style="stroke:${col};stroke-width:3;opacity:.28" stroke-linecap="round" stroke-linejoin="round"/>`;
+  s += `<path d="${path}" fill="none" clip-path="url(#${id}-clip)" style="stroke:${col};stroke-width:4.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  s += `<path d="M${ax.toFixed(1)},${ay.toFixed(1)} H${bx.toFixed(1)} V${by.toFixed(1)}" fill="none" style="stroke:var(--ink);stroke-width:2" stroke-dasharray="4 4"/>`;
+  s += `<circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="7" style="fill:${col};stroke:var(--bg);stroke-width:2.5"/><circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="7" style="fill:${col};stroke:var(--bg);stroke-width:2.5"/>`;
+  s += `<text x="${X0 + 4}" y="${YT + 2}" font-size="15" font-weight="800" style="fill:${col};paint-order:stroke;stroke:var(--bg);stroke-width:5px">${up ? L.stepUp : L.stepDown}</text>`;
+  for (const [v, txt, wt, fs] of [[v0, w.y[0], 800, 19], [v1, w.y[1], 400, 17]]) s += `<text x="${xOf(v[0] + v[1] / 2).toFixed(1)}" y="${YB + 36}" text-anchor="middle" font-size="${fs}" font-weight="${wt}" style="fill:var(--ink)">${txt}</text>`;
+  s += `<line id="${id}-head" x1="0" y1="${YT - 8}" x2="0" y2="${YB + 8}" style="stroke:var(--ink);stroke-width:2" visibility="hidden"/>`;
+  svg.innerHTML = s;
+  viewers[id] = { word, xOf };
+  const cap = $(id + '-cap');
+  if (cap) cap.textContent = `${word}: ${up ? L.capT1 : L.capT2}.`;
+}
+function tickFor(svgId) {
+  return (ms) => {
+    const v = viewers[svgId];
+    const head = $(svgId + '-head'), reveal = $(svgId + '-reveal');
+    if (!v || !head || !reveal) return;
+    if (ms === null) { head.setAttribute('visibility', 'hidden'); reveal.setAttribute('width', 340); return; }
+    if (REDUCED) return;
+    const x = v.xOf(ms);
+    head.setAttribute('x1', x); head.setAttribute('x2', x); head.setAttribute('visibility', 'visible');
+    reveal.setAttribute('width', Math.max(0, x));
+  };
+}
+document.querySelectorAll('svg.viewer[data-word]').forEach((svg) => drawWord(svg, svg.dataset.word));
+
+// ---- ideal melodies (schematic): the same curve the ideal hum plays
+function drawIdeal(svg, key) {
+  const parts = D.ideal[key].parts;
+  const end = parts[parts.length - 1][1];
+  const xOf = (ms) => X0 + 10 + (ms / end) * (X1 - X0 - 20);
+  const y = (st) => 100 - (st + 4) / 12 * 82;
+  const col = key === 't1' ? 'var(--t1)' : 'var(--t2)';
+  let s = '';
+  for (const yy of [18, 59, 100]) s += `<line x1="${X0}" y1="${yy}" x2="${X1}" y2="${yy}" style="stroke:var(--line);stroke-width:1.5"/>`;
+  s += `<text x="0" y="23" font-size="12" style="fill:var(--mut)">${L.higher}</text><text x="0" y="104" font-size="12" style="fill:var(--mut)">${L.lower}</text>`;
+  for (const [a, b, s0, s1, loud] of parts) {
+    s += `<line x1="${xOf(a).toFixed(1)}" y1="${y(s0).toFixed(1)}" x2="${xOf(b).toFixed(1)}" y2="${y(s1).toFixed(1)}" style="stroke:${col};stroke-width:${loud > 0.5 ? 6 : 2}" stroke-linecap="round" ${loud > 0.5 ? '' : 'stroke-dasharray="2 6"'}/>`;
+  }
+  const at = (ms) => { for (const [a, b, s0, s1] of parts) if (ms >= a && ms <= b) return s0 + (s1 - s0) * (ms - a) / (b - a); return 0; };
+  const [ta, tb] = key === 't1' ? [40, 490] : [40, 405];
+  s += `<path d="M${xOf(ta).toFixed(1)},${y(at(ta)).toFixed(1)} H${xOf(tb).toFixed(1)} V${y(at(tb)).toFixed(1)}" fill="none" style="stroke:var(--ink);stroke-width:2" stroke-dasharray="4 4"/>`;
+  s += `<circle cx="${xOf(ta).toFixed(1)}" cy="${y(at(ta)).toFixed(1)}" r="7" style="fill:${col};stroke:var(--bg);stroke-width:2.5"/><circle cx="${xOf(tb).toFixed(1)}" cy="${y(at(tb)).toFixed(1)}" r="7" style="fill:${col};stroke:var(--bg);stroke-width:2.5"/>`;
+  s += `<text x="${xOf(130).toFixed(1)}" y="124" text-anchor="middle" font-size="16" font-weight="800" style="fill:var(--ink)">${L.stressed}</text><text x="${xOf(490).toFixed(1)}" y="124" text-anchor="middle" font-size="16" style="fill:var(--ink)">${L.next}</text>`;
+  svg.innerHTML = s;
+}
+document.querySelectorAll('svg.ideal').forEach((svg) => drawIdeal(svg, svg.dataset.key));
+
+// ---- buttons
+for (const b of document.querySelectorAll('button[data-w]')) {
+  const w = b.dataset.w;
+  const src = D.words[w]?.f || D.plain[w];
+  if (!src) { b.disabled = true; b.title = L.noSound; continue; }
+  b.addEventListener('click', () => {
+    const vid = b.dataset.v;
+    if (vid && D.words[w]) {
+      const svg = $(vid);
+      if (svg.dataset.word !== w || !viewers[vid]) { svg.dataset.word = w; drawWord(svg, w); }
+      for (const o of document.querySelectorAll(`button.say[data-v="${vid}"]`)) o.classList.toggle('sel', o === b);
+      play(src, b, tickFor(vid));
+    } else play(src, b, b.dataset.s ? stripTick(b.dataset.s) : null);
+  });
+}
+for (const b of document.querySelectorAll('button[data-h]')) {
+  const w = D.words[b.dataset.h];
+  if (!w?.h) { b.disabled = true; b.title = L.noMelody; continue; }
+  b.addEventListener('click', () => play(w.h, b, b.dataset.v ? tickFor(b.dataset.v) : null));
+}
+for (const b of document.querySelectorAll('button[data-i]')) b.addEventListener('click', () => play(D.ideal[b.dataset.i].f, b));
+for (const b of document.querySelectorAll('button[data-f]')) {
+  const f = D.frames[b.dataset.f];
+  if (!f) { b.disabled = true; b.title = L.noSound; continue; }
+  b.addEventListener('click', () => play(f, b));
+}
+
+// ---- Russian phrase melodies (drawn only)
+function phrase(svg, rise) {
+  const syl = [...L.phrase.slice(0, -1), L.phrase[L.phrase.length - 1] + (rise ? '?' : '.')];
+  const xs = [60, 150, 250];
+  const path = rise ? 'M40,64 C90,62 150,66 200,66 C228,66 236,40 262,22' : 'M40,60 C90,58 150,58 200,60 C230,62 250,80 280,92';
+  svg.innerHTML = `<path d="${path}" fill="none" style="stroke:var(--ink);stroke-width:5" stroke-linecap="round"/>` +
+    syl.map((s, i) => `<text x="${xs[i]}" y="112" text-anchor="middle" font-size="18" font-weight="${i === 2 ? 800 : 400}" style="fill:var(--ink)">${s}</text>`).join('');
+}
+phrase($('ru-stmt'), false);
+phrase($('ru-q'), true);
+
+// ---- vowel map with the diphthong glides
+function vmap(svg) {
+  const pts = [['i', 52, 44, 0], ['y', 80, 44, 1], ['u', 184, 44, 1], ['o', 304, 44, 1], ['e', 84, 108, 0], ['ø', 112, 108, 1], ['æ', 130, 202, 0], ['a', 282, 222, 0], ['å', 300, 150, 1]];
+  const arrows = [['ei', 'var(--t1)', 'M128,196 C104,150 74,96 58,54', 86, 150], ['øy', 'var(--t2)', 'M120,150 C112,118 96,82 84,56', 140, 130], ['au', 'var(--t3)', 'M140,194 C158,150 172,100 182,58', 180, 152]];
+  const defs = arrows.map(([n, c], i) => `<marker id="ah${i}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:${c}"/></marker>`).join('');
+  svg.innerHTML = `<defs>${defs}</defs>` +
+    `<path d="M40,30 L322,30 L322,232 L118,232 Z" fill="none" style="stroke:var(--line);stroke-width:2"/>` +
+    `<text x="181" y="8" text-anchor="middle" font-size="13" style="fill:var(--mut)">${L.mouthClosed}</text>` +
+    `<text x="220" y="256" text-anchor="middle" font-size="13" style="fill:var(--mut)">${L.mouthOpen}</text>` +
+    `<text x="18" y="131" text-anchor="middle" font-size="13" style="fill:var(--mut)" transform="rotate(-90 18 131)">${L.tongueFront}</text>` +
+    `<text x="342" y="131" text-anchor="middle" font-size="13" style="fill:var(--mut)" transform="rotate(90 342 131)">${L.tongueBack}</text>` +
+    arrows.map(([n, c, d], i) => `<path d="${d}" fill="none" style="stroke:${c};stroke-width:5" stroke-linecap="round" marker-end="url(#ah${i})"/>`).join('') +
+    pts.map(([l, x, y, r]) => (r ? `<circle cx="${x}" cy="${y}" r="9" style="fill:var(--bg);stroke:var(--ink);stroke-width:2"/>` : `<circle cx="${x}" cy="${y}" r="5" style="fill:var(--ink)"/>`) +
+      `<text x="${x}" y="${y - 14}" text-anchor="middle" font-size="16" font-weight="800" style="fill:var(--ink)">${l}</text>`).join('') +
+    arrows.map(([n, c, d, lx, ly]) => `<text x="${lx}" y="${ly}" text-anchor="middle" font-size="15" font-weight="800" style="fill:${c};paint-order:stroke;stroke:var(--bg);stroke-width:4px">${n}</text>`).join('');
+}
+vmap($('vmap'));
+
+// ---- quiz: four words of each toneme with a clear step; the melody line after the answer
+const POOL1 = ['hjemmet', 'dagen', 'gutten', 'kaffe', 'onkel', 'vinter', 'kino', 'sitter', 'sover', 'stolen'].filter((w) => D.words[w]);
+const POOL2 = ['skolen', 'skole', 'lampe', 'søster', 'fiske', 'kaster', 'stoler', 'fisker', 'mamma', 'jenta'].filter((w) => D.words[w]);
+const q = { order: [], i: 0, right: 0, done: false };
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function deal() { q.order = shuffle([...shuffle(POOL1.slice()).slice(0, 4), ...shuffle(POOL2.slice()).slice(0, 4)]); q.i = 0; q.right = 0; show(); }
+function show() {
+  q.done = false;
+  $('q-num').textContent = fill(L.wordOf, { n: q.i + 1, of: q.order.length });
+  $('q-score').textContent = fill(L.right, { n: q.right });
+  $('q-fb').textContent = ''; $('q-fb').className = 'fb';
+  for (const id of ['q-a1', 'q-a2']) { $(id).disabled = false; $(id).classList.remove('picked'); }
+  $('q-next').hidden = true;
+  $('v-q').hidden = true;
+}
+function answer(t) {
+  if (q.done || !q.order.length) return;
+  q.done = true;
+  const w = q.order[q.i];
+  const real = D.words[w].t;
+  const good = t === real;
+  if (good) q.right++;
+  $('q-a' + t).classList.add('picked');
+  $('q-a1').disabled = true; $('q-a2').disabled = true;
+  $('q-fb').className = 'fb ' + (good ? 'good' : 'bad');
+  $('q-fb').textContent = (good ? L.yes : L.no) + fill(real === 1 ? L.toneFb1 : L.toneFb2, { w });
+  $('q-score').textContent = fill(L.right, { n: q.right });
+  $('v-q').hidden = false;
+  drawWord($('v-q'), w);
+  const last = q.i === q.order.length - 1;
+  $('q-next').textContent = last ? fill(L.total, { n: q.right, of: q.order.length }) : L.further;
+  $('q-next').hidden = false;
+}
+$('q-play').addEventListener('click', () => { const w = q.order[q.i]; if (w) play(D.words[w].f, $('q-play'), q.done ? tickFor('v-q') : null); });
+$('q-hum').addEventListener('click', () => { const w = q.order[q.i]; if (w && D.words[w].h) play(D.words[w].h, $('q-hum'), q.done ? tickFor('v-q') : null); });
+$('q-a1').addEventListener('click', () => answer(1));
+$('q-a2').addEventListener('click', () => answer(2));
+$('q-next').addEventListener('click', () => { stop(); if (q.i === q.order.length - 1) deal(); else { q.i++; show(); } });
+if (POOL1.length && POOL2.length) deal(); else $('quiz').hidden = true;
+
+// ---- accent clips (a ru / uk voice reading Cyrillic): a file of their own, optionally with a strip
+for (const b of document.querySelectorAll('button[data-a]')) {
+  b.addEventListener('click', () => play(b.dataset.a, b, b.dataset.s ? stripTick(b.dataset.s) : null));
+}
+
+// ---- sound strips: 10 ms frames of a clip, height = loudness, colour = vowel / nasal hum / noise.
+// Strips of one group share a time scale, so the same width is the same length of time.
+const SX0 = 4, SX1 = 556, SMID = 32, SAMP = 28;
+const strips = {};
+const SCOL = { V: 'var(--t1)', n: 'var(--mut)', '-': 'var(--line)' };
+function drawStrip(svg, fromMs, toMs) {
+  const d = D.strips?.[svg.dataset.f];
+  if (!d) { svg.innerHTML = `<text x="${SX0}" y="${SMID + 5}" font-size="14" style="fill:var(--mut)">${L.noRecording}</text>`; return; }
+  const xOf = (ms) => SX0 + ((ms - fromMs) / (toMs - fromMs)) * (SX1 - SX0);
+  const w = Math.max(1, xOf(d.step) - xOf(0) - 0.6);
+  let s = `<line x1="${SX0}" y1="${SMID}" x2="${SX1}" y2="${SMID}" style="stroke:var(--line);stroke-width:1"/>`;
+  for (let k = 0; k < d.c.length; k++) {
+    const c = d.c[k];
+    if (c === ' ' || k * d.step < fromMs || k * d.step > toMs) continue;
+    const h = Math.max(2, (Number(d.l[k]) / 9) * SAMP);
+    s += `<rect x="${xOf(k * d.step).toFixed(1)}" y="${(SMID - h).toFixed(1)}" width="${w.toFixed(1)}" height="${(2 * h).toFixed(1)}" rx="1" style="fill:${SCOL[c] || 'var(--line)'}"/>`;
+  }
+  s += `<line id="${svg.id}-head" x1="0" y1="0" x2="0" y2="64" style="stroke:var(--ink);stroke-width:2" visibility="hidden"/>`;
+  svg.innerHTML = s;
+  strips[svg.id] = { xOf };
+}
+function stripTick(svgId) {
+  return (ms) => {
+    const v = strips[svgId], head = $(svgId + '-head');
+    if (!v || !head) return;
+    if (ms === null || REDUCED) { head.setAttribute('visibility', 'hidden'); return; }
+    const x = Math.max(SX0, Math.min(SX1, v.xOf(ms)));
+    head.setAttribute('x1', x); head.setAttribute('x2', x); head.setAttribute('visibility', 'visible');
+  };
+}
+// One window per group: from the earliest sound to the latest of its strips, 30 ms of air on each side.
+for (const g of document.querySelectorAll('.strips')) {
+  const svgs = [...g.querySelectorAll('svg.strip')];
+  const spans = svgs.map((s) => D.strips?.[s.dataset.f]).filter(Boolean).map((d) => {
+    const on = [...d.c].map((c, k) => (c === ' ' ? null : k * d.step)).filter((x) => x !== null);
+    return [Math.min(...on), Math.max(...on) + d.step];
+  });
+  const from = Math.max(0, Math.min(...spans.map((x) => x[0])) - 30), to = Math.max(...spans.map((x) => x[1])) + 30;
+  svgs.forEach((s) => drawStrip(s, from, to));
+}
+
+// ---- vowel map: Norwegian vowels in colour, the learner's own in grey, the habit's pull as an arrow
+const VN = [
+  ['i', 54, 44, 0], ['y', 86, 44, 1], ['u', 178, 44, 1], ['o', 304, 44, 1],
+  ['e', 86, 98, 0], ['ø', 116, 98, 1], ['å', 298, 124, 1], ['æ', 130, 196, 0], ['a', 280, 222, 0],
+];
+// The learner's own vowels in grey, by code; their letters come from the language (ru «и» is uk «і»).
+const VR = [['i', 60, 66], ['u', 286, 68], ['e', 104, 150], ['o', 280, 152], ['a', 200, 226]];
+const VT = {
+  y: { at: 'y', name: 'y', say: 'by', to: [['u', 'ru'], ['i', 'uk']], acc: [['r_by.wav', 'бю', 'ru'], ['u_by.wav', 'бі', 'uk']] },
+  u: { at: 'u', name: 'u', say: 'du', to: [['u', '']], acc: [['r_du.wav', 'ду', 'ru']] },
+  'ø': { at: 'ø', name: 'ø', say: 'før', to: [['o', '']], acc: [['r_fo_r.wav', 'фёр', 'ru']] },
+  'æ': { at: 'æ', name: 'æ', say: 'her', to: [['e', '']], acc: [['r_her.wav', 'хэр', 'ru']] },
+  e: { at: 'e', name: L.vt.e.name, say: 'se', to: [['e', '']], acc: [['r_se.wav', 'сэ', 'ru']] },
+};
+for (const k in VT) Object.assign(VT[k], { text: L.vt[k].text, err: L.vt[k].err });
+function vmap2(svg, key) {
+  const t = VT[key];
+  const at = VN.find((p) => p[0] === t.at);
+  const grey = Object.fromEntries(VR.map(([l, x, y]) => [l, [x, y]]));
+  let s = `<defs><marker id="ah-err" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--t2)"/></marker></defs>`;
+  s += `<path d="M40,30 L322,30 L322,232 L118,232 Z" fill="none" style="stroke:var(--line);stroke-width:2"/>`;
+  s += `<text x="181" y="12" text-anchor="middle" font-size="13" style="fill:var(--mut)">${L.mouthClosed}</text>`;
+  s += `<text x="220" y="256" text-anchor="middle" font-size="13" style="fill:var(--mut)">${L.mouthOpen}</text>`;
+  s += `<text x="18" y="131" text-anchor="middle" font-size="13" style="fill:var(--mut)" transform="rotate(-90 18 131)">${L.tongueFront}</text>`;
+  s += `<text x="342" y="131" text-anchor="middle" font-size="13" style="fill:var(--mut)" transform="rotate(90 342 131)">${L.tongueBack}</text>`;
+  for (const [l, x, y] of VR) s += `<text x="${x}" y="${y + 5}" text-anchor="middle" font-size="17" font-style="italic" style="fill:var(--mut);opacity:.85">${L.vr[l]}</text>`;
+  // The pull of the habit: from the Norwegian vowel to the learner's own.
+  for (const [l, who] of t.to) {
+    const [gx, gy] = grey[l];
+    const dx = gx - at[1], dy = gy - at[2], len = Math.hypot(dx, dy);
+    const ax = at[1] + dx / len * 14, ay = at[2] + dy / len * 14, bx = gx - dx / len * 14, by = gy - dy / len * 14;
+    s += `<path d="M${ax.toFixed(1)},${ay.toFixed(1)} L${bx.toFixed(1)},${by.toFixed(1)}" style="stroke:var(--t2);stroke-width:3" stroke-dasharray="6 5" marker-end="url(#ah-err)"/>`;
+    // Who makes it: under the learner's own vowel, clear of the Norwegian points.
+    if (who) s += `<text x="${gx}" y="${gy + 24}" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--t2);paint-order:stroke;stroke:var(--bg);stroke-width:4px">${L.who[who]}</text>`;
+  }
+  for (const [l, x, y, r] of VN) {
+    const on = l === t.at, key2 = Object.keys(VT).find((k) => VT[k].at === l);
+    const col = on ? 'var(--t1)' : 'var(--ink)';
+    s += `<g class="${key2 ? 'pt' : ''}" ${key2 ? `data-k="${key2}"` : ''}>`;
+    if (key2) s += `<circle cx="${x}" cy="${y - 6}" r="20" style="fill:transparent"/>`;
+    s += r ? `<circle cx="${x}" cy="${y}" r="${on ? 11 : 9}" style="fill:var(--bg);stroke:${col};stroke-width:${on ? 3 : 2}"/>` : `<circle cx="${x}" cy="${y}" r="${on ? 7 : 5}" style="fill:${col}"/>`;
+    s += `<text x="${x}" y="${y - 15}" text-anchor="middle" font-size="${on ? 20 : 16}" font-weight="800" style="fill:${col}">${l}</text></g>`;
+  }
+  svg.innerHTML = s;
+  for (const g of svg.querySelectorAll('.pt')) g.addEventListener('click', () => pickVowel(g.dataset.k, true));
+}
+function pickVowel(key, sound) {
+  const t = VT[key];
+  vmap2($('vmap2'), key);
+  for (const b of document.querySelectorAll('.vk')) b.setAttribute('aria-pressed', String(b.dataset.k === key));
+  const acc = t.acc.map(([f, l, who]) => `<button class="acc" data-a2="${f}">${l} <small>${L.who[who]}</small></button>`).join('');
+  $('vpanel').innerHTML = `<h3 lang="nb">${t.name}</h3><p style="margin:0 0 6px">${t.text}</p>` +
+    `<p style="margin:0"><span class="lab">${L.norwegian}</span><button class="say" data-w2="${t.say}" lang="nb">${t.say}</button></p>` +
+    `<p style="margin:0"><span class="lab">${L.accent}</span>${acc}</p><p class="small" style="margin:6px 0 0">${t.err}</p>`;
+  const nb = $('vpanel').querySelector('[data-w2]');
+  nb.addEventListener('click', () => play(D.plain[t.say] || D.words[t.say]?.f, nb));
+  for (const b of $('vpanel').querySelectorAll('[data-a2]')) b.addEventListener('click', () => play(b.dataset.a2, b));
+  if (sound) nb.click();
+}
+for (const b of document.querySelectorAll('.vk')) b.addEventListener('click', () => pickVowel(b.dataset.k, true));
+pickVowel('y', false);
+
+
+// ---- consonant map: the mouth from the side (lips left, throat right); where a Norwegian consonant is made,
+// in colour; the learner's habit as a red arrow to a grey Russian / Ukrainian sound. A sketch, not a measurement.
+const CP = { ridge: [80, 110], post: [112, 94], retro: [142, 84], hard: [198, 76], soft: [278, 100], throat: [310, 252] };
+const CN = [['kj', 'hard'], ['sj', 'post'], ['rs', 'retro'], ['ng', 'soft'], ['h', 'throat']];
+// The learner's own consonants in grey, by code; their letters come from the language.
+const CG = { kh: [262, 168], shch: [176, 156], sk: [66, 168], ng: [92, 176], rs: [104, 168], x: [238, 150], h: [232, 246] };
+const CT = {
+  kj: { name: 'kj [ç]', say: 'kino', to: [['kh', 'ruUk'], ['shch', '']], acc: [['r_kino.wav', 'кино', 'ru'], ['r_hino.wav', 'хино', 'ru']] },
+  sj: { name: 'sj [ʂ ~ ʃ]', say: 'sju', to: [['sk', '']], acc: [['r_ski.wav', 'ски', 'ru'], ['r_sju.wav', 'сью', 'ru']] },
+  rs: { name: 'rs, rt, rd, rn, rl', say: 'norsk', to: [['rs', '']], acc: [['r_norsk.wav', 'норск', 'ru']] },
+  ng: { name: 'ng [ŋ]', say: 'ting', to: [['ng', '']], nose: true, acc: [['r_ting.wav', 'тинг', 'ru']] },
+  h: { name: 'h [h]', say: 'han', to: [['x', 'ru']], near: ['h', 'ukNear'], acc: [['r_han.wav', 'хан', 'ru'], ['u_han.wav', 'ган', 'uk']] },
+};
+for (const k in CT) Object.assign(CT[k], { text: L.ct[k].text, err: L.ct[k].err });
+function cmap(svg, key) {
+  const t = CT[key];
+  const at = CP[CN.find((c) => c[0] === key)[1]];
+  let s = `<defs><marker id="ah-cerr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--t2)"/></marker>` +
+    `<marker id="ah-air" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--t1)"/></marker></defs>`;
+  const st = 'fill:none;stroke:var(--mut);stroke-width:2;stroke-linecap:round';
+  // Nose above the palate, the palate (teeth → ridge → hard → soft palate → uvula), the back of the throat, lips, lower teeth, jaw.
+  s += `<path d="M28,84 C90,38 236,32 304,70" style="${st};stroke-dasharray:4 5;opacity:.7"/><text x="166" y="30" text-anchor="middle" font-size="13" style="fill:var(--mut)">${L.nose}</text>`;
+  s += `<path d="M12,116 C18,120 22,126 26,132" style="${st}"/><path d="M12,198 C18,192 22,188 28,186" style="${st}"/>`;
+  s += `<path d="M28,126 L28,140 L38,140 L40,128" style="${st}"/><path d="M30,184 L30,172 L40,172 L42,184" style="${st}"/>`;
+  s += `<path d="M40,128 C52,122 62,112 78,110 C94,110 98,100 118,92 C144,82 170,76 198,76 C234,76 262,86 284,104 C294,112 300,124 302,138" style="fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round"/>`;
+  s += `<path d="M302,138 C304,148 300,152 296,148" style="${st}"/><path d="M326,100 C332,150 332,210 326,252" style="${st}"/>`;
+  s += `<path d="M42,184 C90,216 170,232 240,222 C270,218 290,234 294,252" style="${st};opacity:.55"/>`;
+  s += `<line x1="294" y1="256" x2="326" y2="256" style="stroke:var(--mut);stroke-width:4;stroke-linecap:round"/>`;
+  for (const [l, x, y] of [[L.teeth, 30, 114], [L.ridge, 78, 96], [L.hardPalate, 198, 62], [L.softPalate, 278, 84], [L.throat, 310, 278]]) {
+    s += `<text x="${x}" y="${y}" text-anchor="middle" font-size="12" style="fill:var(--mut)">${l}</text>`;
+  }
+  if (t.nose) s += `<path d="M280,92 C284,80 288,72 292,64" style="stroke:var(--t1);stroke-width:2.5;fill:none" stroke-dasharray="4 4" marker-end="url(#ah-air)"/>`;
+  if (key === 'h') s += `<path d="M310,240 C312,200 312,170 306,150" style="stroke:var(--t1);stroke-width:2.5;fill:none" stroke-dasharray="4 4" marker-end="url(#ah-air)"/>`;
+  // The habit's pull: from the Norwegian place to the learner's own sound.
+  for (const [l, who] of t.to) {
+    const [gx, gy] = CG[l];
+    const dx = gx - at[0], dy = gy - at[1], len = Math.hypot(dx, dy);
+    const ax = at[0] + dx / len * 12, ay = at[1] + dy / len * 12, bx = gx - dx / len * 16, by = gy - dy / len * 16;
+    s += `<path d="M${ax.toFixed(1)},${ay.toFixed(1)} L${bx.toFixed(1)},${by.toFixed(1)}" style="stroke:var(--t2);stroke-width:3" stroke-dasharray="6 5" marker-end="url(#ah-cerr)"/>`;
+    s += `<text x="${gx}" y="${gy + 6}" text-anchor="middle" font-size="17" font-style="italic" style="fill:var(--mut)">${L.cg[l]}</text>`;
+    if (who) s += `<text x="${gx}" y="${gy + 24}" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--t2);paint-order:stroke;stroke:var(--bg);stroke-width:4px">${L.who[who]}</text>`;
+  }
+  if (t.near) {
+    const [l, who] = t.near, [gx, gy] = CG[l];
+    s += `<text x="${gx}" y="${gy + 6}" text-anchor="middle" font-size="17" font-style="italic" style="fill:var(--mut)">${L.cg[l]}</text><text x="${gx}" y="${gy + 24}" text-anchor="middle" font-size="13" style="fill:var(--mut)">${L.who[who]}</text>`;
+  }
+  for (const [k, p] of CN) {
+    const [x, y] = CP[p], on = k === key, col = on ? 'var(--t1)' : 'var(--ink)';
+    const ly = p === 'throat' ? y - 14 : y + 24;
+    const lx = x;
+    s += `<g class="pt" data-k="${k}"><circle cx="${x}" cy="${y}" r="18" style="fill:transparent"/>`;
+    s += `<circle cx="${x}" cy="${y}" r="${on ? 7 : 5}" style="fill:${col}"/>`;
+    s += `<text x="${lx}" y="${ly}" text-anchor="middle" font-size="${on ? 19 : 15}" font-weight="800" style="fill:${col}">${k}</text></g>`;
+  }
+  svg.innerHTML = s;
+  for (const g of svg.querySelectorAll('.pt')) g.addEventListener('click', () => pickCons(g.dataset.k, true));
+}
+function pickCons(key, sound) {
+  const t = CT[key];
+  cmap($('cmap'), key);
+  for (const b of document.querySelectorAll('.ck')) b.setAttribute('aria-pressed', String(b.dataset.k === key));
+  const acc = t.acc.map(([f, l, who]) => `<button class="acc" data-a2="${f}">${l} <small>${L.who[who]}</small></button>`).join('');
+  $('cpanel').innerHTML = `<h3 lang="nb">${t.name}</h3><p style="margin:0 0 6px">${t.text}</p>` +
+    `<p style="margin:0"><span class="lab">${L.norwegian}</span><button class="say" data-w2="${t.say}" lang="nb">${t.say}</button></p>` +
+    `<p style="margin:0"><span class="lab">${L.accent}</span>${acc}</p><p class="small" style="margin:6px 0 0">${t.err}</p>`;
+  const nb = $('cpanel').querySelector('[data-w2]');
+  nb.addEventListener('click', () => play(D.plain[t.say] || D.words[t.say]?.f, nb));
+  for (const b of $('cpanel').querySelectorAll('[data-a2]')) b.addEventListener('click', () => play(b.dataset.a2, b));
+  if (sound) nb.click();
+}
+for (const b of document.querySelectorAll('.ck')) b.addEventListener('click', () => pickCons(b.dataset.k, true));
+pickCons('kj', false);
+
+// ---- pair quizzes: one word of a pair plays, pick which one
+function pairQuiz(root) {
+  const pairs = root.dataset.pairs.split(';').map((p) => p.split(',')).filter((p) => p.every((w) => D.plain[w] || D.words[w]));
+  if (!pairs.length) { root.hidden = true; return; }
+  const el = (c) => root.querySelector('.' + c);
+  const src = (w) => D.plain[w] || D.words[w]?.f;
+  const st = { items: [], i: 0, right: 0, done: false };
+  function deal() {
+    const pool = shuffle(pairs.slice());
+    st.items = Array.from({ length: 8 }, (_, k) => {
+      const p = pool[k % pool.length];
+      return { pair: Math.random() < 0.5 ? p : [p[1], p[0]], word: p[Math.floor(Math.random() * 2)] };
+    });
+    st.i = 0; st.right = 0; show();
+  }
+  function show() {
+    st.done = false;
+    const it = st.items[st.i];
+    el('pq-num').textContent = fill(L.wordOf, { n: st.i + 1, of: st.items.length });
+    el('pq-score').textContent = fill(L.right, { n: st.right });
+    el('pq-fb').textContent = ''; el('pq-fb').className = 'fb pq-fb';
+    el('pq-choices').innerHTML = it.pair.map((w) => `<button class="choice" data-c="${w}" lang="nb">${w}</button>`).join('');
+    for (const b of el('pq-choices').querySelectorAll('button')) b.addEventListener('click', () => answer(b));
+    el('pq-after').hidden = true; el('pq-after').innerHTML = '';
+    el('pq-next').hidden = true;
+  }
+  function answer(b) {
+    if (st.done) return;
+    st.done = true;
+    const it = st.items[st.i];
+    const good = b.dataset.c === it.word;
+    if (good) st.right++;
+    b.classList.add('picked');
+    for (const o of el('pq-choices').querySelectorAll('button')) o.disabled = true;
+    el('pq-fb').className = 'fb pq-fb ' + (good ? 'good' : 'bad');
+    el('pq-fb').textContent = (good ? L.yes : L.no) + fill(L.pairFb, { w: it.word });
+    el('pq-after').innerHTML = it.pair.map((w) => `<button class="say" data-q="${w}" lang="nb">${w}</button>`).join('');
+    for (const o of el('pq-after').querySelectorAll('button')) o.addEventListener('click', () => play(src(o.dataset.q), o));
+    el('pq-after').hidden = false;
+    el('pq-score').textContent = fill(L.right, { n: st.right });
+    const last = st.i === st.items.length - 1;
+    el('pq-next').textContent = last ? fill(L.total, { n: st.right, of: st.items.length }) : L.further;
+    el('pq-next').hidden = false;
+  }
+  el('pq-play').addEventListener('click', () => play(src(st.items[st.i].word), el('pq-play')));
+  el('pq-next').addEventListener('click', () => { stop(); if (st.i === st.items.length - 1) deal(); else { st.i++; show(); } });
+  deal();
+}
+document.querySelectorAll('.quiz[data-pairs]').forEach(pairQuiz);
+
+// ---- tabs: in the popup's order
+const TABS = ['vokaler', 'trykklett', 'diftonger', 'konsonanter', 'kjente', 'lesing', 'tonemer'];
+function route() {
+  stop();
+  const want = location.hash.slice(1);
+  const id = TABS.includes(want) ? want : TABS[0];
+  for (const m of TABS) {
+    $(m).hidden = m !== id;
+    const tab = $('tab-' + m);
+    if (m === id) { tab.setAttribute('aria-current', 'page'); tab.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } else tab.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
+route();
+}
+</script>
+</body>
+</html>

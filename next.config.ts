@@ -3,7 +3,18 @@ import createNextIntlPlugin from 'next-intl/plugin';
 
 const withNextIntl = createNextIntlPlugin('./src/lib/i18n/request.ts');
 
-const nextConfig = {};
+const nextConfig = {
+  // The pronunciation theory pages sit under a versioned path (pronunciation-theory/scripts/build.py):
+  // a new build is a new path, so a file there never changes and may be cached for good.
+  async headers() {
+    return [
+      {
+        source: '/pronunciation-theory/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+    ];
+  },
+};
 
 export default withSentryConfig(withNextIntl(nextConfig), {
   org: process.env.SENTRY_ORG,

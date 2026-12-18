@@ -54,6 +54,12 @@ export interface RecorderPort {
   isOpen(): boolean;
   /** `METER_BANDS` levels, 0..1, as the microphone hears them now. Flat when nothing is open. */
   levels(): number[];
+  /**
+   * How loud the microphone is now: the RMS of its last ~43 ms, dBFS — what the automatic stop
+   * judges voice against the background by (plan 91, pronunciation phase 8). Null when nothing is
+   * open or the browser will not analyse.
+   */
+  loudness(): number | null;
   /** Start a take on the open stream. Does nothing when no stream is open or a take is running. */
   start(): void;
   /** Finish the take. `null` when no take was running or it was cancelled meanwhile. */

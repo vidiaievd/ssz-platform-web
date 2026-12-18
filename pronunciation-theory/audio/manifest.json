@@ -1,0 +1,8514 @@
+{
+ "words": {
+  "bønder": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_bo_nder.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 87,
+   "tone": 1,
+   "measure": {
+    "onset": 2.91,
+    "post": 4.35,
+    "score": -1.43,
+    "tone": 1
+   }
+  },
+  "bønner": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_bo_nner.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 89,
+   "tone": 2,
+   "measure": {
+    "onset": 4.35,
+    "post": 1.21,
+    "score": 3.14,
+    "tone": 2
+   }
+  },
+  "hjemmet": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_hjemmet.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 98,
+   "tone": 1,
+   "measure": {
+    "onset": 0.88,
+    "post": 5.3,
+    "score": -4.42,
+    "tone": 1
+   }
+  },
+  "hjemme": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    }
+   ]
+  },
+  "hesten": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_hesten.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 96,
+   "tone": 1,
+   "measure": {
+    "onset": -1.38,
+    "post": -0.48,
+    "score": -0.89,
+    "tone": 1
+   }
+  },
+  "hester": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_hester.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 96,
+   "tone": 2,
+   "measure": {
+    "onset": -0.12,
+    "post": -2.66,
+    "score": 2.54,
+    "tone": 2
+   }
+  },
+  "dagen": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_dagen.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 97,
+   "tone": 1,
+   "measure": {
+    "onset": -1.37,
+    "post": 5.71,
+    "score": -7.08,
+    "tone": 1
+   }
+  },
+  "dager": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    }
+   ]
+  },
+  "gutten": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_gutten.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 96,
+   "tone": 1,
+   "measure": {
+    "onset": -1.91,
+    "post": 1.83,
+    "score": -3.74,
+    "tone": 1
+   }
+  },
+  "gutter": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_unsure"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    }
+   ]
+  },
+  "kaffe": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_kaffe.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 96,
+   "tone": 1,
+   "measure": {
+    "onset": -1.37,
+    "post": 2.63,
+    "score": -4,
+    "tone": 1
+   }
+  },
+  "onkel": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_onkel.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 99,
+   "tone": 1,
+   "measure": {
+    "onset": -1.02,
+    "post": 2.77,
+    "score": -3.78,
+    "tone": 1
+   }
+  },
+  "sykkel": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_sykkel.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 85,
+   "tone": 1,
+   "measure": {
+    "onset": -2.43,
+    "post": -0.62,
+    "score": -1.81,
+    "tone": 1
+   }
+  },
+  "vinter": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_vinter.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 96,
+   "tone": 1,
+   "measure": {
+    "onset": 0.52,
+    "post": 5.61,
+    "score": -5.09,
+    "tone": 1
+   }
+  },
+  "kino": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_kino.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": 1,
+   "measure": {
+    "onset": 1.34,
+    "post": 4.94,
+    "score": -3.6,
+    "tone": 1
+   }
+  },
+  "middag": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_middag.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": 1,
+   "measure": {
+    "onset": 0.36,
+    "post": 0.58,
+    "score": -0.22,
+    "tone": 1
+   }
+  },
+  "mannen": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_mannen.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 97,
+   "tone": 1,
+   "measure": {
+    "onset": -0.2,
+    "post": 0.01,
+    "score": -0.21,
+    "tone": 1
+   }
+  },
+  "fisken": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_fisken.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 97,
+   "tone": 1,
+   "measure": {
+    "onset": -1.81,
+    "post": -0.48,
+    "score": -1.33,
+    "tone": 1
+   }
+  },
+  "jente": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "tone_unsure"
+    }
+   ]
+  },
+  "tante": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "tone_unsure"
+    }
+   ]
+  },
+  "gate": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    }
+   ]
+  },
+  "kake": {
+   "file": "w_kake.wav",
+   "voice": "nb-NO-FinnNeural",
+   "tone": 2,
+   "toneChecked": true,
+   "fromCarrier": "Nå sier jeg kake igjen.",
+   "heard": "kake",
+   "tries": [
+    "nb-NO-PernilleNeural:tone_unsure",
+    "nb-NO-FinnNeural:kept"
+   ]
+  },
+  "uke": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    }
+   ]
+  },
+  "skole": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_skole.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 98,
+   "tone": 2,
+   "measure": {
+    "onset": 2.89,
+    "post": -0.23,
+    "score": 3.12,
+    "tone": 2
+   }
+  },
+  "skolen": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_skolen.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 97,
+   "tone": 2,
+   "measure": {
+    "onset": 6.13,
+    "post": -0.25,
+    "score": 6.38,
+    "tone": 2
+   }
+  },
+  "lampe": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_lampe.wav",
+   "voice": "nb-NO-IselinNeural",
+   "accuracy": 100,
+   "tone": 2,
+   "measure": {
+    "onset": 3.56,
+    "post": 0.08,
+    "score": 3.49,
+    "tone": 2
+   }
+  },
+  "søster": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_so_ster.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 94,
+   "tone": 2,
+   "measure": {
+    "onset": 0.03,
+    "post": -3.28,
+    "score": 3.31,
+    "tone": 2
+   }
+  },
+  "morgen": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_morgen.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 96,
+   "tone": 2,
+   "measure": {
+    "onset": 2.3,
+    "post": -1.19,
+    "score": 3.49,
+    "tone": 2
+   }
+  },
+  "fiske": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_fiske.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 99,
+   "tone": 2,
+   "measure": {
+    "onset": 0.84,
+    "post": -3.03,
+    "score": 3.87,
+    "tone": 2
+   }
+  },
+  "biler": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_unsure"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    }
+   ]
+  },
+  "føtter": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_fo_tter.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 96,
+   "tone": 1,
+   "measure": {
+    "onset": 0.14,
+    "post": 0.28,
+    "score": -0.14,
+    "tone": 1
+   }
+  },
+  "synger": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_synger.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 80,
+   "tone": 1,
+   "measure": {
+    "onset": 2.5,
+    "post": 3.08,
+    "score": -0.58,
+    "tone": 1
+   }
+  },
+  "sitter": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_sitter.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 96,
+   "tone": 1,
+   "measure": {
+    "onset": -2.85,
+    "post": 0.93,
+    "score": -3.78,
+    "tone": 1
+   }
+  },
+  "sover": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_sover.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 96,
+   "tone": 1,
+   "measure": {
+    "onset": 1.26,
+    "post": 5.57,
+    "score": -4.3,
+    "tone": 1
+   }
+  },
+  "sove": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_sove.wav",
+   "voice": "nb-NO-IselinNeural",
+   "accuracy": 94,
+   "tone": 2,
+   "measure": {
+    "onset": 4.15,
+    "post": 1.26,
+    "score": 2.89,
+    "tone": 2
+   }
+  },
+  "snakker": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    }
+   ]
+  },
+  "kaster": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_kaster.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 97,
+   "tone": 2,
+   "measure": {
+    "onset": 0.3,
+    "post": -2.94,
+    "score": 3.24,
+    "tone": 2
+   }
+  },
+  "spise": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "tone_unsure"
+    }
+   ]
+  },
+  "hus": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_hus.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null
+  },
+  "bil": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_bil.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null
+  },
+  "banan": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_banan.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null
+  },
+  "hotell": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_hotell.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 99,
+   "tone": null,
+   "measure": null
+  },
+  "nei": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_nei.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null
+  },
+  "hei": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_hei.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null
+  },
+  "vei": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_vei.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null
+  },
+  "stein": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_stein.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null
+  },
+  "geit": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_geit.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 97,
+   "tone": null,
+   "measure": null
+  },
+  "jeg": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_jeg.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null
+  },
+  "meg": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_meg.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 92,
+   "tone": null,
+   "measure": null
+  },
+  "deg": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_deg.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null
+  },
+  "seg": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_seg.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null
+  },
+  "regn": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_regn.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null
+  },
+  "tegn": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_tegn.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null
+  },
+  "øy": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "not_heard"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "not_heard"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_o_y.wav",
+   "voice": "nb-NO-IselinNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null
+  },
+  "høy": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "not_heard"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "not_heard"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_ho_y.wav",
+   "voice": "nb-NO-IselinNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null
+  },
+  "støy": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_sto_y.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 83,
+   "tone": null,
+   "measure": null
+  },
+  "nøye": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_no_ye.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 98,
+   "tone": 2,
+   "measure": null
+  },
+  "døgn": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_do_gn.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 77,
+   "tone": null,
+   "measure": null
+  },
+  "sau": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "not_heard"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_sau.wav",
+   "voice": "nb-NO-PernilleNeural",
+   "accuracy": 82,
+   "tone": null,
+   "measure": null
+  },
+  "tau": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "not_heard"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "not_heard"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_tau.wav",
+   "voice": "nb-NO-IselinNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null
+  },
+  "august": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_august.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null
+  },
+  "europa": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_europa.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": 1,
+   "measure": null
+  },
+  "hai": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_hai.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 69,
+   "tone": null,
+   "measure": null
+  },
+  "mai": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_mai.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null
+  },
+  "kai": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_kai.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null
+  },
+  "konvoi": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_konvoi.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 72,
+   "tone": null,
+   "measure": null
+  },
+  "femtende": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_femtende.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 80,
+   "tone": 2,
+   "measure": null,
+   "sounds": "f ɛ m t ə n ə"
+  },
+  "teater": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_teater.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 97,
+   "tone": 1,
+   "measure": null,
+   "sounds": "t ə ɑː t ə r"
+  },
+  "museum": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_museum.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": 1,
+   "measure": null,
+   "sounds": "m ʉ s eː ʉ m"
+  },
+  "radio": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_radio.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": 1,
+   "measure": null,
+   "sounds": "r ɑː d ɪ ʊ"
+  },
+  "poeng": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_poeng.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "sounds": "p ɔ ɛ ŋ"
+  },
+  "by": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_by.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 96,
+   "tone": null,
+   "measure": null,
+   "sounds": "b yː",
+   "timed": [
+    {
+     "symbol": "b",
+     "startMs": 96,
+     "durationMs": 130
+    },
+    {
+     "symbol": "yː",
+     "startMs": 236,
+     "durationMs": 290
+    }
+   ]
+  },
+  "bu": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_bu.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "sounds": "b ʉː",
+   "timed": [
+    {
+     "symbol": "b",
+     "startMs": 94,
+     "durationMs": 130
+    },
+    {
+     "symbol": "ʉː",
+     "startMs": 234,
+     "durationMs": 270
+    }
+   ]
+  },
+  "bo": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_bo.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "sounds": "b uː",
+   "timed": [
+    {
+     "symbol": "b",
+     "startMs": 45,
+     "durationMs": 190
+    },
+    {
+     "symbol": "uː",
+     "startMs": 245,
+     "durationMs": 250
+    }
+   ]
+  },
+  "lys": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "not_heard"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_lys.wav",
+   "voice": "nb-NO-PernilleNeural",
+   "accuracy": 74,
+   "tone": null,
+   "measure": null,
+   "sounds": "l yː s",
+   "timed": [
+    {
+     "symbol": "l",
+     "startMs": 35,
+     "durationMs": 160
+    },
+    {
+     "symbol": "yː",
+     "startMs": 205,
+     "durationMs": 170
+    },
+    {
+     "symbol": "s",
+     "startMs": 385,
+     "durationMs": 230
+    }
+   ]
+  },
+  "lus": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_lus.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 98,
+   "tone": null,
+   "measure": null,
+   "sounds": "l ʉː s",
+   "timed": [
+    {
+     "symbol": "l",
+     "startMs": 45,
+     "durationMs": 150
+    },
+    {
+     "symbol": "ʉː",
+     "startMs": 205,
+     "durationMs": 150
+    },
+    {
+     "symbol": "s",
+     "startMs": 365,
+     "durationMs": 290
+    }
+   ]
+  },
+  "ny": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "not_heard"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "not_heard"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_ny.wav",
+   "voice": "nb-NO-IselinNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "sounds": "n yː",
+   "timed": [
+    {
+     "symbol": "n",
+     "startMs": 20,
+     "durationMs": 190
+    },
+    {
+     "symbol": "yː",
+     "startMs": 220,
+     "durationMs": 290
+    }
+   ]
+  },
+  "lykke": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "tone_unsure"
+    }
+   ]
+  },
+  "du": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_du.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "sounds": "d ",
+   "timed": [
+    {
+     "symbol": "d",
+     "startMs": 82,
+     "durationMs": 150
+    },
+    {
+     "symbol": "",
+     "startMs": 242,
+     "durationMs": 270
+    }
+   ]
+  },
+  "ut": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_ut.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "sounds": "ʉː t",
+   "timed": [
+    {
+     "symbol": "ʉː",
+     "startMs": 30,
+     "durationMs": 210
+    },
+    {
+     "symbol": "t",
+     "startMs": 250,
+     "durationMs": 290
+    }
+   ]
+  },
+  "bru": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_bru.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "sounds": "b r ʉː",
+   "timed": [
+    {
+     "symbol": "b",
+     "startMs": 85,
+     "durationMs": 110
+    },
+    {
+     "symbol": "r",
+     "startMs": 205,
+     "durationMs": 70
+    },
+    {
+     "symbol": "ʉː",
+     "startMs": 285,
+     "durationMs": 310
+    }
+   ]
+  },
+  "hund": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_hund.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "sounds": "h ʉ n",
+   "timed": [
+    {
+     "symbol": "h",
+     "startMs": 44,
+     "durationMs": 130
+    },
+    {
+     "symbol": "ʉ",
+     "startMs": 184,
+     "durationMs": 70
+    },
+    {
+     "symbol": "n",
+     "startMs": 264,
+     "durationMs": 230
+    }
+   ]
+  },
+  "søt": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_so_t.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 76,
+   "tone": null,
+   "measure": null,
+   "sounds": "s øː t",
+   "timed": [
+    {
+     "symbol": "s",
+     "startMs": 50,
+     "durationMs": 180
+    },
+    {
+     "symbol": "øː",
+     "startMs": 240,
+     "durationMs": 130
+    },
+    {
+     "symbol": "t",
+     "startMs": 380,
+     "durationMs": 290
+    }
+   ]
+  },
+  "brød": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_bro_d.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "sounds": "b r øː",
+   "timed": [
+    {
+     "symbol": "b",
+     "startMs": 84,
+     "durationMs": 130
+    },
+    {
+     "symbol": "r",
+     "startMs": 224,
+     "durationMs": 50
+    },
+    {
+     "symbol": "øː",
+     "startMs": 284,
+     "durationMs": 330
+    }
+   ]
+  },
+  "før": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_fo_r.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 99,
+   "tone": null,
+   "measure": null,
+   "sounds": "f øː r",
+   "timed": [
+    {
+     "symbol": "f",
+     "startMs": 50,
+     "durationMs": 170
+    },
+    {
+     "symbol": "øː",
+     "startMs": 230,
+     "durationMs": 150
+    },
+    {
+     "symbol": "r",
+     "startMs": 390,
+     "durationMs": 190
+    }
+   ]
+  },
+  "øl": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_o_l.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 99,
+   "tone": null,
+   "measure": null,
+   "sounds": "œ l",
+   "timed": [
+    {
+     "symbol": "œ",
+     "startMs": 53,
+     "durationMs": 150
+    },
+    {
+     "symbol": "l",
+     "startMs": 213,
+     "durationMs": 230
+    }
+   ]
+  },
+  "lese": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    }
+   ]
+  },
+  "løse": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "refused",
+     "reason": "tone_ambiguous"
+    }
+   ]
+  },
+  "være": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    }
+   ]
+  },
+  "lærer": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    }
+   ]
+  },
+  "her": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_her.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "sounds": "h æː r",
+   "timed": [
+    {
+     "symbol": "h",
+     "startMs": 40,
+     "durationMs": 170
+    },
+    {
+     "symbol": "æː",
+     "startMs": 220,
+     "durationMs": 130
+    },
+    {
+     "symbol": "r",
+     "startMs": 360,
+     "durationMs": 170
+    }
+   ]
+  },
+  "er": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_er.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 98,
+   "tone": null,
+   "measure": null,
+   "sounds": " r",
+   "timed": [
+    {
+     "symbol": "",
+     "startMs": 40,
+     "durationMs": 230
+    },
+    {
+     "symbol": "r",
+     "startMs": 280,
+     "durationMs": 210
+    }
+   ]
+  },
+  "der": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_der.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 97,
+   "tone": null,
+   "measure": null,
+   "sounds": "d  r",
+   "timed": [
+    {
+     "symbol": "d",
+     "startMs": 103,
+     "durationMs": 110
+    },
+    {
+     "symbol": "",
+     "startMs": 223,
+     "durationMs": 150
+    },
+    {
+     "symbol": "r",
+     "startMs": 383,
+     "durationMs": 230
+    }
+   ]
+  },
+  "hver": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_hver.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 98,
+   "tone": null,
+   "measure": null,
+   "sounds": "ʋ  r",
+   "timed": [
+    {
+     "symbol": "ʋ",
+     "startMs": 66,
+     "durationMs": 130
+    },
+    {
+     "symbol": "",
+     "startMs": 206,
+     "durationMs": 150
+    },
+    {
+     "symbol": "r",
+     "startMs": 366,
+     "durationMs": 230
+    }
+   ]
+  },
+  "sterk": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_sterk.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "sounds": "s t æ r k",
+   "timed": [
+    {
+     "symbol": "s",
+     "startMs": 38,
+     "durationMs": 190
+    },
+    {
+     "symbol": "t",
+     "startMs": 238,
+     "durationMs": 70
+    },
+    {
+     "symbol": "æ",
+     "startMs": 318,
+     "durationMs": 90
+    },
+    {
+     "symbol": "r",
+     "startMs": 418,
+     "durationMs": 70
+    },
+    {
+     "symbol": "k",
+     "startMs": 498,
+     "durationMs": 290
+    }
+   ]
+  },
+  "ferdig": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_ferdig.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": 2,
+   "measure": {
+    "onset": 3.76,
+    "post": 1.22,
+    "score": 2.54,
+    "tone": 2
+   },
+   "toneChecked": true,
+   "sounds": "f æ ɖ ɪ",
+   "timed": [
+    {
+     "symbol": "f",
+     "startMs": 48,
+     "durationMs": 210
+    },
+    {
+     "symbol": "æ",
+     "startMs": 268,
+     "durationMs": 130
+    },
+    {
+     "symbol": "ɖ",
+     "startMs": 408,
+     "durationMs": 130
+    },
+    {
+     "symbol": "ɪ",
+     "startMs": 548,
+     "durationMs": 190
+    }
+   ]
+  },
+  "se": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_se.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 97,
+   "tone": null,
+   "measure": null,
+   "sounds": "s eː",
+   "timed": [
+    {
+     "symbol": "s",
+     "startMs": 36,
+     "durationMs": 230
+    },
+    {
+     "symbol": "eː",
+     "startMs": 276,
+     "durationMs": 250
+    }
+   ]
+  },
+  "sær": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_saer.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 98,
+   "tone": null,
+   "measure": null,
+   "sounds": "s æː r",
+   "timed": [
+    {
+     "symbol": "s",
+     "startMs": 40,
+     "durationMs": 190
+    },
+    {
+     "symbol": "æː",
+     "startMs": 240,
+     "durationMs": 150
+    },
+    {
+     "symbol": "r",
+     "startMs": 400,
+     "durationMs": 190
+    }
+   ]
+  },
+  "tre": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_tre.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "sounds": "t r eː",
+   "timed": [
+    {
+     "symbol": "t",
+     "startMs": 50,
+     "durationMs": 110
+    },
+    {
+     "symbol": "r",
+     "startMs": 170,
+     "durationMs": 30
+    },
+    {
+     "symbol": "eː",
+     "startMs": 210,
+     "durationMs": 330
+    }
+   ]
+  },
+  "ser": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_ser.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 98,
+   "tone": null,
+   "measure": null,
+   "sounds": "s eː r",
+   "timed": [
+    {
+     "symbol": "s",
+     "startMs": 40,
+     "durationMs": 210
+    },
+    {
+     "symbol": "eː",
+     "startMs": 260,
+     "durationMs": 110
+    },
+    {
+     "symbol": "r",
+     "startMs": 380,
+     "durationMs": 210
+    }
+   ]
+  },
+  "mer": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_mer.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 98,
+   "tone": null,
+   "measure": null,
+   "sounds": "m eː r",
+   "timed": [
+    {
+     "symbol": "m",
+     "startMs": 39,
+     "durationMs": 170
+    },
+    {
+     "symbol": "eː",
+     "startMs": 219,
+     "durationMs": 130
+    },
+    {
+     "symbol": "r",
+     "startMs": 359,
+     "durationMs": 230
+    }
+   ]
+  },
+  "lin": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_lin.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "sounds": "l  n",
+   "timed": [
+    {
+     "symbol": "l",
+     "startMs": 48,
+     "durationMs": 170
+    },
+    {
+     "symbol": "",
+     "startMs": 228,
+     "durationMs": 130
+    },
+    {
+     "symbol": "n",
+     "startMs": 368,
+     "durationMs": 250
+    }
+   ]
+  },
+  "lyn": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_lyn.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 90,
+   "tone": null,
+   "measure": null,
+   "sounds": "l yː n",
+   "timed": [
+    {
+     "symbol": "l",
+     "startMs": 41,
+     "durationMs": 210
+    },
+    {
+     "symbol": "yː",
+     "startMs": 261,
+     "durationMs": 70
+    },
+    {
+     "symbol": "n",
+     "startMs": 341,
+     "durationMs": 270
+    }
+   ]
+  },
+  "lun": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_lun.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 92,
+   "tone": null,
+   "measure": null,
+   "sounds": "l ʉː n",
+   "timed": [
+    {
+     "symbol": "l",
+     "startMs": 40,
+     "durationMs": 190
+    },
+    {
+     "symbol": "ʉː",
+     "startMs": 240,
+     "durationMs": 110
+    },
+    {
+     "symbol": "n",
+     "startMs": 360,
+     "durationMs": 230
+    }
+   ]
+  },
+  "tak": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_tak.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "sounds": "t ɑː k",
+   "timed": [
+    {
+     "symbol": "t",
+     "startMs": 55,
+     "durationMs": 90
+    },
+    {
+     "symbol": "ɑː",
+     "startMs": 155,
+     "durationMs": 130
+    },
+    {
+     "symbol": "k",
+     "startMs": 295,
+     "durationMs": 290
+    }
+   ]
+  },
+  "takk": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_takk.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "sounds": "t ɑ k",
+   "timed": [
+    {
+     "symbol": "t",
+     "startMs": 51,
+     "durationMs": 90
+    },
+    {
+     "symbol": "ɑ",
+     "startMs": 151,
+     "durationMs": 90
+    },
+    {
+     "symbol": "k",
+     "startMs": 251,
+     "durationMs": 310
+    }
+   ]
+  },
+  "mat": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_mat.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 92,
+   "tone": null,
+   "measure": null,
+   "sounds": "m ɑː t",
+   "timed": [
+    {
+     "symbol": "m",
+     "startMs": 52,
+     "durationMs": 150
+    },
+    {
+     "symbol": "ɑː",
+     "startMs": 212,
+     "durationMs": 110
+    },
+    {
+     "symbol": "t",
+     "startMs": 332,
+     "durationMs": 310
+    }
+   ]
+  },
+  "matt": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_matt.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 94,
+   "tone": null,
+   "measure": null,
+   "sounds": "m ɑ t",
+   "timed": [
+    {
+     "symbol": "m",
+     "startMs": 48,
+     "durationMs": 170
+    },
+    {
+     "symbol": "ɑ",
+     "startMs": 228,
+     "durationMs": 70
+    },
+    {
+     "symbol": "t",
+     "startMs": 308,
+     "durationMs": 330
+    }
+   ]
+  },
+  "fin": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_fin.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "sounds": "f  n",
+   "timed": [
+    {
+     "symbol": "f",
+     "startMs": 37,
+     "durationMs": 190
+    },
+    {
+     "symbol": "",
+     "startMs": 237,
+     "durationMs": 110
+    },
+    {
+     "symbol": "n",
+     "startMs": 357,
+     "durationMs": 210
+    }
+   ]
+  },
+  "finn": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_finn.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "sounds": "f ɪ n",
+   "timed": [
+    {
+     "symbol": "f",
+     "startMs": 50,
+     "durationMs": 170
+    },
+    {
+     "symbol": "ɪ",
+     "startMs": 230,
+     "durationMs": 70
+    },
+    {
+     "symbol": "n",
+     "startMs": 310,
+     "durationMs": 250
+    }
+   ]
+  },
+  "pen": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_pen.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "sounds": "p eː n",
+   "timed": [
+    {
+     "symbol": "p",
+     "startMs": 42,
+     "durationMs": 110
+    },
+    {
+     "symbol": "eː",
+     "startMs": 162,
+     "durationMs": 110
+    },
+    {
+     "symbol": "n",
+     "startMs": 282,
+     "durationMs": 210
+    }
+   ]
+  },
+  "penn": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_penn.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 91,
+   "tone": null,
+   "measure": null,
+   "sounds": "p ɛ n",
+   "timed": [
+    {
+     "symbol": "p",
+     "startMs": 65,
+     "durationMs": 70
+    },
+    {
+     "symbol": "ɛ",
+     "startMs": 145,
+     "durationMs": 110
+    },
+    {
+     "symbol": "n",
+     "startMs": 265,
+     "durationMs": 210
+    }
+   ]
+  },
+  "hat": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_hat.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 99,
+   "tone": null,
+   "measure": null,
+   "sounds": "h ɑː t",
+   "timed": [
+    {
+     "symbol": "h",
+     "startMs": 30,
+     "durationMs": 170
+    },
+    {
+     "symbol": "ɑː",
+     "startMs": 210,
+     "durationMs": 110
+    },
+    {
+     "symbol": "t",
+     "startMs": 330,
+     "durationMs": 290
+    }
+   ]
+  },
+  "hatt": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_hatt.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 99,
+   "tone": null,
+   "measure": null,
+   "sounds": "h ɑ t",
+   "timed": [
+    {
+     "symbol": "h",
+     "startMs": 30,
+     "durationMs": 150
+    },
+    {
+     "symbol": "ɑ",
+     "startMs": 190,
+     "durationMs": 70
+    },
+    {
+     "symbol": "t",
+     "startMs": 270,
+     "durationMs": 310
+    }
+   ]
+  },
+  "han": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_han.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "sounds": "h ɑ n",
+   "timed": [
+    {
+     "symbol": "h",
+     "startMs": 30,
+     "durationMs": 150
+    },
+    {
+     "symbol": "ɑ",
+     "startMs": 190,
+     "durationMs": 70
+    },
+    {
+     "symbol": "n",
+     "startMs": 270,
+     "durationMs": 250
+    }
+   ]
+  },
+  "skal": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_skal.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "sounds": "s k ɑ l",
+   "timed": [
+    {
+     "symbol": "s",
+     "startMs": 40,
+     "durationMs": 150
+    },
+    {
+     "symbol": "k",
+     "startMs": 200,
+     "durationMs": 70
+    },
+    {
+     "symbol": "ɑ",
+     "startMs": 280,
+     "durationMs": 150
+    },
+    {
+     "symbol": "l",
+     "startMs": 440,
+     "durationMs": 230
+    }
+   ]
+  },
+  "vil": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_vil.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "sounds": "ʋ ɪ l",
+   "timed": [
+    {
+     "symbol": "ʋ",
+     "startMs": 49,
+     "durationMs": 170
+    },
+    {
+     "symbol": "ɪ",
+     "startMs": 229,
+     "durationMs": 70
+    },
+    {
+     "symbol": "l",
+     "startMs": 309,
+     "durationMs": 270
+    }
+   ]
+  },
+  "til": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_til.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 99,
+   "tone": null,
+   "measure": null,
+   "sounds": "t ɪ l",
+   "timed": [
+    {
+     "symbol": "t",
+     "startMs": 44,
+     "durationMs": 110
+    },
+    {
+     "symbol": "ɪ",
+     "startMs": 164,
+     "durationMs": 90
+    },
+    {
+     "symbol": "l",
+     "startMs": 264,
+     "durationMs": 230
+    }
+   ]
+  },
+  "fem": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_fem.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "sounds": "f ɛ m",
+   "timed": [
+    {
+     "symbol": "f",
+     "startMs": 50,
+     "durationMs": 220
+    },
+    {
+     "symbol": "ɛ",
+     "startMs": 280,
+     "durationMs": 20
+    },
+    {
+     "symbol": "m",
+     "startMs": 310,
+     "durationMs": 250
+    }
+   ]
+  },
+  "hjem": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_hjem.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "sounds": "j ɛ m",
+   "timed": [
+    {
+     "symbol": "j",
+     "startMs": 40,
+     "durationMs": 190
+    },
+    {
+     "symbol": "ɛ",
+     "startMs": 240,
+     "durationMs": 50
+    },
+    {
+     "symbol": "m",
+     "startMs": 300,
+     "durationMs": 270
+    }
+   ]
+  },
+  "bare": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    }
+   ]
+  },
+  "komme": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_komme.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 98,
+   "tone": 2,
+   "measure": {
+    "onset": 4.33,
+    "post": 1.55,
+    "score": 2.79,
+    "tone": 2
+   },
+   "toneChecked": true,
+   "sounds": "k ɔ m ə",
+   "timed": [
+    {
+     "symbol": "k",
+     "startMs": 40,
+     "durationMs": 90
+    },
+    {
+     "symbol": "ɔ",
+     "startMs": 140,
+     "durationMs": 90
+    },
+    {
+     "symbol": "m",
+     "startMs": 240,
+     "durationMs": 190
+    },
+    {
+     "symbol": "ə",
+     "startMs": 440,
+     "durationMs": 170
+    }
+   ]
+  },
+  "åpen": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "not_measured"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "not_measured"
+    }
+   ]
+  },
+  "siden": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_siden.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 96,
+   "tone": 2,
+   "measure": {
+    "onset": 5.55,
+    "post": -1.95,
+    "score": 7.5,
+    "tone": 2
+   },
+   "toneChecked": true,
+   "sounds": "s iː d ə n",
+   "timed": [
+    {
+     "symbol": "s",
+     "startMs": 40,
+     "durationMs": 190
+    },
+    {
+     "symbol": "iː",
+     "startMs": 240,
+     "durationMs": 130
+    },
+    {
+     "symbol": "d",
+     "startMs": 380,
+     "durationMs": 90
+    },
+    {
+     "symbol": "ə",
+     "startMs": 480,
+     "durationMs": 50
+    },
+    {
+     "symbol": "n",
+     "startMs": 540,
+     "durationMs": 190
+    }
+   ]
+  },
+  "uten": {
+   "file": "w_uten.wav",
+   "voice": "nb-NO-IselinNeural",
+   "tone": 2,
+   "toneChecked": true,
+   "fromCarrier": "Nå sier jeg uten igjen.",
+   "heard": "uten",
+   "tries": [
+    "nb-NO-PernilleNeural:tone_mismatch",
+    "nb-NO-FinnNeural:tone_mismatch",
+    "nb-NO-IselinNeural:kept"
+   ]
+  },
+  "tusen": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_tusen.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 96,
+   "tone": 1,
+   "measure": null,
+   "sounds": "t ʉː s ə n",
+   "timed": [
+    {
+     "symbol": "t",
+     "startMs": 40,
+     "durationMs": 110
+    },
+    {
+     "symbol": "ʉː",
+     "startMs": 160,
+     "durationMs": 170
+    },
+    {
+     "symbol": "s",
+     "startMs": 340,
+     "durationMs": 80
+    },
+    {
+     "symbol": "ə",
+     "startMs": 430,
+     "durationMs": 80
+    },
+    {
+     "symbol": "n",
+     "startMs": 520,
+     "durationMs": 130
+    }
+   ]
+  },
+  "teksten": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_teksten.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 96,
+   "tone": 1,
+   "measure": null,
+   "sounds": "t ɛ k s t ə n",
+   "timed": [
+    {
+     "symbol": "t",
+     "startMs": 45,
+     "durationMs": 70
+    },
+    {
+     "symbol": "ɛ",
+     "startMs": 125,
+     "durationMs": 70
+    },
+    {
+     "symbol": "k",
+     "startMs": 205,
+     "durationMs": 110
+    },
+    {
+     "symbol": "s",
+     "startMs": 325,
+     "durationMs": 80
+    },
+    {
+     "symbol": "t",
+     "startMs": 415,
+     "durationMs": 40
+    },
+    {
+     "symbol": "ə",
+     "startMs": 465,
+     "durationMs": 90
+    },
+    {
+     "symbol": "n",
+     "startMs": 565,
+     "durationMs": 170
+    }
+   ]
+  },
+  "nesten": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_nesten.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 96,
+   "tone": null,
+   "measure": null,
+   "sounds": "n ɛ s t ə n",
+   "timed": [
+    {
+     "symbol": "n",
+     "startMs": 47,
+     "durationMs": 140
+    },
+    {
+     "symbol": "ɛ",
+     "startMs": 197,
+     "durationMs": 40
+    },
+    {
+     "symbol": "s",
+     "startMs": 247,
+     "durationMs": 110
+    },
+    {
+     "symbol": "t",
+     "startMs": 367,
+     "durationMs": 50
+    },
+    {
+     "symbol": "ə",
+     "startMs": 427,
+     "durationMs": 90
+    },
+    {
+     "symbol": "n",
+     "startMs": 527,
+     "durationMs": 170
+    }
+   ],
+   "note": "tone_ambiguous: both tonemes are in the lexicon"
+  },
+  "verden": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_verden.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 99,
+   "tone": 1,
+   "measure": null,
+   "sounds": "ʋ  ɖ ɳ̩",
+   "timed": [
+    {
+     "symbol": "ʋ",
+     "startMs": 52,
+     "durationMs": 170
+    },
+    {
+     "symbol": "",
+     "startMs": 232,
+     "durationMs": 50
+    },
+    {
+     "symbol": "ɖ",
+     "startMs": 292,
+     "durationMs": 210
+    },
+    {
+     "symbol": "ɳ̩",
+     "startMs": 512,
+     "durationMs": 170
+    }
+   ]
+  },
+  "spennende": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_spennende.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 96,
+   "tone": 2,
+   "measure": {
+    "onset": 5.62,
+    "post": -3.67,
+    "score": 9.29,
+    "tone": 2
+   },
+   "toneChecked": true,
+   "sounds": "s p ɛ n ə n ə",
+   "timed": [
+    {
+     "symbol": "s",
+     "startMs": 48,
+     "durationMs": 180
+    },
+    {
+     "symbol": "p",
+     "startMs": 238,
+     "durationMs": 50
+    },
+    {
+     "symbol": "ɛ",
+     "startMs": 298,
+     "durationMs": 70
+    },
+    {
+     "symbol": "n",
+     "startMs": 378,
+     "durationMs": 30
+    },
+    {
+     "symbol": "ə",
+     "startMs": 418,
+     "durationMs": 110
+    },
+    {
+     "symbol": "n",
+     "startMs": 538,
+     "durationMs": 50
+    },
+    {
+     "symbol": "ə",
+     "startMs": 598,
+     "durationMs": 190
+    }
+   ]
+  },
+  "syttende": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "not_aligned"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "not_heard"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "not_aligned"
+    }
+   ]
+  },
+  "følelse": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "not_aligned"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "not_aligned"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "not_aligned"
+    }
+   ]
+  },
+  "kontor": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_kontor.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 98,
+   "tone": null,
+   "measure": null,
+   "sounds": "k ʊ n t uː r",
+   "timed": [
+    {
+     "symbol": "k",
+     "startMs": 30,
+     "durationMs": 110
+    },
+    {
+     "symbol": "ʊ",
+     "startMs": 150,
+     "durationMs": 50
+    },
+    {
+     "symbol": "n",
+     "startMs": 210,
+     "durationMs": 70
+    },
+    {
+     "symbol": "t",
+     "startMs": 290,
+     "durationMs": 90
+    },
+    {
+     "symbol": "uː",
+     "startMs": 390,
+     "durationMs": 130
+    },
+    {
+     "symbol": "r",
+     "startMs": 530,
+     "durationMs": 210
+    }
+   ]
+  },
+  "tomat": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_tomat.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 99,
+   "tone": null,
+   "measure": null,
+   "sounds": "t ʊ m ɑː t",
+   "timed": [
+    {
+     "symbol": "t",
+     "startMs": 45,
+     "durationMs": 90
+    },
+    {
+     "symbol": "ʊ",
+     "startMs": 145,
+     "durationMs": 50
+    },
+    {
+     "symbol": "m",
+     "startMs": 205,
+     "durationMs": 90
+    },
+    {
+     "symbol": "ɑː",
+     "startMs": 305,
+     "durationMs": 130
+    },
+    {
+     "symbol": "t",
+     "startMs": 445,
+     "durationMs": 290
+    }
+   ]
+  },
+  "politi": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_politi.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "sounds": "p ʊ l ɪ t iː",
+   "timed": [
+    {
+     "symbol": "p",
+     "startMs": 50,
+     "durationMs": 70
+    },
+    {
+     "symbol": "ʊ",
+     "startMs": 130,
+     "durationMs": 50
+    },
+    {
+     "symbol": "l",
+     "startMs": 190,
+     "durationMs": 90
+    },
+    {
+     "symbol": "ɪ",
+     "startMs": 290,
+     "durationMs": 50
+    },
+    {
+     "symbol": "t",
+     "startMs": 350,
+     "durationMs": 90
+    },
+    {
+     "symbol": "iː",
+     "startMs": 450,
+     "durationMs": 290
+    }
+   ]
+  },
+  "problem": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_problem.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "sounds": "p r ʊ b l eː m",
+   "timed": [
+    {
+     "symbol": "p",
+     "startMs": 66,
+     "durationMs": 60
+    },
+    {
+     "symbol": "r",
+     "startMs": 136,
+     "durationMs": 60
+    },
+    {
+     "symbol": "ʊ",
+     "startMs": 206,
+     "durationMs": 70
+    },
+    {
+     "symbol": "b",
+     "startMs": 286,
+     "durationMs": 50
+    },
+    {
+     "symbol": "l",
+     "startMs": 346,
+     "durationMs": 90
+    },
+    {
+     "symbol": "eː",
+     "startMs": 446,
+     "durationMs": 130
+    },
+    {
+     "symbol": "m",
+     "startMs": 586,
+     "durationMs": 190
+    }
+   ]
+  },
+  "hos": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_hos.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "sounds": "h  s",
+   "timed": [
+    {
+     "symbol": "h",
+     "startMs": 34,
+     "durationMs": 150
+    },
+    {
+     "symbol": "",
+     "startMs": 194,
+     "durationMs": 70
+    },
+    {
+     "symbol": "s",
+     "startMs": 274,
+     "durationMs": 310
+    }
+   ]
+  },
+  "do": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_do.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "sounds": "d uː",
+   "timed": [
+    {
+     "symbol": "d",
+     "startMs": 67,
+     "durationMs": 170
+    },
+    {
+     "symbol": "uː",
+     "startMs": 247,
+     "durationMs": 250
+    }
+   ]
+  },
+  "gata": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    }
+   ]
+  },
+  "uka": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_uka.wav",
+   "voice": "nb-NO-IselinNeural",
+   "accuracy": 99,
+   "tone": 2,
+   "measure": {
+    "onset": 2.92,
+    "post": -1.19,
+    "score": 4.11,
+    "tone": 2
+   },
+   "toneChecked": true,
+   "sounds": "ʉː k ɑ",
+   "timed": [
+    {
+     "symbol": "ʉː",
+     "startMs": 43,
+     "durationMs": 250
+    },
+    {
+     "symbol": "k",
+     "startMs": 303,
+     "durationMs": 90
+    },
+    {
+     "symbol": "ɑ",
+     "startMs": 403,
+     "durationMs": 230
+    }
+   ]
+  },
+  "hytte": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_hytte.wav",
+   "voice": "nb-NO-IselinNeural",
+   "accuracy": 98,
+   "tone": 2,
+   "measure": {
+    "onset": 2.57,
+    "post": -0.25,
+    "score": 2.82,
+    "tone": 2
+   },
+   "toneChecked": true,
+   "sounds": "h ʏ t ə",
+   "timed": [
+    {
+     "symbol": "h",
+     "startMs": 25,
+     "durationMs": 130
+    },
+    {
+     "symbol": "ʏ",
+     "startMs": 165,
+     "durationMs": 70
+    },
+    {
+     "symbol": "t",
+     "startMs": 245,
+     "durationMs": 110
+    },
+    {
+     "symbol": "ə",
+     "startMs": 365,
+     "durationMs": 230
+    }
+   ]
+  },
+  "hytta": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_hytta.wav",
+   "voice": "nb-NO-IselinNeural",
+   "accuracy": 100,
+   "tone": 2,
+   "measure": {
+    "onset": 3.68,
+    "post": -0.83,
+    "score": 4.51,
+    "tone": 2
+   },
+   "toneChecked": true,
+   "sounds": "h ʏ t ɑ",
+   "timed": [
+    {
+     "symbol": "h",
+     "startMs": 24,
+     "durationMs": 130
+    },
+    {
+     "symbol": "ʏ",
+     "startMs": 164,
+     "durationMs": 90
+    },
+    {
+     "symbol": "t",
+     "startMs": 264,
+     "durationMs": 130
+    },
+    {
+     "symbol": "ɑ",
+     "startMs": 404,
+     "durationMs": 250
+    }
+   ]
+  },
+  "kaka": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_kaka.wav",
+   "voice": "nb-NO-IselinNeural",
+   "accuracy": 98,
+   "tone": 2,
+   "measure": {
+    "onset": 3.55,
+    "post": -0.17,
+    "score": 3.72,
+    "tone": 2
+   },
+   "toneChecked": true,
+   "sounds": "k ɑː k ɑ",
+   "timed": [
+    {
+     "symbol": "k",
+     "startMs": 22,
+     "durationMs": 110
+    },
+    {
+     "symbol": "ɑː",
+     "startMs": 142,
+     "durationMs": 170
+    },
+    {
+     "symbol": "k",
+     "startMs": 322,
+     "durationMs": 110
+    },
+    {
+     "symbol": "ɑ",
+     "startMs": 442,
+     "durationMs": 250
+    }
+   ]
+  },
+  "lampa": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_lampa.wav",
+   "voice": "nb-NO-IselinNeural",
+   "accuracy": 100,
+   "tone": 2,
+   "measure": {
+    "onset": 5.24,
+    "post": -0.49,
+    "score": 5.73,
+    "tone": 2
+   },
+   "toneChecked": true,
+   "sounds": "l ɑ m p ɑ",
+   "timed": [
+    {
+     "symbol": "l",
+     "startMs": 13,
+     "durationMs": 170
+    },
+    {
+     "symbol": "ɑ",
+     "startMs": 193,
+     "durationMs": 70
+    },
+    {
+     "symbol": "m",
+     "startMs": 273,
+     "durationMs": 150
+    },
+    {
+     "symbol": "p",
+     "startMs": 433,
+     "durationMs": 70
+    },
+    {
+     "symbol": "ɑ",
+     "startMs": 513,
+     "durationMs": 250
+    }
+   ]
+  },
+  "flaske": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_flaske.wav",
+   "voice": "nb-NO-IselinNeural",
+   "accuracy": 100,
+   "tone": 2,
+   "measure": {
+    "onset": 1.37,
+    "post": -1.76,
+    "score": 3.13,
+    "tone": 2
+   },
+   "toneChecked": true,
+   "sounds": "f l ɑ s k ə",
+   "timed": [
+    {
+     "symbol": "f",
+     "startMs": 32,
+     "durationMs": 170
+    },
+    {
+     "symbol": "l",
+     "startMs": 212,
+     "durationMs": 70
+    },
+    {
+     "symbol": "ɑ",
+     "startMs": 292,
+     "durationMs": 70
+    },
+    {
+     "symbol": "s",
+     "startMs": 372,
+     "durationMs": 110
+    },
+    {
+     "symbol": "k",
+     "startMs": 492,
+     "durationMs": 70
+    },
+    {
+     "symbol": "ə",
+     "startMs": 572,
+     "durationMs": 180
+    }
+   ]
+  },
+  "flaska": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_flaska.wav",
+   "voice": "nb-NO-IselinNeural",
+   "accuracy": 100,
+   "tone": 2,
+   "measure": {
+    "onset": 2.44,
+    "post": -2.65,
+    "score": 5.09,
+    "tone": 2
+   },
+   "toneChecked": true,
+   "sounds": "f l ɑ s k ɑ",
+   "timed": [
+    {
+     "symbol": "f",
+     "startMs": 37,
+     "durationMs": 180
+    },
+    {
+     "symbol": "l",
+     "startMs": 227,
+     "durationMs": 60
+    },
+    {
+     "symbol": "ɑ",
+     "startMs": 297,
+     "durationMs": 90
+    },
+    {
+     "symbol": "s",
+     "startMs": 397,
+     "durationMs": 110
+    },
+    {
+     "symbol": "k",
+     "startMs": 517,
+     "durationMs": 70
+    },
+    {
+     "symbol": "ɑ",
+     "startMs": 597,
+     "durationMs": 210
+    }
+   ]
+  },
+  "nytt": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_nytt.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "n ʏ t",
+   "timed": [
+    {
+     "symbol": "n",
+     "startMs": 43,
+     "durationMs": 170
+    },
+    {
+     "symbol": "ʏ",
+     "startMs": 223,
+     "durationMs": 70
+    },
+    {
+     "symbol": "t",
+     "startMs": 303,
+     "durationMs": 330
+    }
+   ]
+  },
+  "sør": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_so_r.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 99,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "s øː r",
+   "timed": [
+    {
+     "symbol": "s",
+     "startMs": 40,
+     "durationMs": 210
+    },
+    {
+     "symbol": "øː",
+     "startMs": 260,
+     "durationMs": 130
+    },
+    {
+     "symbol": "r",
+     "startMs": 400,
+     "durationMs": 190
+    }
+   ]
+  },
+  "vær": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_vaer.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 98,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "ʋ æː r",
+   "timed": [
+    {
+     "symbol": "ʋ",
+     "startMs": 66,
+     "durationMs": 130
+    },
+    {
+     "symbol": "æː",
+     "startMs": 206,
+     "durationMs": 150
+    },
+    {
+     "symbol": "r",
+     "startMs": 366,
+     "durationMs": 230
+    }
+   ]
+  },
+  "kyss": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_kyss.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 68,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "ç ʏ s",
+   "timed": [
+    {
+     "symbol": "ç",
+     "startMs": 30,
+     "durationMs": 190
+    },
+    {
+     "symbol": "ʏ",
+     "startMs": 230,
+     "durationMs": 90
+    },
+    {
+     "symbol": "s",
+     "startMs": 330,
+     "durationMs": 290
+    }
+   ]
+  },
+  "skyss": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "not_heard"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "not_heard"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "not_heard"
+    }
+   ]
+  },
+  "sju": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_sju.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "ʃ ʉː",
+   "timed": [
+    {
+     "symbol": "ʃ",
+     "startMs": 40,
+     "durationMs": 190
+    },
+    {
+     "symbol": "ʉː",
+     "startMs": 240,
+     "durationMs": 300
+    }
+   ]
+  },
+  "ski": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_ski.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "ʃ iː",
+   "timed": [
+    {
+     "symbol": "ʃ",
+     "startMs": 40,
+     "durationMs": 210
+    },
+    {
+     "symbol": "iː",
+     "startMs": 260,
+     "durationMs": 270
+    }
+   ]
+  },
+  "sky": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "not_heard"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "not_heard"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_sky.wav",
+   "voice": "nb-NO-IselinNeural",
+   "accuracy": 78,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "ʃ yː",
+   "timed": [
+    {
+     "symbol": "ʃ",
+     "startMs": 49,
+     "durationMs": 230
+    },
+    {
+     "symbol": "yː",
+     "startMs": 289,
+     "durationMs": 270
+    }
+   ]
+  },
+  "sjø": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_sjo_.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "ʃ øː",
+   "timed": [
+    {
+     "symbol": "ʃ",
+     "startMs": 40,
+     "durationMs": 170
+    },
+    {
+     "symbol": "øː",
+     "startMs": 220,
+     "durationMs": 310
+    }
+   ]
+  },
+  "stasjon": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_stasjon.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "s t ɑ ʃ uː n",
+   "timed": [
+    {
+     "symbol": "s",
+     "startMs": 38,
+     "durationMs": 160
+    },
+    {
+     "symbol": "t",
+     "startMs": 208,
+     "durationMs": 50
+    },
+    {
+     "symbol": "ɑ",
+     "startMs": 268,
+     "durationMs": 70
+    },
+    {
+     "symbol": "ʃ",
+     "startMs": 348,
+     "durationMs": 110
+    },
+    {
+     "symbol": "uː",
+     "startMs": 468,
+     "durationMs": 110
+    },
+    {
+     "symbol": "n",
+     "startMs": 588,
+     "durationMs": 210
+    }
+   ]
+  },
+  "slik": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_slik.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "ʃ l iː k",
+   "timed": [
+    {
+     "symbol": "ʃ",
+     "startMs": 40,
+     "durationMs": 150
+    },
+    {
+     "symbol": "l",
+     "startMs": 200,
+     "durationMs": 90
+    },
+    {
+     "symbol": "iː",
+     "startMs": 300,
+     "durationMs": 70
+    },
+    {
+     "symbol": "k",
+     "startMs": 380,
+     "durationMs": 310
+    }
+   ]
+  },
+  "skinn": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_skinn.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "ʃ ɪ n",
+   "timed": [
+    {
+     "symbol": "ʃ",
+     "startMs": 45,
+     "durationMs": 190
+    },
+    {
+     "symbol": "ɪ",
+     "startMs": 245,
+     "durationMs": 70
+    },
+    {
+     "symbol": "n",
+     "startMs": 325,
+     "durationMs": 230
+    }
+   ]
+  },
+  "ting": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_ting.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "t ɪ ŋ",
+   "timed": [
+    {
+     "symbol": "t",
+     "startMs": 48,
+     "durationMs": 90
+    },
+    {
+     "symbol": "ɪ",
+     "startMs": 148,
+     "durationMs": 70
+    },
+    {
+     "symbol": "ŋ",
+     "startMs": 228,
+     "durationMs": 270
+    }
+   ]
+  },
+  "tinn": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_tinn.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "t ɪ n",
+   "timed": [
+    {
+     "symbol": "t",
+     "startMs": 49,
+     "durationMs": 90
+    },
+    {
+     "symbol": "ɪ",
+     "startMs": 149,
+     "durationMs": 70
+    },
+    {
+     "symbol": "n",
+     "startMs": 229,
+     "durationMs": 230
+    }
+   ]
+  },
+  "sang": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_sang.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "s ɑ ŋ",
+   "timed": [
+    {
+     "symbol": "s",
+     "startMs": 40,
+     "durationMs": 190
+    },
+    {
+     "symbol": "ɑ",
+     "startMs": 240,
+     "durationMs": 90
+    },
+    {
+     "symbol": "ŋ",
+     "startMs": 340,
+     "durationMs": 230
+    }
+   ]
+  },
+  "sann": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_sann.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 99,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "s ɑ n",
+   "timed": [
+    {
+     "symbol": "s",
+     "startMs": 40,
+     "durationMs": 190
+    },
+    {
+     "symbol": "ɑ",
+     "startMs": 240,
+     "durationMs": 70
+    },
+    {
+     "symbol": "n",
+     "startMs": 320,
+     "durationMs": 230
+    }
+   ]
+  },
+  "lang": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_lang.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "l ɑ ŋ",
+   "timed": [
+    {
+     "symbol": "l",
+     "startMs": 31,
+     "durationMs": 170
+    },
+    {
+     "symbol": "ɑ",
+     "startMs": 211,
+     "durationMs": 90
+    },
+    {
+     "symbol": "ŋ",
+     "startMs": 311,
+     "durationMs": 250
+    }
+   ]
+  },
+  "land": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_land.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 99,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "l ɑ n",
+   "timed": [
+    {
+     "symbol": "l",
+     "startMs": 31,
+     "durationMs": 170
+    },
+    {
+     "symbol": "ɑ",
+     "startMs": 211,
+     "durationMs": 70
+    },
+    {
+     "symbol": "n",
+     "startMs": 291,
+     "durationMs": 270
+    }
+   ]
+  },
+  "bank": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_bank.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "b ɑ ŋ k",
+   "timed": [
+    {
+     "symbol": "b",
+     "startMs": 33,
+     "durationMs": 150
+    },
+    {
+     "symbol": "ɑ",
+     "startMs": 193,
+     "durationMs": 70
+    },
+    {
+     "symbol": "ŋ",
+     "startMs": 273,
+     "durationMs": 90
+    },
+    {
+     "symbol": "k",
+     "startMs": 373,
+     "durationMs": 290
+    }
+   ]
+  },
+  "norsk": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_norsk.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "n ɔ ʂ k",
+   "timed": [
+    {
+     "symbol": "n",
+     "startMs": 44,
+     "durationMs": 110
+    },
+    {
+     "symbol": "ɔ",
+     "startMs": 164,
+     "durationMs": 90
+    },
+    {
+     "symbol": "ʂ",
+     "startMs": 264,
+     "durationMs": 150
+    },
+    {
+     "symbol": "k",
+     "startMs": 424,
+     "durationMs": 210
+    }
+   ]
+  },
+  "kart": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_kart.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "k ɑ ʈ",
+   "timed": [
+    {
+     "symbol": "k",
+     "startMs": 27,
+     "durationMs": 110
+    },
+    {
+     "symbol": "ɑ",
+     "startMs": 147,
+     "durationMs": 90
+    },
+    {
+     "symbol": "ʈ",
+     "startMs": 247,
+     "durationMs": 330
+    }
+   ]
+  },
+  "katt": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_katt.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 98,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "k ɑ t",
+   "timed": [
+    {
+     "symbol": "k",
+     "startMs": 24,
+     "durationMs": 110
+    },
+    {
+     "symbol": "ɑ",
+     "startMs": 144,
+     "durationMs": 90
+    },
+    {
+     "symbol": "t",
+     "startMs": 244,
+     "durationMs": 330
+    }
+   ]
+  },
+  "barn": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_barn.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "b ɑː ɳ",
+   "timed": [
+    {
+     "symbol": "b",
+     "startMs": 40,
+     "durationMs": 170
+    },
+    {
+     "symbol": "ɑː",
+     "startMs": 220,
+     "durationMs": 150
+    },
+    {
+     "symbol": "ɳ",
+     "startMs": 380,
+     "durationMs": 230
+    }
+   ]
+  },
+  "mars": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_mars.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "m ɑ ʂ",
+   "timed": [
+    {
+     "symbol": "m",
+     "startMs": 50,
+     "durationMs": 160
+    },
+    {
+     "symbol": "ɑ",
+     "startMs": 220,
+     "durationMs": 40
+    },
+    {
+     "symbol": "ʂ",
+     "startMs": 270,
+     "durationMs": 390
+    }
+   ]
+  },
+  "først": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_fo_rst.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "f œ ʂ ʈ",
+   "timed": [
+    {
+     "symbol": "f",
+     "startMs": 40,
+     "durationMs": 150
+    },
+    {
+     "symbol": "œ",
+     "startMs": 200,
+     "durationMs": 90
+    },
+    {
+     "symbol": "ʂ",
+     "startMs": 300,
+     "durationMs": 170
+    },
+    {
+     "symbol": "ʈ",
+     "startMs": 480,
+     "durationMs": 190
+    }
+   ]
+  },
+  "fordi": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_fordi.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 98,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": null,
+   "timed": null
+  },
+  "sort": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_sort.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 98,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "s  ʈ",
+   "timed": [
+    {
+     "symbol": "s",
+     "startMs": 33,
+     "durationMs": 170
+    },
+    {
+     "symbol": "",
+     "startMs": 213,
+     "durationMs": 110
+    },
+    {
+     "symbol": "ʈ",
+     "startMs": 333,
+     "durationMs": 290
+    }
+   ]
+  },
+  "hun": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_hun.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "h ʉ n",
+   "timed": [
+    {
+     "symbol": "h",
+     "startMs": 44,
+     "durationMs": 130
+    },
+    {
+     "symbol": "ʉ",
+     "startMs": 184,
+     "durationMs": 70
+    },
+    {
+     "symbol": "n",
+     "startMs": 264,
+     "durationMs": 230
+    }
+   ]
+  },
+  "ha": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_ha.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "h ɑː",
+   "timed": [
+    {
+     "symbol": "h",
+     "startMs": 33,
+     "durationMs": 150
+    },
+    {
+     "symbol": "ɑː",
+     "startMs": 193,
+     "durationMs": 290
+    }
+   ]
+  },
+  "høst": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_ho_st.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 88,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "h œ s t",
+   "timed": [
+    {
+     "symbol": "h",
+     "startMs": 43,
+     "durationMs": 140
+    },
+    {
+     "symbol": "œ",
+     "startMs": 193,
+     "durationMs": 60
+    },
+    {
+     "symbol": "s",
+     "startMs": 263,
+     "durationMs": 110
+    },
+    {
+     "symbol": "t",
+     "startMs": 383,
+     "durationMs": 250
+    }
+   ]
+  },
+  "ta": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_ta.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "t ɑː",
+   "timed": [
+    {
+     "symbol": "t",
+     "startMs": 40,
+     "durationMs": 110
+    },
+    {
+     "symbol": "ɑː",
+     "startMs": 160,
+     "durationMs": 290
+    }
+   ]
+  },
+  "tid": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_tid.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "t iː d",
+   "timed": [
+    {
+     "symbol": "t",
+     "startMs": 50,
+     "durationMs": 90
+    },
+    {
+     "symbol": "iː",
+     "startMs": 150,
+     "durationMs": 150
+    },
+    {
+     "symbol": "d",
+     "startMs": 310,
+     "durationMs": 230
+    }
+   ]
+  },
+  "på": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_paa.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "p ",
+   "timed": [
+    {
+     "symbol": "p",
+     "startMs": 51,
+     "durationMs": 90
+    },
+    {
+     "symbol": "",
+     "startMs": 151,
+     "durationMs": 290
+    }
+   ]
+  },
+  "kan": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_kan.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "k  n",
+   "timed": [
+    {
+     "symbol": "k",
+     "startMs": 22,
+     "durationMs": 110
+    },
+    {
+     "symbol": "",
+     "startMs": 142,
+     "durationMs": 90
+    },
+    {
+     "symbol": "n",
+     "startMs": 242,
+     "durationMs": 230
+    }
+   ]
+  },
+  "to": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_to.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "t uː",
+   "timed": [
+    {
+     "symbol": "t",
+     "startMs": 48,
+     "durationMs": 100
+    },
+    {
+     "symbol": "uː",
+     "startMs": 158,
+     "durationMs": 300
+    }
+   ]
+  },
+  "pil": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_pil.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "p iː l",
+   "timed": [
+    {
+     "symbol": "p",
+     "startMs": 40,
+     "durationMs": 90
+    },
+    {
+     "symbol": "iː",
+     "startMs": 140,
+     "durationMs": 130
+    },
+    {
+     "symbol": "l",
+     "startMs": 280,
+     "durationMs": 190
+    }
+   ]
+  },
+  "kul": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_kul.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "k ʉː l",
+   "timed": [
+    {
+     "symbol": "k",
+     "startMs": 23,
+     "durationMs": 150
+    },
+    {
+     "symbol": "ʉː",
+     "startMs": 183,
+     "durationMs": 150
+    },
+    {
+     "symbol": "l",
+     "startMs": 343,
+     "durationMs": 170
+    }
+   ]
+  },
+  "gul": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_gul.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "g  l",
+   "timed": [
+    {
+     "symbol": "g",
+     "startMs": 105,
+     "durationMs": 130
+    },
+    {
+     "symbol": "",
+     "startMs": 245,
+     "durationMs": 150
+    },
+    {
+     "symbol": "l",
+     "startMs": 405,
+     "durationMs": 170
+    }
+   ]
+  },
+  "stå": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_staa.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "s t oː",
+   "timed": [
+    {
+     "symbol": "s",
+     "startMs": 40,
+     "durationMs": 190
+    },
+    {
+     "symbol": "t",
+     "startMs": 240,
+     "durationMs": 90
+    },
+    {
+     "symbol": "oː",
+     "startMs": 340,
+     "durationMs": 270
+    }
+   ]
+  },
+  "sko": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_sko.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "s k uː",
+   "timed": [
+    {
+     "symbol": "s",
+     "startMs": 40,
+     "durationMs": 170
+    },
+    {
+     "symbol": "k",
+     "startMs": 220,
+     "durationMs": 90
+    },
+    {
+     "symbol": "uː",
+     "startMs": 320,
+     "durationMs": 290
+    }
+   ]
+  },
+  "ball": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_ball.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "b ɑ l",
+   "timed": [
+    {
+     "symbol": "b",
+     "startMs": 43,
+     "durationMs": 170
+    },
+    {
+     "symbol": "ɑ",
+     "startMs": 223,
+     "durationMs": 110
+    },
+    {
+     "symbol": "l",
+     "startMs": 343,
+     "durationMs": 230
+    }
+   ]
+  },
+  "sol": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_sol.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 98,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "s uː l",
+   "timed": [
+    {
+     "symbol": "s",
+     "startMs": 40,
+     "durationMs": 190
+    },
+    {
+     "symbol": "uː",
+     "startMs": 240,
+     "durationMs": 130
+    },
+    {
+     "symbol": "l",
+     "startMs": 380,
+     "durationMs": 190
+    }
+   ]
+  },
+  "rød": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_ro_d.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "r øː",
+   "timed": [
+    {
+     "symbol": "r",
+     "startMs": 40,
+     "durationMs": 140
+    },
+    {
+     "symbol": "øː",
+     "startMs": 190,
+     "durationMs": 330
+    }
+   ]
+  },
+  "rar": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_rar.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 99,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "r ɑː r",
+   "timed": [
+    {
+     "symbol": "r",
+     "startMs": 40,
+     "durationMs": 190
+    },
+    {
+     "symbol": "ɑː",
+     "startMs": 240,
+     "durationMs": 130
+    },
+    {
+     "symbol": "r",
+     "startMs": 380,
+     "durationMs": 230
+    }
+   ]
+  },
+  "bror": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_bror.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 98,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "b r uː r",
+   "timed": [
+    {
+     "symbol": "b",
+     "startMs": 46,
+     "durationMs": 150
+    },
+    {
+     "symbol": "r",
+     "startMs": 206,
+     "durationMs": 90
+    },
+    {
+     "symbol": "uː",
+     "startMs": 306,
+     "durationMs": 130
+    },
+    {
+     "symbol": "r",
+     "startMs": 446,
+     "durationMs": 250
+    }
+   ]
+  },
+  "år": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_aar.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 98,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "oː r",
+   "timed": [
+    {
+     "symbol": "oː",
+     "startMs": 23,
+     "durationMs": 230
+    },
+    {
+     "symbol": "r",
+     "startMs": 263,
+     "durationMs": 210
+    }
+   ]
+  },
+  "dag": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_dag.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "d ɑː g",
+   "timed": [
+    {
+     "symbol": "d",
+     "startMs": 93,
+     "durationMs": 150
+    },
+    {
+     "symbol": "ɑː",
+     "startMs": 253,
+     "durationMs": 130
+    },
+    {
+     "symbol": "g",
+     "startMs": 393,
+     "durationMs": 230
+    }
+   ]
+  },
+  "jobb": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_jobb.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "j ɔ b",
+   "timed": [
+    {
+     "symbol": "j",
+     "startMs": 40,
+     "durationMs": 190
+    },
+    {
+     "symbol": "ɔ",
+     "startMs": 240,
+     "durationMs": 90
+    },
+    {
+     "symbol": "b",
+     "startMs": 340,
+     "durationMs": 310
+    }
+   ]
+  },
+  "liv": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_liv.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "l iː ʋ",
+   "timed": [
+    {
+     "symbol": "l",
+     "startMs": 48,
+     "durationMs": 170
+    },
+    {
+     "symbol": "iː",
+     "startMs": 228,
+     "durationMs": 150
+    },
+    {
+     "symbol": "ʋ",
+     "startMs": 388,
+     "durationMs": 270
+    }
+   ]
+  },
+  "lyd": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_lyd.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 95,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "l yː d",
+   "timed": [
+    {
+     "symbol": "l",
+     "startMs": 48,
+     "durationMs": 210
+    },
+    {
+     "symbol": "yː",
+     "startMs": 268,
+     "durationMs": 90
+    },
+    {
+     "symbol": "d",
+     "startMs": 368,
+     "durationMs": 270
+    }
+   ]
+  },
+  "lag": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_lag.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "l ɑː g",
+   "timed": [
+    {
+     "symbol": "l",
+     "startMs": 40,
+     "durationMs": 170
+    },
+    {
+     "symbol": "ɑː",
+     "startMs": 220,
+     "durationMs": 150
+    },
+    {
+     "symbol": "g",
+     "startMs": 380,
+     "durationMs": 270
+    }
+   ]
+  },
+  "lak": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_lak.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "l ɑː k",
+   "timed": [
+    {
+     "symbol": "l",
+     "startMs": 40,
+     "durationMs": 170
+    },
+    {
+     "symbol": "ɑː",
+     "startMs": 220,
+     "durationMs": 110
+    },
+    {
+     "symbol": "k",
+     "startMs": 340,
+     "durationMs": 330
+    }
+   ]
+  },
+  "sag": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_sag.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "s ɑː g",
+   "timed": [
+    {
+     "symbol": "s",
+     "startMs": 33,
+     "durationMs": 210
+    },
+    {
+     "symbol": "ɑː",
+     "startMs": 253,
+     "durationMs": 150
+    },
+    {
+     "symbol": "g",
+     "startMs": 413,
+     "durationMs": 210
+    }
+   ]
+  },
+  "sak": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_sak.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "s ɑː k",
+   "timed": [
+    {
+     "symbol": "s",
+     "startMs": 40,
+     "durationMs": 190
+    },
+    {
+     "symbol": "ɑː",
+     "startMs": 240,
+     "durationMs": 110
+    },
+    {
+     "symbol": "k",
+     "startMs": 360,
+     "durationMs": 290
+    }
+   ]
+  },
+  "zebra": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "not_heard"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "not_heard"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "not_heard"
+    }
+   ]
+  },
+  "pasient": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_pasient.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 98,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "p ɑ s ɪ ɛ n t",
+   "timed": [
+    {
+     "symbol": "p",
+     "startMs": 86,
+     "durationMs": 50
+    },
+    {
+     "symbol": "ɑ",
+     "startMs": 146,
+     "durationMs": 70
+    },
+    {
+     "symbol": "s",
+     "startMs": 226,
+     "durationMs": 90
+    },
+    {
+     "symbol": "ɪ",
+     "startMs": 326,
+     "durationMs": 70
+    },
+    {
+     "symbol": "ɛ",
+     "startMs": 406,
+     "durationMs": 70
+    },
+    {
+     "symbol": "n",
+     "startMs": 486,
+     "durationMs": 60
+    },
+    {
+     "symbol": "t",
+     "startMs": 556,
+     "durationMs": 280
+    }
+   ]
+  },
+  "desember": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_desember.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": 1,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "d ə s ɛ m b ə r",
+   "timed": [
+    {
+     "symbol": "d",
+     "startMs": 113,
+     "durationMs": 230
+    },
+    {
+     "symbol": "ə",
+     "startMs": 353,
+     "durationMs": 40
+    },
+    {
+     "symbol": "s",
+     "startMs": 403,
+     "durationMs": 40
+    },
+    {
+     "symbol": "ɛ",
+     "startMs": 453,
+     "durationMs": 50
+    },
+    {
+     "symbol": "m",
+     "startMs": 513,
+     "durationMs": 50
+    },
+    {
+     "symbol": "b",
+     "startMs": 573,
+     "durationMs": 50
+    },
+    {
+     "symbol": "ə",
+     "startMs": 633,
+     "durationMs": 30
+    },
+    {
+     "symbol": "r",
+     "startMs": 673,
+     "durationMs": 210
+    }
+   ]
+  },
+  "musikk": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_musikk.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "m ʉ s ɪ k",
+   "timed": [
+    {
+     "symbol": "m",
+     "startMs": 50,
+     "durationMs": 110
+    },
+    {
+     "symbol": "ʉ",
+     "startMs": 170,
+     "durationMs": 90
+    },
+    {
+     "symbol": "s",
+     "startMs": 270,
+     "durationMs": 110
+    },
+    {
+     "symbol": "ɪ",
+     "startMs": 390,
+     "durationMs": 70
+    },
+    {
+     "symbol": "k",
+     "startMs": 470,
+     "durationMs": 290
+    }
+   ]
+  },
+  "ti": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_ti.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "t iː",
+   "timed": [
+    {
+     "symbol": "t",
+     "startMs": 49,
+     "durationMs": 110
+    },
+    {
+     "symbol": "iː",
+     "startMs": 169,
+     "durationMs": 330
+    }
+   ]
+  },
+  "ni": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_ni.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "n iː",
+   "timed": [
+    {
+     "symbol": "n",
+     "startMs": 50,
+     "durationMs": 170
+    },
+    {
+     "symbol": "iː",
+     "startMs": 230,
+     "durationMs": 310
+    }
+   ]
+  },
+  "vi": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_vi.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "ʋ iː",
+   "timed": [
+    {
+     "symbol": "ʋ",
+     "startMs": 98,
+     "durationMs": 110
+    },
+    {
+     "symbol": "iː",
+     "startMs": 218,
+     "durationMs": 290
+    }
+   ]
+  },
+  "det": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_det.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 91,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "d ",
+   "timed": [
+    {
+     "symbol": "d",
+     "startMs": 74,
+     "durationMs": 150
+    },
+    {
+     "symbol": "",
+     "startMs": 234,
+     "durationMs": 250
+    }
+   ]
+  },
+  "med": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_med.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 84,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "m ",
+   "timed": [
+    {
+     "symbol": "m",
+     "startMs": 40,
+     "durationMs": 170
+    },
+    {
+     "symbol": "",
+     "startMs": 220,
+     "durationMs": 230
+    }
+   ]
+  },
+  "dyr": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_dyr.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 92,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "d yː r",
+   "timed": [
+    {
+     "symbol": "d",
+     "startMs": 103,
+     "durationMs": 150
+    },
+    {
+     "symbol": "yː",
+     "startMs": 263,
+     "durationMs": 130
+    },
+    {
+     "symbol": "r",
+     "startMs": 403,
+     "durationMs": 190
+    }
+   ]
+  },
+  "bok": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_bok.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "b uː k",
+   "timed": [
+    {
+     "symbol": "b",
+     "startMs": 51,
+     "durationMs": 170
+    },
+    {
+     "symbol": "uː",
+     "startMs": 231,
+     "durationMs": 130
+    },
+    {
+     "symbol": "k",
+     "startMs": 371,
+     "durationMs": 290
+    }
+   ]
+  },
+  "god": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_god.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "g uː",
+   "timed": [
+    {
+     "symbol": "g",
+     "startMs": 47,
+     "durationMs": 170
+    },
+    {
+     "symbol": "uː",
+     "startMs": 227,
+     "durationMs": 270
+    }
+   ]
+  },
+  "mor": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_mor.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 98,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "m uː r",
+   "timed": [
+    {
+     "symbol": "m",
+     "startMs": 42,
+     "durationMs": 150
+    },
+    {
+     "symbol": "uː",
+     "startMs": 202,
+     "durationMs": 150
+    },
+    {
+     "symbol": "r",
+     "startMs": 362,
+     "durationMs": 230
+    }
+   ]
+  },
+  "tå": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_taa.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 99,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "t oː",
+   "timed": [
+    {
+     "symbol": "t",
+     "startMs": 46,
+     "durationMs": 110
+    },
+    {
+     "symbol": "oː",
+     "startMs": 166,
+     "durationMs": 250
+    }
+   ]
+  },
+  "båt": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_baat.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 99,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "b oː t",
+   "timed": [
+    {
+     "symbol": "b",
+     "startMs": 43,
+     "durationMs": 190
+    },
+    {
+     "symbol": "oː",
+     "startMs": 243,
+     "durationMs": 70
+    },
+    {
+     "symbol": "t",
+     "startMs": 323,
+     "durationMs": 310
+    }
+   ]
+  },
+  "sål": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_saal.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 98,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "s oː l",
+   "timed": [
+    {
+     "symbol": "s",
+     "startMs": 40,
+     "durationMs": 190
+    },
+    {
+     "symbol": "oː",
+     "startMs": 240,
+     "durationMs": 130
+    },
+    {
+     "symbol": "l",
+     "startMs": 380,
+     "durationMs": 190
+    }
+   ]
+  },
+  "tog": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_tog.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "t oː g",
+   "timed": [
+    {
+     "symbol": "t",
+     "startMs": 46,
+     "durationMs": 110
+    },
+    {
+     "symbol": "oː",
+     "startMs": 166,
+     "durationMs": 190
+    },
+    {
+     "symbol": "g",
+     "startMs": 366,
+     "durationMs": 190
+    }
+   ]
+  },
+  "kopp": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_kopp.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "k ɔ p",
+   "timed": [
+    {
+     "symbol": "k",
+     "startMs": 22,
+     "durationMs": 110
+    },
+    {
+     "symbol": "ɔ",
+     "startMs": 142,
+     "durationMs": 90
+    },
+    {
+     "symbol": "p",
+     "startMs": 242,
+     "durationMs": 310
+    }
+   ]
+  },
+  "ost": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_ost.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": " s t",
+   "timed": [
+    {
+     "symbol": "",
+     "startMs": 35,
+     "durationMs": 150
+    },
+    {
+     "symbol": "s",
+     "startMs": 195,
+     "durationMs": 130
+    },
+    {
+     "symbol": "t",
+     "startMs": 335,
+     "durationMs": 230
+    }
+   ]
+  },
+  "hva": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_hva.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 99,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "ʋ ",
+   "timed": [
+    {
+     "symbol": "ʋ",
+     "startMs": 82,
+     "durationMs": 130
+    },
+    {
+     "symbol": "",
+     "startMs": 222,
+     "durationMs": 290
+    }
+   ]
+  },
+  "hvor": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_hvor.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 97,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "ʋ ʊ r",
+   "timed": [
+    {
+     "symbol": "ʋ",
+     "startMs": 42,
+     "durationMs": 210
+    },
+    {
+     "symbol": "ʊ",
+     "startMs": 262,
+     "durationMs": 50
+    },
+    {
+     "symbol": "r",
+     "startMs": 322,
+     "durationMs": 270
+    }
+   ]
+  },
+  "hvem": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_hvem.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 99,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "ʋ ɛ m",
+   "timed": [
+    {
+     "symbol": "ʋ",
+     "startMs": 100,
+     "durationMs": 110
+    },
+    {
+     "symbol": "ɛ",
+     "startMs": 220,
+     "durationMs": 50
+    },
+    {
+     "symbol": "m",
+     "startMs": 280,
+     "durationMs": 270
+    }
+   ]
+  },
+  "hvit": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_hvit.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "ʋ iː t",
+   "timed": [
+    {
+     "symbol": "ʋ",
+     "startMs": 50,
+     "durationMs": 170
+    },
+    {
+     "symbol": "iː",
+     "startMs": 230,
+     "durationMs": 110
+    },
+    {
+     "symbol": "t",
+     "startMs": 350,
+     "durationMs": 330
+    }
+   ]
+  },
+  "hjelp": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_hjelp.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "j ɛ l p",
+   "timed": [
+    {
+     "symbol": "j",
+     "startMs": 40,
+     "durationMs": 180
+    },
+    {
+     "symbol": "ɛ",
+     "startMs": 230,
+     "durationMs": 40
+    },
+    {
+     "symbol": "l",
+     "startMs": 280,
+     "durationMs": 90
+    },
+    {
+     "symbol": "p",
+     "startMs": 380,
+     "durationMs": 270
+    }
+   ]
+  },
+  "gi": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_gi.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "j iː",
+   "timed": [
+    {
+     "symbol": "j",
+     "startMs": 40,
+     "durationMs": 200
+    },
+    {
+     "symbol": "iː",
+     "startMs": 250,
+     "durationMs": 260
+    }
+   ]
+  },
+  "gjest": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_gjest.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "j ɛ s t",
+   "timed": [
+    {
+     "symbol": "j",
+     "startMs": 40,
+     "durationMs": 180
+    },
+    {
+     "symbol": "ɛ",
+     "startMs": 230,
+     "durationMs": 50
+    },
+    {
+     "symbol": "s",
+     "startMs": 290,
+     "durationMs": 140
+    },
+    {
+     "symbol": "t",
+     "startMs": 440,
+     "durationMs": 210
+    }
+   ]
+  },
+  "kveld": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_kveld.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "k ʋ ɛ l",
+   "timed": [
+    {
+     "symbol": "k",
+     "startMs": 30,
+     "durationMs": 110
+    },
+    {
+     "symbol": "ʋ",
+     "startMs": 150,
+     "durationMs": 90
+    },
+    {
+     "symbol": "ɛ",
+     "startMs": 250,
+     "durationMs": 50
+    },
+    {
+     "symbol": "l",
+     "startMs": 310,
+     "durationMs": 290
+    }
+   ]
+  },
+  "sand": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_sand.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "s ɑ n",
+   "timed": [
+    {
+     "symbol": "s",
+     "startMs": 40,
+     "durationMs": 190
+    },
+    {
+     "symbol": "ɑ",
+     "startMs": 240,
+     "durationMs": 70
+    },
+    {
+     "symbol": "n",
+     "startMs": 320,
+     "durationMs": 230
+    }
+   ]
+  },
+  "barnet": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_barnet.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 97,
+   "tone": 1,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "b ɑː ɳ ə",
+   "timed": [
+    {
+     "symbol": "b",
+     "startMs": 42,
+     "durationMs": 170
+    },
+    {
+     "symbol": "ɑː",
+     "startMs": 222,
+     "durationMs": 170
+    },
+    {
+     "symbol": "ɳ",
+     "startMs": 402,
+     "durationMs": 130
+    },
+    {
+     "symbol": "ə",
+     "startMs": 542,
+     "durationMs": 170
+    }
+   ]
+  },
+  "og": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_og.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 99,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "oː",
+   "timed": [
+    {
+     "symbol": "oː",
+     "startMs": 28,
+     "durationMs": 370
+    }
+   ]
+  },
+  "tolv": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_tolv.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "t ɔ l",
+   "timed": [
+    {
+     "symbol": "t",
+     "startMs": 40,
+     "durationMs": 150
+    },
+    {
+     "symbol": "ɔ",
+     "startMs": 200,
+     "durationMs": 50
+    },
+    {
+     "symbol": "l",
+     "startMs": 260,
+     "durationMs": 220
+    }
+   ]
+  },
+  "halv": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_halv.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "h ɑ l",
+   "timed": [
+    {
+     "symbol": "h",
+     "startMs": 30,
+     "durationMs": 150
+    },
+    {
+     "symbol": "ɑ",
+     "startMs": 190,
+     "durationMs": 90
+    },
+    {
+     "symbol": "l",
+     "startMs": 290,
+     "durationMs": 230
+    }
+   ]
+  },
+  "bord": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_bord.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 98,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "b uː r",
+   "timed": [
+    {
+     "symbol": "b",
+     "startMs": 43,
+     "durationMs": 170
+    },
+    {
+     "symbol": "uː",
+     "startMs": 223,
+     "durationMs": 130
+    },
+    {
+     "symbol": "r",
+     "startMs": 363,
+     "durationMs": 210
+    }
+   ]
+  },
+  "gård": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_gaard.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 98,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "g oː r",
+   "timed": [
+    {
+     "symbol": "g",
+     "startMs": 98,
+     "durationMs": 130
+    },
+    {
+     "symbol": "oː",
+     "startMs": 238,
+     "durationMs": 130
+    },
+    {
+     "symbol": "r",
+     "startMs": 378,
+     "durationMs": 210
+    }
+   ]
+  },
+  "kjøre": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_kjo_re.wav",
+   "voice": "nb-NO-IselinNeural",
+   "accuracy": 99,
+   "tone": 2,
+   "measure": {
+    "onset": 4.73,
+    "post": 0.4,
+    "score": 4.33,
+    "tone": 2
+   },
+   "toneChecked": true,
+   "sounds": "ç øː r ə",
+   "timed": [
+    {
+     "symbol": "ç",
+     "startMs": 32,
+     "durationMs": 210
+    },
+    {
+     "symbol": "øː",
+     "startMs": 252,
+     "durationMs": 170
+    },
+    {
+     "symbol": "r",
+     "startMs": 432,
+     "durationMs": 90
+    },
+    {
+     "symbol": "ə",
+     "startMs": 532,
+     "durationMs": 190
+    }
+   ]
+  },
+  "kirke": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_unsure"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_kirke.wav",
+   "voice": "nb-NO-IselinNeural",
+   "accuracy": 100,
+   "tone": 2,
+   "measure": {
+    "onset": 4.8,
+    "post": -0.93,
+    "score": 5.73,
+    "tone": 2
+   },
+   "toneChecked": true,
+   "sounds": "ç ɪ r k ə",
+   "timed": [
+    {
+     "symbol": "ç",
+     "startMs": 28,
+     "durationMs": 200
+    },
+    {
+     "symbol": "ɪ",
+     "startMs": 238,
+     "durationMs": 40
+    },
+    {
+     "symbol": "r",
+     "startMs": 288,
+     "durationMs": 110
+    },
+    {
+     "symbol": "k",
+     "startMs": 408,
+     "durationMs": 90
+    },
+    {
+     "symbol": "ə",
+     "startMs": 508,
+     "durationMs": 190
+    }
+   ]
+  },
+  "tjue": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "not_aligned"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "not_aligned"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "not_aligned"
+    }
+   ]
+  },
+  "kjøpe": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_kjo_pe.wav",
+   "voice": "nb-NO-IselinNeural",
+   "accuracy": 98,
+   "tone": 2,
+   "measure": {
+    "onset": 4.29,
+    "post": -0.39,
+    "score": 4.68,
+    "tone": 2
+   },
+   "toneChecked": true,
+   "sounds": "ç øː p ə",
+   "timed": [
+    {
+     "symbol": "ç",
+     "startMs": 23,
+     "durationMs": 210
+    },
+    {
+     "symbol": "øː",
+     "startMs": 243,
+     "durationMs": 170
+    },
+    {
+     "symbol": "p",
+     "startMs": 423,
+     "durationMs": 90
+    },
+    {
+     "symbol": "ə",
+     "startMs": 523,
+     "durationMs": 210
+    }
+   ]
+  },
+  "kjære": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_kjaere.wav",
+   "voice": "nb-NO-IselinNeural",
+   "accuracy": 99,
+   "tone": 2,
+   "measure": {
+    "onset": 3.68,
+    "post": 1.07,
+    "score": 2.6,
+    "tone": 2
+   },
+   "toneChecked": true,
+   "sounds": "ç æː r ə",
+   "timed": [
+    {
+     "symbol": "ç",
+     "startMs": 38,
+     "durationMs": 170
+    },
+    {
+     "symbol": "æː",
+     "startMs": 218,
+     "durationMs": 170
+    },
+    {
+     "symbol": "r",
+     "startMs": 398,
+     "durationMs": 110
+    },
+    {
+     "symbol": "ə",
+     "startMs": 518,
+     "durationMs": 170
+    }
+   ]
+  },
+  "skjære": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "tone_unsure"
+    }
+   ]
+  },
+  "kjenne": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_unsure"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_kjenne.wav",
+   "voice": "nb-NO-IselinNeural",
+   "accuracy": 94,
+   "tone": 2,
+   "measure": {
+    "onset": 4.04,
+    "post": 0.18,
+    "score": 3.86,
+    "tone": 2
+   },
+   "toneChecked": true,
+   "sounds": "ç ɛ n ə",
+   "timed": [
+    {
+     "symbol": "ç",
+     "startMs": 27,
+     "durationMs": 210
+    },
+    {
+     "symbol": "ɛ",
+     "startMs": 247,
+     "durationMs": 70
+    },
+    {
+     "symbol": "n",
+     "startMs": 327,
+     "durationMs": 170
+    },
+    {
+     "symbol": "ə",
+     "startMs": 507,
+     "durationMs": 170
+    }
+   ]
+  },
+  "skjenne": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_unsure"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_skjenne.wav",
+   "voice": "nb-NO-IselinNeural",
+   "accuracy": 70,
+   "tone": 2,
+   "measure": {
+    "onset": 3.83,
+    "post": 0.32,
+    "score": 3.51,
+    "tone": 2
+   },
+   "toneChecked": true,
+   "sounds": "ʃ ɛ n ə",
+   "timed": [
+    {
+     "symbol": "ʃ",
+     "startMs": 32,
+     "durationMs": 210
+    },
+    {
+     "symbol": "ɛ",
+     "startMs": 252,
+     "durationMs": 70
+    },
+    {
+     "symbol": "n",
+     "startMs": 332,
+     "durationMs": 170
+    },
+    {
+     "symbol": "ə",
+     "startMs": 512,
+     "durationMs": 190
+    }
+   ]
+  },
+  "kjeve": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    }
+   ]
+  },
+  "skjeve": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    }
+   ]
+  },
+  "skjorte": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_unsure"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_skjorte.wav",
+   "voice": "nb-NO-IselinNeural",
+   "accuracy": 96,
+   "tone": 2,
+   "measure": {
+    "onset": 5.04,
+    "post": -0.56,
+    "score": 5.6,
+    "tone": 2
+   },
+   "toneChecked": true,
+   "sounds": "ʃ ʊ ʈ ə",
+   "timed": [
+    {
+     "symbol": "ʃ",
+     "startMs": 23,
+     "durationMs": 170
+    },
+    {
+     "symbol": "ʊ",
+     "startMs": 203,
+     "durationMs": 90
+    },
+    {
+     "symbol": "ʈ",
+     "startMs": 303,
+     "durationMs": 110
+    },
+    {
+     "symbol": "ə",
+     "startMs": 423,
+     "durationMs": 250
+    }
+   ]
+  },
+  "Oslo": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_Oslo.wav",
+   "voice": "nb-NO-IselinNeural",
+   "accuracy": 100,
+   "tone": 2,
+   "measure": {
+    "onset": 4.82,
+    "post": -2.11,
+    "score": 6.93,
+    "tone": 2
+   },
+   "toneChecked": true,
+   "sounds": "ʊ ʃ l ʊ",
+   "timed": [
+    {
+     "symbol": "ʊ",
+     "startMs": 33,
+     "durationMs": 170
+    },
+    {
+     "symbol": "ʃ",
+     "startMs": 213,
+     "durationMs": 130
+    },
+    {
+     "symbol": "l",
+     "startMs": 353,
+     "durationMs": 90
+    },
+    {
+     "symbol": "ʊ",
+     "startMs": 453,
+     "durationMs": 190
+    }
+   ]
+  },
+  "kanskje": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_unsure"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_kanskje.wav",
+   "voice": "nb-NO-IselinNeural",
+   "accuracy": 98,
+   "tone": 2,
+   "measure": {
+    "onset": 4.14,
+    "post": -1.04,
+    "score": 5.18,
+    "tone": 2
+   },
+   "toneChecked": true,
+   "sounds": "k ɑ n ʃ ə",
+   "timed": [
+    {
+     "symbol": "k",
+     "startMs": 45,
+     "durationMs": 110
+    },
+    {
+     "symbol": "ɑ",
+     "startMs": 165,
+     "durationMs": 70
+    },
+    {
+     "symbol": "n",
+     "startMs": 245,
+     "durationMs": 110
+    },
+    {
+     "symbol": "ʃ",
+     "startMs": 365,
+     "durationMs": 130
+    },
+    {
+     "symbol": "ə",
+     "startMs": 505,
+     "durationMs": 170
+    }
+   ]
+  },
+  "mange": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_unsure"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    }
+   ]
+  },
+  "penger": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_penger.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 96,
+   "tone": 2,
+   "measure": {
+    "onset": 4.28,
+    "post": 0.42,
+    "score": 3.86,
+    "tone": 2
+   },
+   "toneChecked": true,
+   "sounds": "p ɛ ŋ ə r",
+   "timed": [
+    {
+     "symbol": "p",
+     "startMs": 62,
+     "durationMs": 30
+    },
+    {
+     "symbol": "ɛ",
+     "startMs": 102,
+     "durationMs": 70
+    },
+    {
+     "symbol": "ŋ",
+     "startMs": 182,
+     "durationMs": 230
+    },
+    {
+     "symbol": "ə",
+     "startMs": 422,
+     "durationMs": 90
+    },
+    {
+     "symbol": "r",
+     "startMs": 522,
+     "durationMs": 170
+    }
+   ]
+  },
+  "ingen": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "not_measured"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "tone_unsure"
+    }
+   ]
+  },
+  "tenke": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "tone_unsure"
+    }
+   ]
+  },
+  "synge": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_synge.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 79,
+   "tone": 2,
+   "measure": {
+    "onset": 3.99,
+    "post": -1.98,
+    "score": 5.98,
+    "tone": 2
+   },
+   "toneChecked": true,
+   "sounds": "s ʏ ŋ ə",
+   "timed": [
+    {
+     "symbol": "s",
+     "startMs": 80,
+     "durationMs": 130
+    },
+    {
+     "symbol": "ʏ",
+     "startMs": 220,
+     "durationMs": 50
+    },
+    {
+     "symbol": "ŋ",
+     "startMs": 280,
+     "durationMs": 210
+    },
+    {
+     "symbol": "ə",
+     "startMs": 500,
+     "durationMs": 210
+    }
+   ]
+  },
+  "første": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_unsure"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_fo_rste.wav",
+   "voice": "nb-NO-IselinNeural",
+   "accuracy": 99,
+   "tone": 2,
+   "measure": {
+    "onset": 6.12,
+    "post": -1.55,
+    "score": 7.67,
+    "tone": 2
+   },
+   "toneChecked": true,
+   "sounds": "f œ ʂ ʈ ə",
+   "timed": [
+    {
+     "symbol": "f",
+     "startMs": 38,
+     "durationMs": 170
+    },
+    {
+     "symbol": "œ",
+     "startMs": 218,
+     "durationMs": 90
+    },
+    {
+     "symbol": "ʂ",
+     "startMs": 318,
+     "durationMs": 150
+    },
+    {
+     "symbol": "ʈ",
+     "startMs": 478,
+     "durationMs": 70
+    },
+    {
+     "symbol": "ə",
+     "startMs": 558,
+     "durationMs": 170
+    }
+   ]
+  },
+  "ærlig": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_unsure"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "not_measured"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    }
+   ]
+  },
+  "dårlig": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "tone_unsure"
+    }
+   ]
+  },
+  "alle": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "not_measured"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "not_measured"
+    }
+   ]
+  },
+  "fire": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    }
+   ]
+  },
+  "prøve": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    }
+   ]
+  },
+  "rose": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_rose.wav",
+   "voice": "nb-NO-IselinNeural",
+   "accuracy": 98,
+   "tone": 2,
+   "measure": {
+    "onset": 3.08,
+    "post": -0.54,
+    "score": 3.62,
+    "tone": 2
+   },
+   "toneChecked": true,
+   "sounds": "r uː s ə",
+   "timed": [
+    {
+     "symbol": "r",
+     "startMs": 50,
+     "durationMs": 170
+    },
+    {
+     "symbol": "uː",
+     "startMs": 230,
+     "durationMs": 130
+    },
+    {
+     "symbol": "s",
+     "startMs": 370,
+     "durationMs": 150
+    },
+    {
+     "symbol": "ə",
+     "startMs": 530,
+     "durationMs": 170
+    }
+   ]
+  },
+  "gjøre": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    }
+   ]
+  },
+  "gjerne": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    }
+   ]
+  },
+  "eplet": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    }
+   ]
+  },
+  "viktig": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_viktig.wav",
+   "voice": "nb-NO-IselinNeural",
+   "accuracy": 100,
+   "tone": 2,
+   "measure": {
+    "onset": 3.61,
+    "post": -0.13,
+    "score": 3.74,
+    "tone": 2
+   },
+   "toneChecked": true,
+   "sounds": "ʋ ɪ k t ɪ",
+   "timed": [
+    {
+     "symbol": "ʋ",
+     "startMs": 21,
+     "durationMs": 170
+    },
+    {
+     "symbol": "ɪ",
+     "startMs": 201,
+     "durationMs": 70
+    },
+    {
+     "symbol": "k",
+     "startMs": 281,
+     "durationMs": 110
+    },
+    {
+     "symbol": "t",
+     "startMs": 401,
+     "durationMs": 50
+    },
+    {
+     "symbol": "ɪ",
+     "startMs": 461,
+     "durationMs": 250
+    }
+   ]
+  },
+  "hyggelig": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "not_measured"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_hyggelig.wav",
+   "voice": "nb-NO-PernilleNeural",
+   "accuracy": 98,
+   "tone": 2,
+   "measure": {
+    "onset": 3.5,
+    "post": -1.69,
+    "score": 5.2,
+    "tone": 2
+   },
+   "toneChecked": true,
+   "sounds": "h ʏ g ə l ɪ",
+   "timed": [
+    {
+     "symbol": "h",
+     "startMs": 46,
+     "durationMs": 100
+    },
+    {
+     "symbol": "ʏ",
+     "startMs": 156,
+     "durationMs": 60
+    },
+    {
+     "symbol": "g",
+     "startMs": 226,
+     "durationMs": 150
+    },
+    {
+     "symbol": "ə",
+     "startMs": 386,
+     "durationMs": 50
+    },
+    {
+     "symbol": "l",
+     "startMs": 446,
+     "durationMs": 70
+    },
+    {
+     "symbol": "ɪ",
+     "startMs": 526,
+     "durationMs": 190
+    }
+   ]
+  },
+  "Karl": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_Karl.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "k ɑː ɭ",
+   "timed": [
+    {
+     "symbol": "k",
+     "startMs": 20,
+     "durationMs": 130
+    },
+    {
+     "symbol": "ɑː",
+     "startMs": 160,
+     "durationMs": 170
+    },
+    {
+     "symbol": "ɭ",
+     "startMs": 340,
+     "durationMs": 150
+    }
+   ]
+  },
+  "tjern": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_tjern.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "ç æː ɳ",
+   "timed": [
+    {
+     "symbol": "ç",
+     "startMs": 30,
+     "durationMs": 190
+    },
+    {
+     "symbol": "æː",
+     "startMs": 230,
+     "durationMs": 150
+    },
+    {
+     "symbol": "ɳ",
+     "startMs": 390,
+     "durationMs": 210
+    }
+   ]
+  },
+  "fra": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_fra.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "f r ",
+   "timed": [
+    {
+     "symbol": "f",
+     "startMs": 48,
+     "durationMs": 170
+    },
+    {
+     "symbol": "r",
+     "startMs": 228,
+     "durationMs": 110
+    },
+    {
+     "symbol": "",
+     "startMs": 348,
+     "durationMs": 270
+    }
+   ]
+  },
+  "toget": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_toget.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 100,
+   "tone": 1,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "t oː g ə",
+   "timed": [
+    {
+     "symbol": "t",
+     "startMs": 40,
+     "durationMs": 130
+    },
+    {
+     "symbol": "oː",
+     "startMs": 180,
+     "durationMs": 190
+    },
+    {
+     "symbol": "g",
+     "startMs": 380,
+     "durationMs": 110
+    },
+    {
+     "symbol": "ə",
+     "startMs": 500,
+     "durationMs": 170
+    }
+   ]
+  },
+  "landet": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_landet.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 96,
+   "tone": 1,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "l ɑ n ə",
+   "timed": [
+    {
+     "symbol": "l",
+     "startMs": 50,
+     "durationMs": 190
+    },
+    {
+     "symbol": "ɑ",
+     "startMs": 250,
+     "durationMs": 50
+    },
+    {
+     "symbol": "n",
+     "startMs": 310,
+     "durationMs": 210
+    },
+    {
+     "symbol": "ə",
+     "startMs": 530,
+     "durationMs": 190
+    }
+   ]
+  },
+  "farlig": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_unsure"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_farlig.wav",
+   "voice": "nb-NO-IselinNeural",
+   "accuracy": 100,
+   "tone": 2,
+   "measure": {
+    "onset": 3.65,
+    "post": 0.04,
+    "score": 3.61,
+    "tone": 2
+   },
+   "toneChecked": true,
+   "sounds": "f ɑː ɭ ɪ",
+   "timed": [
+    {
+     "symbol": "f",
+     "startMs": 39,
+     "durationMs": 210
+    },
+    {
+     "symbol": "ɑː",
+     "startMs": 259,
+     "durationMs": 170
+    },
+    {
+     "symbol": "ɭ",
+     "startMs": 439,
+     "durationMs": 90
+    },
+    {
+     "symbol": "ɪ",
+     "startMs": 539,
+     "durationMs": 210
+    }
+   ]
+  },
+  "perle": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "tone_mismatch"
+    }
+   ]
+  },
+  "y": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "not_heard"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "rejected",
+     "reason": "not_heard"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "status": "rejected",
+     "reason": "not_heard"
+    }
+   ]
+  },
+  "æ": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "rejected",
+     "reason": "not_heard"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_ae.wav",
+   "voice": "nb-NO-PernilleNeural",
+   "accuracy": 100,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": "æː",
+   "timed": [
+    {
+     "symbol": "æː",
+     "startMs": 40,
+     "durationMs": 340
+    }
+   ]
+  },
+  "å": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "status": "ok",
+     "reason": null
+    }
+   ],
+   "file": "w_aa.wav",
+   "voice": "nb-NO-FinnNeural",
+   "accuracy": 98,
+   "tone": null,
+   "measure": null,
+   "toneChecked": false,
+   "sounds": null,
+   "timed": [
+    {
+     "symbol": "",
+     "startMs": 28,
+     "durationMs": 370
+    }
+   ]
+  }
+ },
+ "frames": {
+  "bønder": {
+   "status": "ok",
+   "reason": null,
+   "file": "f_bo_nder.wav",
+   "voice": "nb-NO-PernilleNeural",
+   "sentence": "Nå sier jeg bønder igjen.",
+   "tone": 1
+  },
+  "bønner": {
+   "status": "ok",
+   "reason": null,
+   "file": "f_bo_nner.wav",
+   "voice": "nb-NO-PernilleNeural",
+   "sentence": "Nå sier jeg bønner igjen.",
+   "tone": 2
+  },
+  "hjemmet": {
+   "status": "ok",
+   "reason": null,
+   "file": "f_hjemmet.wav",
+   "voice": "nb-NO-PernilleNeural",
+   "sentence": "Nå sier jeg hjemmet igjen.",
+   "tone": 1
+  },
+  "hjemme": {
+   "status": "ok",
+   "reason": null,
+   "file": "f_hjemme.wav",
+   "voice": "nb-NO-PernilleNeural",
+   "sentence": "Nå sier jeg hjemme igjen.",
+   "tone": 2
+  }
+ },
+ "extra": {
+  "p_har_du.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": "har du det er"
+    }
+   ],
+   "file": "p_har_du.wav",
+   "voice": "nb-NO-FinnNeural",
+   "heard": "har du det er"
+  },
+  "p_er_snill.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": "er snill det er ennå ikke så langt at man kan forutse det"
+    }
+   ],
+   "file": "p_er_snill.wav",
+   "voice": "nb-NO-FinnNeural",
+   "heard": "er snill det er ennå ikke så langt at man kan forutse det"
+  },
+  "p_for_sent.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": "for sent det er ikke sant et det er ikke noe vi kan gjøre for det hele i dag"
+    }
+   ],
+   "file": "p_for_sent.wav",
+   "voice": "nb-NO-FinnNeural",
+   "heard": "for sent det er ikke sant et det er ikke noe vi kan gjøre for det hele i dag"
+  },
+  "p_hvor_er_du.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": "hvor er du du"
+    }
+   ],
+   "file": "p_hvor_er_du.wav",
+   "voice": "nb-NO-FinnNeural",
+   "heard": "hvor er du du"
+  },
+  "l_a.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": "a ja"
+    }
+   ],
+   "file": "l_a.wav",
+   "voice": "nb-NO-FinnNeural",
+   "heard": "a ja"
+  },
+  "l_b.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": "b ja"
+    }
+   ],
+   "file": "l_b.wav",
+   "voice": "nb-NO-FinnNeural",
+   "heard": "b ja"
+  },
+  "l_c.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": "se"
+    }
+   ],
+   "file": "l_c.wav",
+   "voice": "nb-NO-FinnNeural",
+   "heard": "se"
+  },
+  "l_d.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": "det"
+    }
+   ],
+   "file": "l_d.wav",
+   "voice": "nb-NO-FinnNeural",
+   "heard": "det"
+  },
+  "l_e.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": ""
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "heard": "e ja"
+    }
+   ],
+   "file": "l_e.wav",
+   "voice": "nb-NO-PernilleNeural",
+   "heard": "e ja"
+  },
+  "l_f.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": "f det er ikke noe"
+    }
+   ],
+   "file": "l_f.wav",
+   "voice": "nb-NO-FinnNeural",
+   "heard": "f det er ikke noe"
+  },
+  "l_g.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": "g ja det er"
+    }
+   ],
+   "file": "l_g.wav",
+   "voice": "nb-NO-FinnNeural",
+   "heard": "g ja det er"
+  },
+  "l_h.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": "hå og"
+    }
+   ],
+   "file": "l_h.wav",
+   "voice": "nb-NO-FinnNeural",
+   "heard": "hå og"
+  },
+  "l_i.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": "i i"
+    }
+   ],
+   "file": "l_i.wav",
+   "voice": "nb-NO-FinnNeural",
+   "heard": "i i"
+  },
+  "l_j.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": "jeh"
+    }
+   ],
+   "file": "l_j.wav",
+   "voice": "nb-NO-FinnNeural",
+   "heard": "jeh"
+  },
+  "l_k.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": "k og og og og"
+    }
+   ],
+   "file": "l_k.wav",
+   "voice": "nb-NO-FinnNeural",
+   "heard": "k og og og og"
+  },
+  "l_l.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": "l"
+    }
+   ],
+   "file": "l_l.wav",
+   "voice": "nb-NO-FinnNeural",
+   "heard": "l"
+  },
+  "l_m.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": "m hm"
+    }
+   ],
+   "file": "l_m.wav",
+   "voice": "nb-NO-FinnNeural",
+   "heard": "m hm"
+  },
+  "l_n.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": "n"
+    }
+   ],
+   "file": "l_n.wav",
+   "voice": "nb-NO-FinnNeural",
+   "heard": "n"
+  },
+  "l_o.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": "o og"
+    }
+   ],
+   "file": "l_o.wav",
+   "voice": "nb-NO-FinnNeural",
+   "heard": "o og"
+  },
+  "l_p.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": "p ja"
+    }
+   ],
+   "file": "l_p.wav",
+   "voice": "nb-NO-FinnNeural",
+   "heard": "p ja"
+  },
+  "l_q.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": "ku du"
+    }
+   ],
+   "file": "l_q.wav",
+   "voice": "nb-NO-FinnNeural",
+   "heard": "ku du"
+  },
+  "l_r.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": "r"
+    }
+   ],
+   "file": "l_r.wav",
+   "voice": "nb-NO-FinnNeural",
+   "heard": "r"
+  },
+  "l_s.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": "s viss"
+    }
+   ],
+   "file": "l_s.wav",
+   "voice": "nb-NO-FinnNeural",
+   "heard": "s viss"
+  },
+  "l_t.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": "t det"
+    }
+   ],
+   "file": "l_t.wav",
+   "voice": "nb-NO-FinnNeural",
+   "heard": "t det"
+  },
+  "l_u.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": "u det er ikke noe annet enn at jeg er glad i deg"
+    }
+   ],
+   "file": "l_u.wav",
+   "voice": "nb-NO-FinnNeural",
+   "heard": "u det er ikke noe annet enn at jeg er glad i deg"
+  },
+  "l_v.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": "ved ja"
+    }
+   ],
+   "file": "l_v.wav",
+   "voice": "nb-NO-FinnNeural",
+   "heard": "ved ja"
+  },
+  "l_w.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": "w ulve ja"
+    }
+   ],
+   "file": "l_w.wav",
+   "voice": "nb-NO-FinnNeural",
+   "heard": "w ulve ja"
+  },
+  "l_x.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": "x seks vær så god"
+    }
+   ],
+   "file": "l_x.wav",
+   "voice": "nb-NO-FinnNeural",
+   "heard": "x seks vær så god"
+  },
+  "l_y.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": "i i"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "heard": "i de"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "heard": "i"
+    }
+   ]
+  },
+  "l_z.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": "sett"
+    }
+   ],
+   "file": "l_z.wav",
+   "voice": "nb-NO-FinnNeural",
+   "heard": "sett"
+  },
+  "l_ae.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": "ah"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "heard": "jeg"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "heard": "a ja"
+    }
+   ]
+  },
+  "l_o_.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": "ø dø"
+    }
+   ],
+   "file": "l_o_.wav",
+   "voice": "nb-NO-FinnNeural",
+   "heard": "ø dø"
+  },
+  "l_aa.wav": {
+   "tries": [
+    {
+     "voice": "nb-NO-FinnNeural",
+     "heard": "og og"
+    },
+    {
+     "voice": "nb-NO-PernilleNeural",
+     "heard": "og"
+    },
+    {
+     "voice": "nb-NO-IselinNeural",
+     "heard": "og"
+    }
+   ]
+  }
+ }
+}

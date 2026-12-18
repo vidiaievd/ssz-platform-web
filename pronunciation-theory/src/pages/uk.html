@@ -1,0 +1,801 @@
+<main id="vokaler" hidden>
+  <div class="wrap">
+    <h1>Голосні: нові звуки й довгота</h1>
+    <p class="lead">У норвезькій дев'ять голосних літер: a, e, i, o, u, y, æ, ø, å. Звуків y, u, ø та æ як окремих голосних в українській і російській немає — їх треба ставити заново. А майже кожен наголошений голосний буває довгим або коротким, і від цього змінюється слово: <i lang="nb">tak</i> — «дах», <i lang="nb">takk</i> — «дякую».</p>
+    <div class="sum">
+      <p><b>Коротко</b></p>
+      <p><b lang="nb">y</b> — язик як для «і», губи як для «у».</p>
+      <p><b lang="nb">u</b> — між «у» та «ю»: язик посередині рота. Українське «у» норвезькою пишеться <b lang="nb">o</b>.</p>
+      <p><b lang="nb">ø</b> — язик як для «е», губи округлені.</p>
+      <p><b lang="nb">æ</b> — ширше за «е», майже «а». Так само часто звучить <b lang="nb">e</b> перед <b lang="nb">r</b>: <i lang="nb">er, her</i>.</p>
+      <p><b>Довге e</b> — вужче за українське «е», ближче до «і».</p>
+      <p><b>Довгий голосний</b> у півтора-два рази довший за короткий. Після короткого голосного тягнеться приголосний.</p>
+      <p class="small">Позначки біля тем: <span class="mark ok">з оцінкою</span> — у сеансі вимови й у тренажері читання машина оцінює цей звук; <span class="mark ear">порівняйте на слух</span> — поки не оцінює, порівнюйте себе зі зразком.</p>
+    </div>
+  </div>
+  <section class="band" aria-label="Карта рота: норвезькі голосні й типові помилки">
+    <div class="wrap">
+      <div class="two">
+        <div class="card"><svg id="vmap2" viewBox="0 0 360 270" role="img" aria-label="Карта рота: норвезькі голосні кольором, українські й російські сірим"></svg></div>
+        <div>
+          <p style="font-weight:600;margin-bottom:6px">Карта рота: де язик і які губи. Кольором — норвезькі голосні, сірим — українські й російські. Виберіть звук: прозвучить слово, а стрілка покаже, куди веде звичка.</p>
+          <p class="small">Ліворуч — язик спереду, праворуч — позаду. Угорі рот майже закритий, унизу відкритий. Кружечок — губи округлені, крапка — ні. Схема, а не вимір.</p>
+          <div class="row" role="group" aria-label="Звук на карті" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">
+            <button class="vk" data-k="y" lang="nb" aria-pressed="true">y</button><button class="vk" data-k="u" lang="nb" aria-pressed="false">u</button><button class="vk" data-k="ø" lang="nb" aria-pressed="false">ø</button><button class="vk" data-k="æ" lang="nb" aria-pressed="false">æ</button><button class="vk" data-k="e" lang="nb" aria-pressed="false" aria-label="довге e">eː</button>
+          </div>
+          <div class="vpanel" id="vpanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="col">
+    <h2>1. y — «і» круглими губами<span class="mark part">з оцінкою · у частині слів</span></h2>
+    <p>Скажіть довге «і». Не рухаючи язиком, округліть губи й трохи витягніть їх уперед, як для «у». Вийде <i lang="nb">y</i>. Язик лишається спереду й високо — змінюються тільки губи.</p>
+    <p class="words"><button class="say" data-w="by" lang="nb">by</button><button class="say" data-w="lys" lang="nb">lys</button><button class="say" data-w="ny" lang="nb">ny</button><button class="say" data-w="nytt" lang="nb">nytt</button> <span class="gloss">місто · світло · новий · нове (коротке y)</span></p>
+    <p>Послухайте драбинку: спершу округлюються губи, потім язик іде назад.</p>
+    <p class="words"><button class="say" data-w="lin" lang="nb">lin</button> <span class="mut">→ губи круглі →</span> <button class="say" data-w="lyn" lang="nb">lyn</button> <span class="mut">→ язик у середину →</span> <button class="say" data-w="lun" lang="nb">lun</button></p>
+    <p class="small">льон · блискавка · затишний</p>
+    <div class="err">
+      <p><b>Помилка.</b> Україномовні частіше кажуть «і»: губи не округлюються. Російськомовні часто кажуть «ю» або «у»: разом із губами язик іде назад, і <i lang="nb">by</i> звучить як «бю».</p>
+      <p><span class="lab">з акцентом</span><button class="acc" data-a="r_by.wav">бю <small>рос.</small></button><button class="acc" data-a="u_by.wav">бі <small>укр.</small></button><button class="acc" data-a="r_lys.wav">люс <small>рос.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">Машина оцінює y не в усіх словах: у частині слів вона сама плутає його з i та u. Де оцінки немає, порівнюйте на слух.</p>
+
+    <h2>2. u — між «у» та «ю»<span class="mark ok">з оцінкою</span></h2>
+    <p>Норвезьке <i lang="nb">u</i> — не українське «у». Язик посередині рота: не спереду, як для «і», і не позаду, як для «у». Губи округлені й зближені в маленьке кільце, але не витягнуті трубочкою. Допомагає «ю» без «й» на початку.</p>
+    <p class="words"><button class="say" data-w="du" lang="nb">du</button><button class="say" data-w="hus" lang="nb">hus</button><button class="say" data-w="ut" lang="nb">ut</button><button class="say" data-w="bru" lang="nb">bru</button><button class="say" data-w="hund" lang="nb">hund</button> <span class="gloss">ти · дім · назовні · міст · собака (коротке u)</span></p>
+    <p>Українське «у» в норвезькій теж є, але пишеться літерою <b lang="nb">o</b>. Тому з українським «у» слово змінюється:</p>
+    <p><span class="pair"><button class="say" data-w="du" lang="nb">du</button><span class="dash">—</span><button class="say" data-w="do" lang="nb">do</button></span><span class="gloss">ти — туалет</span><br><span class="pair"><button class="say" data-w="hus" lang="nb">hus</button><span class="dash">—</span><button class="say" data-w="hos" lang="nb">hos</button></span><span class="gloss">дім — у (когось)</span><br><span class="pair"><button class="say" data-w="bu" lang="nb">bu</button><span class="dash">—</span><button class="say" data-w="bo" lang="nb">bo</button></span><span class="gloss">комора — жити</span></p>
+    <div class="err">
+      <p><b>Помилка.</b> Заднє «у» з витягнутими губами: <i lang="nb">du</i> звучить як «ду», тобто як <i lang="nb">do</i>. Буває й навпаки — повне «ю» з «й» на початку.</p>
+      <p><span class="lab">з акцентом</span><button class="acc" data-a="r_du.wav">ду <small>рос.</small></button><button class="acc" data-a="r_hus.wav">хус <small>рос.</small></button></p>
+    </div>
+
+    <h2>3. ø — «е» круглими губами<span class="mark ok">з оцінкою</span></h2>
+    <p>Скажіть «е». Не рухаючи язиком, округліть губи. Язик лишається спереду. Коротке <i lang="nb">ø</i> трохи ширше: рот відкритий трохи більше.</p>
+    <p class="words"><button class="say" data-w="søt" lang="nb">søt</button><button class="say" data-w="brød" lang="nb">brød</button><button class="say" data-w="før" lang="nb">før</button><button class="say" data-w="øl" lang="nb">øl</button><button class="say" data-w="søster" lang="nb">søster</button> <span class="gloss">солодкий · хліб · до, раніше · пиво · сестра (коротке ø)</span></p>
+    <p>Пара, де різниця тільки в губах:</p>
+    <p><span class="pair"><button class="say" data-w="ser" lang="nb">ser</button><span class="dash">—</span><button class="say" data-w="sør" lang="nb">sør</button></span><span class="gloss">бачить — південь</span></p>
+    <div class="err">
+      <p><b>Помилка.</b> «о» або «ьо»: разом із губами язик іде назад. <i lang="nb">før</i> звучить як «фьор», <i lang="nb">søt</i> — як «сьот».</p>
+      <p><span class="lab">з акцентом</span><button class="acc" data-a="r_fo_r.wav">фёр <small>рос.</small></button><button class="acc" data-a="r_so_t.wav">сёт <small>рос.</small></button></p>
+    </div>
+
+    <h2>4. æ — ширше за «е»<span class="mark ok">довге — з оцінкою</span> <span class="mark ear">коротке — порівняйте на слух</span></h2>
+    <p>Почніть з «е» й опустіть щелепу, щоб рот відкрився майже як для «а». Язик лишається спереду, губи не округлюються.</p>
+    <p class="words"><button class="say" data-w="vær" lang="nb">vær</button> <span class="gloss">погода</span> <span class="mut">— і в словах <i lang="nb">være, lærer, ærlig</i></span></p>
+    <p>Той самий звук дуже часто пишеться <b lang="nb">e</b> перед <b lang="nb">r</b>:</p>
+    <p class="words"><button class="say" data-w="er" lang="nb">er</button><button class="say" data-w="her" lang="nb">her</button><button class="say" data-w="der" lang="nb">der</button><button class="say" data-w="hver" lang="nb">hver</button> <span class="gloss">є · тут · там · кожен</span></p>
+    <p>І майже завжди, якщо після <i lang="nb">r</i> іде ще приголосний, — тоді <i lang="nb">æ</i> коротке:</p>
+    <p class="words"><button class="say" data-w="sterk" lang="nb">sterk</button><button class="say" data-w="ferdig" lang="nb">ferdig</button><button class="say" data-w="verden" lang="nb">verden</button> <span class="gloss">сильний · готовий · світ</span></p>
+    <p>Але не скрізь: у <i lang="nb">ser, mer, fler</i> лишається звичайне довге <i lang="nb">e</i> (про нього — наступний розділ).</p>
+    <p class="words"><button class="say" data-w="ser" lang="nb">ser</button><button class="say" data-w="mer" lang="nb">mer</button> <span class="gloss">бачить · більше</span></p>
+    <p>Два різні e в одній рамці:</p>
+    <p><span class="pair"><button class="say" data-w="se" lang="nb">se</button><span class="dash">—</span><button class="say" data-w="sær" lang="nb">sær</button></span><span class="gloss">дивитися — дивний</span></p>
+    <div class="err">
+      <p><b>Помилка.</b> Звичайне «е»: рот відкритий мало. <i lang="nb">her</i> і <i lang="nb">er</i> звучать із нашим вузьким «е».</p>
+      <p><span class="lab">з акцентом</span><button class="acc" data-a="r_er.wav">эр <small>рос.</small></button><button class="acc" data-a="r_her.wav">хэр <small>рос.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">Довге æ машина оцінює. Коротке — ні: навіть у носіїв воно часто отримує низьку оцінку, тому його порівнюйте на слух.</p>
+
+    <h2>5. Довге e — вужче за «е»<span class="mark ear">порівняйте на слух</span></h2>
+    <p>Довге норвезьке <i lang="nb">e</i> вузьке: рот відкритий менше, ніж для українського «е», звук ближчий до «і». Губи злегка розтягнуті, як в усмішці.</p>
+    <p class="words"><button class="say" data-w="se" lang="nb">se</button><button class="say" data-w="tre" lang="nb">tre</button><button class="say" data-w="pen" lang="nb">pen</button><button class="say" data-w="ser" lang="nb">ser</button> <span class="gloss">дивитися · три · гарний · бачить</span></p>
+    <p>Коротке <i lang="nb">e</i> — звичайне «е»:</p>
+    <p class="words"><button class="say" data-w="penn" lang="nb">penn</button><button class="say" data-w="fem" lang="nb">fem</button><button class="say" data-w="hjem" lang="nb">hjem</button> <span class="gloss">ручка · п'ять · додому</span></p>
+    <div class="err">
+      <p><b>Помилка.</b> Відкрите «е» в довгому e: <i lang="nb">se</i> звучить з відкритим «е», і зникає різниця між <i lang="nb">e</i> та <i lang="nb">æ</i>.</p>
+      <p><span class="lab">з акцентом</span><button class="acc" data-a="r_se.wav">сэ <small>рос.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">У цього звука машина оцінює тільки довготу. Вузьке e від «е» вона не відрізняє — порівнюйте на слух.</p>
+
+    <h2>6. Довгий і короткий голосний<span class="mark ok">з оцінкою · в окремому слові</span></h2>
+    <p>У наголошеному складі норвезького слова завжди одне з двох: <b>довгий голосний</b> — або <b>короткий голосний і за ним довгий приголосний</b>. Середньої довжини, як в українській, не буває. Довгий голосний довший за короткий у півтора-два рази.</p>
+    <table class="pairs"><tbody>
+      <tr><td><span class="pair"><button class="say" data-w="tak" lang="nb">tak</button><span class="dash">—</span><button class="say" data-w="takk" lang="nb">takk</button></span></td><td class="g">дах — дякую</td></tr>
+      <tr><td><span class="pair"><button class="say" data-w="mat" lang="nb">mat</button><span class="dash">—</span><button class="say" data-w="matt" lang="nb">matt</button></span></td><td class="g">їжа — матовий, утомлений</td></tr>
+      <tr><td><span class="pair"><button class="say" data-w="hat" lang="nb">hat</button><span class="dash">—</span><button class="say" data-w="hatt" lang="nb">hatt</button></span></td><td class="g">ненависть — капелюх</td></tr>
+      <tr><td><span class="pair"><button class="say" data-w="fin" lang="nb">fin</button><span class="dash">—</span><button class="say" data-w="finn" lang="nb">finn</button></span></td><td class="g">гарний, добрий — знайди</td></tr>
+      <tr><td><span class="pair"><button class="say" data-w="pen" lang="nb">pen</button><span class="dash">—</span><button class="say" data-w="penn" lang="nb">penn</button></span></td><td class="g">гарний — ручка</td></tr>
+    </tbody></table>
+    <p style="margin-top:14px">Ось як це виглядає в записі. Натисніть слово — стрічкою піде курсор.</p>
+    <div class="strips" data-group="len">
+      <div class="srow"><span><button class="say" data-w="pen" data-s="s-pen" lang="nb">pen</button></span><svg class="strip" id="s-pen" data-f="w_pen.wav" viewBox="0 0 560 64" role="img" aria-label="pen: голосний довгий, n короткий"></svg></div>
+      <div class="srow"><span><button class="say" data-w="penn" data-s="s-penn" lang="nb">penn</button></span><svg class="strip" id="s-penn" data-f="w_penn.wav" viewBox="0 0 560 64" role="img" aria-label="penn: голосний короткий, n довгий"></svg></div>
+      <div class="srow"><span><button class="say" data-w="fin" data-s="s-fin" lang="nb">fin</button></span><svg class="strip" id="s-fin" data-f="w_fin.wav" viewBox="0 0 560 64" role="img" aria-label="fin: голосний довгий"></svg></div>
+      <div class="srow"><span><button class="say" data-w="finn" data-s="s-finn" lang="nb">finn</button></span><svg class="strip" id="s-finn" data-f="w_finn.wav" viewBox="0 0 560 64" role="img" aria-label="finn: голосний короткий"></svg></div>
+    </div>
+    <p class="key"><span><i style="background:var(--t1)"></i>голосний</span><span><i style="background:var(--mut)"></i>гул n</span><span><i style="background:var(--line)"></i>шум: p, f</span></p>
+    <p style="margin-top:10px">У <i lang="nb">pen</i> голосний довгий, а <i lang="nb">n</i> короткий. У <i lang="nb">penn</i> навпаки: голосний короткий, <i lang="nb">n</i> тягнеться. У <i lang="nb">fin</i> і <i lang="nb">finn</i> голосний теж довший у першому слові. Довгий голосний часто ще й звучить інакше: у <i lang="nb">pen</i> — вузьке e, у <i lang="nb">penn</i> — звичайне «е».</p>
+    <h3 style="margin-top:22px">Як дізнатися з написання</h3>
+    <ol class="rules">
+      <li><b>Подвійна приголосна — голосний перед нею короткий:</b> <i lang="nb">takk, matt, penn, nytt</i>.</li>
+      <li><b>Одна приголосна в кінці слова або між голосними — частіше довгий:</b> <i lang="nb">tak, mat, pen, lese, gate</i>.</li>
+      <li><b>Винятки — короткі часті слова:</b> у них голосний короткий, хоча приголосна одна.<div class="words"><button class="say" data-w="han" lang="nb">han</button><button class="say" data-w="skal" lang="nb">skal</button><button class="say" data-w="vil" lang="nb">vil</button><button class="say" data-w="til" lang="nb">til</button></div></li>
+      <li><b>m у кінці слова не подвоюють:</b> <i lang="nb">fem, hjem, som</i> — голосний короткий.</li>
+    </ol>
+    <div class="err">
+      <p><b>Помилка.</b> Усі наголошені голосні однієї середньої довжини, подвоєну приголосну не тягнуть: <i lang="nb">tak</i> і <i lang="nb">takk</i> звучать однаково — «так». Тягніть довгий голосний сміливо: українському вуху він здається задовгим, норвежцеві — звичайним.</p>
+      <p><span class="lab">з акцентом</span><button class="acc" data-a="r_tak.wav">так <small>рос.</small></button><button class="acc" data-a="r_fin.wav">фин <small>рос.</small></button></p>
+    </div>
+    <p style="margin-top:12px">Вправа: читайте пари й стукайте по столу на кожному голосному — два удари на довгий, один на короткий.</p>
+    <p class="small">Машина оцінює довготу в слові, сказаному окремо. У фразі — поки ні: там порівнюйте на слух.</p>
+
+    <h2>7. Перевірте себе</h2>
+    <p>Послухайте слово й виберіть, яке прозвучало.</p>
+    <div class="quiz" id="vq" data-pairs="tak,takk;mat,matt;hat,hatt;fin,finn;pen,penn;lyn,lun;by,bu;bu,bo;ser,sør;du,do">
+      <div class="head"><b class="pq-num"></b><span class="small pq-score"></span></div>
+      <div class="row"><button class="say big pq-play">Послухати</button></div>
+      <div class="row pq-choices"></div>
+      <p class="fb pq-fb" aria-live="polite"></p>
+      <div class="row pq-after" hidden></div>
+      <button class="next pq-next" hidden>Далі</button>
+    </div>
+  </div></div>
+</main>
+
+<main id="trykklett" hidden>
+  <div class="wrap">
+    <h1>Ненаголошені склади: слабке e і склад без голосного</h1>
+    <p class="lead">Наголошений склад у норвезькому слові сильний і ясний. Літера e в ненаголошеному складі — навпаки: короткий слабкий звук. Іноді голосного там немає зовсім, і склад тримає одне n. А решта ненаголошених голосних — a, i, o, u — звучать повністю, без російського «акання».</p>
+    <div class="sum">
+      <p><b>Коротко</b></p>
+      <p><b>Ненаголошене e</b> — короткий слабкий звук, рот розслаблений: <i lang="nb">skole, komme</i>. Не ясне «е».</p>
+      <p><b>-en</b> після t, d, s, n, l — часто одне n без голосного: <i lang="nb">hesten</i> ≈ «хест-н». Після k, g, p — слабке e і n: <i lang="nb">fisken</i>.</p>
+      <p><b>-ende</b>: d не звучить — <i lang="nb">femtende</i>.</p>
+      <p><b>o, a, i, u без наголосу</b> не перетворюються на «а» чи «і»: <i lang="nb">kontor, lampa</i>.</p>
+      <p class="small">Позначки біля тем: <span class="mark ok">з оцінкою</span> — машина оцінює звук; <span class="mark ear">порівняйте на слух</span> — поки не оцінює, порівнюйте себе зі зразком.</p>
+    </div>
+  </div>
+  <section class="band" aria-label="Стрічка звуку: чи є голосний у закінченні -en">
+    <div class="wrap">
+      <p style="font-weight:600;max-width:740px">Де в закінченні голосний? Натисніть слово — стрічкою піде курсор.</p>
+      <div class="strips" data-group="en">
+        <div class="srow"><span><button class="say" data-w="hesten" data-s="s-hesten" lang="nb">hesten</button> <span class="small">норвежець</span></span><svg class="strip" id="s-hesten" data-f="w_hesten.wav" viewBox="0 0 560 64" role="img" aria-label="hesten: після t одразу гул n, голосного майже немає"></svg></div>
+        <div class="srow"><span><button class="say" data-w="fisken" data-s="s-fisken" lang="nb">fisken</button> <span class="small">норвежець</span></span><svg class="strip" id="s-fisken" data-f="w_fisken.wav" viewBox="0 0 560 64" role="img" aria-label="fisken: після k короткий слабкий голосний, потім n"></svg></div>
+        <div class="srow"><span><button class="acc" data-a="r_hesten.wav" data-s="s-rhesten">хэстэн <small>рос.</small></button></span><svg class="strip" id="s-rhesten" data-f="r_hesten.wav" viewBox="0 0 560 64" role="img" aria-label="хэстэн з акцентом: у закінченні довгий голосний"></svg></div>
+      </div>
+      <p class="key"><span><i style="background:var(--t1)"></i>голосний</span><span><i style="background:var(--mut)"></i>гул n</span><span><i style="background:var(--line)"></i>шум: h, s, t, k, f</span><span>порожньо — тиша</span></p>
+      <ul class="how col">
+        <li><b>hesten</b>: після паузи на <i lang="nb">t</i> майже одразу гул <i lang="nb">n</i>. Голосного немає або він ледь проскакує — склад тримає одне <i lang="nb">n</i>.</li>
+        <li><b>fisken</b>: після <i lang="nb">k</i> короткий слабкий голосний, потім <i lang="nb">n</i>. Так теж правильно.</li>
+        <li><b>«хэстэн»</b> з акцентом: у закінченні довгий ясний голосний «е». Це і є помилка.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="col">
+    <h2>1. Слабке e<span class="mark ear">порівняйте на слух</span></h2>
+    <p>Літера <i lang="nb">e</i> без наголосу — у кінці слова й у закінченнях — звучить коротко й слабко. Язик і губи розслаблені, рот майже не відкривається. Наголошений склад сильний, а закінчення — ніби мимохідь: <b>SKO</b>-le, <b>KOM</b>-me. Цей звук називають шва, його знак — [ə].</p>
+    <p class="words"><button class="say" data-w="skole" lang="nb">skole</button><button class="say" data-w="komme" lang="nb">komme</button><button class="say" data-w="lampe" lang="nb">lampe</button><button class="say" data-w="fiske" lang="nb">fiske</button><button class="say" data-w="kaffe" lang="nb">kaffe</button> <span class="gloss">школа · прийти · лампа · ловити рибу · кава</span></p>
+    <p>Так само звучить e в закінченнях <b>-er</b>, <b>-el</b>, <b>-en</b>:</p>
+    <p class="words"><button class="say" data-w="sitter" lang="nb">sitter</button><button class="say" data-w="vinter" lang="nb">vinter</button><button class="say" data-w="onkel" lang="nb">onkel</button><button class="say" data-w="sykkel" lang="nb">sykkel</button><button class="say" data-w="fisken" lang="nb">fisken</button></p>
+    <p>Це один із найчастіших звуків мови — він є в кожному третьому слові: <i lang="nb">ikke, mange, alle, bare</i>.</p>
+    <div class="err">
+      <p><b>Помилка.</b> Повне ясне «е» — особливо в україномовних: в українській ненаголошені голосні не слабшають. Закінчення отримує другий наголос, і слово звучить «по складах». Російськомовні іноді кажуть замість слабкого e звук, схожий на «і».</p>
+      <p><span class="lab">з акцентом</span><button class="acc" data-a="u_komme.wav">комме <small>укр.</small></button><button class="acc" data-a="r_komme.wav">коммэ <small>рос.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">Машина поки не відрізняє слабке e від повного «е» — порівнюйте на слух.</p>
+
+    <h2>2. -en: слабке e або одне n<span class="mark ear">порівняйте на слух</span></h2>
+    <p>У закінченні <b>-en</b> голосний часто зникає зовсім. Після <i lang="nb">t, d, s, n, l</i> кінчик язика вже стоїть там, де треба для <i lang="nb">n</i>, — біля горбиків за верхніми зубами. Тому склад тримає одне <i lang="nb">n</i>: довге, дзвінке, через ніс. Такий n називають складотворчим, його знак — [n̩].</p>
+    <p class="words"><button class="say" data-w="hesten" lang="nb">hesten</button><button class="say" data-w="nesten" lang="nb">nesten</button><button class="say" data-w="gutten" lang="nb">gutten</button><button class="say" data-w="siden" lang="nb">siden</button><button class="say" data-w="uten" lang="nb">uten</button><button class="say" data-w="tusen" lang="nb">tusen</button><button class="say" data-w="skolen" lang="nb">skolen</button><button class="say" data-w="mannen" lang="nb">mannen</button></p>
+    <p>Після <i lang="nb">k, g, p</i> зазвичай звучить слабке e, а потім <i lang="nb">n</i>:</p>
+    <p class="words"><button class="say" data-w="fisken" lang="nb">fisken</button><button class="say" data-w="dagen" lang="nb">dagen</button> <span class="gloss">(ця) риба · (цей) день</span></p>
+    <p><b>Правильно і так, і так.</b> Помилка — тільки повне ясне «ен».</p>
+    <p><b>Як сказати.</b> Скажіть <i lang="nb">t</i> і, не відриваючи кінчик язика від горбиків за зубами, пустіть голос через ніс: «хест-н». Рот не відкривається, язик не рухається.</p>
+    <p>Після <i lang="nb">r</i> те саме, тільки кінчик язика загнутий назад (такі звуки — у вкладці «Нові приголосні»): <i lang="nb">verden</i> [ˈvæɖɳ̩]. У <i lang="nb">morgen</i> до того ж не звучить <i lang="nb">g</i>: [ˈmoːɳ̩].</p>
+    <p class="words"><button class="say" data-w="verden" lang="nb">verden</button><button class="say" data-w="morgen" lang="nb">morgen</button> <span class="gloss">світ · ранок</span></p>
+    <p class="small">Рідше так само зникає e перед <i lang="nb">l</i> — у словах на -else: <i lang="nb">følelse</i> [ˈføːll̩sə] «почуття». Прикладу зі звуком поки немає: синтез не сказав це слово правильно.</p>
+    <div class="err">
+      <p><b>Помилка.</b> Повний голосний у закінченні: «хестен», «нестен», «верден». Слово отримує зайвий ясний склад.</p>
+      <p><span class="lab">з акцентом</span><button class="acc" data-a="r_hesten.wav">хэстэн <small>рос.</small></button><button class="acc" data-a="u_hesten.wav">гестен <small>укр.</small></button><button class="acc" data-a="r_nesten.wav">нэстэн <small>рос.</small></button><button class="acc" data-a="r_verden.wav">вэрдэн <small>рос.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">Машина ділить такий склад на «e + n» і повного «е» поки не помічає — порівнюйте на слух.</p>
+
+    <h2>3. -ende: d мовчить<span class="mark ear">порівняйте на слух</span></h2>
+    <p>У закінченні <b>-ende</b> літера <i lang="nb">d</i> не звучить, а <i lang="nb">e</i> перед нею слабке або зникає, як у -en. Від усього закінчення лишається «n-e»: <i lang="nb">femtende</i> звучить як femt-n-e.</p>
+    <p class="words"><button class="say" data-w="femtende" lang="nb">femtende</button><button class="say" data-w="spennende" lang="nb">spennende</button> <span class="gloss">п'ятнадцятий · цікавий</span></p>
+    <div class="err">
+      <p><b>Помилка.</b> Прочитати кожну літеру: «фемтенде», «спенненде» — з ясними «е» і з <i lang="nb">d</i>.</p>
+      <p><span class="lab">з акцентом</span><button class="acc" data-a="r_femtende.wav">фэмтэндэ <small>рос.</small></button><button class="acc" data-a="r_spennende.wav">спэннэндэ <small>рос.</small></button></p>
+    </div>
+
+    <h2>4. Решта голосних без наголосу звучать повністю<span class="mark ear">порівняйте на слух</span></h2>
+    <p>У російській ненаголошене «о» звучить як «а»: «молоко» — «малако». Ненаголошені «е» та «я» звучать майже як «і», а «а» в кінці слова — як слабке «ə» («ма́ма»). У норвезькій так слабшає тільки <i lang="nb">e</i>. Ненаголошені <i lang="nb">o, a, i, u</i> зберігають свій звук.</p>
+    <p><b>o</b> без наголосу звучить як коротке «у» або як «о» — але не як «а»:</p>
+    <p class="words"><button class="say" data-w="kontor" lang="nb">kontor</button><button class="say" data-w="hotell" lang="nb">hotell</button><button class="say" data-w="tomat" lang="nb">tomat</button><button class="say" data-w="politi" lang="nb">politi</button><button class="say" data-w="problem" lang="nb">problem</button> <span class="gloss">офіс · готель · помідор · поліція · проблема</span></p>
+    <p><b>a</b> в кінці слова — повне «а». Від цього залежить зміст:</p>
+    <p><span class="pair"><button class="say" data-w="lampe" lang="nb">lampe</button><span class="dash">—</span><button class="say" data-w="lampa" lang="nb">lampa</button></span><span class="gloss">лампа — ця лампа</span><br><span class="pair"><button class="say" data-w="hytte" lang="nb">hytte</button><span class="dash">—</span><button class="say" data-w="hytta" lang="nb">hytta</button></span><span class="gloss">будиночок — цей будиночок</span></p>
+    <p class="small">Якщо послабити кінцеве a, <i lang="nb">lampa</i> перетвориться на <i lang="nb">lampe</i>. Російське «лампа» звучить саме так: останнє «а» в ньому слабке.</p>
+    <div class="err">
+      <p><b>Помилка — тільки в російськомовних.</b> Ненаголошене o звучить як «а», кінцеве a — як слабке «ə»: «кантор», «тамат», «паліті»; <i lang="nb">lampa</i> — як російське «лампа».</p>
+      <p><span class="lab">з акцентом</span><button class="acc" data-a="r_kontor.wav">кантор <small>рос.</small></button><button class="acc" data-a="r_tomat.wav">тамат <small>рос.</small></button><button class="acc" data-a="r_hotell.wav">хатэл <small>рос.</small></button><button class="acc" data-a="r_politi.wav">палити <small>рос.</small></button><button class="acc" data-a="r_lampa.wav">лампа <small>рос.</small></button></p>
+      <p class="small" style="margin:6px 0 0">В україномовних цієї помилки немає: в українській ненаголошені голосні не слабшають.</p>
+    </div>
+
+    <h2>5. Перевірте себе</h2>
+    <p>Слабке e чи повне a? Послухайте слово й виберіть, яке прозвучало. Неозначена форма закінчується на -e, означена — на -a: усе вирішує останній голосний.</p>
+    <div class="quiz" id="tq" data-pairs="lampe,lampa;hytte,hytta;flaske,flaska">
+      <div class="head"><b class="pq-num"></b><span class="small pq-score"></span></div>
+      <div class="row"><button class="say big pq-play">Послухати</button></div>
+      <div class="row pq-choices"></div>
+      <p class="fb pq-fb" aria-live="polite"></p>
+      <div class="row pq-after" hidden></div>
+      <button class="next pq-next" hidden>Далі</button>
+    </div>
+    <p class="small">лампа · будиночок · пляшка — і вони ж з артиклем «ця, цей».</p>
+  </div></div>
+</main>
+
+<main id="konsonanter" hidden>
+  <div class="wrap">
+    <h1>Нові приголосні: kj, sj, ng, r з наступним звуком, h</h1>
+    <p class="lead">У норвезькій є приголосні, яких немає в українській і російській. Найчастіше складність не в самому звуці, а в читанні: <b>kj</b>, <b>sj</b>, <b>ng</b>, <b>rs</b> — це один звук, а не дві літери поспіль. Прочитати їх по літерах — головна помилка.</p>
+    <div class="sum">
+      <p><b>Коротко</b></p>
+      <p><b lang="nb">kj</b> — м'яке шипіння посередині рота, як «й», сказане пошепки: <i lang="nb">kino</i>. Не «к».</p>
+      <p><b lang="nb">sj</b> — майже «ш», губи трохи округлені: <i lang="nb">sju, ski</i>. Без «с-к» і без «с-й».</p>
+      <p><b lang="nb">ng</b> — один носовий звук, «ґ» після нього немає: <i lang="nb">ting</i>.</p>
+      <p><b lang="nb">r + s, t, d, n, l</b> — один звук, кінчик язика загнутий назад: <i lang="nb">norsk, kart, barn</i>. Окремого «р» не чути.</p>
+      <p><b lang="nb">h</b> — просто видих, без шуму в горлі: <i lang="nb">han</i>.</p>
+      <p class="small">Позначки біля тем: <span class="mark ok">з оцінкою</span> — машина оцінює звук; <span class="mark ear">порівняйте на слух</span> — поки не оцінює, порівнюйте себе зі зразком.</p>
+    </div>
+  </div>
+  <section class="band" aria-label="Карта рота: де в роті народжуються нові приголосні">
+    <div class="wrap">
+      <div class="two">
+        <div class="card"><svg id="cmap" viewBox="0 0 360 284" role="img" aria-label="Рот збоку: де народжуються kj, sj, ng, ретрофлекси й h і куди веде звичка"></svg></div>
+        <div>
+          <p style="font-weight:600;margin-bottom:6px">Рот збоку: губи ліворуч, горло праворуч. Кольором — де народжується норвезький звук. Виберіть звук: прозвучить слово, а стрілка покаже, куди веде звичка.</p>
+          <p class="small">Угорі — піднебіння: за верхніми зубами горбики, далі тверде піднебіння, потім м'яке. Схема, а не вимір.</p>
+          <div class="row" role="group" aria-label="Звук на карті" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">
+            <button class="ck" data-k="kj" lang="nb" aria-pressed="true">kj</button><button class="ck" data-k="sj" lang="nb" aria-pressed="false">sj</button><button class="ck" data-k="ng" lang="nb" aria-pressed="false">ng</button><button class="ck" data-k="rs" lang="nb" aria-pressed="false" aria-label="r з наступним приголосним">rs</button><button class="ck" data-k="h" lang="nb" aria-pressed="false">h</button>
+          </div>
+          <div class="vpanel" id="cpanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="col">
+    <h2>1. kj — м'яке шипіння<span class="mark ok">з оцінкою</span></h2>
+    <p>Підніміть середину язика до твердого піднебіння, а кінчик опустіть за нижні зуби. Пропустіть повітря крізь вузьку щілину між язиком і піднебінням. Губи розслаблені. Голосу немає — тільки шипіння. Так звучить німецьке <i>ich</i>.</p>
+    <p>Допомагає «й»: скажіть «йод» і тягніть «й», а потім те саме пошепки, без голосу. Шипляче «й» — це і є <i lang="nb">kj</i>.</p>
+    <p class="words"><button class="say" data-w="kino" lang="nb">kino</button><button class="say" data-w="kyss" lang="nb">kyss</button><button class="say" data-w="kjøre" lang="nb">kjøre</button><button class="say" data-w="kjøpe" lang="nb">kjøpe</button><button class="say" data-w="kirke" lang="nb">kirke</button><button class="say" data-w="tjern" lang="nb">tjern</button> <span class="gloss">кіно · поцілунок · їхати · купувати · церква · лісове озеро</span></p>
+    <p>Пишеться по-різному:</p>
+    <table class="read">
+      <thead><tr><th>Пишеться</th><th>Приклади</th></tr></thead>
+      <tbody>
+        <tr><td><b>kj</b></td><td><i lang="nb">kjøre, kjøpe</i></td></tr>
+        <tr><td><b>tj</b></td><td><i lang="nb">tjern, tjue</i></td></tr>
+        <tr><td><b>k</b> перед <b>i, y, ei, øy</b></td><td><i lang="nb">kino, kyss, kirke</i></td></tr>
+      </tbody>
+    </table>
+    <div class="err">
+      <p><b>Помилка.</b> Прочитати <i lang="nb">k</i> по літерах: <i lang="nb">kino</i> — «кіно». Або сказати «хь» чи «сь». М'яке «хь» найближче, але воно народжується далі, біля м'якого піднебіння, і звучить грубіше. «сь» — передньою частиною язика, а потрібна середина.</p>
+      <p><span class="lab">з акцентом</span><button class="acc" data-a="r_kino.wav">кино <small>рос.</small></button><button class="acc" data-a="r_hino.wav">хино <small>рос.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">«к» замість kj машина помічає впевнено. «ть» замість kj — майже не помічає.</p>
+
+    <h2>2. sj — майже «ш»<span class="mark ok">з оцінкою</span></h2>
+    <p>Звук близький до українського «ш». Передня частина язика піднята до горбиків за верхніми зубами, губи трохи округлені. Це <b>один</b> звук: у <i lang="nb">skj</i> та <i lang="nb">sk</i> не чути ні «к», ні «й».</p>
+    <p class="words"><button class="say" data-w="sju" lang="nb">sju</button><button class="say" data-w="ski" lang="nb">ski</button><button class="say" data-w="sjø" lang="nb">sjø</button><button class="say" data-w="skjorte" lang="nb">skjorte</button><button class="say" data-w="stasjon" lang="nb">stasjon</button><button class="say" data-w="kanskje" lang="nb">kanskje</button> <span class="gloss">сім · лижі · море · сорочка · станція · можливо</span></p>
+    <table class="read">
+      <thead><tr><th>Пишеться</th><th>Приклади</th></tr></thead>
+      <tbody>
+        <tr><td><b>sj</b>, <b>skj</b></td><td><i lang="nb">sju, sjø, skjorte, kanskje</i></td></tr>
+        <tr><td><b>sk</b> перед <b>i, y, ei, øy</b></td><td><i lang="nb">ski</i></td></tr>
+        <tr><td><b>-sjon</b> у запозиченнях</td><td><i lang="nb">stasjon</i></td></tr>
+        <tr><td><b>s</b> перед <b>l</b> — у східній нормі</td><td><i lang="nb">slik, Oslo</i></td></tr>
+      </tbody>
+    </table>
+    <p class="words"><button class="say" data-w="slik" lang="nb">slik</button><button class="say" data-w="Oslo" lang="nb">Oslo</button> <span class="gloss">так, такий · Осло</span></p>
+    <p>Перед іншими голосними <i lang="nb">sk</i> читається по літерах. Порівняйте:</p>
+    <p><span class="pair"><button class="say" data-w="ski" lang="nb">ski</button><span class="dash">—</span><button class="say" data-w="sko" lang="nb">sko</button></span><span class="gloss">лижі — черевик</span></p>
+    <p>kj і sj — різні звуки. Різниця тільки в тому, яка частина язика працює: у kj — середина, у sj — передня частина.</p>
+    <p><span class="pair"><button class="say" data-w="kjenne" lang="nb">kjenne</button><span class="dash">—</span><button class="say" data-w="skjenne" lang="nb">skjenne</button></span><span class="gloss">знати (когось) — сварити</span></p>
+    <div class="err">
+      <p><b>Помилка.</b> Читати по літерах: «ськорте», «скі», «сью». Тверде «ш» — помилка невелика: багато норвежців і самі кажуть близько до нього. А от окремі «с», «к» чи «й» — справжня помилка.</p>
+      <p><span class="lab">з акцентом</span><button class="acc" data-a="r_skjorte.wav">скьорте <small>рос.</small></button><button class="acc" data-a="r_ski.wav">ски <small>рос.</small></button><button class="acc" data-a="r_sju.wav">сью <small>рос.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">«с» замість sj і «ск» замість skj машина помічає.</p>
+
+    <h2>3. ng — один звук, без «ґ»<span class="mark ear">порівняйте на слух</span></h2>
+    <p><i lang="nb">ng</i> — один носовий звук. Задня частина язика притиснута до м'якого піднебіння, як для «к», а повітря йде через ніс. «ґ» після нього не звучить.</p>
+    <p class="words"><button class="say" data-w="ting" lang="nb">ting</button><button class="say" data-w="lang" lang="nb">lang</button><button class="say" data-w="sang" lang="nb">sang</button><button class="say" data-w="penger" lang="nb">penger</button><button class="say" data-w="synge" lang="nb">synge</button> <span class="gloss">річ · довгий · пісня · гроші · співати</span></p>
+    <p>Перед <i lang="nb">k</i> той самий звук пишеться однією літерою <i lang="nb">n</i>, і «к» після нього звучить: <button class="say" data-w="bank" lang="nb">bank</button></p>
+    <p>Із простим «н» виходить інше слово:</p>
+    <p><span class="pair"><button class="say" data-w="ting" lang="nb">ting</button><span class="dash">—</span><button class="say" data-w="tinn" lang="nb">tinn</button></span><span class="gloss">річ — олово</span><br><span class="pair"><button class="say" data-w="sang" lang="nb">sang</button><span class="dash">—</span><button class="say" data-w="sann" lang="nb">sann</button></span><span class="gloss">пісня — правдивий</span><br><span class="pair"><button class="say" data-w="lang" lang="nb">lang</button><span class="dash">—</span><button class="say" data-w="land" lang="nb">land</button></span><span class="gloss">довгий — країна (d не звучить)</span></p>
+    <p><b>Як сказати.</b> Скажіть «к» і не відпускайте язик від піднебіння. Тепер пустіть голос через ніс — вийде <i lang="nb">ng</i>.</p>
+    <div class="err">
+      <p><b>Помилка.</b> «н» і потім «ґ»: «тінґ», «пенґер». Або одне «н» — тоді <i lang="nb">ting</i> звучить як <i lang="nb">tinn</i>.</p>
+      <p><span class="lab">з акцентом</span><button class="acc" data-a="r_ting.wav">тинг <small>рос.</small></button><button class="acc" data-a="r_penger.wav">пенгер <small>рос.</small></button></p>
+    </div>
+
+    <h2>4. r з наступним приголосним — один звук<span class="mark ear">порівняйте на слух</span></h2>
+    <p>У східнонорвезькій <i lang="nb">r</i> зливається з наступним <i lang="nb">s, t, d, n</i> або <i lang="nb">l</i> в один звук. Кінчик язика загнутий угору й назад, за горбики, і приголосний народжується там, одним рухом. Окремого «р» не чути. Такі звуки називають ретрофлексними.</p>
+    <table class="read">
+      <thead><tr><th>Пишеться</th><th>Звучить</th><th>Приклади</th></tr></thead>
+      <tbody>
+        <tr><td><b>rs</b></td><td>темне «ш» <span class="ipa mut">[ʂ]</span></td><td><button class="say" data-w="norsk" lang="nb">norsk</button><button class="say" data-w="mars" lang="nb">mars</button></td></tr>
+        <tr><td><b>rt</b></td><td>t загнутим язиком <span class="ipa mut">[ʈ]</span></td><td><button class="say" data-w="kart" lang="nb">kart</button><button class="say" data-w="først" lang="nb">først</button></td></tr>
+        <tr><td><b>rd</b></td><td>d загнутим язиком <span class="ipa mut">[ɖ]</span></td><td><button class="say" data-w="fordi" lang="nb">fordi</button></td></tr>
+        <tr><td><b>rn</b></td><td>n загнутим язиком <span class="ipa mut">[ɳ]</span></td><td><button class="say" data-w="barn" lang="nb">barn</button><button class="say" data-w="tjern" lang="nb">tjern</button></td></tr>
+        <tr><td><b>rl</b></td><td>l загнутим язиком <span class="ipa mut">[ɭ]</span></td><td><button class="say" data-w="Karl" lang="nb">Karl</button><button class="say" data-w="farlig" lang="nb">farlig</button></td></tr>
+      </tbody>
+    </table>
+    <p class="small">норвезький · березень · карта · перший · тому що · дитина · лісове озеро · Карл · небезпечний</p>
+    <p>Добра новина про <i lang="nb">rs</i>: українське й російське тверде «ш» уже близьке до нього.</p>
+    <p>Те саме відбувається на стику слів, якщо одне закінчується на <i lang="nb">r</i>, а наступне починається з <i lang="nb">s, t, d, n, l</i>:</p>
+    <p class="words"><button class="say" data-a="p_har_du.wav" lang="nb">har du</button><button class="say" data-a="p_er_snill.wav" lang="nb">er snill</button><button class="say" data-a="p_hvor_er_du.wav" lang="nb">Hvor er du?</button> <span class="gloss">чи є в тебе · добрий · Де ти?</span></p>
+    <p>Різниця зі звичайним приголосним невелика, але її чути:</p>
+    <p><span class="pair"><button class="say" data-w="katt" lang="nb">katt</button><span class="dash">—</span><button class="say" data-w="kart" lang="nb">kart</button></span><span class="gloss">кіт — карта</span></p>
+    <p><b>Як сказати.</b> Кажіть «р-т» швидше й швидше, доки «р» не зникне в «т» і не лишиться тільки загнутий кінчик язика.</p>
+    <div class="err">
+      <p><b>Помилка.</b> Розкотисте «р», потім окремий приголосний: «норськ», «карт», «барн», «хар ду».</p>
+      <p><span class="lab">з акцентом</span><button class="acc" data-a="r_norsk.wav">норск <small>рос.</small></button><button class="acc" data-a="r_kart.wav">карт <small>рос.</small></button><button class="acc" data-a="r_barn.wav">барн <small>рос.</small></button><button class="acc" data-a="r_har_du.wav">хар ду <small>рос.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">Машина поки приймає «р» + «с» за правильний звук — порівнюйте на слух. На заході й півдні Норвегії r гаркаве, і злиття немає; у навчальній східній нормі воно є.</p>
+
+    <h2>5. h — просто видих<span class="mark part">з оцінкою · у частині слів</span></h2>
+    <p>Норвезьке <i lang="nb">h</i> — легкий видих, як коли дихають на скло, щоб воно запітніло. Язик нічого не робить, шуму в горлі немає. Звук «х» інший: це шурхіт між язиком і м'яким піднебінням. Українське «г» ближче до норвезького <i lang="nb">h</i> — теж із горла, тільки з голосом.</p>
+    <p class="words"><button class="say" data-w="han" lang="nb">han</button><button class="say" data-w="hun" lang="nb">hun</button><button class="say" data-w="hus" lang="nb">hus</button><button class="say" data-w="ha" lang="nb">ha</button><button class="say" data-w="hei" lang="nb">hei</button><button class="say" data-w="høst" lang="nb">høst</button> <span class="gloss">він · вона · дім · мати · привіт · осінь</span></p>
+    <p>Перед <i lang="nb">v</i> та <i lang="nb">j</i> літера <i lang="nb">h</i> не звучить: <i lang="nb">hva, hjem</i> — про це у вкладці <a href="#lesing">«Читання за написанням»</a>.</p>
+    <div class="err">
+      <p><b>Помилка.</b> «х» із шурхотом: «хан», «хун» — так частіше кажуть російськомовні. Україномовні частіше кажуть своє «г» — це ближче, але голос у ньому зайвий.</p>
+      <p><span class="lab">з акцентом</span><button class="acc" data-a="r_han.wav">хан <small>рос.</small></button><button class="acc" data-a="r_hun.wav">хун <small>рос.</small></button><button class="acc" data-a="u_han.wav">ган <small>укр.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">Машина оцінює h у слові, сказаному окремо, і не в усіх словах. У фразі порівнюйте на слух.</p>
+
+    <h2>6. Перевірте себе</h2>
+    <p>Послухайте слово й виберіть, яке прозвучало.</p>
+    <div class="quiz" id="kq" data-pairs="kjenne,skjenne;ting,tinn;sang,sann;lang,land;katt,kart;ski,sko">
+      <div class="head"><b class="pq-num"></b><span class="small pq-score"></span></div>
+      <div class="row"><button class="say big pq-play">Послухати</button></div>
+      <div class="row pq-choices"></div>
+      <p class="fb pq-fb" aria-live="polite"></p>
+      <div class="row pq-after" hidden></div>
+      <button class="next pq-next" hidden>Далі</button>
+    </div>
+  </div></div>
+</main>
+
+<main id="kjente" hidden>
+  <div class="wrap">
+    <h1>Знайомі приголосні, які звучать інакше</h1>
+    <p class="lead">p, t, k, l, r, s є і в українській, і в російській — але звучать там по-іншому. Зміст слова від такої різниці змінюється рідко, зате з неї й складається акцент. І трапляються ці звуки майже в кожному слові: r і пом'якшення — у кожному третьому, світле l — у кожному шостому, придих — у кожному восьмому.</p>
+    <div class="sum">
+      <p><b>Коротко</b></p>
+      <p><b lang="nb">p, t, k</b> на початку наголошеного складу — із придихом: після звука легкий видих.</p>
+      <p><b lang="nb">l</b> — світле: язик плаский, не тверде «л» і не м'яке «ль».</p>
+      <p><b lang="nb">r</b> — один короткий удар язиком, а не розкат.</p>
+      <p><b lang="nb">b, d, g, v</b> у кінці слова лишаються дзвінкими: <i lang="nb">dag</i>, не «дак».</p>
+      <p><b lang="nb">s</b> завжди глухе, «з» у норвезькій немає.</p>
+      <p><b lang="nb">t, d, n, l</b> перед <b lang="nb">i</b> та <b lang="nb">e</b> не пом'якшуються: <i lang="nb">ti</i>, не «ть-і».</p>
+      <p class="small">Позначки біля тем: <span class="mark ok">з оцінкою</span> — машина оцінює звук; <span class="mark ear">порівняйте на слух</span> — поки не оцінює, порівнюйте себе зі зразком.</p>
+    </div>
+  </div>
+  <section class="band" aria-label="Стрічка звуку: s чи «з» між голосними, дзвінкий чи глухий у кінці">
+    <div class="wrap">
+      <p style="font-weight:600;max-width:740px">Ось як різниця виглядає в записі. Натисніть слово — стрічкою піде курсор.</p>
+      <h3 style="margin-top:14px">s між голосними: шум, а не голос</h3>
+      <div class="strips" data-group="sz">
+        <div class="srow"><span><button class="say" data-w="musikk" data-s="s-musikk" lang="nb">musikk</button> <span class="small">норвежець</span></span><svg class="strip" id="s-musikk" data-f="w_musikk.wav" viewBox="0 0 560 64" role="img" aria-label="musikk: між голосними шум s"></svg></div>
+        <div class="srow"><span><button class="acc" data-a="r_musikk.wav" data-s="s-rmusikk">музик <small>рос.</small></button></span><svg class="strip" id="s-rmusikk" data-f="r_musikk.wav" viewBox="0 0 560 64" role="img" aria-label="музик з акцентом: між голосними голос — звук з"></svg></div>
+      </div>
+      <h3 style="margin-top:18px">g у кінці: голос, а не шум</h3>
+      <div class="strips" data-group="fin">
+        <div class="srow"><span><button class="say" data-w="lag" data-s="s-lag" lang="nb">lag</button> <span class="small">команда</span></span><svg class="strip" id="s-lag" data-f="w_lag.wav" viewBox="0 0 560 64" role="img" aria-label="lag: у кінці звучить голос g"></svg></div>
+        <div class="srow"><span><button class="say" data-w="lak" data-s="s-lak" lang="nb">lak</button> <span class="small">лак</span></span><svg class="strip" id="s-lak" data-f="w_lak.wav" viewBox="0 0 560 64" role="img" aria-label="lak: у кінці тиша й шум k"></svg></div>
+        <div class="srow"><span><button class="acc" data-a="r_lag.wav" data-s="s-rlag">лаг <small>рос.</small></button></span><svg class="strip" id="s-rlag" data-f="r_lag.wav" viewBox="0 0 560 64" role="img" aria-label="лаг з акцентом: у кінці тиша й шум, як у lak"></svg></div>
+      </div>
+      <p class="key"><span><i style="background:var(--t1)"></i>голосний</span><span><i style="background:var(--mut)"></i>голос без голосного: l, m, з, g</span><span><i style="background:var(--line)"></i>шум: s, k</span><span>порожньо — тиша</span></p>
+      <ul class="how col">
+        <li><b>musikk</b>: між <i lang="nb">u</i> та <i lang="nb">i</i> — сірий шум <i lang="nb">s</i>, голосу немає. У «музик» на цьому місці голос — це «з».</li>
+        <li><b>lag</b>: у самому кінці — темна смуга, голос: це <i lang="nb">g</i>. <i lang="nb">lak</i> закінчується інакше: тиша й світлий шум <i lang="nb">k</i>. «лаг» з акцентом закінчується так само, як <i lang="nb">lak</i>: російська звичка оглушує кінець, і виходить інше слово.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="col">
+    <h2>1. p, t, k із придихом<span class="mark ear">порівняйте на слух</span></h2>
+    <p>На початку наголошеного складу після <i lang="nb">p, t, k</i> іде короткий видих: приблизно «пʰ», «тʰ», «кʰ». Піднесіть долоню до рота й скажіть <i lang="nb">ta</i> — долоня відчує струмінь повітря. В українському й російському «та» його немає.</p>
+    <p class="words"><button class="say" data-w="ta" lang="nb">ta</button><button class="say" data-w="tid" lang="nb">tid</button><button class="say" data-w="på" lang="nb">på</button><button class="say" data-w="kan" lang="nb">kan</button><button class="say" data-w="katt" lang="nb">katt</button> <span class="gloss">брати · час · на · може · кіт</span></p>
+    <p>Після <i lang="nb">s</i> придиху немає: <button class="say" data-w="stå" lang="nb">stå</button><button class="say" data-w="sko" lang="nb">sko</button> <span class="gloss">стояти · черевик</span></p>
+    <p>Навіщо це: норвежець відрізняє <i lang="nb">p, t, k</i> від <i lang="nb">b, d, g</i> насамперед за видихом. Без нього <i lang="nb">pil</i> може прозвучати як <i lang="nb">bil</i>:</p>
+    <p><span class="pair"><button class="say" data-w="pil" lang="nb">pil</button><span class="dash">—</span><button class="say" data-w="bil" lang="nb">bil</button></span><span class="gloss">стріла — машина</span><br><span class="pair"><button class="say" data-w="kul" lang="nb">kul</button><span class="dash">—</span><button class="say" data-w="gul" lang="nb">gul</button></span><span class="gloss">класний — жовтий</span><br><span class="pair"><button class="say" data-w="to" lang="nb">to</button><span class="dash">—</span><button class="say" data-w="do" lang="nb">do</button></span><span class="gloss">два — туалет</span></p>
+    <div class="err">
+      <p><b>Помилка.</b> <i lang="nb">p, t, k</i> без видиху, як в українській: «та», «піл», «кан».</p>
+      <p><span class="lab">з акцентом</span><button class="acc" data-a="r_ta.wav">та <small>рос.</small></button><button class="acc" data-a="r_pil.wav">пил <small>рос.</small></button><button class="acc" data-a="r_kan.wav">кан <small>рос.</small></button></p>
+    </div>
+
+    <h2>2. Світле l<span class="mark part">з оцінкою · у частині слів</span></h2>
+    <p>Норвезьке <i lang="nb">l</i> світле. Кінчик язика біля горбиків за верхніми зубами, а спинка язика лежить пласко. У твердому «л» (<i>лапа, стіл</i>) спинка язика піднята назад, до м'якого піднебіння, — тому воно звучить «темно». Але й м'яке «ль» не потрібне: норвезьке l — посередині, ближче до <i>l</i> в англійському <i>let</i>.</p>
+    <p class="words"><button class="say" data-w="skal" lang="nb">skal</button><button class="say" data-w="til" lang="nb">til</button><button class="say" data-w="vil" lang="nb">vil</button><button class="say" data-w="ball" lang="nb">ball</button><button class="say" data-w="sol" lang="nb">sol</button><button class="say" data-w="lang" lang="nb">lang</button> <span class="gloss">мусить · до · хоче · м'яч · сонце · довгий</span></p>
+    <p class="small">Особливо помітно в кінці слова й перед a, o, u — там тверде «л» найтемніше. <i lang="nb">rl</i> — інший звук, див. <a href="#konsonanter">«Нові приголосні»</a>.</p>
+    <div class="err">
+      <p><b>Помилка.</b> Тверде темне «л»: «скал», «бал».</p>
+      <p><span class="lab">з акцентом</span><button class="acc" data-a="r_skal.wav">скал <small>рос.</small></button><button class="acc" data-a="r_ball.wav">балл <small>рос.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">Машина оцінює l у слові, сказаному окремо, і не в усіх словах. У фразі порівнюйте на слух.</p>
+
+    <h2>3. r — один удар<span class="mark ear">порівняйте на слух</span></h2>
+    <p>Східнонорвезьке <i lang="nb">r</i> — один швидкий удар кінчика язика по горбиках за верхніми зубами, а не довгий розкат. Один дотик — і одразу наступний звук.</p>
+    <p class="words"><button class="say" data-w="rød" lang="nb">rød</button><button class="say" data-w="rar" lang="nb">rar</button><button class="say" data-w="bror" lang="nb">bror</button><button class="say" data-w="år" lang="nb">år</button><button class="say" data-w="fra" lang="nb">fra</button> <span class="gloss">червоний · дивний · брат · рік · з</span></p>
+    <p><b>Як сказати.</b> Скажіть дуже швидко «да-да-да»: «д» перетвориться на один легкий удар. Це і є норвезьке <i lang="nb">r</i>.</p>
+    <p class="small">Перед <i lang="nb">s, t, d, n, l</i> r зливається з приголосним — див. <a href="#konsonanter">«Нові приголосні»</a>. На заході й півдні Норвегії багато хто каже гаркаве r — так теж правильно.</p>
+    <div class="err">
+      <p><b>Помилка.</b> Розкат у кілька ударів, особливо в кінці слова: «брорр», «орр». Звучить важко й задовго.</p>
+      <p><span class="lab">з акцентом</span><button class="acc" data-a="r_bror.wav">брор <small>рос.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">Машина r не оцінює: навіть носії отримують за нього низьку оцінку в третині випадків.</p>
+
+    <h2>4. b, d, g, v у кінці лишаються дзвінкими<span class="mark ear">порівняйте на слух</span></h2>
+    <p>У російській дзвінкий приголосний у кінці слова оглушується: «дуб» звучить як «дуп». У норвезькій — ні: <i lang="nb">dag</i> закінчується на <i lang="nb">g</i>, <i lang="nb">jobb</i> — на <i lang="nb">b</i>. І від цього залежить слово:</p>
+    <p><span class="pair"><button class="say" data-w="lag" lang="nb">lag</button><span class="dash">—</span><button class="say" data-w="lak" lang="nb">lak</button></span><span class="gloss">команда — лак</span><br><span class="pair"><button class="say" data-w="sag" lang="nb">sag</button><span class="dash">—</span><button class="say" data-w="sak" lang="nb">sak</button></span><span class="gloss">пилка — справа</span></p>
+    <p class="words"><button class="say" data-w="dag" lang="nb">dag</button><button class="say" data-w="jobb" lang="nb">jobb</button><button class="say" data-w="liv" lang="nb">liv</button><button class="say" data-w="lyd" lang="nb">lyd</button> <span class="gloss">день · робота · життя · звук</span></p>
+    <div class="err">
+      <p><b>Помилка — тільки в російськомовних.</b> Оглушити кінець: «дак», «йоп», «лак» замість <i lang="nb">lag</i>.</p>
+      <p><span class="lab">з акцентом</span><button class="acc" data-a="r_dag.wav">дак <small>рос.</small></button><button class="acc" data-a="r_jobb.wav">йоп <small>рос.</small></button><button class="acc" data-a="r_lag.wav">лаг <small>рос.</small></button></p>
+      <p class="small" style="margin:6px 0 0">В україномовних цієї помилки немає: в українській дзвінкі в кінці не оглушуються.</p>
+    </div>
+
+    <h2>5. s — завжди глухе<span class="mark ear">порівняйте на слух</span></h2>
+    <p>Норвезьке <i lang="nb">s</i> завжди глухе, як «с». Звука «з» у норвезькій немає зовсім — навіть літера <i lang="nb">z</i> читається як <i lang="nb">s</i>. Між голосними за звичкою з української, англійської чи німецької хочеться сказати «з»: так не треба.</p>
+    <p class="words"><button class="say" data-w="musikk" lang="nb">musikk</button><button class="say" data-w="pasient" lang="nb">pasient</button><button class="say" data-w="desember" lang="nb">desember</button><button class="say" data-w="rose" lang="nb">rose</button> <span class="gloss">музика · пацієнт · грудень · троянда</span></p>
+    <div class="err">
+      <p><b>Помилка.</b> «з» між голосними: «музик», «розе».</p>
+      <p><span class="lab">з акцентом</span><button class="acc" data-a="r_musikk.wav">музик <small>рос.</small></button><button class="acc" data-a="r_rose.wav">розе <small>рос.</small></button></p>
+    </div>
+
+    <h2>6. Перед i та e — без пом'якшення<span class="mark ear">порівняйте на слух</span></h2>
+    <p>Перед «і» приголосний в українській стає м'якшим: «ті» звучить майже як «ть-і»; у російській так і перед «е». У норвезькій <i lang="nb">t, d, n, l</i> перед <i lang="nb">i</i> та <i lang="nb">e</i> лишаються твердими. Скажіть приголосний так само, як перед «и» в «ти», і одразу норвезьке <i lang="nb">i</i>.</p>
+    <p class="words"><button class="say" data-w="ti" lang="nb">ti</button><button class="say" data-w="ni" lang="nb">ni</button><button class="say" data-w="vi" lang="nb">vi</button><button class="say" data-w="det" lang="nb">det</button><button class="say" data-w="med" lang="nb">med</button><button class="say" data-w="dyr" lang="nb">dyr</button> <span class="gloss">десять · дев'ять · ми · це · з · тварина</span></p>
+    <p>Це одна з найчастіших відмінностей: <i lang="nb">det, til, med, vi, de</i> є майже в кожній фразі.</p>
+    <div class="err">
+      <p><b>Помилка.</b> Україномовні пом'якшують перед <i lang="nb">i</i>: «ть-і», «нь-і» — перед «е» українські приголосні й так тверді. Російськомовні — і перед <i lang="nb">i</i>, і перед <i lang="nb">e</i>: «мь-е».</p>
+      <p><span class="lab">з акцентом</span><button class="acc" data-a="r_ti.wav">ти <small>рос.</small></button><button class="acc" data-a="r_ni.wav">ни <small>рос.</small></button><button class="acc" data-a="r_med.wav">ме <small>рос.</small></button><button class="acc" data-a="u_ti.wav">ті <small>укр.</small></button></p>
+    </div>
+
+    <h2>7. Перевірте себе</h2>
+    <p>Глухий чи дзвінкий? Послухайте слово й виберіть, яке прозвучало. На початку слова слухайте видих, у кінці — чи звучить голос.</p>
+    <div class="quiz" id="jq" data-pairs="pil,bil;kul,gul;to,do;lag,lak;sag,sak">
+      <div class="head"><b class="pq-num"></b><span class="small pq-score"></span></div>
+      <div class="row"><button class="say big pq-play">Послухати</button></div>
+      <div class="row pq-choices"></div>
+      <p class="fb pq-fb" aria-live="polite"></p>
+      <div class="row pq-after" hidden></div>
+      <button class="next pq-next" hidden>Далі</button>
+    </div>
+    <p class="small">стріла — машина · класний — жовтий · два — туалет · команда — лак · пилка — справа</p>
+  </div></div>
+</main>
+
+<main id="lesing" hidden>
+  <div class="wrap">
+    <h1>Як читати за написанням</h1>
+    <p class="lead">Норвезьке письмо ближче до звучання, ніж англійське, але й воно не читається літера за літерою. Кілька правил закривають більшість слів: які літери звучать інакше, ніж підказує латиниця, і які не звучать зовсім.</p>
+    <div class="sum">
+      <p><b>Коротко</b></p>
+      <p><b>Абетка</b> — 29 літер: латиниця і <b lang="nb">æ, ø, å</b> у кінці.</p>
+      <p><b lang="nb">o</b> частіше звучить як українське «у»: <i lang="nb">bok, sol</i>. Іноді — як <b lang="nb">å</b>, приблизно «о»: <i lang="nb">sove, tog</i>.</p>
+      <p><b lang="nb">e</b> перед <b lang="nb">r</b> — широке <b lang="nb">æ</b>: <i lang="nb">er, her</i>.</p>
+      <p><b>Не звучать:</b> h у hv- та hj-, d у -nd, -ld, -rd, t у -et, g у -ig, v у -lv, g в og.</p>
+      <p><b>Один звук</b> із двох-трьох літер: kj, sj, skj, ng, rs, ei, øy, au, eg у jeg — у вкладках «Нові приголосні» та «Дифтонги».</p>
+      <p class="small">Позначки біля тем: <span class="mark ok">з оцінкою</span> — машина оцінює звук; <span class="mark ear">порівняйте на слух</span> — поки не оцінює, порівнюйте себе зі зразком.</p>
+    </div>
+  </div>
+  <section class="band" aria-label="Абетка: назва кожної літери зі звуком">
+    <div class="wrap">
+      <p style="font-weight:600;max-width:740px">Абетка. Натисніть літеру — прозвучить її назва, як її кажуть норвежці.</p>
+      <div class="abc" role="group" aria-label="Літери абетки">
+        <button class="ab" data-a="l_a.wav" lang="nb"><b>A a</b><small>a</small></button><button class="ab" data-a="l_b.wav" lang="nb"><b>B b</b><small>be</small></button><button class="ab" data-a="l_c.wav" lang="nb"><b>C c</b><small>se</small></button><button class="ab" data-a="l_d.wav" lang="nb"><b>D d</b><small>de</small></button><button class="ab" data-a="l_e.wav" lang="nb"><b>E e</b><small>e</small></button><button class="ab" data-a="l_f.wav" lang="nb"><b>F f</b><small>eff</small></button><button class="ab" data-a="l_g.wav" lang="nb"><b>G g</b><small>ge</small></button><button class="ab" data-a="l_h.wav" lang="nb"><b>H h</b><small>hå</small></button><button class="ab" data-a="l_i.wav" lang="nb"><b>I i</b><small>i</small></button><button class="ab" data-a="l_j.wav" lang="nb"><b>J j</b><small>je</small></button><button class="ab" data-a="l_k.wav" lang="nb"><b>K k</b><small>kå</small></button><button class="ab" data-a="l_l.wav" lang="nb"><b>L l</b><small>ell</small></button><button class="ab" data-a="l_m.wav" lang="nb"><b>M m</b><small>emm</small></button><button class="ab" data-a="l_n.wav" lang="nb"><b>N n</b><small>enn</small></button><button class="ab" data-a="l_o.wav" lang="nb"><b>O o</b><small>o</small></button><button class="ab" data-a="l_p.wav" lang="nb"><b>P p</b><small>pe</small></button><button class="ab" data-a="l_q.wav" lang="nb"><b>Q q</b><small>ku</small></button><button class="ab" data-a="l_r.wav" lang="nb"><b>R r</b><small>ærr</small></button><button class="ab" data-a="l_s.wav" lang="nb"><b>S s</b><small>ess</small></button><button class="ab" data-a="l_t.wav" lang="nb"><b>T t</b><small>te</small></button><button class="ab" data-a="l_u.wav" lang="nb"><b>U u</b><small>u</small></button><button class="ab" data-a="l_v.wav" lang="nb"><b>V v</b><small>ve</small></button><button class="ab" data-a="l_w.wav" lang="nb"><b>W w</b><small>dobbelt-ve</small></button><button class="ab" data-a="l_x.wav" lang="nb"><b>X x</b><small>eks</small></button><a class="ab" href="#vokaler" lang="nb" title="Звук y — у вкладці «Голосні»"><b>Y y</b><small>y → «Голосні»</small></a><button class="ab" data-a="l_z.wav" lang="nb"><b>Z z</b><small>sett</small></button><button class="ab" data-a="w_ae.wav" lang="nb"><b>Æ æ</b><small>æ</small></button><button class="ab" data-a="l_o_.wav" lang="nb"><b>Ø ø</b><small>ø</small></button><button class="ab" data-a="w_aa.wav" lang="nb"><b>Å å</b><small>å</small></button>
+      </div>
+      <ul class="how col">
+        <li>Назви голосних — це їхній звук: <i lang="nb">a, e, i, u, y, æ, ø, å</i>. Крім <i lang="nb">o</i>: літера називається «у».</li>
+        <li><i lang="nb">h</i> називається «hå», <i lang="nb">k</i> — «kå»: å в них — приблизно «о».</li>
+        <li><i lang="nb">c, q, w, x, z</i> — тільки в запозиченнях та іменах. <i lang="nb">z</i> читається як <i lang="nb">s</i>, <i lang="nb">w</i> — як <i lang="nb">v</i>, <i lang="nb">c</i> — як <i lang="nb">s</i> або <i lang="nb">k</i>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="col">
+    <h2>1. o — «у» або «о»<span class="mark part">з оцінкою · у частині слів</span></h2>
+    <p>Літера <i lang="nb">o</i> найчастіше звучить як українське «у» — саме українське, а не норвезьке <i lang="nb">u</i> (про нього — у вкладці <a href="#vokaler">«Голосні»</a>).</p>
+    <p class="words"><button class="say" data-w="bok" lang="nb">bok</button><button class="say" data-w="sol" lang="nb">sol</button><button class="say" data-w="god" lang="nb">god</button><button class="say" data-w="to" lang="nb">to</button><button class="say" data-w="mor" lang="nb">mor</button><button class="say" data-w="skole" lang="nb">skole</button> <span class="gloss">книжка · сонце · добрий · два · мати · школа</span></p>
+    <p>Але в частині слів <i lang="nb">o</i> звучить як <i lang="nb">å</i> — приблизно українське «о»:</p>
+    <p class="words"><button class="say" data-w="sove" lang="nb">sove</button><button class="say" data-w="tog" lang="nb">tog</button><button class="say" data-w="kopp" lang="nb">kopp</button> <span class="gloss">спати · потяг · чашка</span></p>
+    <p>Надійного правила, де яке, немає: перед двома приголосними буває і так, і так — <button class="say" data-w="ost" lang="nb">ost</button> з «у», <i lang="nb">kopp</i> з «о». Запам'ятовуйте звук разом зі словом.</p>
+    <p>Літера <i lang="nb">å</i> — завжди «о», довге чи коротке:</p>
+    <p class="words"><button class="say" data-w="båt" lang="nb">båt</button><button class="say" data-w="tå" lang="nb">tå</button><button class="say" data-w="sål" lang="nb">sål</button> <span class="gloss">човен · палець ноги · підошва</span></p>
+    <p>Тому <i lang="nb">o</i> та <i lang="nb">å</i> розрізняють слова:</p>
+    <p><span class="pair"><button class="say" data-w="to" lang="nb">to</button><span class="dash">—</span><button class="say" data-w="tå" lang="nb">tå</button></span><span class="gloss">два — палець ноги</span><br><span class="pair"><button class="say" data-w="sol" lang="nb">sol</button><span class="dash">—</span><button class="say" data-w="sål" lang="nb">sål</button></span><span class="gloss">сонце — підошва</span></p>
+    <div class="err">
+      <p><b>Помилка.</b> Читати <i lang="nb">o</i> як «о» скрізь: <i lang="nb">bok</i> — «бок», <i lang="nb">sol</i> — «сол», і <i lang="nb">sol</i> стає <i lang="nb">sål</i>.</p>
+      <p><span class="lab">з акцентом</span><button class="acc" data-a="r_bok.wav">бок <small>рос.</small></button><button class="acc" data-a="r_sol.wav">сол <small>рос.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">Машина помічає «о» там, де треба «у», але не в усіх словах. Де оцінки немає, порівнюйте на слух.</p>
+
+    <h2>2. e перед r — широке æ<span class="mark ok">довге — з оцінкою</span></h2>
+    <p>Перед <i lang="nb">r</i> літера <i lang="nb">e</i> часто звучить як <i lang="nb">æ</i> — ширше за «е», майже «а»:</p>
+    <p class="words"><button class="say" data-w="er" lang="nb">er</button><button class="say" data-w="her" lang="nb">her</button><button class="say" data-w="der" lang="nb">der</button> <span class="gloss">є · тут · там</span></p>
+    <p class="small">Докладно, з винятками (<i lang="nb">ser, mer</i>) — у вкладці <a href="#vokaler">«Голосні»</a>, розділ 4.</p>
+
+    <h2>3. Літери, які не звучать<span class="mark ear">порівняйте на слух</span></h2>
+    <p>Найчастіша помилка читання — вимовити кожну літеру. У цих сполученнях одна літера мовчить:</p>
+    <table class="read">
+      <thead><tr><th>Пишеться</th><th>Не звучить</th><th>Приклади</th></tr></thead>
+      <tbody>
+        <tr><td><b>hv-</b> на початку слова</td><td>h</td><td><button class="say" data-w="hva" lang="nb">hva</button><button class="say" data-w="hvor" lang="nb">hvor</button><button class="say" data-w="hvem" lang="nb">hvem</button><button class="say" data-w="hvit" lang="nb">hvit</button></td></tr>
+        <tr><td><b>hj-</b> на початку слова</td><td>h</td><td><button class="say" data-w="hjem" lang="nb">hjem</button><button class="say" data-w="hjelp" lang="nb">hjelp</button></td></tr>
+        <tr><td><b>-nd</b>, <b>-ld</b> у кінці</td><td>d</td><td><button class="say" data-w="land" lang="nb">land</button><button class="say" data-w="sand" lang="nb">sand</button><button class="say" data-w="kveld" lang="nb">kveld</button></td></tr>
+        <tr><td><b>-rd</b> у частині слів</td><td>d</td><td><button class="say" data-w="bord" lang="nb">bord</button><button class="say" data-w="gård" lang="nb">gård</button></td></tr>
+        <tr><td><b>-et</b> — «цей, ця, це» у слів середнього роду</td><td>t</td><td><button class="say" data-w="barnet" lang="nb">barnet</button><button class="say" data-w="toget" lang="nb">toget</button><button class="say" data-w="landet" lang="nb">landet</button></td></tr>
+        <tr><td><b>-ig</b>, <b>-lig</b></td><td>g</td><td><button class="say" data-w="viktig" lang="nb">viktig</button><button class="say" data-w="hyggelig" lang="nb">hyggelig</button><button class="say" data-w="ferdig" lang="nb">ferdig</button></td></tr>
+        <tr><td><b>-lv</b></td><td>v</td><td><button class="say" data-w="tolv" lang="nb">tolv</button><button class="say" data-w="halv" lang="nb">halv</button></td></tr>
+        <tr><td>часті слова</td><td>d, g, t</td><td><button class="say" data-w="god" lang="nb">god</button><button class="say" data-w="med" lang="nb">med</button><button class="say" data-w="og" lang="nb">og</button><button class="say" data-w="det" lang="nb">det</button></td></tr>
+      </tbody>
+    </table>
+    <p class="small">що · де · хто · білий · додому · допомога · країна · пісок · вечір · стіл · хутір · (ця) дитина · (цей) потяг · (ця) країна · важливий · приємний · готовий · дванадцять · половина · добрий · з · і · це</p>
+    <p><i lang="nb">og</i> «і» звучить як <i lang="nb">å</i> — приблизно «о»: на слух це одне й те саме.</p>
+    <div class="err">
+      <p><b>Помилка.</b> Читати кожну літеру: «хва», «хьєлп», «ланд», «барнет», «віктіг», «толв», «ог».</p>
+      <p><span class="lab">з акцентом</span><button class="acc" data-a="r_hva.wav">хва <small>рос.</small></button><button class="acc" data-a="r_hjelp.wav">хьелп <small>рос.</small></button><button class="acc" data-a="r_land.wav">ланд <small>рос.</small></button><button class="acc" data-a="r_barnet.wav">барнет <small>рос.</small></button><button class="acc" data-a="r_viktig.wav">виктиг <small>рос.</small></button><button class="acc" data-a="r_tolv.wav">толв <small>рос.</small></button><button class="acc" data-a="r_og.wav">ог <small>рос.</small></button></p>
+    </div>
+    <p class="small" style="margin-top:8px">Зайвий звук машина може й не помітити: вона порівнює з тим, що має звучати, а не шукає зайве.</p>
+
+    <h2>4. Літери, які звучать інакше</h2>
+    <p>Зведена таблиця. Подробиці — за посиланням в останньому стовпці.</p>
+    <table class="read">
+      <thead><tr><th>Пишеться</th><th>Звучить</th><th>Приклади</th><th>Де докладно</th></tr></thead>
+      <tbody>
+        <tr><td><b>o</b></td><td>«у», іноді «о»</td><td><i lang="nb">bok, sove</i></td><td>тут, розділ 1</td></tr>
+        <tr><td><b>å</b></td><td>«о»</td><td><i lang="nb">båt</i></td><td>тут, розділ 1</td></tr>
+        <tr><td><b>u</b>, <b>y</b>, <b>ø</b>, <b>æ</b></td><td>своїх звуків в українській немає</td><td><i lang="nb">du, by, før, vær</i></td><td><a href="#vokaler">Голосні</a></td></tr>
+        <tr><td><b>e</b> перед <b>r</b></td><td>æ</td><td><i lang="nb">er, her</i></td><td><a href="#vokaler">Голосні</a></td></tr>
+        <tr><td><b>e</b> без наголосу</td><td>слабке e</td><td><i lang="nb">skole</i></td><td><a href="#trykklett">Ненаголошені склади</a></td></tr>
+        <tr><td>подвійна приголосна</td><td>голосний перед нею короткий</td><td><i lang="nb">takk</i></td><td><a href="#vokaler">Голосні</a></td></tr>
+        <tr><td><b>ei</b>, <b>øy</b>, <b>au</b>; <b>eg</b> у <i lang="nb">jeg, meg, deg, seg</i></td><td>дифтонг</td><td><i lang="nb">nei, jeg</i></td><td><a href="#diftonger">Дифтонги</a></td></tr>
+        <tr><td><b>kj</b>, <b>tj</b>; <b>k</b> перед <b>i, y, ei, øy</b></td><td>kj</td><td><i lang="nb">kino</i></td><td><a href="#konsonanter">Нові приголосні</a></td></tr>
+        <tr><td><b>sj</b>, <b>skj</b>; <b>sk</b> перед <b>i, y, ei, øy</b>; <b>sl</b></td><td>sj</td><td><i lang="nb">ski, slik</i></td><td><a href="#konsonanter">Нові приголосні</a></td></tr>
+        <tr><td><b>ng</b></td><td>один звук ng</td><td><i lang="nb">ting</i></td><td><a href="#konsonanter">Нові приголосні</a></td></tr>
+        <tr><td><b>rs, rt, rd, rn, rl</b></td><td>один звук</td><td><i lang="nb">norsk</i></td><td><a href="#konsonanter">Нові приголосні</a></td></tr>
+        <tr><td><b>gj</b>; <b>g</b> перед <b>i, y, ei, øy</b></td><td>j («й»)</td><td><button class="say" data-w="gjest" lang="nb">gjest</button><button class="say" data-w="gi" lang="nb">gi</button><button class="say" data-w="geit" lang="nb">geit</button></td><td>тут</td></tr>
+        <tr><td><b>hv</b>, <b>hj</b></td><td>v, j</td><td><i lang="nb">hva, hjem</i></td><td>тут, розділ 3</td></tr>
+      </tbody>
+    </table>
+    <p class="small">гість · давати · коза</p>
+
+    <h2>5. Перевірте себе</h2>
+    <p>Послухайте слово й виберіть, яке прозвучало. Тут усе вирішує звук, що ховається за літерою: o чи å, d чи ng.</p>
+    <div class="quiz" id="lq" data-pairs="to,tå;sol,sål;land,lang;sand,sang">
+      <div class="head"><b class="pq-num"></b><span class="small pq-score"></span></div>
+      <div class="row"><button class="say big pq-play">Послухати</button></div>
+      <div class="row pq-choices"></div>
+      <p class="fb pq-fb" aria-live="polite"></p>
+      <div class="row pq-after" hidden></div>
+      <button class="next pq-next" hidden>Далі</button>
+    </div>
+    <p class="small">два — палець ноги · сонце — підошва · країна — довгий · пісок — пісня</p>
+  </div></div>
+</main>
+
+<main id="tonemer" hidden>
+  <div class="wrap">
+    <h1>Тонеми: у норвезького слова є мелодія</h1>
+    <p class="lead">Якщо після наголошеного складу в норвезькому слові є ще склад, голос іде однією з двох мелодій. Ці мелодії називають тонемами: тонема 1 і тонема 2. Буває, що одне слово від іншого відрізняє тільки мелодія.</p>
+    <div class="sum">
+      <p><b>Коротко</b></p>
+      <p><span class="tn t1">тонема 1</span> Наголошений склад звучить низько, наступний — вище. <b>Сходинка вгору.</b></p>
+      <p><span class="tn t2">тонема 2</span> Наголошений склад звучить високо, наступний — нижче. <b>Сходинка вниз.</b></p>
+      <p class="mut">Наголос в обох тонемах на тому самому складі. Змінюється тільки висота голосу.</p>
+    </div>
+  </div>
+  <section class="band" aria-label="Пара слів з різною мелодією">
+    <div class="wrap">
+      <p style="font-weight:600;max-width:740px">Послухайте пару. Звуки в цих слів однакові: <i lang="nb">d</i> у <i lang="nb">bønder</i> не вимовляється. Розрізняє слова тільки мелодія.</p>
+      <div class="two">
+        <div class="card c1">
+          <div class="head"><span><button class="say big" data-w="bønder" data-v="v-hero1" lang="nb">bønder</button><button class="hum" data-h="bønder" data-v="v-hero1" aria-label="bønder: тільки мелодія">мелодія</button></span><span class="gloss">селяни · <span class="tn t1">тонема 1</span></span></div>
+          <svg class="viewer" id="v-hero1" data-word="bønder" viewBox="0 0 340 172" role="img" aria-label="Мелодія bønder: наголошений склад нижче, наступний вище"></svg>
+        </div>
+        <div class="card c2">
+          <div class="head"><span><button class="say big" data-w="bønner" data-v="v-hero2" lang="nb">bønner</button><button class="hum" data-h="bønner" data-v="v-hero2" aria-label="bønner: тільки мелодія">мелодія</button></span><span class="gloss">боби · <span class="tn t2">тонема 2</span></span></div>
+          <svg class="viewer" id="v-hero2" data-word="bønner" viewBox="0 0 340 172" role="img" aria-label="Мелодія bønner: наголошений склад вище, наступний нижче"></svg>
+        </div>
+      </div>
+      <ul class="how col">
+        <li><b>Лінія</b> — висота голосу в записі. Що вища лінія, то вищий голос. Час іде зліва направо. Де голосу немає (глухі <i lang="nb">s, t, k</i>), лінія переривається.</li>
+        <li><b>Дві точки</b> — місця, за якими чути тонему: початок наголошеного складу й наступний склад. У <i lang="nb">bønder</i> друга точка вища — це тонема 1. У <i lang="nb">bønner</i> друга точка нижча — це тонема 2.</li>
+        <li><b>Підйом у кінці</b> є в обох тонемах: так звучить слово, сказане окремо. За ним тонему не впізнати — дивіться на дві точки.</li>
+        <li><b>«♪ мелодія»</b> грає тільки мелодію запису, без звуків, ніби слово промугикали.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="col">
+    <h2>1. Мелодія — це висота голосу</h2>
+    <p>Не гучність і не довжина, а висота: голос то вищий, то нижчий, як у пісні. Ви користуєтеся мелодією щодня. Скажіть уголос:</p>
+    <div class="two">
+      <div class="card"><svg viewBox="0 0 320 120" id="ru-stmt" role="img" aria-label="Ти прийшов. — у кінці голос опускається"></svg><p class="small" style="margin:0">Твердження: у кінці голос опускається.</p></div>
+      <div class="card"><svg viewBox="0 0 320 120" id="ru-q" role="img" aria-label="Ти прийшов? — на «йшов» голос злітає"></svg><p class="small" style="margin:0">Питання: на «-йшов» голос злітає вгору.</p></div>
+    </div>
+    <p style="margin-top:14px">Слова ті самі, а мелодія різна. В українській і російській так змінюється мелодія всієї фрази. У норвезькій свою мелодію має ще й слово. Вона входить у слово так само, як наголос. В українській <b>зáмок</b> і <b>замóк</b> розрізняє місце наголосу, а в норвезькій <i lang="nb">bønder</i> і <i lang="nb">bønner</i> — мелодія.</p>
+
+    <h2>2. Дві мелодії докладніше</h2>
+    <p>Угорі картки схема, нижче приклади. Натисніть слово: воно прозвучить, і під ним з'явиться його справжня мелодія.</p>
+    <div class="two">
+      <div class="card c1">
+        <h3>Тонема 1 — сходинка вгору</h3>
+        <svg class="ideal" data-key="t1" viewBox="0 0 340 130" role="img" aria-label="Схема тонеми 1: перший склад низько, другий вище"></svg>
+        <p><button class="hum" data-i="t1" aria-label="Схема тонеми 1: промугикати">мм-ММ</button></p>
+        <p>Наголошений склад звучить низько: голос на ньому не піднімається, іноді навіть трохи опускається. На наступному складі голос іде вгору або принаймні не опускається нижче.</p>
+        <p class="small">Схоже на «ага́», коли погоджуєтеся: низько, потім вище. Тільки в норвезькому слові наголошений — перший, низький склад.</p>
+        <p class="words"><button class="say" data-w="hjemmet" data-v="v-c1" lang="nb">hjemmet</button><button class="say" data-w="kaffe" data-v="v-c1" lang="nb">kaffe</button><button class="say" data-w="onkel" data-v="v-c1" lang="nb">onkel</button><button class="say" data-w="vinter" data-v="v-c1" lang="nb">vinter</button><button class="say" data-w="kino" data-v="v-c1" lang="nb">kino</button><button class="say" data-w="sitter" data-v="v-c1" lang="nb">sitter</button></p>
+        <svg class="viewer" id="v-c1" data-word="hjemmet" viewBox="0 0 340 172" role="img" aria-label="Мелодія вибраного слова"></svg>
+        <p class="cap" id="v-c1-cap"></p>
+      </div>
+      <div class="card c2">
+        <h3>Тонема 2 — сходинка вниз</h3>
+        <svg class="ideal" data-key="t2" viewBox="0 0 340 130" role="img" aria-label="Схема тонеми 2: перший склад високо й униз, другий нижче, потім підйом"></svg>
+        <p><button class="hum" data-i="t2" aria-label="Схема тонеми 2: промугикати">ММ-мм</button></p>
+        <p>Наголошений склад починається високо, і голос із нього з'їжджає вниз. Наступний склад — унизу. Потім голос знову піднімається: у кінці слова або вже на наступному слові.</p>
+        <p class="small">Схоже на те, як кличуть здалеку: «Ма́-шо!» — перший склад високо, другий нижче.</p>
+        <p class="words"><button class="say" data-w="skolen" data-v="v-c2" lang="nb">skolen</button><button class="say" data-w="lampe" data-v="v-c2" lang="nb">lampe</button><button class="say" data-w="søster" data-v="v-c2" lang="nb">søster</button><button class="say" data-w="mamma" data-v="v-c2" lang="nb">mamma</button><button class="say" data-w="jenta" data-v="v-c2" lang="nb">jenta</button><button class="say" data-w="fiske" data-v="v-c2" lang="nb">fiske</button></p>
+        <svg class="viewer" id="v-c2" data-word="skolen" viewBox="0 0 340 172" role="img" aria-label="Мелодія вибраного слова"></svg>
+        <p class="cap" id="v-c2-cap"></p>
+      </div>
+    </div>
+    <div class="callout">
+      <p>В обох тонемах наголос падає на той самий склад: він сильніший і чіткіший за решту. Змінюється тільки висота голосу.</p>
+      <p style="margin:0">Найнезвичніша тонема 1: наголошений склад у ній низький, а вище звучить наступний. Українському вуху здається, що наголос «з'їхав» на другий склад. Не з'їхав — просто після наголошеного складу голос піднімається.</p>
+    </div>
+
+    <h2>3. Слухайте крок до наступного складу</h2>
+    <p>Слухайте не все слово, а крок від наголошеного складу до наступного. Голос пішов <b style="color:var(--t1)">угору</b> — тонема 1, <b style="color:var(--t2)">униз</b> — тонема 2. Якщо не чути, увімкніть «♪» — мелодію без звуків.</p>
+    <table class="pairs"><tbody>
+      <tr><td><button class="say" data-w="bønder" lang="nb">bønder</button><button class="hum" data-h="bønder" aria-label="bønder: тільки мелодія"></button> <span class="tn t1">1 ↗</span></td><td><button class="say" data-w="bønner" lang="nb">bønner</button><button class="hum" data-h="bønner" aria-label="bønner: тільки мелодія"></button> <span class="tn t2">2 ↘</span></td><td class="g">селяни — боби · звуки однакові</td></tr>
+      <tr><td><button class="say" data-w="fisken" lang="nb">fisken</button><button class="hum" data-h="fisken" aria-label="fisken: тільки мелодія"></button> <span class="tn t1">1 ↗</span></td><td><button class="say" data-w="fisker" lang="nb">fisker</button><button class="hum" data-h="fisker" aria-label="fisker: тільки мелодія"></button> <span class="tn t2">2 ↘</span></td><td class="g">(ця) риба — риби</td></tr>
+      <tr><td><button class="say" data-w="hesten" lang="nb">hesten</button><button class="hum" data-h="hesten" aria-label="hesten: тільки мелодія"></button> <span class="tn t1">1 ↗</span></td><td><button class="say" data-w="hester" lang="nb">hester</button><button class="hum" data-h="hester" aria-label="hester: тільки мелодія"></button> <span class="tn t2">2 ↘</span></td><td class="g">(цей) кінь — коні</td></tr>
+    </tbody></table>
+    <p class="small">У другій і третій парі відрізняється й останній звук (<i lang="nb">n</i> чи <i lang="nb">r</i>), але спершу слухайте мелодію.</p>
+
+    <h2>4. Промугикайте мелодію</h2>
+    <p>Мелодію найлегше почути й повторити без слів, із закритим ротом.</p>
+    <ol>
+      <li>Послухайте: <button class="hum" data-i="t1" aria-label="Тонема 1: мм-ММ">тонема 1 · мм-ММ</button><button class="hum" data-i="t2" aria-label="Тонема 2: ММ-мм">тонема 2 · ММ-мм</button></li>
+      <li>Промугикайте слідом, два-три рази кожну.</li>
+      <li>Покладіть на мелодію слово: <i lang="nb">bønder</i> — на «мм-ММ», <i lang="nb">bønner</i> — на «ММ-мм».</li>
+      <li>Порівняйте зі зразком: <button class="say" data-w="bønder" lang="nb">bønder</button><button class="say" data-w="bønner" lang="nb">bønner</button></li>
+    </ol>
+
+    <h2>5. Перевірте себе</h2>
+    <p>Послухайте слово й виберіть мелодію. Якщо важко, увімкніть «тільки мелодію».</p>
+    <div class="quiz" id="quiz">
+      <div class="head"><b id="q-num">Слово 1 з 8</b><span class="small" id="q-score">Правильно: 0</span></div>
+      <div class="row"><button class="say big" id="q-play">Послухати</button><button class="hum" id="q-hum">тільки мелодія</button></div>
+      <div class="row"><button class="choice c1" id="q-a1">Сходинка вгору · тонема 1</button><button class="choice c2" id="q-a2">Сходинка вниз · тонема 2</button></div>
+      <p class="fb" id="q-fb" aria-live="polite"></p>
+      <svg class="viewer" id="v-q" viewBox="0 0 340 172" role="img" aria-label="Мелодія слова з перевірки" hidden></svg>
+      <button class="next" id="q-next" hidden>Далі</button>
+    </div>
+
+    <h2>6. Як дізнатися тонему слова</h2>
+    <p>За написанням тонеми не видно, але є надійні підказки.</p>
+    <ol class="rules">
+      <li><b>Односкладове слово + закінчення -en або -et</b> («цей, ця, це») — <span class="tn t1">тонема 1</span><br><span class="mut">hest → hesten, fisk → fisken, dag → dagen, gutt → gutten, stol → stolen, hjem → hjemmet</span><div class="words"><button class="say" data-w="hesten" lang="nb">hesten</button><button class="say" data-w="fisken" lang="nb">fisken</button><button class="say" data-w="dagen" lang="nb">dagen</button><button class="say" data-w="gutten" lang="nb">gutten</button><button class="say" data-w="stolen" lang="nb">stolen</button></div></li>
+      <li><b>Майже всі двоскладові слова на -e або -a</b> — <span class="tn t2">тонема 2</span>, і в усіх своїх формах<br><span class="mut">skole → skolen, lampe, jenta, mamma</span><div class="words"><button class="say" data-w="skole" lang="nb">skole</button><button class="say" data-w="skolen" lang="nb">skolen</button><button class="say" data-w="lampe" lang="nb">lampe</button><button class="say" data-w="jenta" lang="nb">jenta</button><button class="say" data-w="mamma" lang="nb">mamma</button></div>Винятки — запозичення: <i lang="nb">kaffe</i> — <span class="tn t1">тонема 1</span> <button class="say" data-w="kaffe" lang="nb">kaffe</button></li>
+      <li><b>Множина на -er від односкладового слова</b> — <span class="tn t2">тонема 2</span><br><span class="mut">hest → hester, fisk → fisker, stol → stoler</span><div class="words"><button class="say" data-w="hester" lang="nb">hester</button><button class="say" data-w="fisker" lang="nb">fisker</button><button class="say" data-w="stoler" lang="nb">stoler</button></div>Виняток — коли в множині змінюється голосний: <span class="mut">fot → føtter, bonde → bønder</span> — <span class="tn t1">тонема 1</span><div class="words"><button class="say" data-w="føtter" lang="nb">føtter</button><button class="say" data-w="bønder" lang="nb">bønder</button></div></li>
+      <li><b>Дієслова.</b> Інфінітив на -e — <span class="tn t2">тонема 2</span>: <button class="say" data-w="sove" lang="nb">sove</button><button class="say" data-w="fiske" lang="nb">fiske</button><br>Теперішній час на -er залежить від дієслова. Якщо в минулому часі змінюється голосний (<span class="mut">synge — sang, sitte — satt, sove — sov</span>) — <span class="tn t1">тонема 1</span>: <button class="say" data-w="synger" lang="nb">synger</button><button class="say" data-w="sitter" lang="nb">sitter</button><button class="say" data-w="sover" lang="nb">sover</button><br>Якщо минулий на -et або -te (<span class="mut">kaste — kastet</span>) — <span class="tn t2">тонема 2</span>: <button class="say" data-w="kaster" lang="nb">kaster</button></li>
+      <li><b>Решту запам'ятовують разом зі словом.</b><br><span class="tn t1">тонема 1</span> <button class="say" data-w="onkel" lang="nb">onkel</button><button class="say" data-w="sykkel" lang="nb">sykkel</button><button class="say" data-w="kino" lang="nb">kino</button><button class="say" data-w="vinter" lang="nb">vinter</button><button class="say" data-w="middag" lang="nb">middag</button><br><span class="tn t2">тонема 2</span> <button class="say" data-w="søster" lang="nb">søster</button></li>
+    </ol>
+
+    <h2>7. Де тонеми немає</h2>
+    <p>Вибирати мелодію треба, тільки коли після наголошеного складу в слові є ще склад: голосу потрібен склад, на який він ступить угору чи вниз. Тому тонеми немає:</p>
+    <p>в односкладових слів — <button class="say" data-w="hus" lang="nb">hus</button><button class="say" data-w="bil" lang="nb">bil</button><br>у слів із наголосом на останньому складі — <button class="say" data-w="banan" lang="nb">banan</button><button class="say" data-w="hotell" lang="nb">hotell</button></p>
+
+    <h2>8. Чому у вправі ціла фраза</h2>
+    <p>У сеансі слово з тонемою кажуть у фразі <i lang="nb">Nå sier jeg … igjen</i> — «Зараз я скажу … ще раз». У слова, сказаного окремо, є ще й мелодія кінця — той підйом, що ви бачили на малюнках. У фразі цей підйом іде на <i lang="nb">igjen</i>, і крок усередині слова чути чистіше.</p>
+    <p><button class="say" data-f="bønder" lang="nb">… bønder …</button><button class="say" data-f="bønner" lang="nb">… bønner …</button></p>
+    <p>Ще одна пара з однаковими звуками — <i lang="nb">hjemmet</i> («дім») і <i lang="nb">hjemme</i> («удома»):</p>
+    <p><button class="say" data-f="hjemmet" lang="nb">… hjemmet …</button><button class="say" data-f="hjemme" lang="nb">… hjemme …</button></p>
+
+    <h2>9. Часта помилка</h2>
+    <p>Україно- й російськомовні виділяють наголошений склад силою голосу, а не висотою, і кажуть усі слова з тією самою мелодією. Найчастіше через це зникає тонема 2: <i lang="nb">bønner</i> звучить як <i lang="nb">bønder</i>.</p>
+    <p>Не робіть наголошений склад гучнішим. Для тонеми 2 почніть його вище й дайте голосу впасти на наступний склад. Для тонеми 1 — навпаки: почніть низько й підніміться.</p>
+
+    <h2>10. Наскільки це важливо</h2>
+    <p>Слів, які розрізняє тільки мелодія, небагато, і в мовленні їх майже завжди розрізняє зміст фрази. Але з мелодії норвежець одразу чує акцент. З правильними тонемами мова звучить по-норвезьки навіть за неідеальних звуків.</p>
+    <p>Тут описано східну норму (Осло), за нею зроблено всі зразки. В інших місцях, наприклад у Бергені, тонеми звучать інакше, але дві мелодії є майже в усіх діалектах.</p>
+  </div></div>
+</main>
+
+<main id="diftonger" hidden>
+  <div class="wrap">
+    <h1>Дифтонги: два голосні в одному складі</h1>
+    <p class="lead">Дифтонг — це два голосні звуки поспіль, без приголосного між ними, сказані одним рухом в одному складі: голос не переривається, а язик і губи плавно переходять від першого голосного до другого. Перший голосний головний — він довший і гучніший, другий — коротке ковзання. У норвезькій три головні дифтонги: <b>ei</b>, <b>øy</b>, <b>au</b>, і ще два трапляються в запозиченнях.</p>
+  </div>
+  <section class="band" aria-label="Карта рота зі стрілками дифтонгів">
+    <div class="wrap">
+      <div class="two">
+        <div class="card"><svg id="vmap" viewBox="0 0 360 270" role="img" aria-label="Карта положення язика: стрілки ei, øy та au йдуть знизу вгору"></svg></div>
+        <div>
+          <p style="font-weight:600">Карта рота: де язик і які губи. Усі норвезькі дифтонги йдуть знизу вгору: рот спершу відкритий ширше, до кінця майже закривається.</p>
+          <p class="small">Ліворуч — язик спереду, праворуч — позаду. Угорі рот майже закритий, унизу відкритий. Кружечок — губи округлені, крапка — ні.</p>
+          <p><span class="dot" style="background:var(--t1)"></span><button class="say big" data-w="nei" lang="nb">nei</button> ei: від широкого «е» до «і»</p>
+          <p><span class="dot" style="background:var(--t2)"></span><button class="say big" data-w="øy" lang="nb">øy</button> øy: від ø до y, губи круглі</p>
+          <p><span class="dot" style="background:var(--t3)"></span><button class="say big" data-w="sau" lang="nb">sau</button> au: від широкого «е» до норвезького u</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="col">
+    <h2>1. Чим це не «ай»</h2>
+    <p>В українській і російській «ай», «ей», «ой» — це голосний і приголосний «й», як у слові «чай». У норвезькому дифтонгу обидва звуки голосні: другий не перетворюється на «й», він лише показує, куди ковзає голос. І починаються норвезькі дифтонги ширше, ніж підказують літери.</p>
+    <p>Дифтонг — це <b>один склад</b>. <i lang="nb">nei</i> — один рух, а не «не-і».</p>
+
+    <h2>2. Три головні дифтонги</h2>
+    <div class="card c1" style="margin-bottom:14px">
+      <h3>ei <span class="ipa mut">[æɪ]</span></h3>
+      <p>Початок — широке «е», як норвезьке <i lang="nb">æ</i>: рот відкритий помітно ширше, ніж для українського «е». Кінець — до «і».</p>
+      <p class="words"><button class="say" data-w="nei" lang="nb">nei</button><button class="say" data-w="hei" lang="nb">hei</button><button class="say" data-w="vei" lang="nb">vei</button><button class="say" data-w="stein" lang="nb">stein</button><button class="say" data-w="geit" lang="nb">geit</button></p>
+      <p>Так само звучить <b>eg</b> у найчастіших словах і <b>egn</b>:</p>
+      <p class="words"><button class="say" data-w="jeg" lang="nb">jeg</button><button class="say" data-w="meg" lang="nb">meg</button><button class="say" data-w="deg" lang="nb">deg</button><button class="say" data-w="seg" lang="nb">seg</button><button class="say" data-w="regn" lang="nb">regn</button><button class="say" data-w="tegn" lang="nb">tegn</button></p>
+      <p class="mut" style="margin:0">Часта помилка: почати з вузького «е» («ней») або прочитати <i lang="nb">jeg</i> по літерах — «йеґ».</p>
+    </div>
+    <div class="card c2" style="margin-bottom:14px">
+      <h3>øy <span class="ipa mut">[œʏ]</span></h3>
+      <p>Початок — <i lang="nb">ø</i>, кінець — <i lang="nb">y</i>. Губи круглі від початку до кінця, рухається тільки язик.</p>
+      <p class="words"><button class="say" data-w="øy" lang="nb">øy</button><button class="say" data-w="høy" lang="nb">høy</button><button class="say" data-w="støy" lang="nb">støy</button><button class="say" data-w="nøye" lang="nb">nøye</button></p>
+      <p>Так само звучить <b>øg</b> у <button class="say" data-w="døgn" lang="nb">døgn</button></p>
+      <p class="mut" style="margin:0">Часта помилка: «ой» або «ьой» — губи до кінця розтуляються, і замість <i lang="nb">y</i> звучить «й».</p>
+    </div>
+    <div class="card c3">
+      <h3>au <span class="ipa mut">[æʉ]</span></h3>
+      <p>Початок — те саме широке «е», що в <i lang="nb">ei</i>. Кінець — норвезьке <i lang="nb">u</i>: язик посередині рота, губи округлені, отвір маленький.</p>
+      <p class="words"><button class="say" data-w="sau" lang="nb">sau</button><button class="say" data-w="tau" lang="nb">tau</button><button class="say" data-w="august" lang="nb">august</button></p>
+      <p>Так само звучить <b>eu</b> у <button class="say" data-w="europa" lang="nb">Europa</button></p>
+      <p class="mut" style="margin:0">Часта помилка: «ау» — почати з «а» й закінчити звичайним «у». Норвезьке <i lang="nb">au</i> ближче до «еу».</p>
+    </div>
+
+    <h2>3. Ще два — у запозиченнях</h2>
+    <p><b>ai</b> <span class="ipa mut">[ɑɪ]</span> — <button class="say" data-w="hai" lang="nb">hai</button><button class="say" data-w="mai" lang="nb">mai</button><button class="say" data-w="kai" lang="nb">kai</button><br><b>oi</b> <span class="ipa mut">[ɔʏ]</span> — <button class="say" data-w="konvoi" lang="nb">konvoi</button></p>
+
+    <h2>4. Як читати за написанням</h2>
+    <table class="read">
+      <thead><tr><th>Пишеться</th><th>Звучить</th><th>Приклади</th></tr></thead>
+      <tbody>
+        <tr><td><b>ei</b></td><td>ei</td><td><i lang="nb">nei, stein, geit</i></td></tr>
+        <tr><td><b>eg</b> — тільки в jeg, meg, deg, seg</td><td>ei</td><td><i lang="nb">jeg, meg</i></td></tr>
+        <tr><td><b>egn</b></td><td>ei + n</td><td><i lang="nb">regn, tegn</i></td></tr>
+        <tr><td><b>øy</b></td><td>øy</td><td><i lang="nb">øy, høy, nøye</i></td></tr>
+        <tr><td><b>øg</b> — у døgn</td><td>øy</td><td><i lang="nb">døgn</i></td></tr>
+        <tr><td><b>au</b></td><td>au</td><td><i lang="nb">sau, tau</i></td></tr>
+        <tr><td><b>eu</b></td><td>au</td><td><i lang="nb">Europa</i></td></tr>
+        <tr><td><b>ai</b>, <b>oi</b></td><td>ai, oi</td><td><i lang="nb">hai, konvoi</i></td></tr>
+      </tbody>
+    </table>
+    <p class="small">В інших словах <b>eg</b> читається по літерах: <i lang="nb">egg, vegg, legge</i>.</p>
+
+    <h2>5. Чи є в слові дифтонг?</h2>
+    <p>Три швидкі перевірки.</p>
+    <ol class="rules">
+      <li><b>Голосні стоять поруч?</b> Якщо між голосними є приголосний, дифтонга немає. У <i lang="nb">femtende</i> три літери <i lang="nb">e</i>, але між ними завжди приголосні: <span class="spell" lang="nb">f<b>e</b>mt<b>e</b>nd<b>e</b></span>. Це три склади, у кожному простий голосний: «фем-те-не». <button class="say" data-w="femtende" lang="nb">femtende</button><br>Порівняйте: у <span class="spell" lang="nb">n<b>ei</b></span> дві голосні стоять впритул — це дифтонг. <button class="say" data-w="nei" lang="nb">nei</button><br><span class="small"><i lang="nb">d</i> після <i lang="nb">n</i> у <i lang="nb">femtende</i> не звучить, а середнє <i lang="nb">e</i> у швидкому мовленні майже ковтають.</span></li>
+      <li><b>Це пара з таблиці вище?</b> Дифтонг дають тільки <b>ei</b>, <b>øy</b>, <b>au</b>, рідше <b>ai</b>, <b>oi</b>, <b>eu</b>, і ще <b>eg</b>, <b>egn</b>, <b>øg</b> в окремих словах. Інші пари голосних літер дифтонга не дають.</li>
+      <li><b>Скільки складів?</b> Дифтонг — завжди один склад. Якщо дві голосні літери поруч читаються окремо, це два склади, а не дифтонг. Так буває в запозиченнях:<div class="words"><button class="say" data-w="teater" lang="nb">teater</button> <span class="mut">te-<b>a</b>-ter</span></div><div class="words"><button class="say" data-w="museum" lang="nb">museum</button> <span class="mut">mu-<b>se</b>-um — тут <i lang="nb">eu</i> не дифтонг, а в <i lang="nb">Europa</i> дифтонг</span></div><div class="words"><button class="say" data-w="radio" lang="nb">radio</button> <span class="mut"><b>ra</b>-di-o</span></div><div class="words"><button class="say" data-w="poeng" lang="nb">poeng</button> <span class="mut">po-<b>eng</b></span></div></li>
+    </ol>
+
+    <h2>6. Як сказати</h2>
+    <ol>
+      <li>Скажіть перший голосний — упевнено й трохи довше.</li>
+      <li>Не перериваючи голосу, плавно ведіть язик (і губи) до другого.</li>
+      <li>Другий — короткий: не затримуйтеся на ньому й не перетворюйте його на «й».</li>
+    </ol>
+
+    <h2>7. Перевірка на слух</h2>
+    <p>Машина поки не оцінює дифтонги окремо. Порівнюйте себе зі зразком на слух.</p>
+  </div></div>
+</main>

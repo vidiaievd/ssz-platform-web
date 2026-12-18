@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
+import { TheoryButton } from '@/features/pronunciation-theory';
 import { Link } from '@/lib/i18n/navigation';
 
 interface Card {
@@ -115,6 +116,8 @@ export function SoundCard({ atomId }: { atomId: string }) {
         >
           {t('back')}
         </Link>
+        {/* The tab of the theory that explains this sound (plan 91-pronunciation, Ф6 / T3). */}
+        <TheoryButton atomId={card.atomId} named className="py-2" />
       </div>
     </article>
   );
