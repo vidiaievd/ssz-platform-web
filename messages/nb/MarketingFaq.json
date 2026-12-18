@@ -1,0 +1,91 @@
+{
+  "meta": {
+    "title": "Spørsmål og svar",
+    "description": "Læring, tilbakemelding og uttale, betaling og undervisning på plattformen."
+  },
+  "hero": {
+    "headline": "Spørsmål og svar",
+    "subline": "Læring, tilbakemelding og uttale, betaling og undervisning på plattformen."
+  },
+  "items": {
+    "studyLevel": {
+      "question": "Hvilket nivå bør jeg begynne på?",
+      "answer": "Kursene er på B1–B2. Begynn hvis du allerede leser enkle tekster, omtrent på A2. De første leksjonene i hvert kurs er gratis, så du ser om nivået passer deg."
+    },
+    "studyExam": {
+      "question": "Forbereder det til norskprøven?",
+      "answer": "Kursene lærer deg norsk på B1–B2 — den lesingen, skrivingen og uttalen prøven måler. Et eget eksamensløp med prøveeksamen er ikke klart ennå; det kommer senere."
+    },
+    "studyLanguages": {
+      "question": "På hvilke språk forklares det?",
+      "answer": "Regler, tilbakemelding og assistenten forklarer på ukrainsk, russisk, engelsk eller norsk. Du velger forklaringsspråket i profilen, uavhengig av språket i grensesnittet."
+    },
+    "checkWriting": {
+      "question": "Hvem retter skrivingen min?",
+      "answer": "Lærer du på egen hånd, gjennomgås skrivingen av KI — «Sjekk» før du leverer og en gjennomgang etterpå — og du vurderer deg selv mot et modellsvar. Lærer du med en lærer, retter læreren arbeidet, og KI lager et utkast til kommentarer. Tilbakemeldingen gis av KI. Den hjelper deg å se feilen, men erstatter ikke en sensor."
+    },
+    "voiceRecordings": {
+      "question": "Hva skjer med lydopptakene mine?",
+      "answer": "I en uttaleøkt slettes opptaket så snart det er vurdert. En opplesning du leverer til retting, lagres sammen med arbeidet slik at en lærer kan høre den, og slettes sammen med kontoen. For å bli vurdert sendes opptaket til en tjeneste for talegjenkjenning. Detaljene står i personvernerklæringen."
+    },
+    "payFree": {
+      "question": "Hva er gratis?",
+      "answer": "De første leksjonene i hvert kurs, ord og repetisjon, egenvurdering mot et modellsvar, og noen sjekker før levering og spørsmål til assistenten, for å prøve. Du trenger ikke kort."
+    },
+    "payPlus": {
+      "question": "Hva er med i Pluss?",
+      "answer": "Alle kurs i sin helhet, sjekk før levering og assistenten uten telling — rimelig bruk, opptil tre uttaleøkter om dagen, KI-gjennomgang av skriftlig arbeid etter levering og høytlesing vurdert lyd for lyd — {hours, plural, one {rundt # time} other {rundt # timer}} lyd i måneden. Egenvurdering mot et modellsvar er fortsatt med."
+    },
+    "payCancel": {
+      "question": "Hvordan sier jeg opp Pluss?",
+      "answer": "Betaling for Pluss er ikke åpnet ennå — det er ingenting å betale nå. Når den åpner, kan du si opp når som helst: Pluss varer ut betalt periode, så går kontoen over til gratisplanen. Ordene dine, repetisjonen og leverte arbeider blir værende."
+    },
+    "payRefund": {
+      "question": "Kan jeg få pengene tilbake?",
+      "answer": "Det trekkes ingen penger ennå: betalingen er ikke åpnet. Vilkår for refusjon kommer i brukervilkårene når betalingen åpner."
+    },
+    "micNeeded": {
+      "question": "Trenger jeg mikrofon?",
+      "answer": "Ja — den innebygde i mobilen eller den bærbare holder. Opptaket skjer rett i nettleseren, som spør om tilgang til mikrofonen én gang. Et stille sted er best: i støy tar vurderingen oftere feil."
+    },
+    "pronunciationSessions": {
+      "question": "Hvor mange økter har gratisplanen?",
+      "answer": "Noen økter i måneden, for å prøve; den samme potten dekker sjekker før innlevering. Når den er brukt opp, åpner en ny økt ved starten av neste måned. Med Pluss — opptil tre økter om dagen."
+    },
+    "teachOwnStudents": {
+      "question": "Kan jeg undervise mine egne elever?",
+      "answer": "Ja. Du inviterer elever via e-post og underviser dem i grupper eller enetimer. Start gir plass til {startSeats, plural, one {# elev} other {# elever}}, Privatlærer til {tutorSeats, plural, one {# elev} other {# elever}}."
+    },
+    "teachLearnerAi": {
+      "question": "Hvem betaler for elevenes KI?",
+      "answer": "«Sjekk» på oppgavene dine betales av arbeidsområdet ditt — hvis du har slått den på; taket per elev i måneden setter du. Elever du har gitt assistenten, bruker den på din regning, de andre på sitt eget abonnement. På Start er KI for elevene på din regning ikke med."
+    },
+    "teachOwnCourse": {
+      "question": "Kan jeg laste opp mitt eget kurs?",
+      "answer": "Ditt eget kurs bygges i byggeverktøyet: leksjoner med tekst og innlesing, oppgaver av {types} typer, et utkast og en publisert versjon. En ferdig fil kan ikke lastes opp — materiellet flyttes inn i byggeverktøyet. Kurset tilhører arbeidsområdet ditt."
+    },
+    "teachEarlyAccess": {
+      "question": "Hva betyr «tidlig tilgang»?",
+      "answer": "Plattformen har så vidt åpnet, og foreløpig bruker lærere den gratis. Prisen som vises, er det vi regner med å ta senere. Et arbeidsområde åpner på Start; i tidlig tilgang slår vi på Privatlærer eller Skole når du skriver til oss."
+    },
+    "studyTime": {
+      "question": "Hvor mye tid trenger jeg om dagen?",
+      "answer": "En kort økt hver dag fungerer bedre enn en lang én gang i uken. Repetisjon av ord og feil kommer på sin dag og tar noen minutter; leksjoner og oppgaver tar du i ditt eget tempo — ingenting går tapt om du hopper over en dag."
+    },
+    "pronunciationAccuracy": {
+      "question": "Hvor nøyaktig er uttalevurderingen?",
+      "answer": "Vurderingen kommer fra en tjeneste for taleanalyse, og lydene navngis av en norsk uttaleordbok — så den viser hvilken lyd som ble feil, ikke bare en karakter. Den er en veiledning, ikke en sensors dom: i støy eller med dårlig mikrofon tar den oftere feil, og grensene sjekkes fortsatt mot opptak av morsmålstalere."
+    }
+  },
+  "groups": {
+    "study": "Læring",
+    "check": "Tilbakemelding og uttale",
+    "pay": "Betaling",
+    "teach": "For lærere"
+  },
+  "band": {
+    "headline": "Fant du ikke svaret?",
+    "subline": "Skriv til oss — vi svarer selv.",
+    "action": "Skriv til oss"
+  }
+}

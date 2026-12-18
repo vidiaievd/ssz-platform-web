@@ -1,0 +1,88 @@
+{
+  "version": "Versjon {version}",
+  "draft": "Dette er et utkast. Den fullstendige teksten er under arbeid og erstatter denne siden før lanseringen.",
+  "terms": {
+    "title": "Brukervilkår",
+    "summary": "Du bruker tjenesten til å lære språk, holder innloggingen din trygg og misbruker ikke materiellet til skoler og lærere."
+  },
+  "privacy": {
+    "title": "Personvernerklæring",
+    "summary": "Vi lagrer bare det læringen trenger: e-posten din, svarene i spørreskjemaet og fremgangen din. Du kan laste ned dataene dine eller slette kontoen i kontoinnstillingene."
+  },
+  "cookies": {
+    "title": "Informasjonskapsler",
+    "summary": "Nettstedet setter bare informasjonskapslene det ikke fungerer uten: innloggingen din, språket du valgte, en invitasjon eller en e-postbekreftelse som pågår. Det finnes ingen informasjonskapsler for reklame eller analyse."
+  },
+  "revised": "Revidert {date}",
+  "toc": "Innhold",
+  "draftBadge": "Utkast",
+  "draftSection": "Utkast: den fullstendige teksten i dette avsnittet utarbeides.",
+  "sections": {
+    "privacy": {
+      "data": {
+        "title": "Hva vi lagrer",
+        "body": "E-posten din, rollen din, svarene i spørreskjemaet, svarene dine på oppgaver, fremgangen din og samtykkene du har gitt."
+      },
+      "voice": {
+        "title": "Stemmeopptak",
+        "body": "Et opptak gjort i en uttaleøkt slettes så snart det er vurdert. En opplesning du leverer til vurdering lagres sammen med arbeidet slik at en lærer kan høre den, og slettes sammen med kontoen."
+      },
+      "providers": {
+        "title": "Leverandører av tale og språkmodeller",
+        "body": "For å vurdere et opptak sendes det til en tjeneste for talegjenkjenning; tekstene fra KI-sjekk og assistenten går til leverandører av språkmodeller. Listen over leverandører og land legges til i den endelige teksten."
+      },
+      "retention": {
+        "title": "Hvor lenge vi lagrer det",
+        "body": "Data lagres så lenge kontoen finnes. Etter at du ber om å slette kontoen er det en ventetid, deretter slettes dataene i alle tjenester. Data fra en stengt skole slettes etter omtrent et halvt år. Nøyaktige frister settes i den endelige teksten."
+      },
+      "rights": {
+        "title": "Dine rettigheter",
+        "body": "I kontoinnstillingene kan du laste ned et arkiv med dataene dine og slette kontoen."
+      },
+      "contact": {
+        "title": "Hvem du kan spørre",
+        "body": "Navnet på behandlingsansvarlig og kontaktadressen legges til i den endelige teksten."
+      }
+    },
+    "terms": {
+      "service": {
+        "title": "Tjenesten",
+        "body": "Du bruker tjenesten til å lære språk, eller til å undervise i dem som lærer eller skole."
+      },
+      "account": {
+        "title": "Kontoen din",
+        "body": "Du holder påloggingsopplysningene dine trygge og er ansvarlig for det som gjøres på kontoen din."
+      },
+      "materials": {
+        "title": "Materialer fra skoler og lærere",
+        "body": "Kurs laget av skoler og lærere tilhører dem. Du kopierer dem ikke og gir dem ikke videre utover det plattformen tillater."
+      },
+      "ai": {
+        "title": "KI-tilbakemelding",
+        "body": "KI-tilbakemelding hjelper deg å se en feil. Den er ikke en sensors dom og erstatter ikke en lærer."
+      },
+      "payment": {
+        "title": "Betaling",
+        "body": "Betaling er ikke åpnet ennå. Priser, avbestilling og vilkår for refusjon legges til når den åpner."
+      },
+      "changes": {
+        "title": "Endringer",
+        "body": "En ny versjon av vilkårene får ny dato; samtykker gitt til en tidligere versjon står som de var."
+      }
+    },
+    "cookies": {
+      "needed": {
+        "title": "Informasjonskapsler nettstedet trenger",
+        "body": "Påloggingen din, språket du valgte, og en invitasjon eller e-postbekreftelse som pågår."
+      },
+      "none": {
+        "title": "Ingen reklame- eller analyseinformasjonskapsler",
+        "body": "Nettstedet setter ingen. Hvis besøk telles senere, skjer det med et verktøy uten informasjonskapsler, og denne siden vil si det."
+      },
+      "control": {
+        "title": "Slik fjerner du dem",
+        "body": "Du kan slette informasjonskapsler i nettleserinnstillingene; da blir du logget ut."
+      }
+    }
+  }
+}

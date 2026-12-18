@@ -1,21 +1,80 @@
 {
-  "features": "Возможности",
-  "pricing": "Цены",
-  "signIn": "Войти",
-  "getStarted": "Начать",
-  "startLearning": "Начать учиться",
-  "forSchools": "Для школ",
-  "goToDashboard": "Личный кабинет",
-  "Legal": {
-    "version": "Версия {version}",
-    "draft": "Это черновик. Полный текст готовится и заменит эту страницу до публичного запуска.",
-    "terms": {
-      "title": "Условия использования",
-      "summary": "Вы пользуетесь сервисом, чтобы учить языки; храните данные входа в секрете и не злоупотребляете материалами школ и тьюторов."
+  "nav": {
+    "label": "Главное меню",
+    "features": "Возможности",
+    "featuresAll": "Все возможности",
+    "pronunciation": "Произношение",
+    "feedback": "Проверка и разбор",
+    "memory": "Повторение",
+    "courses": "Курсы",
+    "forTeachers": "Преподавателям",
+    "tutors": "Репетиторам",
+    "schools": "Школам",
+    "pricing": "Тарифы",
+    "signIn": "Войти",
+    "startFree": "Начать бесплатно",
+    "toDashboard": "В кабинет",
+    "openMenu": "Открыть меню"
+  },
+  "footer": {
+    "tagline": "Учите язык, который вам нужен. Видите, что именно исправить.",
+    "copyright": "© {year} {appName}",
+    "columns": {
+      "product": "Продукт",
+      "teachers": "Преподавателям",
+      "project": "Проект",
+      "legal": "Право"
     },
-    "privacy": {
-      "title": "Политика конфиденциальности",
-      "summary": "Мы храним только то, что нужно для учёбы: почту, ответы анкеты и прогресс. Скачать свои данные или удалить аккаунт можно в настройках аккаунта."
+    "links": {
+      "features": "Возможности",
+      "courses": "Курсы",
+      "pricing": "Тарифы",
+      "tutors": "Репетиторам",
+      "schools": "Школам",
+      "about": "О проекте",
+      "faq": "Вопросы и ответы",
+      "contact": "Написать нам",
+      "privacy": "Конфиденциальность",
+      "terms": "Условия",
+      "cookies": "Cookies"
     }
+  },
+  "blocks": {
+    "before": "Было",
+    "after": "Стало",
+    "included": "Входит",
+    "notIncluded": "Не входит",
+    "shotPending": "Здесь будет экран",
+    "courses": {
+      "lessons": "{count, plural, one {# урок} few {# урока} many {# уроков} other {# урока}}",
+      "freeLessons": "{count, plural, one {# урок бесплатно} few {# урока бесплатно} many {# уроков бесплатно} other {# урока бесплатно}}",
+      "open": "Открыть курс"
+    },
+    "soon": "Скоро"
+  },
+  "plans": {
+    "names": {
+      "free": "Бесплатно",
+      "plus": "Плюс",
+      "exam": "Экзамен",
+      "start": "Старт",
+      "tutor": "Репетитор",
+      "school": "Школа",
+      "largeSchool": "Крупная школа"
+    },
+    "free": "Бесплатно",
+    "byAgreement": "Напишите нам",
+    "perMonth": "в месяц",
+    "perYear": "или {price} в год",
+    "perYearOnly": "в год",
+    "yearMonthly": "≈ {price} в месяц — {months, plural, one {# месяц} few {# месяца} many {# месяцев} other {# месяца}} в подарок",
+    "vatIncluded": "с НДС",
+    "vatExcluded": "без НДС",
+    "earlyAccess": "Ранний доступ бесплатно",
+    "priceAfterEarlyAccess": "цена после раннего доступа",
+    "afterLaunch": "После запуска",
+    "seats": "{count, plural, one {До # ученика} other {До # учеников}}",
+    "seatsFrom": "{count, plural, one {От # ученика} other {От # учеников}}",
+    "soundHours": "Около {hours} часов звука в месяц с разбором по звукам"
   }
 }

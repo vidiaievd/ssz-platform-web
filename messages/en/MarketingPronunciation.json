@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "title": "Pronunciation",
+    "description": "The platform hears which sound did not work, explains in your language how to place it, and brings it back into practice."
+  },
+  "hero": {
+    "headline": "Pronunciation, reviewed sound by sound",
+    "subline": "The platform hears which sound did not work, explains in your language how to place it, and brings it back into practice.",
+    "trySession": "Try a session",
+    "note": "Your first sessions are on the free plan. No card.",
+    "shotCaption": "A session step: a word with a model and your recording"
+  },
+  "session": {
+    "heading": "How a session works",
+    "diagnosticTitle": "A short check",
+    "diagnosticBody": "A few words on different sounds show which of them are weak for you.",
+    "drillTitle": "Words and phrases on those sounds",
+    "drillBody": "First the word alone, then a longer word, then a phrase. Each has a model you can listen to.",
+    "takeTitle": "Record and get feedback",
+    "takeBody": "You say it — the platform tells you whether the sound worked, and if not, what exactly went wrong.",
+    "returnTitle": "Weak sounds come back",
+    "returnBody": "A sound that does not work yet returns in one of your next sessions — on the day it is due.",
+    "recordingNote": "Your recording is deleted as soon as it has been assessed."
+  },
+  "hears": {
+    "heading": "What exactly it hears",
+    "soundsTitle": "Single sounds",
+    "soundsBody": "For example, kj in «kjøpe» or y in «ny» — sounds that Russian and Ukrainian do not have.",
+    "lengthTitle": "Vowel length",
+    "lengthBody": "A long or a short vowel changes the word: «tak» is a roof, «takk» is thanks.",
+    "toneTitle": "Word tone",
+    "toneBody": "Words spelt the same differ by their melody — the toneme: «tanken», the tank, and «tanken», the thought. Few places explain it; here the toneme is checked.",
+    "readAloudClaim": "Reading a whole text aloud",
+    "readAloudBody": "You read a text aloud — the platform marks the words that did not work and lets you hear how each one sounds. Practise a word on its own until it does.",
+    "readAloudShot": "Reading aloud: the words that did not work are marked in the text"
+  },
+  "explain": {
+    "claim": "Explained in your language",
+    "body": "Feedback comes in Ukrainian, Russian, English or Norwegian. How to place a sound is said in words: where the tongue goes, what the lips do.",
+    "commonError": "If your explanations are in Russian or Ukrainian, the platform also names the typical mistake: which sound of those languages the Norwegian one gets mixed up with.",
+    "shotCaption": "A sound card: what went wrong and how to place it"
+  },
+  "model": {
+    "claim": "A model next to your recording",
+    "body": "Every word and phrase has a reference pronunciation. Listen to it, record yourself and compare."
+  },
+  "limits": {
+    "heading": "Honest about the limits",
+    "body": "The score is given by a machine; it makes mistakes in noise and on rare words. Where a sound cannot be told apart reliably, the platform gives a model to listen to instead of a score."
+  },
+  "faq": {
+    "heading": "Questions"
+  },
+  "band": {
+    "headline": "Try one session",
+    "subline": "A few minutes — and you know which sounds to practise."
+  }
+}

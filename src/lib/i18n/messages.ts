@@ -13,12 +13,22 @@ import Errors from '../../../messages/en/Errors.json';
 import Exercise from '../../../messages/en/Exercise.json';
 import ExerciseRunner from '../../../messages/en/ExerciseRunner.json';
 import Groups from '../../../messages/en/Groups.json';
-import Home from '../../../messages/en/Home.json';
 import Invitations from '../../../messages/en/Invitations.json';
 import Invite from '../../../messages/en/Invite.json';
 import LanguageSwitcher from '../../../messages/en/LanguageSwitcher.json';
 import Learning from '../../../messages/en/Learning.json';
 import Marketing from '../../../messages/en/Marketing.json';
+import MarketingAbout from '../../../messages/en/MarketingAbout.json';
+import MarketingFaq from '../../../messages/en/MarketingFaq.json';
+import MarketingFeatures from '../../../messages/en/MarketingFeatures.json';
+import MarketingFeedback from '../../../messages/en/MarketingFeedback.json';
+import MarketingHome from '../../../messages/en/MarketingHome.json';
+import MarketingLegal from '../../../messages/en/MarketingLegal.json';
+import MarketingMemory from '../../../messages/en/MarketingMemory.json';
+import MarketingPricing from '../../../messages/en/MarketingPricing.json';
+import MarketingPronunciation from '../../../messages/en/MarketingPronunciation.json';
+import MarketingSchools from '../../../messages/en/MarketingSchools.json';
+import MarketingTutors from '../../../messages/en/MarketingTutors.json';
 import Mastery from '../../../messages/en/Mastery.json';
 import Media from '../../../messages/en/Media.json';
 import Nav from '../../../messages/en/Nav.json';
@@ -61,12 +71,22 @@ export const enMessages = {
   Exercise,
   ExerciseRunner,
   Groups,
-  Home,
   Invitations,
   Invite,
   LanguageSwitcher,
   Learning,
   Marketing,
+  MarketingAbout,
+  MarketingFaq,
+  MarketingFeatures,
+  MarketingFeedback,
+  MarketingHome,
+  MarketingLegal,
+  MarketingMemory,
+  MarketingPricing,
+  MarketingPronunciation,
+  MarketingSchools,
+  MarketingTutors,
   Mastery,
   Media,
   Nav,
@@ -112,12 +132,22 @@ export const NAMESPACES = [
   'Exercise',
   'ExerciseRunner',
   'Groups',
-  'Home',
   'Invitations',
   'Invite',
   'LanguageSwitcher',
   'Learning',
   'Marketing',
+  'MarketingAbout',
+  'MarketingFaq',
+  'MarketingFeatures',
+  'MarketingFeedback',
+  'MarketingHome',
+  'MarketingLegal',
+  'MarketingMemory',
+  'MarketingPricing',
+  'MarketingPronunciation',
+  'MarketingSchools',
+  'MarketingTutors',
   'Mastery',
   'Media',
   'Nav',
@@ -176,10 +206,21 @@ export const GLOBAL_NAMESPACES = [
 ] as const satisfies readonly Namespace[];
 
 export const MARKETING_NAMESPACES = [
-  'Home',
   // The course page of the catalogue (`catalogue/[slug]`, CourseDetailView) — plan 91, finding 1.8-7.
   'Catalog',
+  // The shared header and footer (`Marketing`) and one namespace per page of the site (spec 20 §6).
   'Marketing',
+  'MarketingAbout',
+  'MarketingFaq',
+  'MarketingFeatures',
+  'MarketingFeedback',
+  'MarketingHome',
+  'MarketingLegal',
+  'MarketingMemory',
+  'MarketingPricing',
+  'MarketingPronunciation',
+  'MarketingSchools',
+  'MarketingTutors',
   'Discovery',
   'Enrollment',
   'PublicSchool',

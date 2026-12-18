@@ -1,0 +1,125 @@
+{
+  "meta": {
+    "title": "Pricing",
+    "description": "Start free. Pay when you want every course and full feedback."
+  },
+  "hero": {
+    "headline": "Simple plans. No asterisks.",
+    "subline": "Start free. Pay when you want every course and full feedback."
+  },
+  "tabs": {
+    "label": "Who the plan is for",
+    "student": "Learners",
+    "tutor": "Tutors",
+    "school": "Schools"
+  },
+  "billing": {
+    "label": "Billing period",
+    "month": "Monthly",
+    "year": "Yearly"
+  },
+  "actions": {
+    "startFree": "Start free",
+    "createWorkspace": "Create a workspace",
+    "startAsTutor": "Start as a tutor",
+    "writeToUs": "Write to us"
+  },
+  "student": {
+    "freeSummary": "To start and to see if it suits you.",
+    "freeFeatures": {
+      "firstLessons": "The first lessons of every course",
+      "review": "Words and review",
+      "selfCheck": "Self-check against a model answer",
+      "tryFeedback": "A few checks before handing in and questions to the assistant, to try them"
+    },
+    "plusSummary": "For learning every day.",
+    "plusFeatures": {
+      "allCourses": "Every course in full",
+      "feedback": "Checks before handing in and the assistant — fair use, no counting",
+      "sessions": "Pronunciation sessions — up to three a day",
+      "writingReview": "An AI review of your written work after you hand it in"
+    },
+    "examSummary": "To prepare for norskprøven.",
+    "examFeatures": {
+      "plus": "Everything in Plus",
+      "mockExam": "A mock exam"
+    },
+    "paymentLater": "Payment for Plus opens later — for now everyone starts on the free plan.",
+    "tableCaption": "Learner plans: what is included"
+  },
+  "rows": {
+    "courses": "Courses",
+    "review": "Words and review",
+    "selfCheck": "Self-check against a model answer",
+    "feedback": "Checks before handing in and the assistant",
+    "sessions": "Pronunciation sessions",
+    "readingSounds": "Reading aloud assessed by sounds",
+    "writingReview": "AI review of written work after handing in",
+    "mockExam": "Mock exam",
+    "seats": "Students",
+    "teaching": "Groups, schedule, homework, review queue, analytics",
+    "ownCourses": "Your own courses and the builder",
+    "reviewDraft": "AI draft of the review for the teacher",
+    "authoring": "AI in the builder",
+    "learnerAi": "AI for your students, paid by you: checks before handing in, assistant, pronunciation sessions"
+  },
+  "values": {
+    "firstLessons": "First lessons",
+    "allCourses": "All in full",
+    "allCoursesExam": "All + norskprøven preparation",
+    "tryIt": "To try",
+    "fairUse": "Fair use, no counting",
+    "sessionsFree": "A few a month",
+    "sessionsDaily": "Up to 3 a day",
+    "soundHours": "{hours, plural, one {About # hour of audio a month} other {About # hours of audio a month}}",
+    "withCeiling": "Yes, with a cap per student"
+  },
+  "workspace": {
+    "startSummaryTutor": "To start with your first students.",
+    "startSummarySchool": "To try the platform with a few students.",
+    "startFeatures": {
+      "teaching": "Groups, schedule, homework and work review",
+      "ownCourses": "Your own courses and the builder",
+      "tryAi": "AI review draft and AI in the builder — to try"
+    },
+    "tutorSummary": "For a steady practice.",
+    "schoolSummary": "For a school with teachers and groups.",
+    "paidFeatures": {
+      "everythingInStart": "Everything in Start",
+      "ai": "AI review draft and AI in the builder",
+      "learnerAi": "AI for your students, paid by you — with a cap per student"
+    },
+    "largeSchoolSummary": "For a large school — terms by agreement.",
+    "largeSchoolFeatures": {
+      "everythingInSchool": "Everything in School"
+    },
+    "tutorTableCaption": "Tutor plans: what is included",
+    "schoolTableCaption": "School plans: what is included"
+  },
+  "notes": {
+    "heading": "How it works",
+    "fairUseTitle": "What “fair use” means",
+    "fairUseBody": "In Plus, checks before handing in and questions to the assistant are not counted one by one. The allowance is sized for daily study; if it does run out, a new one opens at the start of next month.",
+    "soundOutTitle": "When the audio hours run out",
+    "soundOutBody": "Your study does not stop: you hand in reading aloud as usual and rate yourself against the model answer — as on the free plan. Audio hours renew at the start of next month.",
+    "cancelTitle": "How to cancel",
+    "cancelBody": "Payment is not open yet. Once it is, you can cancel Plus at any time: it runs to the end of the paid period, then your account moves to the free plan.",
+    "vatTitle": "Prices include VAT",
+    "vatBody": "Learner prices are in Norwegian kroner and include VAT. Tutor and school prices exclude VAT.",
+    "earlyAccessTitle": "Early access",
+    "earlyAccessBody": "Early access is free. The price shown is what we expect to charge later. A workspace opens on Start; during early access we switch on Tutor or School when you write to us.",
+    "moreSeatsTitle": "Need more students",
+    "moreSeatsBody": "Write to us and we add seats to your plan. Students who are already learning are never cut off.",
+    "vatWorkspaceTitle": "Prices exclude VAT",
+    "vatWorkspaceBody": "Tutor and school prices are in Norwegian kroner, excluding VAT."
+  },
+  "preliminary": "Prices are preliminary and may change before payment opens.",
+  "faq": {
+    "heading": "Questions about payment",
+    "all": "All questions"
+  },
+  "band": {
+    "headline": "Start with the first lesson",
+    "subline": "The first lessons of every course are free. No card."
+  }
+}

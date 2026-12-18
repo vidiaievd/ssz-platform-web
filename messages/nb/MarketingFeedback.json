@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "title": "Sjekk og tilbakemelding",
+    "description": "Sjekk svaret før du leverer: hvor feilen er, hvilken regel og hvordan du retter den. Læreren får arbeidet med et KI-utkast til kommentarer."
+  },
+  "hero": {
+    "headline": "Gjennomgang av hvert svar — før og etter innlevering",
+    "subline": "Sjekk svaret før du leverer: hvor feilen er, hvilken regel og hvordan du retter den. Læreren får arbeidet med et KI-utkast til kommentarer.",
+    "startFree": "Start gratis",
+    "forTeachers": "For lærere"
+  },
+  "learner": {
+    "heading": "For eleven"
+  },
+  "check": {
+    "claim": "«Sjekk» — før du leverer",
+    "body": "Plattformen går gjennom svaret sted for sted: hva som er galt, hvilken regel og hvordan du retter det. Skriv om og sjekk igjen — lever når du er klar. Tipset gir aldri bort svaret.",
+    "rehearsal": "En sjekk før innlevering er en generalprøve: vurderingen og repetisjonen teller det du leverer.",
+    "shotCaption": "«Sjekk» før innlevering: svaret med stedene som skal rettes, markert"
+  },
+  "assistant": {
+    "claim": "Assistenten",
+    "body": "Spør om en regel fra leksjonen eller om din egen feil — på ditt språk. Assistenten forklarer, men sier aldri svaret på en oppgave.",
+    "shotCaption": "Assistenten: et spørsmål om leksjonen og en forklaring"
+  },
+  "selfCheck": {
+    "claim": "Egenvurdering mot en modell",
+    "body": "Der det ikke finnes en fasit — skriving, oversettelse, høytlesing — ser du etter innlevering et modellsvar og kriteriene, og vurderer deg selv.",
+    "advisory": "I Pluss-planen går KI gjennom det innleverte skriftlige arbeidet og foreslår en vurdering; du bestemmer.",
+    "shotCaption": "Egenvurdering: et modellsvar og kriteriene ved siden av ditt"
+  },
+  "teacher": {
+    "heading": "For læreren",
+    "claim": "En rettekø med utkast",
+    "body": "Gruppens arbeider havner i en rettekø. KI lager et utkast til kommentarer; læreren godtar det, endrer det eller forkaster det. Avgjørelsen om arbeidet tas av et menneske.",
+    "shotCaption": "Rettekøen: en elevs arbeid og KI-utkastet til kommentarer"
+  },
+  "kinds": {
+    "heading": "Hva som sjekkes, og hvordan",
+    "instantTitle": "Med en gang, etter fasit",
+    "instantBody": "Valg av svar, hull, ordformer, ordstilling — svaret sammenlignes med fasiten i samme øyeblikk.",
+    "reviewTitle": "Med gjennomgang",
+    "reviewBody": "Kort svar, oversettelse, skriving, høytlesing — et slikt svar har ikke én riktig versjon, så det blir gjennomgått.",
+    "honesty": "Gjennomgangen gjøres av KI. Den hjelper deg å se feilen, men erstatter ikke en sensor."
+  },
+  "band": {
+    "headline": "Sjekk ditt første svar",
+    "subline": "Gratisplanen har noen sjekker før innlevering og spørsmål til assistenten."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "title": "Review",
+    "description": "Words and exercises return in review, and sounds in a pronunciation session, on the day you begin to forget them."
+  },
+  "hero": {
+    "headline": "A mistake is not lost",
+    "subline": "Words and exercises return in review, and sounds in a pronunciation session, on the day you begin to forget them.",
+    "startFree": "Start free"
+  },
+  "what": {
+    "heading": "What comes back",
+    "wordsTitle": "Words",
+    "wordsBody": "From the lessons and your own: tap a word in a text and it is in your words.",
+    "exercisesTitle": "Exercises",
+    "exercisesBody": "Got it wrong — the same task comes back, and in a gap exercise, the very gap you missed.",
+    "soundsTitle": "Sounds",
+    "soundsBody": "A weak sound returns in a pronunciation session when its day comes.",
+    "rulesTitle": "Grammar rules",
+    "rulesBody": "A mistake in an exercise brings the rule back in review.",
+    "rulesBodySoon": "The platform already marks the rule behind each mistake, and the teacher sees a group's weak rules. Rules in your own review are coming."
+  },
+  "day": {
+    "claim": "How the day is chosen",
+    "body": "The interval grows while you answer correctly and shrinks after a mistake. Today you see only what is due — and never more than the day's limit.",
+    "shotCaption": "The review queue and a card with its next review date"
+  },
+  "sources": {
+    "heading": "Where a mistake comes from",
+    "exerciseTitle": "An answer in an exercise",
+    "exerciseBody": "Every answer moves the review day: a right one further away, a mistake closer.",
+    "verdictTitle": "A decision on handed-in work",
+    "verdictBody": "The teacher's decision on the work, or your own self-check against a model.",
+    "sessionTitle": "A pronunciation session",
+    "sessionBody": "A sound that did not work returns in one of your next sessions.",
+    "rehearsal": "«Check» before handing in is a rehearsal: it does not move your review. What you hand in counts."
+  },
+  "phone": {
+    "claim": "On the phone",
+    "body": "The review queue is in the app; words can be reviewed without a network.",
+    "bodySoon": "The phone app is coming: the review queue will be in it, and words can be reviewed without a network.",
+    "shotCaption": "Phone: a lesson and review"
+  },
+  "band": {
+    "headline": "Start with the first lesson",
+    "subline": "The words you mark go into your review straight away."
+  }
+}

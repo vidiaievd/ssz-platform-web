@@ -1,21 +1,80 @@
 {
-  "features": "Можливості",
-  "pricing": "Ціни",
-  "signIn": "Увійти",
-  "getStarted": "Почати",
-  "startLearning": "Почати навчання",
-  "forSchools": "Для шкіл",
-  "goToDashboard": "Особистий кабінет",
-  "Legal": {
-    "version": "Версія {version}",
-    "draft": "Це чернетка. Повний текст готується й замінить цю сторінку до публічного запуску.",
-    "terms": {
-      "title": "Умови користування",
-      "summary": "Ви користуєтеся сервісом, щоб вивчати мови; зберігаєте дані входу в таємниці й не зловживаєте матеріалами шкіл і тьюторів."
+  "nav": {
+    "label": "Головне меню",
+    "features": "Можливості",
+    "featuresAll": "Усі можливості",
+    "pronunciation": "Вимова",
+    "feedback": "Перевірка й розбір",
+    "memory": "Повторення",
+    "courses": "Курси",
+    "forTeachers": "Викладачам",
+    "tutors": "Репетиторам",
+    "schools": "Школам",
+    "pricing": "Тарифи",
+    "signIn": "Увійти",
+    "startFree": "Почати безкоштовно",
+    "toDashboard": "До кабінету",
+    "openMenu": "Відкрити меню"
+  },
+  "footer": {
+    "tagline": "Вивчайте мову, яка вам потрібна. Бачте, що саме виправити.",
+    "copyright": "© {year} {appName}",
+    "columns": {
+      "product": "Продукт",
+      "teachers": "Викладачам",
+      "project": "Проєкт",
+      "legal": "Право"
     },
-    "privacy": {
-      "title": "Політика конфіденційності",
-      "summary": "Ми зберігаємо лише те, що потрібно для навчання: пошту, відповіді анкети й прогрес. Завантажити свої дані або видалити акаунт можна в налаштуваннях акаунта."
+    "links": {
+      "features": "Можливості",
+      "courses": "Курси",
+      "pricing": "Тарифи",
+      "tutors": "Репетиторам",
+      "schools": "Школам",
+      "about": "Про проєкт",
+      "faq": "Питання й відповіді",
+      "contact": "Написати нам",
+      "privacy": "Конфіденційність",
+      "terms": "Умови",
+      "cookies": "Cookies"
     }
+  },
+  "blocks": {
+    "before": "Було",
+    "after": "Стало",
+    "included": "Входить",
+    "notIncluded": "Не входить",
+    "shotPending": "Тут буде екран",
+    "courses": {
+      "lessons": "{count, plural, one {# урок} few {# уроки} many {# уроків} other {# уроку}}",
+      "freeLessons": "{count, plural, one {# урок безкоштовно} few {# уроки безкоштовно} many {# уроків безкоштовно} other {# уроку безкоштовно}}",
+      "open": "Відкрити курс"
+    },
+    "soon": "Незабаром"
+  },
+  "plans": {
+    "names": {
+      "free": "Безкоштовно",
+      "plus": "Плюс",
+      "exam": "Іспит",
+      "start": "Старт",
+      "tutor": "Репетитор",
+      "school": "Школа",
+      "largeSchool": "Велика школа"
+    },
+    "free": "Безкоштовно",
+    "byAgreement": "Напишіть нам",
+    "perMonth": "на місяць",
+    "perYear": "або {price} на рік",
+    "perYearOnly": "на рік",
+    "yearMonthly": "≈ {price} на місяць — {months, plural, one {# місяць} few {# місяці} many {# місяців} other {# місяця}} у подарунок",
+    "vatIncluded": "з ПДВ",
+    "vatExcluded": "без ПДВ",
+    "earlyAccess": "Ранній доступ безкоштовно",
+    "priceAfterEarlyAccess": "ціна після раннього доступу",
+    "afterLaunch": "Після запуску",
+    "seats": "{count, plural, one {До # учня} other {До # учнів}}",
+    "seatsFrom": "{count, plural, one {Від # учня} other {Від # учнів}}",
+    "soundHours": "Близько {hours} годин звуку на місяць із розбором за звуками"
   }
 }

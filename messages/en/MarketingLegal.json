@@ -1,0 +1,88 @@
+{
+  "version": "Version {version}",
+  "draft": "This is a draft. The full text is being prepared and will replace this page before the public launch.",
+  "terms": {
+    "title": "Terms of use",
+    "summary": "You use the service to learn languages; you keep your account details safe and do not misuse the materials of schools and tutors."
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "summary": "We keep only what learning needs: your email, the answers of the onboarding questionnaire and your progress. You can download your data or delete your account in the account settings."
+  },
+  "cookies": {
+    "title": "Cookies",
+    "summary": "The site sets only the cookies it cannot work without: your sign-in, the language you chose, an invitation or an email confirmation in progress. There are no advertising or analytics cookies."
+  },
+  "revised": "Revised {date}",
+  "toc": "Contents",
+  "draftBadge": "Draft",
+  "draftSection": "Draft: the full wording of this section is being prepared.",
+  "sections": {
+    "privacy": {
+      "data": {
+        "title": "What we keep",
+        "body": "Your email, your role, the answers of the onboarding questionnaire, your answers to exercises, your progress and the consents you gave."
+      },
+      "voice": {
+        "title": "Voice recordings",
+        "body": "A recording made in a pronunciation session is deleted as soon as it has been assessed. A reading you hand in for review is kept with the work so that a teacher can listen to it, and is deleted with your account."
+      },
+      "providers": {
+        "title": "Providers of speech and language models",
+        "body": "To assess a recording it is sent to a speech recognition service; the texts of AI checks and of the assistant go to language model providers. The list of providers and the countries is added in the final text."
+      },
+      "retention": {
+        "title": "How long we keep it",
+        "body": "Data stays while the account exists. After you ask to delete the account there is a waiting period, then the data is erased in every service. A closed school’s data is deleted after about six months. Exact periods are set in the final text."
+      },
+      "rights": {
+        "title": "Your rights",
+        "body": "You can download an archive of your data and delete your account in the account settings."
+      },
+      "contact": {
+        "title": "Who to ask",
+        "body": "The controller’s name and the contact address are added in the final text."
+      }
+    },
+    "terms": {
+      "service": {
+        "title": "The service",
+        "body": "You use the service to learn languages, or to teach them as a tutor or a school."
+      },
+      "account": {
+        "title": "Your account",
+        "body": "You keep your sign-in details safe and are responsible for what is done under your account."
+      },
+      "materials": {
+        "title": "Materials of schools and tutors",
+        "body": "Courses made by schools and tutors belong to them. You do not copy or pass them on beyond what the platform allows."
+      },
+      "ai": {
+        "title": "AI feedback",
+        "body": "AI feedback helps you see a mistake. It is not an examiner’s verdict and does not replace a teacher."
+      },
+      "payment": {
+        "title": "Payment",
+        "body": "Payment is not open yet. Prices, cancellation and refund terms are added when it opens."
+      },
+      "changes": {
+        "title": "Changes",
+        "body": "A new version of the terms gets a new date; consents given to an earlier version stay as they were."
+      }
+    },
+    "cookies": {
+      "needed": {
+        "title": "Cookies the site needs",
+        "body": "Your sign-in, the language you chose, and an invitation or an email confirmation in progress."
+      },
+      "none": {
+        "title": "No advertising or analytics cookies",
+        "body": "The site sets none. If visits are counted later, it will be with a tool that uses no cookies, and this page will say so."
+      },
+      "control": {
+        "title": "Removing them",
+        "body": "You can delete cookies in your browser settings; you will then be signed out."
+      }
+    }
+  }
+}

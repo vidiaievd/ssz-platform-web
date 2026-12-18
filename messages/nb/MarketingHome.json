@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "title": "Norsk til eksamen og jobb",
+    "description": "Kurs på B1–B2 med forklaringer på ditt språk. Uttalen gjennomgås lyd for lyd, skrivingen før du leverer, og feilene kommer tilbake i repetisjonen."
+  },
+  "hero": {
+    "headline": "Norsk til eksamen og jobb — med hver feil forklart",
+    "subline": "Kurs på B1–B2 med forklaringer på ditt språk. Uttalen gjennomgås lyd for lyd, skrivingen før du leverer, og feilene kommer tilbake i repetisjonen.",
+    "startFree": "Start gratis",
+    "seeCourses": "Se kursene",
+    "note": "De første leksjonene i hvert kurs er gratis. Uten kort.",
+    "shotCaption": "Tilbakemelding på uttale: hvilken lyd som ikke satt, og hvordan du sier den"
+  },
+  "facts": {
+    "languagesLabel": "forklaringsspråk",
+    "exercisesLabel": "typer oppgaver",
+    "offlineValue": "Uten nett",
+    "offlineLabel": "en app for leksjoner og ord",
+    "offlineLabelSoon": "en app for leksjoner og ord — kommer snart",
+    "professionsLabel": "kurs til eksamen og yrke"
+  },
+  "steps": {
+    "heading": "Slik fungerer det",
+    "lessonTitle": "Leksjon",
+    "lessonBody": "En tekst med oversettelse og lyd. Trykk på et ord for å se hva det betyr.",
+    "exerciseTitle": "Oppgave med tilbakemelding",
+    "exerciseBody": "Hva som er feil og hvorfor — rett etter at du svarer, på ditt språk.",
+    "reviewTitle": "Repetisjon",
+    "reviewBody": "Feilen kommer tilbake på riktig dag — når du begynner å glemme den."
+  },
+  "differences": {
+    "heading": "Tre ting vi gjør annerledes",
+    "pronunciationClaim": "Den hører ikke bare «bra» eller «dårlig», men hvilken lyd",
+    "pronunciationBody": "Tilbakemeldingen viser hvilken lyd som ikke satt, og hvordan du sier den — på ditt språk, med den typiske feilen til dem som snakker russisk eller ukrainsk. Vokallengde og tonelag gjennomgås også.",
+    "pronunciationLink": "Mer om uttale",
+    "pronunciationShot": "Et steg i en uttaleøkt: et ord med forbilde og opptaket ditt",
+    "feedbackClaim": "Sjekk svaret før du leverer",
+    "feedbackBody": "«Sjekk» markerer stedene med feil, sier hvilken regel det gjelder, og lar deg skrive om. Den gir deg aldri svaret.",
+    "feedbackHonesty": "Tilbakemeldingen gis av KI. Den hjelper deg å se feilen, men erstatter ikke en sensor.",
+    "feedbackLink": "Mer om tilbakemelding",
+    "feedbackShot": "«Sjekk» før levering: svaret med stedene som skal rettes markert",
+    "memoryClaim": "En feil går ikke tapt: den kommer tilbake i repetisjonen",
+    "memoryBody": "Et ord eller en oppgave du bommet på, kommer tilbake i repetisjonen den dagen du begynner å glemme det, og en svak lyd i neste uttaleøkt. Lærerens vurdering av innleveringen flytter også den dagen.",
+    "memoryLink": "Mer om repetisjon",
+    "memoryShot": "Repetisjonskøen og et kort med neste repetisjonsdato"
+  },
+  "courses": {
+    "heading": "Kurs",
+    "lead": "Begynn med de første leksjonene i et kurs — de er gratis.",
+    "all": "Alle kurs"
+  },
+  "audiences": {
+    "heading": "Hvem plattformen er for",
+    "learnerTitle": "Jeg lærer på egen hånd",
+    "learnerBody": "Kurs til eksamen og jobb, tilbakemelding på hver feil og repetisjon — i ditt eget tempo.",
+    "learnerLink": "Start gratis",
+    "tutorTitle": "Jeg er privatlærer",
+    "tutorBody": "Elevene, leksene og rettingen på ett sted — og elevene øver mellom timene.",
+    "tutorLink": "For privatlærere",
+    "schoolTitle": "Vi er en skole",
+    "schoolBody": "Lærere, grupper, kurs og retting i ett system — med KI dere styrer selv.",
+    "schoolLink": "For skoler"
+  },
+  "plans": {
+    "heading": "Priser",
+    "lead": "Start gratis. Betal når du vil ha alle kurs og full tilbakemelding.",
+    "freeSummary": "For å komme i gang og se om det passer deg.",
+    "freeFeatures": {
+      "firstLessons": "De første leksjonene i hvert kurs",
+      "review": "Ord og repetisjon",
+      "selfCheck": "Egenvurdering mot et modellsvar",
+      "tryFeedback": "Noen sjekker før levering og spørsmål til assistenten, for å prøve"
+    },
+    "plusSummary": "For å øve hver dag.",
+    "plusFeatures": {
+      "allCourses": "Alle kurs i sin helhet",
+      "feedback": "Sjekk før levering og assistenten — rimelig bruk, ingen telling",
+      "writingReview": "KI-gjennomgang av skriftlig arbeid etter levering"
+    },
+    "preliminary": "Prisene er foreløpige og kan endres før betalingen åpner.",
+    "all": "Alle priser"
+  },
+  "faq": {
+    "heading": "Spørsmål og svar",
+    "all": "Alle spørsmål"
+  },
+  "band": {
+    "headline": "Den første leksjonen er gratis",
+    "subline": "Registrer deg og åpne de første leksjonene i et hvilket som helst kurs.",
+    "note": "Uten kort."
+  }
+}

@@ -1,21 +1,80 @@
 {
-  "features": "Features",
-  "pricing": "Pricing",
-  "signIn": "Sign in",
-  "getStarted": "Get started",
-  "startLearning": "Start learning",
-  "forSchools": "For schools",
-  "goToDashboard": "My dashboard",
-  "Legal": {
-    "version": "Version {version}",
-    "draft": "This is a draft. The full text is being prepared and will replace this page before the public launch.",
-    "terms": {
-      "title": "Terms of use",
-      "summary": "You use the service to learn languages; you keep your account details safe and do not misuse the materials of schools and tutors."
+  "nav": {
+    "label": "Main menu",
+    "features": "Features",
+    "featuresAll": "All features",
+    "pronunciation": "Pronunciation",
+    "feedback": "Feedback",
+    "memory": "Review",
+    "courses": "Courses",
+    "forTeachers": "For teachers",
+    "tutors": "For tutors",
+    "schools": "For schools",
+    "pricing": "Pricing",
+    "signIn": "Sign in",
+    "startFree": "Start free",
+    "toDashboard": "To my dashboard",
+    "openMenu": "Open menu"
+  },
+  "footer": {
+    "tagline": "Learn the language you need. See exactly what to fix.",
+    "copyright": "© {year} {appName}",
+    "columns": {
+      "product": "Product",
+      "teachers": "For teachers",
+      "project": "Project",
+      "legal": "Legal"
     },
-    "privacy": {
-      "title": "Privacy policy",
-      "summary": "We keep only what learning needs: your email, the answers of the onboarding questionnaire and your progress. You can download your data or delete your account in the account settings."
+    "links": {
+      "features": "Features",
+      "courses": "Courses",
+      "pricing": "Pricing",
+      "tutors": "For tutors",
+      "schools": "For schools",
+      "about": "About",
+      "faq": "Questions and answers",
+      "contact": "Write to us",
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "cookies": "Cookies"
     }
+  },
+  "blocks": {
+    "before": "Before",
+    "after": "After",
+    "included": "Included",
+    "notIncluded": "Not included",
+    "shotPending": "Screen to come",
+    "courses": {
+      "lessons": "{count, plural, one {# lesson} other {# lessons}}",
+      "freeLessons": "{count, plural, one {# lesson free} other {# lessons free}}",
+      "open": "Open the course"
+    },
+    "soon": "Coming soon"
+  },
+  "plans": {
+    "names": {
+      "free": "Free",
+      "plus": "Plus",
+      "exam": "Exam",
+      "start": "Start",
+      "tutor": "Tutor",
+      "school": "School",
+      "largeSchool": "Large school"
+    },
+    "free": "Free",
+    "byAgreement": "Write to us",
+    "perMonth": "a month",
+    "perYear": "or {price} a year",
+    "perYearOnly": "a year",
+    "yearMonthly": "≈ {price} a month — {months, plural, one {# month} other {# months}} free",
+    "vatIncluded": "VAT included",
+    "vatExcluded": "excluding VAT",
+    "earlyAccess": "Early access free",
+    "priceAfterEarlyAccess": "price after early access",
+    "afterLaunch": "After launch",
+    "seats": "Up to {count} students",
+    "seatsFrom": "From {count} students",
+    "soundHours": "About {hours} hours of audio assessed by sounds a month"
   }
 }
