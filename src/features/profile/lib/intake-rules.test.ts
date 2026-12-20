@@ -12,6 +12,7 @@ import {
   toggleInterest,
   toIntakeInput,
   withInterestNote,
+  withUiLocale,
   type StudentIntakeDraft,
 } from './intake-rules';
 import { OWN_INTEREST } from '@/lib/contracts/enums/learner-intake';
@@ -217,5 +218,26 @@ describe('draftFromIntake', () => {
     // The saved sides read back as the order of choices: main ones, then extra ones, the own one where it stood
     expect(d.interestOrder).toEqual(['news', 'travel', 'work', 'books', OWN_INTEREST]);
     expect(d.languages[0]?.level).toBeNull();
+  });
+});
+
+describe('withUiLocale (plan 91, 1.8-166)', () => {
+  it('takes the explanations and the native language along while they follow', () => {
+    expect(withUiLocale({ uiLocale: 'en', explanationLanguage: 'en', nativeLanguage: '' }, 'uk')).toEqual({
+      uiLocale: 'uk',
+      explanationLanguage: 'uk',
+      nativeLanguage: 'uk',
+    });
+  });
+
+  it('keeps a native language the learner set apart', () => {
+    expect(withUiLocale({ uiLocale: 'en', explanationLanguage: 'en', nativeLanguage: 'pl' }, 'ru')).toEqual({
+      uiLocale: 'ru',
+      explanationLanguage: 'ru',
+    });
+  });
+
+  it('leaves explanations chosen apart alone', () => {
+    expect(withUiLocale({ uiLocale: 'uk', explanationLanguage: 'en', nativeLanguage: '' }, 'ru')).toEqual({ uiLocale: 'ru' });
   });
 });
