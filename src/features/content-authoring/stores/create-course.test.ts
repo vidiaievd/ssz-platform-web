@@ -15,7 +15,7 @@ describe('useCreateCourseStore', () => {
     expect(s.step).toBe(0);
     expect(s.levelSystem).toBe('cefr');
     expect(s.starter).toBe('cefr');
-    expect(s.basics).toEqual({ title: '', targetLanguage: '', description: '' });
+    expect(s.basics).toEqual({ title: '', targetLanguage: '', baseLanguage: '', description: '' });
   });
 
   it('updateBasics merges into the existing basics draft', () => {
@@ -24,6 +24,7 @@ describe('useCreateCourseStore', () => {
     expect(useCreateCourseStore.getState().basics).toEqual({
       title: 'Norsk A1',
       targetLanguage: 'nb',
+      baseLanguage: '',
       description: '',
     });
   });
@@ -55,7 +56,7 @@ describe('useCreateCourseStore', () => {
     expect(s.flow).toBe('wizard');
     expect(s.step).toBe(0);
     expect(s.isCreating).toBe(false);
-    expect(s.basics).toEqual({ title: '', targetLanguage: '', description: '' });
+    expect(s.basics).toEqual({ title: '', targetLanguage: '', baseLanguage: '', description: '' });
     expect(s.levelSystem).toBe('cefr');
     expect(s.starter).toBe('cefr');
   });

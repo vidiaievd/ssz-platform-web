@@ -39,6 +39,9 @@ const ADD_ITEM_RESPONSE = { itemId: 'item-1', position: 0 };
 
 function mockHappyPath() {
   server.use(
+    http.get('http://content.test/api/v1/containers/:id', () =>
+      HttpResponse.json({ id: 'course-1', baseLanguage: 'ru' }),
+    ),
     http.post('http://content.test/api/v1/containers', () =>
       HttpResponse.json(
         {
@@ -113,6 +116,21 @@ describe('applyCefrStarterScaffoldAction', () => {
     expect(result.ok).toBe(true);
     if (!result.ok) return;
     expect(result.value.moduleContainerId).toBe('mod-1');
+  });
+
+  it("creates the module in the course's language of explanations", async () => {
+    mockHappyPath();
+    let body: Record<string, unknown> | null = null;
+    server.use(
+      http.post('http://content.test/api/v1/containers', async ({ request }) => {
+        body = (await request.json()) as Record<string, unknown>;
+        return HttpResponse.json({ id: 'mod-1' }, { status: 201 });
+      }),
+    );
+
+    await applyCefrStarterScaffoldAction('course-1', 'nb', 'public', 'public_free', null, TITLES);
+
+    expect(body).toMatchObject({ baseLanguage: 'ru' });
   });
 
   // Plan 53 §8 Q5: the starter used to seed its practice exercise through the generic

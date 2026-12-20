@@ -9,6 +9,7 @@ import { wsHref } from '@/features/workspaces/lib/href';
 import { useWorkspaceRef } from '@/features/workspaces/lib/use-workspace-ref';
 import type { ContainerFormValues } from '../schemas/container';
 
+import { useExplanationLanguageOptions } from './use-language-options';
 import { createContainerAction } from '../actions/container';
 import { syncStructureSectionsAction, listSectionsAction } from '../actions/section';
 import { applyCefrStarterScaffoldAction } from '../actions/apply-starter-scaffold';
@@ -29,6 +30,7 @@ export function useCreateCourseFlow() {
   const workspaceId = useWorkspaceRef();
   const t = useTranslations('Authoring.createCourse');
   const store = useCreateCourseStore();
+  const { defaultCode: defaultBaseLanguage } = useExplanationLanguageOptions();
   const [isPending, startTransition] = useTransition();
 
   const canCreate = store.basics.title.trim().length > 0;
@@ -44,6 +46,8 @@ export function useCreateCourseFlow() {
         containerType: 'course',
         targetLanguage: (store.basics.targetLanguage ||
           'nb') as ContainerFormValues['targetLanguage'],
+        baseLanguage: (store.basics.baseLanguage ||
+          defaultBaseLanguage) as ContainerFormValues['baseLanguage'],
         difficultyLevel: 'A1',
         visibility: DEFAULT_VISIBILITY,
         accessTier: DEFAULT_ACCESS_TIER,

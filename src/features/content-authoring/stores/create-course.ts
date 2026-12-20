@@ -7,12 +7,15 @@ export type Starter = 'blank' | 'cefr' | 'clone';
 export interface BasicsDraft {
   title: string;
   targetLanguage: string;
+  /** Empty = not chosen yet; the flow then falls back to the author's interface language. */
+  baseLanguage: string;
   description: string;
 }
 
 const INITIAL_BASICS: BasicsDraft = {
   title: '',
   targetLanguage: '',
+  baseLanguage: '',
   description: '',
 };
 

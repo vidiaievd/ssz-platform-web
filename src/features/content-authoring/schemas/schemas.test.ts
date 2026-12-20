@@ -14,6 +14,7 @@ describe('containerFormSchema', () => {
     title: 'Norwegian A1',
     containerType: 'course' as const,
     targetLanguage: 'nb',
+    baseLanguage: 'uk',
     difficultyLevel: 'A1' as const,
     visibility: 'public' as const,
     accessTier: 'public_free' as const,

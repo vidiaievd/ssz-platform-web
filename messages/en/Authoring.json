@@ -59,7 +59,9 @@
     "accessTier": "Access tier",
     "accessTierHint": "Controls who can enrol; visibility is separate.",
     "gatingMode": "Student unlock",
-    "gatingModeHint": "How sub-lessons open up for students."
+    "gatingModeHint": "How sub-lessons open up for students.",
+    "baseLanguage": "Language of explanations",
+    "baseLanguageHint": "The language instructions and remarks are written in. Changing it does not translate what is already written."
   },
   "form": {
     "titlePlaceholder": "e.g. Norwegian for Beginners",

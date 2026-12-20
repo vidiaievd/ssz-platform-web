@@ -64,7 +64,7 @@ describe('useCreateCourseFlow', () => {
 
   it('single level system + blank starter: creates the container only, then navigates', async () => {
     useCreateCourseStore.setState({
-      basics: { title: 'Norsk A1', targetLanguage: 'nb', description: '' },
+      basics: { title: 'Norsk A1', targetLanguage: 'nb', baseLanguage: 'ru', description: '' },
       levelSystem: 'single',
       starter: 'blank',
     });
@@ -76,6 +76,7 @@ describe('useCreateCourseFlow', () => {
     await waitFor(() => expect(push).toHaveBeenCalledWith('/w/demo-school/content/course-1'));
 
     expect(createContainerAction).toHaveBeenCalledOnce();
+    expect(createContainerAction).toHaveBeenCalledWith(expect.objectContaining({ baseLanguage: 'ru' }));
     expect(createContainerAction.mock.calls[0]![0]).toMatchObject({
       title: 'Norsk A1',
       targetLanguage: 'nb',
@@ -88,7 +89,7 @@ describe('useCreateCourseFlow', () => {
 
   it('cefr level system + cefr starter: syncs sections then seeds the starter module with the first section id', async () => {
     useCreateCourseStore.setState({
-      basics: { title: 'Norsk A1', targetLanguage: 'nb', description: '' },
+      basics: { title: 'Norsk A1', targetLanguage: 'nb', baseLanguage: 'ru', description: '' },
       levelSystem: 'cefr',
       starter: 'cefr',
     });
@@ -116,7 +117,7 @@ describe('useCreateCourseFlow', () => {
 
   it('shows an error and does not navigate when container creation fails', async () => {
     useCreateCourseStore.setState({
-      basics: { title: 'Norsk A1', targetLanguage: 'nb', description: '' },
+      basics: { title: 'Norsk A1', targetLanguage: 'nb', baseLanguage: 'ru', description: '' },
     });
     createContainerAction.mockResolvedValue({ ok: false, error: { code: 'unknown', message: 'boom' } });
 
@@ -130,7 +131,7 @@ describe('useCreateCourseFlow', () => {
 
   it('still navigates when the starter scaffold fails (course already exists)', async () => {
     useCreateCourseStore.setState({
-      basics: { title: 'Norsk A1', targetLanguage: 'nb', description: '' },
+      basics: { title: 'Norsk A1', targetLanguage: 'nb', baseLanguage: 'ru', description: '' },
       levelSystem: 'single',
       starter: 'cefr',
     });

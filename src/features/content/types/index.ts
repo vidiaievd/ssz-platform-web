@@ -18,6 +18,8 @@ export interface Container {
   /** On a course «What you will learn»; on a module its own goals. Empty when unset. */
   learningGoals?: string[];
   targetLanguage: string;
+  /** Language the course is explained in (plan 100): the default for instructions and remarks written in it. */
+  baseLanguage?: string;
   difficultyLevel: DifficultyLevel;
   visibility: Visibility;
   accessTier: AccessTier;
