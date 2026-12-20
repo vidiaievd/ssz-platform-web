@@ -17,10 +17,8 @@ import {
 import type { DifficultyLevel, Visibility } from '@/features/content/types';
 
 import { resolveExerciseTemplateId } from '../lib/exercise-templates';
+import { baseLanguageOf } from '../lib/base-language';
 import { addItemToDraft } from '../lib/container-items';
-
-/** Instructions are authored in the explanation language, as elsewhere in authoring. */
-const INSTRUCTION_LANGUAGE = 'en';
 
 export interface SaveHighlightInTextInput {
   /** The persisted document — the template's own shape, plus the audio block when on (plan 56). */
@@ -69,7 +67,6 @@ export async function saveHighlightInTextAction(
       path: `/exercises/${exerciseId}/instructions`,
       method: 'POST',
       body: {
-        instructionLanguage: INSTRUCTION_LANGUAGE,
         instructionText: input.instructions.trim(),
       },
     });
@@ -118,8 +115,9 @@ function readCurrentUpdatedAt(details: unknown): string | null {
 function scaffold(
   instruction: string,
   targetLanguage: string,
+  sourceLanguage: string | undefined,
 ): { content: PersistedContent; answers: PersistedAnswers; instruction: string } {
-  const line = instruction !== '' ? instruction : instructionFor(targetLanguage);
+  const line = instruction !== '' ? instruction : instructionFor(sourceLanguage);
   const doc = emptyContent(line);
   return { content: toContent(doc), answers: toExpectedAnswers(doc), instruction: line };
 }
@@ -135,7 +133,13 @@ export async function createHighlightInTextAction(
 ) {
   return tryAction(async () => {
     const exerciseTemplateId = await resolveExerciseTemplateId(TEMPLATE_CODE);
-    const { content, answers, instruction } = scaffold(instructions.trim(), targetLanguage);
+    // The preset line is in the language the course is explained in, not the one it teaches.
+    const sourceLanguage = await baseLanguageOf(containerId);
+    const { content, answers, instruction } = scaffold(
+      instructions.trim(),
+      targetLanguage,
+      sourceLanguage,
+    );
 
     const { exerciseId } = await serverFetch<{ exerciseId: string }>({
       service: 'content',
@@ -144,6 +148,7 @@ export async function createHighlightInTextAction(
       body: {
         exerciseTemplateId,
         targetLanguage,
+        sourceLanguage,
         difficultyLevel,
         content,
         expectedAnswers: answers,
@@ -156,7 +161,7 @@ export async function createHighlightInTextAction(
       service: 'content',
       path: `/exercises/${exerciseId}/instructions`,
       method: 'POST',
-      body: { instructionLanguage: INSTRUCTION_LANGUAGE, instructionText: instruction },
+      body: { instructionText: instruction },
     });
 
     const item = await addItemToDraft(containerId, 'exercise', exerciseId);

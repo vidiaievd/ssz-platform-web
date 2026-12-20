@@ -35,7 +35,10 @@ export function ExercisePreview({ exercise }: ExercisePreviewProps) {
     code in TYPE_LABEL_KEYS
       ? t(`exerciseTypes.${code}` as `exerciseTypes.${keyof typeof TYPE_LABEL_KEYS}`)
       : code;
-  const firstInstruction = exercise.instructions?.[0]?.instructionText ?? null;
+  const rows = exercise.instructions ?? [];
+  const firstInstruction =
+    (rows.find((i) => i.instructionLanguage === exercise.sourceLanguage) ?? rows[0])
+      ?.instructionText ?? null;
 
   return (
     <Card>

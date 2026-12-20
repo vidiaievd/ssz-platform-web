@@ -830,9 +830,14 @@ export function ExerciseEditorPane({
   );
 }
 
-/** The instruction row the builder edits — one language, as everywhere else in authoring. */
+/**
+ * The instruction row the builder edits: the one in the language the exercise is written in
+ * (plan 100). `[0]` is only the fallback for an older service that sends no `sourceLanguage`
+ * — taking it blindly showed a `ru` row and saved the edit under another label (1.8-172).
+ */
 function firstInstruction(exercise: ExerciseWithAnswers): ExerciseInstruction | undefined {
-  return exercise.instructions?.[0];
+  const rows = exercise.instructions ?? [];
+  return rows.find((i) => i.instructionLanguage === exercise.sourceLanguage) ?? rows[0];
 }
 
 /**

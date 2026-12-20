@@ -16,10 +16,8 @@ import {
 import type { DifficultyLevel, Visibility } from '@/features/content/types';
 
 import { resolveExerciseTemplateId } from '../lib/exercise-templates';
+import { baseLanguageOf } from '../lib/base-language';
 import { addItemToDraft } from '../lib/container-items';
-
-/** Instructions are authored in the explanation language, as elsewhere in authoring. */
-const INSTRUCTION_LANGUAGE = 'en';
 
 export interface SaveInformationTransferInput {
   content: PersistedContent;
@@ -69,7 +67,6 @@ export async function saveInformationTransferAction(
         path: `/exercises/${exerciseId}/instructions`,
         method: 'POST',
         body: {
-          instructionLanguage: INSTRUCTION_LANGUAGE,
           instructionText: input.instructions.trim(),
         },
       });
@@ -144,6 +141,7 @@ export async function createInformationTransferAction(
       body: {
         exerciseTemplateId,
         targetLanguage,
+        sourceLanguage: await baseLanguageOf(containerId),
         difficultyLevel,
         content,
         expectedAnswers: answers,
@@ -157,7 +155,6 @@ export async function createInformationTransferAction(
       path: `/exercises/${exerciseId}/instructions`,
       method: 'POST',
       body: {
-        instructionLanguage: INSTRUCTION_LANGUAGE,
         instructionText: instructions.trim() || 'Fill in the form.',
       },
     });

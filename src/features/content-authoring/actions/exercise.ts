@@ -9,6 +9,7 @@ import type { DifficultyLevel, ExerciseWithAnswers, Visibility } from '@/feature
 
 import { exerciseFormSchema, type ExerciseFormValues } from '../schemas/exercise';
 import { buildExercisePayload } from '../lib/exercise-content';
+import { baseLanguageOf } from '../lib/base-language';
 import { resolveExerciseTemplateId } from '../lib/exercise-templates';
 import { addItemToDraft } from '../lib/container-items';
 
@@ -24,18 +25,12 @@ function parseOrThrow(data: ExerciseFormValues) {
   return parsed.data;
 }
 
-// Instructions are authored in the explanation language ('en', matching lesson
-// variants). The backend endpoint upserts per language and requires a non-empty
-// instructionText, so a hint-only entry can't be persisted on its own.
-const INSTRUCTION_LANGUAGE = 'en';
-
 async function upsertInstruction(exerciseId: string, instructionText: string, hintText?: string) {
   await serverFetch({
     service: 'content',
     path: `/exercises/${exerciseId}/instructions`,
     method: 'POST',
     body: {
-      instructionLanguage: INSTRUCTION_LANGUAGE,
       instructionText,
       ...(hintText?.trim() && { hintText: hintText.trim() }),
     },
@@ -70,6 +65,7 @@ export async function createExerciseAction(
       body: {
         exerciseTemplateId,
         targetLanguage,
+        sourceLanguage: await baseLanguageOf(containerId),
         difficultyLevel: parsed.difficultyLevel ?? difficultyLevel,
         content,
         expectedAnswers,

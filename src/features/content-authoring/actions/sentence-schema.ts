@@ -17,10 +17,8 @@ import {
 import type { DifficultyLevel, Visibility } from '@/features/content/types';
 
 import { resolveExerciseTemplateId } from '../lib/exercise-templates';
+import { baseLanguageOf } from '../lib/base-language';
 import { addItemToDraft } from '../lib/container-items';
-
-/** Instructions are authored in the explanation language, as elsewhere in authoring. */
-const INSTRUCTION_LANGUAGE = 'en';
 
 /**
  * The pack a new exercise is seeded from — the full Norwegian sentence chart, as the
@@ -87,7 +85,6 @@ export async function saveSentenceSchemaAction(
       path: `/exercises/${exerciseId}/instructions`,
       method: 'POST',
       body: {
-        instructionLanguage: INSTRUCTION_LANGUAGE,
         instructionText: input.instructions.trim(),
       },
     });
@@ -172,6 +169,7 @@ export async function createSentenceSchemaAction(
       body: {
         exerciseTemplateId,
         targetLanguage,
+        sourceLanguage: await baseLanguageOf(containerId),
         difficultyLevel,
         content,
         expectedAnswers: answers,
@@ -185,7 +183,6 @@ export async function createSentenceSchemaAction(
       path: `/exercises/${exerciseId}/instructions`,
       method: 'POST',
       body: {
-        instructionLanguage: INSTRUCTION_LANGUAGE,
         instructionText: instructions.trim(),
       },
     });

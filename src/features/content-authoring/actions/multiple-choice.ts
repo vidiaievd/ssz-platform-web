@@ -14,10 +14,8 @@ import {
 import type { DifficultyLevel, Visibility } from '@/features/content/types';
 
 import { resolveExerciseTemplateId } from '../lib/exercise-templates';
+import { baseLanguageOf } from '../lib/base-language';
 import { addItemToDraft } from '../lib/container-items';
-
-/** Instructions are authored in the explanation language, as elsewhere in authoring. */
-const INSTRUCTION_LANGUAGE = 'en';
 
 /**
  * The ids a brand-new set opens with.
@@ -85,7 +83,6 @@ export async function saveMultipleChoiceAction(
       path: `/exercises/${exerciseId}/instructions`,
       method: 'POST',
       body: {
-        instructionLanguage: INSTRUCTION_LANGUAGE,
         instructionText: input.instructions.trim(),
       },
     });
@@ -198,6 +195,7 @@ export async function createMultipleChoiceAction(
       body: {
         exerciseTemplateId,
         targetLanguage,
+        sourceLanguage: await baseLanguageOf(containerId),
         difficultyLevel,
         content,
         expectedAnswers: answers,
@@ -211,7 +209,6 @@ export async function createMultipleChoiceAction(
       path: `/exercises/${exerciseId}/instructions`,
       method: 'POST',
       body: {
-        instructionLanguage: INSTRUCTION_LANGUAGE,
         instructionText: instructions.trim(),
       },
     });

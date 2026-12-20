@@ -8,6 +8,7 @@ import { tryAction } from '@/lib/result';
 import type { AccessTier, Container, DifficultyLevel, Visibility } from '@/features/content/types';
 
 import { containerFormSchema, type ContainerFormValues } from '../schemas/container';
+import { baseLanguageOf } from '../lib/base-language';
 import { addItemToDraft, assignItemSection } from '../lib/container-items';
 
 export async function createContainerAction(input: ContainerFormValues) {
@@ -69,11 +70,7 @@ export async function createModuleAction(
 
     // The server cannot know the parent yet (the module is created before it is put in the
     // course), so the module takes the course's explanation language from here.
-    const course = await serverFetch<Container>({
-      service: 'content',
-      path: `/containers/${courseContainerId}`,
-      method: 'GET',
-    });
+    const courseBaseLanguage = await baseLanguageOf(courseContainerId);
 
     const module_ = await serverFetch<Container>({
       service: 'content',
@@ -83,7 +80,7 @@ export async function createModuleAction(
         title: trimmed,
         containerType: 'module',
         targetLanguage,
-        ...(course.baseLanguage && { baseLanguage: course.baseLanguage }),
+        ...(courseBaseLanguage && { baseLanguage: courseBaseLanguage }),
         difficultyLevel,
         visibility,
         accessTier,

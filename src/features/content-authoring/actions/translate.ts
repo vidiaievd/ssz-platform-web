@@ -17,10 +17,8 @@ import {
 import type { DifficultyLevel, Visibility } from '@/features/content/types';
 
 import { resolveExerciseTemplateId } from '../lib/exercise-templates';
+import { baseLanguageOf } from '../lib/base-language';
 import { addItemToDraft } from '../lib/container-items';
-
-/** Instructions are authored in the explanation language, as elsewhere in authoring. */
-const INSTRUCTION_LANGUAGE = 'en';
 
 export interface SaveTranslateInput {
   /**
@@ -76,7 +74,6 @@ export async function saveTranslateAction(
       path: `/exercises/${exerciseId}/instructions`,
       method: 'POST',
       body: {
-        instructionLanguage: INSTRUCTION_LANGUAGE,
         instructionText: input.instructions.trim(),
       },
     });
@@ -170,6 +167,7 @@ async function createTranslateExercise(
       body: {
         exerciseTemplateId,
         targetLanguage,
+        sourceLanguage: await baseLanguageOf(containerId),
         difficultyLevel,
         content: scaffoldContent(dir),
         expectedAnswers: scaffoldAnswers(dir),
@@ -184,7 +182,7 @@ async function createTranslateExercise(
       service: 'content',
       path: `/exercises/${exerciseId}/instructions`,
       method: 'POST',
-      body: { instructionLanguage: INSTRUCTION_LANGUAGE, instructionText: instructions },
+      body: { instructionText: instructions },
     });
 
     revalidatePath(`/school/content/${containerId}`);

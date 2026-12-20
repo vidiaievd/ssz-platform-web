@@ -16,10 +16,8 @@ import {
 import type { DifficultyLevel, Visibility } from '@/features/content/types';
 
 import { resolveExerciseTemplateId } from '../lib/exercise-templates';
+import { baseLanguageOf } from '../lib/base-language';
 import { addItemToDraft } from '../lib/container-items';
-
-/** Instructions are authored in the explanation language, as elsewhere in authoring. */
-const INSTRUCTION_LANGUAGE = 'en';
 
 export interface SaveReadAloudInput {
   /** The persisted document — the template's own shape, plus the audio block when on (plan 56). */
@@ -71,7 +69,6 @@ export async function saveReadAloudAction(
         path: `/exercises/${exerciseId}/instructions`,
         method: 'POST',
         body: {
-          instructionLanguage: INSTRUCTION_LANGUAGE,
           instructionText: input.instructions.trim(),
         },
       });
@@ -148,6 +145,7 @@ export async function createReadAloudAction(
       body: {
         exerciseTemplateId,
         targetLanguage,
+        sourceLanguage: await baseLanguageOf(containerId),
         difficultyLevel,
         content,
         expectedAnswers: answers,
@@ -161,7 +159,6 @@ export async function createReadAloudAction(
       path: `/exercises/${exerciseId}/instructions`,
       method: 'POST',
       body: {
-        instructionLanguage: INSTRUCTION_LANGUAGE,
         instructionText: instructions.trim() || 'Read aloud.',
       },
     });

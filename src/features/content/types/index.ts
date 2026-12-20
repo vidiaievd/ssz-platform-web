@@ -526,6 +526,8 @@ export interface ExerciseDisplay {
   exerciseTemplateId?: string;
   templateCode: string;
   targetLanguage: string;
+  /** The language the exercise's own texts are written in (plan 100). Absent from an older service. */
+  sourceLanguage?: string;
   difficultyLevel?: DifficultyLevel;
   content: Record<string, unknown>;
   instructions?: ExerciseInstruction[] | null;
