@@ -45,7 +45,7 @@ function parseMcq(display: ExerciseDisplay): ParsedMcq | null {
     content: {
       question,
       options,
-      instruction: primaryInstructionText(display.instructions) ?? undefined,
+      instruction: primaryInstructionText(display.instructions, { sourceLanguage: display.sourceLanguage }) ?? undefined,
     },
     expected: { correct_option_ids: correctIds },
   };
@@ -75,7 +75,7 @@ function parseFreeText(display: ExerciseDisplay): ParsedFreeText | null {
       toLabel,
       sourceText,
       sampleAnswer,
-      instruction: primaryInstructionText(display.instructions) ?? undefined,
+      instruction: primaryInstructionText(display.instructions, { sourceLanguage: display.sourceLanguage }) ?? undefined,
     },
     expected: { accepted_answers: rawAccepted },
   };
@@ -184,12 +184,12 @@ function PlacementMcqQuestion({
       </h2>
 
       {/* Optional English gloss */}
-      {primaryInstructionText(display.instructions) && (
+      {primaryInstructionText(display.instructions, { sourceLanguage: display.sourceLanguage }) && (
         <p
           className="mb-[18px] italic"
           style={{ fontSize: 15, color: 'var(--ssz-text-secondary)' }}
         >
-          {primaryInstructionText(display.instructions)}
+          {primaryInstructionText(display.instructions, { sourceLanguage: display.sourceLanguage })}
         </p>
       )}
 
