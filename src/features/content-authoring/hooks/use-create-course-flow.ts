@@ -13,6 +13,7 @@ import { useExplanationLanguageOptions } from './use-language-options';
 import { createContainerAction } from '../actions/container';
 import { syncStructureSectionsAction, listSectionsAction } from '../actions/section';
 import { applyCefrStarterScaffoldAction } from '../actions/apply-starter-scaffold';
+import { starterTitlesFor } from '../lib/starter-titles';
 import { useCreateCourseStore, DEFAULT_CEFR_LEVELS } from '../stores/create-course';
 
 /** Default visibility for newly-created courses — editable later via course settings. */
@@ -80,7 +81,9 @@ export function useCreateCourseFlow() {
           payload.visibility,
           payload.accessTier,
           firstLevelSectionId,
-          {
+          // The course's own language, not the author's interface: the instruction is stored
+          // under that language's label.
+          (await starterTitlesFor(payload.baseLanguage)) ?? {
             module: t('starter.moduleTitle'),
             vocabulary: t('starter.vocabularyTitle'),
             reading: t('starter.readingTitle'),
