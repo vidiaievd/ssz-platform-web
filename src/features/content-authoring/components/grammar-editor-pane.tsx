@@ -259,6 +259,8 @@ export function GrammarEditorPane({
           <GrammarAtomsPanel
             ruleId={ruleId}
             otherRules={courseRules.filter((rule) => rule.id !== ruleId)}
+            language={container.targetLanguage}
+            level={container.difficultyLevel}
           />
 
           <Button

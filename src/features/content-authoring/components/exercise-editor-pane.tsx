@@ -822,7 +822,11 @@ export function ExerciseEditorPane({
           instead of thirteen builders each learning the shape of their own gaps. */}
         {!isLoading && exercise != null && (
           <div className="mt-6">
-            <ExerciseTargetsPanel exerciseId={exerciseId} />
+            <ExerciseTargetsPanel
+              exerciseId={exerciseId}
+              language={container.targetLanguage}
+              level={container.difficultyLevel}
+            />
           </div>
         )}
       </LessonEditorShell>

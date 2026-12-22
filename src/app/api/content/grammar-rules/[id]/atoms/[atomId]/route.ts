@@ -41,6 +41,12 @@ export async function PATCH(request: NextRequest, { params }: Params) {
     });
     return new NextResponse(null, { status: 204 });
   } catch (e) {
+    // A linked atom cannot turn lexical; that is not a key collision.
+    const reason =
+      e instanceof AppError ? (e.details as { message?: unknown } | null)?.message : null;
+    if (reason === 'ATOM_LINKED_TO_CATALOG') {
+      return NextResponse.json({ error: 'linked_to_catalog' }, { status: 409 });
+    }
     if (e instanceof AppError && e.code === 'conflict') {
       return NextResponse.json({ error: 'key_taken' }, { status: 409 });
     }

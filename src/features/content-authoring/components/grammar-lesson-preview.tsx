@@ -2,6 +2,11 @@
 
 import { useTranslations } from 'next-intl';
 
+import { buildGlossaryIndex, LessonProse } from '@/features/learning';
+
+/** A rule has no word lookups, for the learner or here. */
+const EMPTY_GLOSSARY = buildGlossaryIndex([]);
+
 interface GrammarLessonPreviewProps {
   title: string;
   body: string;
@@ -23,9 +28,12 @@ export function GrammarLessonPreview({ title, body, examples }: GrammarLessonPre
 
       <div className="px-4 py-3.5">
         {body ? (
-          <p className="whitespace-pre-wrap text-[14.5px] leading-relaxed text-(--ssz-text-primary)">
-            {body}
-          </p>
+          // The learner's own renderer: headings, tables and emphasis, not their source.
+          <LessonProse
+            text={body}
+            glossary={EMPTY_GLOSSARY}
+            className="text-[14.5px] leading-relaxed text-(--ssz-text-primary)"
+          />
         ) : (
           <p className="italic text-muted-foreground">{t('lessons.previewEmpty')}</p>
         )}

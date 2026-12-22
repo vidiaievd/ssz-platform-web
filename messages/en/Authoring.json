@@ -4544,7 +4544,9 @@
       "word_inflected": "The gap answers a form of this word.",
       "rule_single_atom": "The only atom of a rule this exercise practises.",
       "rule_candidate": "One atom of a rule this exercise practises — you choose."
-    }
+    },
+    "ruleAtoms": "Rules of this exercise",
+    "farAbove": "Usually introduced at {atomLevel}, well above this {level} material."
   },
   "atomCoverage": {
     "title": "What this teaches, against what it asks",
@@ -5536,5 +5538,29 @@
     "failed": "Could not load — retry",
     "unresolved": "Not in the dictionary (shown without stress unless you mark them): {words}",
     "appliesNow": "Marks apply as soon as they are saved — the lesson text is not versioned."
+  },
+  "catalog": {
+    "addFrom": "Add from catalogue",
+    "addOwn": "Own atom",
+    "heading": "Catalogue",
+    "search": "Search atoms",
+    "nothing": "Nothing found.",
+    "loadFailed": "The catalogue could not be loaded.",
+    "showAbove": "Show above {level}",
+    "hideAbove": "Hide above {level}",
+    "linkedTo": "Catalogue: {atom}",
+    "link": "Link “{atom}” to the catalogue",
+    "unlink": "Unlink “{atom}” from the catalogue",
+    "linkedNoLexis": "An atom linked to the catalogue stays in the grammar track. Unlink it first.",
+    "confirmLink": {
+      "title": "Link to “{atom}”?",
+      "body": "What learners already know about this atom moves to the shared one. The move cannot be undone.",
+      "action": "Link"
+    },
+    "confirmUnlink": {
+      "title": "Unlink from the catalogue?",
+      "body": "New answers will count for this course atom again. What has already moved stays on the shared one.",
+      "action": "Unlink"
+    }
   }
 }

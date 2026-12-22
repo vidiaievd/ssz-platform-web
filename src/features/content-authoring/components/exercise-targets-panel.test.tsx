@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type { GrammarCatalog } from '@/features/content/types';
 import { enMessages } from '@/lib/i18n/messages';
 
 import type { ExerciseTargets, TargetSuggestions } from '../types';
@@ -76,10 +77,26 @@ const SUGGESTIONS: TargetSuggestions = {
   rulesWithoutAtoms: [{ ruleId: 'rule-9', title: 'Passiv' }],
 };
 
+const CATALOG: GrammarCatalog = {
+  language: 'nb',
+  locale: 'en',
+  topics: [
+    {
+      topicId: 'nb:passive',
+      category: 'VOICE',
+      title: 'Passive',
+      atoms: [
+        { atomId: 'nb:passive.s-form', level: 'B1', title: 's-passive', summary: 'Vi ses.' },
+        { atomId: 'nb:passive.impersonal', level: 'C1', title: 'Impersonal passive', summary: '' },
+      ],
+    },
+  ],
+};
+
 const fetchMock = vi.fn();
 const puts: Array<{ url: string; body: unknown }> = [];
 
-function renderPanel(targets: ExerciseTargets = TARGETS) {
+function renderPanel(targets: ExerciseTargets = TARGETS, props: { level?: string } = {}) {
   puts.length = 0;
   fetchMock.mockImplementation((url: string, init?: RequestInit) => {
     const href = String(url);
@@ -87,11 +104,14 @@ function renderPanel(targets: ExerciseTargets = TARGETS) {
       puts.push({ url: href, body: JSON.parse(String(init?.body)) });
       return Promise.resolve(new Response(null, { status: 204 }));
     }
-    if (href.endsWith('/targets')) {
+    if (href.split('?')[0]!.endsWith('/targets')) {
       return Promise.resolve(new Response(JSON.stringify(targets), { status: 200 }));
     }
     if (href.endsWith('/target-suggestions')) {
       return Promise.resolve(new Response(JSON.stringify(SUGGESTIONS), { status: 200 }));
+    }
+    if (href.startsWith('/api/content/grammar-catalog')) {
+      return Promise.resolve(new Response(JSON.stringify(CATALOG), { status: 200 }));
     }
     // The rule pool, and the atoms of each rule in it.
     return Promise.resolve(new Response('[]', { status: 200 }));
@@ -101,7 +121,7 @@ function renderPanel(targets: ExerciseTargets = TARGETS) {
   render(
     <QueryClientProvider client={client}>
       <NextIntlClientProvider locale="en" messages={enMessages}>
-        <ExerciseTargetsPanel exerciseId="ex-1" />
+        <ExerciseTargetsPanel exerciseId="ex-1" language="nb" {...props} />
       </NextIntlClientProvider>
     </QueryClientProvider>,
   );
@@ -190,5 +210,52 @@ describe('ExerciseTargetsPanel', () => {
     renderPanel();
 
     expect(await screen.findByText(/nobody has cut into atoms yet: Passiv/i)).toBeInTheDocument();
+  });
+
+  /** A template graded as a whole has one row, and an exercise in no rule has the catalogue. */
+  it('addresses the whole exercise straight from the catalogue', async () => {
+    const { user } = renderPanel(
+      { ...TARGETS, addressable: false, items: [{ itemKey: null, label: null, targets: [] }] },
+      { level: 'B1' },
+    );
+
+    await user.click(await screen.findByRole('button', { name: /add an atom: .*whole/i }));
+    await user.click(await screen.findByText('Passive'));
+    await user.click(screen.getByRole('button', { name: /s-passive/ }));
+
+    await waitFor(() => expect(puts).toHaveLength(1));
+    expect(puts[0]?.body).toEqual({
+      itemKey: null,
+      targets: [{ atomType: 'grammar_rule_atom', atomId: 'nb:passive.s-form', role: 'focus' }],
+    });
+  });
+
+  /** Advice, not a gate: higher atoms are folded away until asked for. */
+  it('shows atoms above the material only on request', async () => {
+    const { user } = renderPanel(TARGETS, { level: 'B1' });
+
+    await user.click(await screen.findByRole('button', { name: /add an atom: G2/i }));
+    await user.click(await screen.findByText('Passive'));
+    expect(screen.queryByText('Impersonal passive')).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Show above B1' }));
+    expect(screen.getByText('Impersonal passive')).toBeInTheDocument();
+  });
+
+  it('flags an atom two levels or more above the material', async () => {
+    renderPanel(
+      {
+        ...TARGETS,
+        items: [
+          {
+            ...TARGETS.items[0]!,
+            targets: [{ ...TARGETS.items[0]!.targets[0]!, atomId: 'nb:passive.impersonal' }],
+          },
+        ],
+      },
+      { level: 'A2' },
+    );
+
+    expect(await screen.findByText(/usually introduced at C1/i)).toBeInTheDocument();
   });
 });

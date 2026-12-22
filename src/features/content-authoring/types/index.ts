@@ -459,6 +459,8 @@ export interface ResolvedTarget {
   /** `null` when the atom is gone; `broken` then says `atom_missing`. */
   atomTitle: string | null;
   track: string | null;
+  /** The catalogue atom a course atom is linked to. */
+  catalogAtomId?: string | null;
   broken: 'atom_missing' | 'item_missing' | null;
 }
 

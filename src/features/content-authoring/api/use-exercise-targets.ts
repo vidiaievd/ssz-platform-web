@@ -1,6 +1,7 @@
 'use client';
 
 import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useLocale } from 'next-intl';
 
 import type { GrammarRuleAtom } from '@/features/content/types';
 
@@ -16,10 +17,12 @@ import { authoringKeys } from './keys';
  * index, and an author who has just moved a word has moved the address with it.
  */
 export function useExerciseTargets(exerciseId: string, enabled = true) {
+  // Catalogue atoms are named in the reader's language; a save invalidates every language.
+  const locale = useLocale();
   return useQuery<ExerciseTargets>({
-    queryKey: authoringKeys.exerciseTargets(exerciseId),
+    queryKey: [...authoringKeys.exerciseTargets(exerciseId), locale],
     queryFn: async () => {
-      const res = await fetch(`/api/content/exercises/${exerciseId}/targets`);
+      const res = await fetch(`/api/content/exercises/${exerciseId}/targets?locale=${locale}`);
       if (!res.ok) throw new Error('Failed to read what this exercise is about');
       return res.json() as Promise<ExerciseTargets>;
     },

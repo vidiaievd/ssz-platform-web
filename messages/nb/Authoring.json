@@ -4544,7 +4544,9 @@
       "word_inflected": "Hullet svarer med en form av dette ordet.",
       "rule_single_atom": "Det eneste atomet i en regel oppgaven øver på.",
       "rule_candidate": "Ett atom i en regel oppgaven øver på — du velger."
-    }
+    },
+    "ruleAtoms": "Regler i denne oppgaven",
+    "farAbove": "Innføres vanligvis på {atomLevel}, langt over materiale på {level}."
   },
   "atomCoverage": {
     "title": "Hva dette lærer bort, mot hva det spør om",
@@ -5536,5 +5538,29 @@
     "failed": "Kunne ikke laste — prøv igjen",
     "unresolved": "Ikke i ordboka (vises uten trykk hvis du ikke markerer dem): {words}",
     "appliesNow": "Merkene gjelder så snart de er lagret — leksjonsteksten har ikke versjoner."
+  },
+  "catalog": {
+    "addFrom": "Legg til fra katalogen",
+    "addOwn": "Eget atom",
+    "heading": "Katalog",
+    "search": "Søk etter atomer",
+    "nothing": "Fant ingenting.",
+    "loadFailed": "Kunne ikke laste katalogen.",
+    "showAbove": "Vis over {level}",
+    "hideAbove": "Skjul over {level}",
+    "linkedTo": "Katalog: {atom}",
+    "link": "Koble «{atom}» til katalogen",
+    "unlink": "Koble «{atom}» fra katalogen",
+    "linkedNoLexis": "Et atom som er koblet til katalogen, blir i grammatikksporet. Koble det fra først.",
+    "confirmLink": {
+      "title": "Koble til «{atom}»?",
+      "body": "Det elevene allerede kan om dette atomet, flyttes til det felles. Flyttingen kan ikke angres.",
+      "action": "Koble til"
+    },
+    "confirmUnlink": {
+      "title": "Koble fra katalogen?",
+      "body": "Nye svar teller igjen for kursets atom. Det som er flyttet, blir på det felles.",
+      "action": "Koble fra"
+    }
   }
 }

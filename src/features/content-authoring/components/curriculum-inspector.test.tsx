@@ -383,10 +383,10 @@ describe('CurriculumInspector', () => {
     const select = screen.getByTestId('section-select');
     expect(select).toHaveAttribute('data-container', 'module-7');
     expect(select).toHaveAttribute('data-section', 'section-1');
-    // Not the course: a block inside a module is edited through its module.
+    // The editor opens under the course, where the level's grammar rules can be read.
     expect(screen.getByRole('link', { name: 'Open editor' })).toHaveAttribute(
       'href',
-      '/w/my-school/content/module-7/lessons/item-1',
+      '/w/my-school/content/course-1/lessons/item-1',
     );
   });
 

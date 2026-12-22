@@ -78,6 +78,10 @@ export default async function LessonEditorPage({
     throw e;
   }
 
+  // A module of the course may be somebody else's: the course's right does not reach it.
+  const materialReadOnly =
+    readOnly || (moduleContainerId !== id && !(await canEditContainer(moduleContainerId)));
+
   const kind = getMaterialKind(item);
   // Annotating grammar in a text points at the rules of its own Leksjon; the
   // tree above already holds them, so the editor needs no request of its own.
@@ -87,7 +91,7 @@ export default async function LessonEditorPage({
   // Deliberately not a publish button: students read the *module's* published
   // version, so publishing the course from here changed nothing for this
   // lesson. Releasing happens in one place, against the whole course.
-  const publishSlot = readOnly ? null : (
+  const publishSlot = materialReadOnly ? null : (
     <Button asChild variant="outline" size="sm">
       <Link href={`${backHref}?publish=1`}>{t('reviewPublish.trigger')}</Link>
     </Button>
@@ -110,10 +114,10 @@ export default async function LessonEditorPage({
     <div className="flex h-full min-h-0 flex-col">
       {/* Into the app's top bar, where the specs put it. */}
       <TopbarBreadcrumb items={breadcrumbItems} />
-      <CourseReadOnlyProvider readOnly={readOnly}>
+      <CourseReadOnlyProvider readOnly={materialReadOnly}>
       <CourseReadOnlyNotice className="mx-4 mt-4 md:mx-6" />
       {/* A disabled fieldset switches off every field and save button of the editor at once. */}
-      <fieldset disabled={readOnly} className="contents">
+      <fieldset disabled={materialReadOnly} className="contents">
       {kind === 'text' ? (
         <TextEditorPane
           kind={kind}

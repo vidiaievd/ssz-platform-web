@@ -5,7 +5,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { enMessages } from '@/lib/i18n/messages';
-import type { GrammarRule, GrammarRuleAtom } from '@/features/content/types';
+import type { GrammarCatalog, GrammarRule, GrammarRuleAtom } from '@/features/content/types';
 
 const toastError = vi.fn();
 vi.mock('sonner', () => ({
@@ -41,8 +41,26 @@ const OTHER_RULES: GrammarRule[] = [
 
 const fetchMock = vi.fn();
 
-function renderPanel(atoms: GrammarRuleAtom[]) {
+const CATALOG: GrammarCatalog = {
+  language: 'nb',
+  locale: 'en',
+  topics: [
+    {
+      topicId: 'nb:noun',
+      category: 'NOUNS',
+      title: 'Nouns',
+      atoms: [
+        { atomId: 'nb:noun.def-plural', level: 'A2', title: 'Definite plural', summary: 'husene' },
+      ],
+    },
+  ],
+};
+
+function renderPanel(atoms: GrammarRuleAtom[], props: { language?: string } = {}) {
   fetchMock.mockImplementation((url: string, init?: RequestInit) => {
+    if (String(url).startsWith('/api/content/grammar-catalog')) {
+      return Promise.resolve(new Response(JSON.stringify(CATALOG), { status: 200 }));
+    }
     if ((init?.method ?? 'GET') === 'GET') {
       return Promise.resolve(new Response(JSON.stringify(atoms), { status: 200 }));
     }
@@ -56,7 +74,7 @@ function renderPanel(atoms: GrammarRuleAtom[]) {
   render(
     <QueryClientProvider client={client}>
       <NextIntlClientProvider locale="en" messages={enMessages}>
-        <GrammarAtomsPanel ruleId="rule-1" otherRules={OTHER_RULES} />
+        <GrammarAtomsPanel ruleId="rule-1" otherRules={OTHER_RULES} {...props} />
       </NextIntlClientProvider>
     </QueryClientProvider>,
   );
@@ -149,5 +167,50 @@ describe('GrammarAtomsPanel', () => {
         enMessages.Authoring.atoms.keyTaken as unknown as string,
       );
     });
+  });
+
+  const sent = (method: string) =>
+    fetchMock.mock.calls
+      .filter(([, init]) => (init as RequestInit | undefined)?.method === method)
+      .map(([url, init]) => ({
+        url: String(url),
+        body: JSON.parse(String((init as RequestInit).body ?? 'null')) as unknown,
+      }));
+
+  it('adds an atom from the catalogue and links it', async () => {
+    const { user } = renderPanel([], { language: 'nb' });
+
+    await user.click(await screen.findByRole('button', { name: 'Add from catalogue' }));
+    await user.click(screen.getByText('Nouns'));
+    await user.click(screen.getByRole('button', { name: /definite plural/i }));
+
+    await waitFor(() => expect(sent('PUT')).toHaveLength(1));
+    expect(sent('POST')[0]?.body).toMatchObject({ key: 'noun-def-plural', track: 'grammar' });
+    expect(sent('PUT')[0]).toEqual({
+      url: '/api/content/grammar-rules/rule-1/atoms/atom-new/catalog-link',
+      body: { catalogAtomId: 'nb:noun.def-plural' },
+    });
+  });
+
+  /** The first link moves what learners know, so it is confirmed before anything is sent. */
+  it('warns before linking an existing atom', async () => {
+    const { user } = renderPanel([atom()], { language: 'nb' });
+
+    await user.click(await screen.findByRole('button', { name: /to the catalogue/i }));
+    await user.click(screen.getByText('Nouns'));
+    await user.click(screen.getByRole('button', { name: /husene/ }));
+
+    expect(await screen.findByText(/cannot be undone/i)).toBeInTheDocument();
+    expect(sent('PUT')).toHaveLength(0);
+
+    await user.click(screen.getByRole('button', { name: 'Link' }));
+    await waitFor(() => expect(sent('PUT')).toHaveLength(1));
+  });
+
+  it('offers no link to a lexis atom, and no catalogue without one', async () => {
+    renderPanel([atom({ track: 'lexis' })], { language: 'nb' });
+
+    await screen.findByRole('button', { name: 'Add from catalogue' });
+    expect(screen.queryByRole('button', { name: /to the catalogue/i })).not.toBeInTheDocument();
   });
 });

@@ -37,8 +37,19 @@ export class AtomKeyTakenError extends Error {
   }
 }
 
+/** Thrown when a change is one a catalogue-linked atom cannot take (plan 101, Р12). */
+export class AtomLinkedError extends Error {
+  constructor() {
+    super('linked_to_catalog');
+    this.name = 'AtomLinkedError';
+  }
+}
+
 async function expectOk(res: Response, message: string): Promise<void> {
-  if (res.status === 409) throw new AtomKeyTakenError();
+  if (res.status === 409) {
+    const body = (await res.json().catch(() => null)) as { error?: string } | null;
+    throw body?.error === 'linked_to_catalog' ? new AtomLinkedError() : new AtomKeyTakenError();
+  }
   if (!res.ok) throw new Error(message);
 }
 

@@ -480,8 +480,34 @@ export interface GrammarRuleAtom {
   description: string | null;
   track: AtomTrack;
   position: number;
+  /** The platform catalogue atom this one is linked to (plan 101); `null` or absent for none. */
+  catalogAtomId?: string | null;
   createdAt: string;
   updatedAt: string;
+}
+
+/** One fact of a language's grammar, shared by every course (plan 101). */
+export interface GrammarCatalogAtom {
+  /** `nb:passive.s-form`. */
+  atomId: string;
+  /** Usually introduced at — advice to the author, never a gate. */
+  level: string;
+  title: string;
+  summary: string;
+}
+
+export interface GrammarCatalogTopic {
+  topicId: string;
+  category: string;
+  title: string;
+  atoms: GrammarCatalogAtom[];
+}
+
+export interface GrammarCatalog {
+  language: string;
+  locale: string;
+  /** Empty for a language the platform has no catalogue of. */
+  topics: GrammarCatalogTopic[];
 }
 
 /**

@@ -46,6 +46,8 @@ export const authoringKeys = keyFactory('authoring', {
   grammarRule: (id: string) => ['grammar-rule', id] as const,
   grammarExplanations: (ruleId: string) => ['grammar-explanations', ruleId] as const,
   grammarAtoms: (ruleId: string) => ['grammar-atoms', ruleId] as const,
+  grammarCatalog: (language: string, locale: string) =>
+    ['grammar-catalog', language, locale] as const,
   exercises: (containerId: string) => ['exercises', containerId] as const,
   exerciseRuleLinks: (exerciseId: string) => ['exercise-rule-links', exerciseId] as const,
   exerciseTargets: (exerciseId: string) => ['exercise-targets', exerciseId] as const,
