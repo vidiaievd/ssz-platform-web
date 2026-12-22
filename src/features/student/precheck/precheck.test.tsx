@@ -203,6 +203,31 @@ describe('«Check» before hand-in', () => {
       expect(screen.getAllByRole('button', { name: 'Add to review' })).toHaveLength(1);
     });
 
+    it('encodes a catalogue key in the address of «Add» (platform plan 101)', async () => {
+      const [, reached] = withRules.feedback.items;
+      const keyed = {
+        ...withRules,
+        feedback: {
+          ...withRules.feedback,
+          items: [{ ...reached!, atomRef: { ...reached!.atomRef, atomId: 'nb:passive.s-form' } }],
+        },
+      };
+      const fetchMock = vi
+        .fn()
+        .mockResolvedValueOnce(new Response(JSON.stringify(keyed), { status: 200 }))
+        .mockResolvedValueOnce(new Response('{}', { status: 200 }));
+      vi.stubGlobal('fetch', fetchMock);
+      mount();
+      await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+      await userEvent.click(await screen.findByRole('button', { name: 'Add to review' }));
+
+      expect(await screen.findByText('Added to review')).toBeInTheDocument();
+      expect(fetchMock).toHaveBeenLastCalledWith(
+        '/api/srs/atoms/nb%3Apassive.s-form/add',
+        expect.anything(),
+      );
+    });
+
     it('adds the reached rule with the attempt’s course and confirms it', async () => {
       const fetchMock = vi
         .fn()

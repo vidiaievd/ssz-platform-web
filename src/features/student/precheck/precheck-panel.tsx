@@ -202,7 +202,7 @@ function RevisitRule({ rule, courseId }: { rule: FeedbackAtom; courseId: string 
     if (courseId === null || state === 'busy') return;
     setState('busy');
     try {
-      const res = await fetch(`/api/srs/atoms/${rule.atomId}/add`, {
+      const res = await fetch(`/api/srs/atoms/${encodeURIComponent(rule.atomId)}/add`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ courseId }),
