@@ -644,6 +644,10 @@
     "description": "Choose a material type to add to this module.",
     "defaultTitle": "New {type}",
     "defaultInstructions": "Complete the exercise.",
+    "readAloudInstructions": "Read aloud.",
+    "minimalPairsInstructions": "Listen and choose.",
+    "informationTransferInstructions": "Fill in the form.",
+    "inflectionTableInstructions": "Fill in the word forms.",
     "groupMaterial": "Reading & vocabulary",
     "groupExercises": "Exercises",
     "intoSection": "The new material goes into “{section}”."

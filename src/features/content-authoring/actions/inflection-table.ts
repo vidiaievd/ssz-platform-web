@@ -7,7 +7,6 @@ import { isAppError } from '@/lib/errors';
 import { err, ok, tryAction, type Result } from '@/lib/result';
 import {
   emptyContent,
-  instructionFor,
   TEMPLATE_CODE,
   toContent,
   toExpectedAnswers,
@@ -18,6 +17,7 @@ import type { DifficultyLevel, Visibility } from '@/features/content/types';
 
 import { resolveExerciseTemplateId } from '../lib/exercise-templates';
 import { baseLanguageOf } from '../lib/base-language';
+import { courseLine } from '../lib/course-lines';
 import { addItemToDraft } from '../lib/container-items';
 
 export interface SaveInflectionTableInput {
@@ -103,9 +103,9 @@ function readCurrentUpdatedAt(details: unknown): string | null {
  * The document a new inflection table starts as: the course language's first paradigm with
  * every slot in play, no rows, the default settings (`emptyContent`).
  *
- * The instruction is the author's when they wrote one in the picker, otherwise the course
- * language's pack line — and empty where there is no pack, never a Norwegian default baked
- * in here (plan 69 §3.7). Nothing pretends to be ready: the blockers are the rail's and the
+ * The instruction is the author's when they wrote one in the picker, otherwise the line in the
+ * language the course is explained in — not the paradigm pack's, which is keyed by the language
+ * taught (platform plan 91, 1.8-183). Nothing pretends to be ready: the blockers are the rail's and the
  * gate's to report from the first mount (IT-B1).
  *
  * Dispatch is by template code, so every `inflection_table` exercise belongs to the
@@ -113,11 +113,9 @@ function readCurrentUpdatedAt(details: unknown): string | null {
  * open meaningfully (plan 53's lesson).
  */
 function scaffold(
-  instruction: string,
+  line: string,
   targetLanguage: string,
-  sourceLanguage: string | undefined,
 ): { content: PersistedContent; answers: PersistedAnswers; instruction: string } {
-  const line = instruction !== '' ? instruction : instructionFor(sourceLanguage);
   const doc = { ...emptyContent(targetLanguage), instruction: line };
   return { content: toContent(doc), answers: toExpectedAnswers(doc), instruction: line };
 }
@@ -133,12 +131,10 @@ export async function createInflectionTableAction(
 ) {
   return tryAction(async () => {
     const exerciseTemplateId = await resolveExerciseTemplateId(TEMPLATE_CODE);
-    // The preset line is in the language the course is explained in, not the one it teaches.
     const sourceLanguage = await baseLanguageOf(containerId);
     const { content, answers, instruction } = scaffold(
-      instructions.trim(),
+      instructions.trim() || (await courseLine(sourceLanguage, 'inflectionTable')),
       targetLanguage,
-      sourceLanguage,
     );
 
     const { exerciseId } = await serverFetch<{ exerciseId: string }>({

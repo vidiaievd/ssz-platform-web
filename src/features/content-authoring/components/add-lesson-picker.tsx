@@ -39,6 +39,7 @@ import { createLessonAction } from '../actions/lesson';
 import { createVocabularyListAction } from '../actions/vocabulary';
 import { createGrammarRuleAction } from '../actions/grammar';
 import { createExerciseAction } from '../actions/exercise';
+import { defaultInstructionAction } from '../actions/default-instruction';
 import { createGapFillAction } from '../actions/gap-fill';
 import { createErrorCorrectionAction } from '../actions/error-correction';
 import { createMatchPairsAction } from '../actions/match-pairs';
@@ -291,15 +292,25 @@ export function AddLessonPicker({
     const prompt = t('addLesson.defaultTitle', {
       type: tContent(`materialType.exercise` as 'materialType.text'),
     });
-    const instructions = t('addLesson.defaultInstructions');
-    // Some scaffolds write a line of their own when handed none: the marking, dictation and
-    // table builders the course language's (plan 67 §3.7), read aloud, minimal pairs and
-    // information transfer one that names the task. The picker has no field to type one in,
-    // so the generic placeholder above would beat that line every time — and, stored as the
-    // instruction, it also hid the reader card's own. Empty means «use the type's line».
-    const scaffoldInstructions = WRITES_OWN_INSTRUCTION.has(templateCode) ? '' : instructions;
-
     startTransition(async () => {
+      // Some scaffolds write a line of their own when handed none: the marking and dictation
+      // builders their pack's (plan 67 §3.7), inflection table, read aloud, minimal pairs and
+      // information transfer one that names the task. The picker has no field to type one in,
+      // so a generic placeholder would beat that line every time — and, stored as the
+      // instruction, it also hid the reader card's own. Empty means «use the type's line».
+      // Everyone else gets the generic line in the language the course is explained in, which
+      // only the server knows: it is stored labelled with that language (plan 91, 1.8-182).
+      let instructions = '';
+      if (!WRITES_OWN_INSTRUCTION.has(templateCode)) {
+        const line = await defaultInstructionAction(moduleContainerId);
+        if (!line.ok) {
+          setPendingTemplate(null);
+          toast.error(tErrors(line.error));
+          return;
+        }
+        instructions = line.value;
+      }
+
       // Templates with their own builder are not shapes of the generic exercise form —
       // they own a whole document — so they are created from their own scaffold.
       const result = hasOwnBuilder(templateCode)
@@ -308,7 +319,7 @@ export function AddLessonPicker({
             targetLanguage,
             difficultyLevel,
             visibility,
-            scaffoldInstructions,
+            instructions,
             ownerSchoolId,
           )
         : await createExerciseAction(

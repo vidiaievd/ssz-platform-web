@@ -17,6 +17,7 @@ import type { DifficultyLevel, Visibility } from '@/features/content/types';
 
 import { resolveExerciseTemplateId } from '../lib/exercise-templates';
 import { baseLanguageOf } from '../lib/base-language';
+import { courseLine } from '../lib/course-lines';
 import { addItemToDraft } from '../lib/container-items';
 
 export interface SaveReadAloudInput {
@@ -137,6 +138,7 @@ export async function createReadAloudAction(
   return tryAction(async () => {
     const exerciseTemplateId = await resolveExerciseTemplateId(TEMPLATE_CODE);
     const { content, answers } = scaffold(targetLanguage);
+    const sourceLanguage = await baseLanguageOf(containerId);
 
     const { exerciseId } = await serverFetch<{ exerciseId: string }>({
       service: 'content',
@@ -145,7 +147,7 @@ export async function createReadAloudAction(
       body: {
         exerciseTemplateId,
         targetLanguage,
-        sourceLanguage: await baseLanguageOf(containerId),
+        sourceLanguage,
         difficultyLevel,
         content,
         expectedAnswers: answers,
@@ -159,7 +161,7 @@ export async function createReadAloudAction(
       path: `/exercises/${exerciseId}/instructions`,
       method: 'POST',
       body: {
-        instructionText: instructions.trim() || 'Read aloud.',
+        instructionText: instructions.trim() || (await courseLine(sourceLanguage, 'readAloud')),
       },
     });
 

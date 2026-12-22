@@ -644,6 +644,10 @@
     "description": "Оберіть тип матеріалу, який потрібно додати до цього модуля.",
     "defaultTitle": "Новий матеріал: {type}",
     "defaultInstructions": "Виконайте вправу.",
+    "readAloudInstructions": "Прочитайте вголос.",
+    "minimalPairsInstructions": "Послухайте й оберіть.",
+    "informationTransferInstructions": "Заповніть форму.",
+    "inflectionTableInstructions": "Заповніть форми слів.",
     "groupMaterial": "Читання і лексика",
     "groupExercises": "Вправи",
     "intoSection": "Новий матеріал потрапить до «{section}»."

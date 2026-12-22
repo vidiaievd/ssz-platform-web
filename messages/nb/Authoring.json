@@ -644,6 +644,10 @@
     "description": "Velg en materialtype som skal legges til i denne modulen.",
     "defaultTitle": "Ny {type}",
     "defaultInstructions": "Løs oppgaven.",
+    "readAloudInstructions": "Les høyt.",
+    "minimalPairsInstructions": "Lytt og velg.",
+    "informationTransferInstructions": "Fyll ut skjemaet.",
+    "inflectionTableInstructions": "Fyll ut bøyingen.",
     "groupMaterial": "Lesing og ordforråd",
     "groupExercises": "Øvelser",
     "intoSection": "Det nye materialet havner i «{section}»."
