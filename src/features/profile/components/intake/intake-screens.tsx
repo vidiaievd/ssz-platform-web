@@ -22,10 +22,11 @@ import { LanguageCombobox } from '../onboarding/language-combobox';
 import {
   DISPLAY_NAME_MAX,
   newDraftLanguage,
-  suggestedNativeLanguage,
   toggleGoal,
   toggleInterest,
+  withExplanationLanguage,
   withInterestNote,
+  withUiLocale,
 } from '../../lib/intake-rules';
 import type { StudentIntakeGoal } from '../../types/intake';
 import type { DraftLanguage, IntakeProblem, StudentIntakeDraft } from '../../lib/intake-rules';
@@ -58,9 +59,7 @@ export function AboutScreen({ draft, patch, problem }: { draft: StudentIntakeDra
   const problemText = useProblemText();
 
   function setExplanationLanguage(code: string) {
-    // The native language follows the explanations until the learner sets it apart.
-    const followed = draft.nativeLanguage === suggestedNativeLanguage(draft.explanationLanguage);
-    patch({ explanationLanguage: code, ...(followed && { nativeLanguage: suggestedNativeLanguage(code) }) });
+    patch(withExplanationLanguage(draft, code));
   }
 
   return (
@@ -78,7 +77,7 @@ export function AboutScreen({ draft, patch, problem }: { draft: StudentIntakeDra
       </Field>
 
       <Field label={t('uiLocale')} htmlFor="intake-ui-locale" required>
-        <Select value={draft.uiLocale} onValueChange={(uiLocale) => patch({ uiLocale })}>
+        <Select value={draft.uiLocale} onValueChange={(uiLocale) => patch(withUiLocale(draft, uiLocale))}>
           <SelectTrigger id="intake-ui-locale" className="w-full">
             <SelectValue />
           </SelectTrigger>

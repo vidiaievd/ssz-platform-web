@@ -125,7 +125,7 @@ const str = (v: unknown): string => (typeof v === 'string' ? v : '');
 const strArr = (v: unknown): string[] =>
   Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
 const instr = (d: ExerciseWithAnswers): string | undefined =>
-  primaryInstructionText(d.instructions) ?? undefined;
+  primaryInstructionText(d.instructions, { sourceLanguage: d.sourceLanguage }) ?? undefined;
 /** `content.word_notes` — a bank word → why it does or doesn't fit. */
 const wordNotes = (v: unknown): WordNotes | undefined => {
   if (typeof v !== 'object' || v === null) return undefined;
@@ -1032,7 +1032,7 @@ export function ExerciseSolver({
         <FeedbackBanner
           graded={graded}
           revealed={revealed}
-          hint={primaryHintText(data.instructions) ?? undefined}
+          hint={primaryHintText(data.instructions, { sourceLanguage: data.sourceLanguage }) ?? undefined}
           onRetry={() => {
             setPhase('answering');
             setGraded(null);

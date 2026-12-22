@@ -11,6 +11,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 
+import { BaseLanguageField } from '../base-language-field';
 import { useLanguageOptions } from '../../hooks/use-language-options';
 import { useCreateCourseStore } from '../../stores/create-course';
 import { slugify } from '../../lib/slugify';
@@ -69,6 +70,12 @@ export function StepBasics({ variant = 'wizard' }: StepBasicsProps) {
           </div>
         </Field>
       </div>
+
+      <BaseLanguageField
+        id="create-course-base-language"
+        value={basics.baseLanguage}
+        onChange={(v) => updateBasics({ baseLanguage: v })}
+      />
 
       <Field label={t('basics.descriptionLabel')} htmlFor="create-course-description" hint={t('basics.descriptionHint')}>
         <Textarea

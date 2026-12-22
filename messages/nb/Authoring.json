@@ -55,7 +55,9 @@
     "accessTier": "Tilgangsnivå",
     "accessTierHint": "Kontrollerer hvem som kan melde seg på; synlighet er separat.",
     "gatingMode": "Opplåsing for elever",
-    "gatingModeHint": "Hvordan delleksjoner låses opp for elevene."
+    "gatingModeHint": "Hvordan delleksjoner låses opp for elevene.",
+    "baseLanguage": "Forklaringsspråk",
+    "baseLanguageHint": "Språket instruksjoner og forklaringer skrives på. Å endre det oversetter ikke det som allerede er skrevet."
   },
   "form": {
     "titlePlaceholder": "f.eks. Norsk for nybegynnere",
@@ -642,6 +644,10 @@
     "description": "Velg en materialtype som skal legges til i denne modulen.",
     "defaultTitle": "Ny {type}",
     "defaultInstructions": "Løs oppgaven.",
+    "readAloudInstructions": "Les høyt.",
+    "minimalPairsInstructions": "Lytt og velg.",
+    "informationTransferInstructions": "Fyll ut skjemaet.",
+    "inflectionTableInstructions": "Fyll ut bøyingen.",
     "groupMaterial": "Lesing og ordforråd",
     "groupExercises": "Øvelser",
     "intoSection": "Det nye materialet havner i «{section}»."

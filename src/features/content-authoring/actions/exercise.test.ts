@@ -32,6 +32,9 @@ function stubContentService() {
   const sent: { body?: Record<string, unknown>; instruction?: Record<string, unknown> } = {};
   server.use(
     http.get('http://content.test/api/v1/exercise-templates', () => HttpResponse.json(TEMPLATES)),
+    http.get('http://content.test/api/v1/containers/:id', () =>
+      HttpResponse.json({ id: 'ctr-1', baseLanguage: 'ru' }),
+    ),
     http.post('http://content.test/api/v1/exercises', async ({ request }) => {
       sent.body = (await request.json()) as Record<string, unknown>;
       return HttpResponse.json({ exerciseId: 'ex-1' }, { status: 201 });
@@ -89,10 +92,9 @@ describe('createExerciseAction', () => {
       minimalExerciseValues('multiple_choice', 'New exercise', 'Complete the exercise.'),
     );
 
-    expect(sent.instruction).toMatchObject({
-      instructionLanguage: 'en',
-      instructionText: 'Complete the exercise.',
-    });
+    // No language is sent: the server writes it in the exercise's `source_language`.
+    expect(sent.instruction).toEqual({ instructionText: 'Complete the exercise.' });
+    expect(sent.body).toMatchObject({ sourceLanguage: 'ru' });
   });
 
   it('sends ownerSchoolId so school_private material is accepted', async () => {

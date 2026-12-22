@@ -55,11 +55,22 @@ export const languageCodes = [
 
 export type LanguageCode = (typeof languageCodes)[number];
 
+/**
+ * The languages a course is explained in (plan 100): instructions, hints and remarks are
+ * written in this one. Mirrors `EXPLANATION_LANGUAGES` in `@ssz/contracts`; the server
+ * answers 400 `INVALID_BASE_LANGUAGE` for anything else.
+ */
+export const explanationLanguages = ['uk', 'ru', 'nb', 'en'] as const;
+
+export type ExplanationLanguage = (typeof explanationLanguages)[number];
+
 export const containerFormSchema = z.object({
   title: z.string().min(1).max(200),
   description: z.string().max(1000).optional(),
   containerType: z.enum(containerTypes),
   targetLanguage: z.enum(languageCodes),
+  // The language the course is explained in; on a course it is the default for new material.
+  baseLanguage: z.enum(explanationLanguages),
   difficultyLevel: z.enum(difficultyLevels),
   visibility: z.enum(visibilities),
   accessTier: z.enum(accessTiers),

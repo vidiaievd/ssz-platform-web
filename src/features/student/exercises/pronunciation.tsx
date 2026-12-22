@@ -28,9 +28,9 @@ export function PronunciationExercise({ exercise }: PronunciationExerciseProps) 
 
   return (
     <div className="space-y-4">
-      {primaryInstructionText(exercise.instructions) && (
+      {primaryInstructionText(exercise.instructions, { sourceLanguage: exercise.sourceLanguage }) && (
         <p className="text-muted-foreground text-sm">
-          {primaryInstructionText(exercise.instructions)}
+          {primaryInstructionText(exercise.instructions, { sourceLanguage: exercise.sourceLanguage })}
         </p>
       )}
 

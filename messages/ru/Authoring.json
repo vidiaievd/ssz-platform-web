@@ -55,7 +55,9 @@
     "accessTier": "Уровень доступа",
     "accessTierHint": "Определяет, кто может записаться; видимость — отдельно.",
     "gatingMode": "Открытие для учеников",
-    "gatingModeHint": "Как под-уроки открываются ученикам."
+    "gatingModeHint": "Как под-уроки открываются ученикам.",
+    "baseLanguage": "Язык объяснений",
+    "baseLanguageHint": "Язык, на котором пишутся инструкции и пояснения. Смена не переводит уже написанное."
   },
   "form": {
     "titlePlaceholder": "напр. Норвежский для начинающих",
@@ -642,6 +644,10 @@
     "description": "Выберите тип материала, который нужно добавить в этот модуль.",
     "defaultTitle": "Новый материал: {type}",
     "defaultInstructions": "Выполните упражнение.",
+    "readAloudInstructions": "Прочитайте вслух.",
+    "minimalPairsInstructions": "Послушайте и выберите.",
+    "informationTransferInstructions": "Заполните форму.",
+    "inflectionTableInstructions": "Заполните формы слов.",
     "groupMaterial": "Чтение и лексика",
     "groupExercises": "Упражнения",
     "intoSection": "Новый материал попадёт в «{section}»."

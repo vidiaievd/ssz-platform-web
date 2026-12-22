@@ -81,7 +81,7 @@
     },
     "deleteAccount": {
       "title": "Delete account",
-      "body": "Your account, words and progress will be deleted. For 30 days you can change your mind: signing in again cancels the deletion.",
+      "body": "In 30 days your account, words and progress will be deleted permanently. Until then you can change your mind: signing in again cancels the deletion.",
       "continue": "Delete account…",
       "passwordHint": "Enter your password to delete the account.",
       "password": "Password",

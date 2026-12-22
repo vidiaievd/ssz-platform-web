@@ -16,10 +16,9 @@ import {
 import type { DifficultyLevel, Visibility } from '@/features/content/types';
 
 import { resolveExerciseTemplateId } from '../lib/exercise-templates';
+import { baseLanguageOf } from '../lib/base-language';
+import { courseLine } from '../lib/course-lines';
 import { addItemToDraft } from '../lib/container-items';
-
-/** Instructions are authored in the explanation language, as elsewhere in authoring. */
-const INSTRUCTION_LANGUAGE = 'en';
 
 export interface SaveMinimalPairsInput {
   content: PersistedContent;
@@ -68,7 +67,6 @@ export async function saveMinimalPairsAction(
         path: `/exercises/${exerciseId}/instructions`,
         method: 'POST',
         body: {
-          instructionLanguage: INSTRUCTION_LANGUAGE,
           instructionText: input.instructions.trim(),
         },
       });
@@ -134,6 +132,7 @@ export async function createMinimalPairsAction(
   return tryAction(async () => {
     const exerciseTemplateId = await resolveExerciseTemplateId(TEMPLATE_CODE);
     const { content, answers } = scaffold(targetLanguage);
+    const sourceLanguage = await baseLanguageOf(containerId);
 
     const { exerciseId } = await serverFetch<{ exerciseId: string }>({
       service: 'content',
@@ -142,6 +141,7 @@ export async function createMinimalPairsAction(
       body: {
         exerciseTemplateId,
         targetLanguage,
+        sourceLanguage,
         difficultyLevel,
         content,
         expectedAnswers: answers,
@@ -155,8 +155,7 @@ export async function createMinimalPairsAction(
       path: `/exercises/${exerciseId}/instructions`,
       method: 'POST',
       body: {
-        instructionLanguage: INSTRUCTION_LANGUAGE,
-        instructionText: instructions.trim() || 'Listen and choose.',
+        instructionText: instructions.trim() || (await courseLine(sourceLanguage, 'minimalPairs')),
       },
     });
 

@@ -19,6 +19,7 @@ import { useWorkspaceRef } from '@/features/workspaces/lib/use-workspace-ref';
 
 import { useCreateCourseFlow } from '../hooks/use-create-course-flow';
 import { useCreateCourseStore, type LevelSystem, type Starter } from '../stores/create-course';
+import { BaseLanguageField } from './base-language-field';
 import { useLanguageOptions } from '../hooks/use-language-options';
 
 const LEVEL_SYSTEMS: LevelSystem[] = ['cefr', 'custom', 'single'];
@@ -125,6 +126,12 @@ export function QuickCreatePanel() {
             </Select>
           </Field>
         </div>
+
+        <BaseLanguageField
+          id="quick-create-base-language"
+          value={basics.baseLanguage}
+          onChange={(v) => updateBasics({ baseLanguage: v })}
+        />
 
         <Field label={t('quick.startFrom')} htmlFor="quick-create-starter">
           <div id="quick-create-starter" className="flex flex-wrap gap-2" role="radiogroup" aria-label={t('quick.startFrom')}>

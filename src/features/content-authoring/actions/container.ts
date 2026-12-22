@@ -8,6 +8,7 @@ import { tryAction } from '@/lib/result';
 import type { AccessTier, Container, DifficultyLevel, Visibility } from '@/features/content/types';
 
 import { containerFormSchema, type ContainerFormValues } from '../schemas/container';
+import { baseLanguageOf } from '../lib/base-language';
 import { addItemToDraft, assignItemSection } from '../lib/container-items';
 
 export async function createContainerAction(input: ContainerFormValues) {
@@ -32,6 +33,7 @@ export async function createContainerAction(input: ContainerFormValues) {
         ...(data.description && { description: data.description }),
         containerType: data.containerType,
         targetLanguage: data.targetLanguage,
+        baseLanguage: data.baseLanguage,
         difficultyLevel: data.difficultyLevel,
         visibility: data.visibility,
         accessTier: data.accessTier,
@@ -66,6 +68,10 @@ export async function createModuleAction(
       throw new AppError('validation', 'Invalid input', { title: ['Required'] });
     }
 
+    // The server cannot know the parent yet (the module is created before it is put in the
+    // course), so the module takes the course's explanation language from here.
+    const courseBaseLanguage = await baseLanguageOf(courseContainerId);
+
     const module_ = await serverFetch<Container>({
       service: 'content',
       path: '/containers',
@@ -74,6 +80,7 @@ export async function createModuleAction(
         title: trimmed,
         containerType: 'module',
         targetLanguage,
+        ...(courseBaseLanguage && { baseLanguage: courseBaseLanguage }),
         difficultyLevel,
         visibility,
         accessTier,
@@ -191,6 +198,8 @@ export async function updateContainerAction(id: string, input: ContainerFormValu
       difficultyLevel: data.difficultyLevel,
       visibility: data.visibility,
       accessTier: data.accessTier,
+      // Only a course's default changes; the server leaves the exercises already written alone.
+      ...(data.containerType === 'course' && { baseLanguage: data.baseLanguage }),
       // Course-only; harmless no-op on other container types.
       ...(data.gatingMode && { gatingMode: data.gatingMode }),
     };

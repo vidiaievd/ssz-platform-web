@@ -9,9 +9,11 @@ import { wsHref } from '@/features/workspaces/lib/href';
 import { useWorkspaceRef } from '@/features/workspaces/lib/use-workspace-ref';
 import type { ContainerFormValues } from '../schemas/container';
 
+import { useExplanationLanguageOptions } from './use-language-options';
 import { createContainerAction } from '../actions/container';
 import { syncStructureSectionsAction, listSectionsAction } from '../actions/section';
 import { applyCefrStarterScaffoldAction } from '../actions/apply-starter-scaffold';
+import { starterTitlesFor } from '../lib/starter-titles';
 import { useCreateCourseStore, DEFAULT_CEFR_LEVELS } from '../stores/create-course';
 
 /** Default visibility for newly-created courses — editable later via course settings. */
@@ -29,6 +31,7 @@ export function useCreateCourseFlow() {
   const workspaceId = useWorkspaceRef();
   const t = useTranslations('Authoring.createCourse');
   const store = useCreateCourseStore();
+  const { defaultCode: defaultBaseLanguage } = useExplanationLanguageOptions();
   const [isPending, startTransition] = useTransition();
 
   const canCreate = store.basics.title.trim().length > 0;
@@ -44,6 +47,8 @@ export function useCreateCourseFlow() {
         containerType: 'course',
         targetLanguage: (store.basics.targetLanguage ||
           'nb') as ContainerFormValues['targetLanguage'],
+        baseLanguage: (store.basics.baseLanguage ||
+          defaultBaseLanguage) as ContainerFormValues['baseLanguage'],
         difficultyLevel: 'A1',
         visibility: DEFAULT_VISIBILITY,
         accessTier: DEFAULT_ACCESS_TIER,
@@ -76,7 +81,9 @@ export function useCreateCourseFlow() {
           payload.visibility,
           payload.accessTier,
           firstLevelSectionId,
-          {
+          // The course's own language, not the author's interface: the instruction is stored
+          // under that language's label.
+          (await starterTitlesFor(payload.baseLanguage)) ?? {
             module: t('starter.moduleTitle'),
             vocabulary: t('starter.vocabularyTitle'),
             reading: t('starter.readingTitle'),

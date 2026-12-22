@@ -3,7 +3,7 @@
 import { useMemo } from 'react';
 import { useLocale } from 'next-intl';
 
-import { languageCodes } from '../schemas/container';
+import { explanationLanguages, languageCodes, type ExplanationLanguage } from '../schemas/container';
 
 export interface LanguageOption {
   code: string;
@@ -30,5 +30,26 @@ export function useLanguageOptions(): LanguageOption[] {
     return languageCodes
       .map((code) => ({ code, name: names.of(code) ?? code }))
       .sort((a, b) => a.name.localeCompare(b.name, locale));
+  }, [locale]);
+}
+
+/**
+ * The languages a course can be explained in, named in the author's locale, and the one the
+ * form starts on: the author's interface language when it is on the list, else English.
+ * (The school's own `defaultExplanationLanguage` is not on the web yet — plan 100, step 4.)
+ */
+export function useExplanationLanguageOptions(): {
+  options: LanguageOption[];
+  defaultCode: ExplanationLanguage;
+} {
+  const locale = useLocale();
+
+  return useMemo(() => {
+    const names = new Intl.DisplayNames([locale], { type: 'language' });
+    const options = explanationLanguages.map((code) => ({ code, name: names.of(code) ?? code }));
+    const defaultCode = (explanationLanguages as readonly string[]).includes(locale)
+      ? (locale as ExplanationLanguage)
+      : 'en';
+    return { options, defaultCode };
   }, [locale]);
 }

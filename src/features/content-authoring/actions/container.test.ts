@@ -24,6 +24,7 @@ const VALID_INPUT = {
   title: 'Norwegian A1',
   containerType: 'course' as const,
   targetLanguage: 'nb' as const,
+  baseLanguage: 'uk' as const,
   difficultyLevel: 'A1' as const,
   visibility: 'public' as const,
   accessTier: 'public_free' as const,
@@ -59,6 +60,29 @@ describe('createContainerAction', () => {
     expect(result.ok).toBe(true);
     if (!result.ok) return;
     expect(result.value.id).toBe('ctr-1');
+  });
+
+  it('sends the language of explanations', async () => {
+    let body: Record<string, unknown> | null = null;
+    server.use(
+      http.post('http://content.test/api/v1/containers', async ({ request }) => {
+        body = (await request.json()) as Record<string, unknown>;
+        return HttpResponse.json(CONTAINER_RESPONSE, { status: 201 });
+      }),
+    );
+
+    await createContainerAction(VALID_INPUT);
+
+    expect(body).toMatchObject({ baseLanguage: 'uk' });
+  });
+
+  it('refuses a language of explanations outside the list', async () => {
+    const result = await createContainerAction({
+      ...VALID_INPUT,
+      baseLanguage: 'de' as unknown as 'uk',
+    });
+
+    expect(result.ok).toBe(false);
   });
 
   it('returns a validation error on invalid input', async () => {
@@ -111,6 +135,22 @@ describe('updateContainerAction', () => {
     const result = await updateContainerAction('ctr-1', VALID_INPUT);
 
     expect(result.ok).toBe(true);
+  });
+
+  it('sends the language of explanations of a course, and none for a module', async () => {
+    const bodies: Record<string, unknown>[] = [];
+    server.use(
+      http.patch('http://content.test/api/v1/containers/ctr-1', async ({ request }) => {
+        bodies.push((await request.json()) as Record<string, unknown>);
+        return new HttpResponse(null, { status: 204 });
+      }),
+    );
+
+    await updateContainerAction('ctr-1', { ...VALID_INPUT, baseLanguage: 'ru' });
+    await updateContainerAction('ctr-1', { ...VALID_INPUT, containerType: 'module' });
+
+    expect(bodies[0]).toMatchObject({ baseLanguage: 'ru' });
+    expect(bodies[1]).not.toHaveProperty('baseLanguage');
   });
 
   it('returns not_found when the container does not exist', async () => {

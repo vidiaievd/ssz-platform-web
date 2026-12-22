@@ -8,6 +8,7 @@ vi.mock('../actions/lesson', () => ({ createLessonAction: vi.fn() }));
 vi.mock('../actions/vocabulary', () => ({ createVocabularyListAction: vi.fn() }));
 vi.mock('../actions/grammar', () => ({ createGrammarRuleAction: vi.fn() }));
 vi.mock('../actions/exercise', () => ({ createExerciseAction: vi.fn() }));
+vi.mock('../actions/default-instruction', () => ({ defaultInstructionAction: vi.fn() }));
 vi.mock('../actions/gap-fill', () => ({ createGapFillAction: vi.fn() }));
 vi.mock('../actions/error-correction', () => ({ createErrorCorrectionAction: vi.fn() }));
 vi.mock('../actions/match-pairs', () => ({ createMatchPairsAction: vi.fn() }));
@@ -45,6 +46,7 @@ const { createReadAloudAction } = await import('../actions/read-aloud');
 const { createMinimalPairsAction } = await import('../actions/minimal-pairs');
 const { createInformationTransferAction } = await import('../actions/information-transfer');
 const { assignItemSectionAction } = await import('../actions/container-item');
+const { defaultInstructionAction } = await import('../actions/default-instruction');
 
 const DEFAULT_PROPS = {
   open: true,
@@ -72,6 +74,12 @@ beforeEach(() => {
   vi.mocked(createExerciseAction).mockReset();
   vi.mocked(createGapFillAction).mockReset();
   vi.mocked(assignItemSectionAction).mockReset();
+  vi.mocked(defaultInstructionAction).mockReset();
+  // A course explained in Ukrainian under an English interface.
+  vi.mocked(defaultInstructionAction).mockResolvedValue({
+    ok: true,
+    value: 'Виконайте вправу.',
+  });
   vi.mocked(assignItemSectionAction).mockResolvedValue({ ok: true, value: undefined } as never);
 });
 
@@ -168,6 +176,9 @@ describe('AddLessonPicker', () => {
 
     await waitFor(() => expect(createGapFillAction).toHaveBeenCalled());
     expect(createExerciseAction).not.toHaveBeenCalled();
+    // The line stored is the course's, not the interface's (plan 91, 1.8-182).
+    expect(vi.mocked(createGapFillAction).mock.calls[0]![4]).toBe('Виконайте вправу.');
+    expect(defaultInstructionAction).toHaveBeenCalledWith('module-1');
   });
 
   it('creates a multiple choice from its own scaffold, not from the generic form', async () => {
@@ -218,7 +229,7 @@ describe('AddLessonPicker', () => {
     expect(createExerciseAction).not.toHaveBeenCalled();
   });
 
-  it('leaves the marking exercise\'s instruction empty so the course language\'s own line is used', async () => {
+  it("leaves the marking exercise's instruction empty so the course language's own line is used", async () => {
     // Plan 67 phase 9: the picker's interface-language placeholder used to beat the pack, so
     // a Norwegian course opened on «Complete the exercise.».
     vi.mocked(createHighlightInTextAction).mockResolvedValue({
@@ -234,7 +245,7 @@ describe('AddLessonPicker', () => {
     expect(createExerciseAction).not.toHaveBeenCalled();
   });
 
-  it('creates a dictation from its own scaffold, with the course language\'s own instruction', async () => {
+  it("creates a dictation from its own scaffold, with the course language's own instruction", async () => {
     // Plan 68 phase 7: a dictation owns its document — the generic form cannot write a key —
     // and, like the marking builder, starts from the pack's line rather than the placeholder.
     vi.mocked(createDictationAction).mockResolvedValue({
@@ -338,6 +349,7 @@ describe('AddLessonPicker', () => {
       'public',
       expect.objectContaining({
         templateCode: 'text_order',
+        instructions: 'Виконайте вправу.',
         toLines: [
           { text: 'First line', speaker: '' },
           { text: 'Second line', speaker: '' },
