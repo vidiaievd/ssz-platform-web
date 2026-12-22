@@ -3,8 +3,10 @@ import { getTranslations } from 'next-intl/server';
 
 import { FeatureTile, FeatureTileGrid } from '@/features/marketing/components/feature-tile';
 import { MarketingSection } from '@/features/marketing/components/marketing-section';
+import { JsonLd } from '@/features/marketing/components/json-ld';
 import { PageHero } from '@/features/marketing/components/page-hero';
 import { pageMetadata } from '@/features/marketing/page-metadata';
+import { organizationData } from '@/features/marketing/structured-data';
 import { MARKETING_ROUTES } from '@/features/marketing/routes';
 import { Link } from '@/lib/i18n/navigation';
 import type { Locale } from '@/lib/i18n/config';
@@ -26,9 +28,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * target of «Write to us» (`CONTACT_PATH`) until the platform has its own address (spec 20, L8).
  */
 export default async function AboutPage() {
-  const t = await getTranslations('MarketingAbout');
+  const [t, tCommon] = await Promise.all([
+    getTranslations('MarketingAbout'),
+    getTranslations('Common'),
+  ]);
   return (
     <>
+      <JsonLd data={organizationData(tCommon('appName'), t('meta.description'))} />
       <PageHero headline={t('hero.headline')} subline={t('hero.subline')} actions={[]} />
 
       <MarketingSection id="why" tone="tinted" heading={t('why.heading')} width="text">

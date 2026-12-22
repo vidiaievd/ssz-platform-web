@@ -7,7 +7,8 @@ import { DiscoverSurface } from '@/features/discovery/components/discover-surfac
 import { discoverFilterSchema } from '@/features/discovery/schemas';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { Locale } from '@/lib/i18n/config';
-import { localeAlternates } from '@/lib/seo';
+import { pageMetadata } from '@/features/marketing/page-metadata';
+import { MARKETING_ROUTES } from '@/features/marketing/routes';
 
 interface PageProps {
   params: Promise<{ locale: Locale }>;
@@ -16,17 +17,12 @@ interface PageProps {
 
 export async function generateMetadata({ params }: Pick<PageProps, 'params'>): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations('Discovery');
-  return {
+  const t = await getTranslations({ locale, namespace: 'Discovery' });
+  // Filters and the cursor live in the query string; every variant is this one page.
+  return pageMetadata(locale, MARKETING_ROUTES.discover, {
     title: t('title'),
     description: t('subtitle'),
-    // Filters and the cursor live in the query string; every variant is this one page.
-    alternates: localeAlternates(locale, '/discover'),
-    openGraph: {
-      title: t('title'),
-      description: t('subtitle'),
-    },
-  };
+  });
 }
 
 function GridSkeleton() {
