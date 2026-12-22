@@ -14,6 +14,7 @@ import { FaqList } from '@/features/marketing/components/faq-list';
 import { FeatureRow } from '@/features/marketing/components/feature-row';
 import { MarketingSection } from '@/features/marketing/components/marketing-section';
 import { MoreLink } from '@/features/marketing/components/more-link';
+import { JsonLd } from '@/features/marketing/components/json-ld';
 import { PageHero } from '@/features/marketing/components/page-hero';
 import { PlanCard } from '@/features/marketing/components/plan-card';
 import { ProductShot } from '@/features/marketing/components/product-shot';
@@ -22,6 +23,7 @@ import { MARKETING_FACTS } from '@/features/marketing/facts';
 import { HOME_FAQ, readFaq } from '@/features/marketing/faq';
 import { MARKETING_FLAGS } from '@/features/marketing/flags';
 import { pageMetadata } from '@/features/marketing/page-metadata';
+import { organizationData } from '@/features/marketing/structured-data';
 import { PRICES_PRELIMINARY } from '@/features/marketing/pricing';
 import { MARKETING_ROUTES, SIGN_UP_PATHS } from '@/features/marketing/routes';
 import type { Locale } from '@/lib/i18n/config';
@@ -47,9 +49,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * gets «To my dashboard» wherever a block offers sign-up.
  */
 export default async function HomePage() {
-  const [t, tNav, user, courses, faq] = await Promise.all([
+  const [t, tNav, tCommon, user, courses, faq] = await Promise.all([
     getTranslations('MarketingHome'),
     getTranslations('Marketing.nav'),
+    getTranslations('Common'),
     getCurrentUser(),
     readPublicCourses(HOME_COURSE_LIMIT),
     readFaq(HOME_FAQ),
@@ -259,6 +262,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <JsonLd data={organizationData(tCommon('appName'), t('meta.description'))} />
       <PageHero
         headline={t('hero.headline')}
         subline={t('hero.subline')}

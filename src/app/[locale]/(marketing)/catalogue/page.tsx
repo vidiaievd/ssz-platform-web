@@ -1,11 +1,18 @@
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { Suspense } from 'react';
 
 import { Skeleton } from '@/components/ui/skeleton';
 import type { Locale } from '@/lib/i18n/config';
-import { localeAlternates } from '@/lib/seo';
+import { readPublicCourses } from '@/features/marketing/components/course-cards';
+import { JsonLd } from '@/features/marketing/components/json-ld';
+import { pageMetadata } from '@/features/marketing/page-metadata';
+import { MARKETING_ROUTES } from '@/features/marketing/routes';
+import { courseListData } from '@/features/marketing/structured-data';
 import { CatalogueClientView } from './catalogue-client';
+
+/** Courses named in the list markup: the content service's largest page. */
+const CATALOGUE_MARKUP_LIMIT = 50;
 
 export async function generateMetadata({
   params,
@@ -13,19 +20,23 @@ export async function generateMetadata({
   params: Promise<{ locale: Locale }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations('Content');
-  return {
+  const t = await getTranslations({ locale, namespace: 'Content' });
+  return pageMetadata(locale, MARKETING_ROUTES.catalogue, {
     title: t('catalogueTitle'),
     description: t('catalogueSubtitle'),
-    alternates: localeAlternates(locale, '/catalogue'),
-  };
+  });
 }
 
 export default async function CataloguePage() {
-  const t = await getTranslations('Content');
+  const [t, locale, courses] = await Promise.all([
+    getTranslations('Content'),
+    getLocale(),
+    readPublicCourses(CATALOGUE_MARKUP_LIMIT),
+  ]);
 
   return (
     <section className="container mx-auto max-w-6xl px-4 py-10">
+      <JsonLd data={courseListData(courses, locale as Locale)} />
       <div className="mb-8">
         <h1 className="text-3xl font-bold tracking-tight">{t('catalogueTitle')}</h1>
         <p className="text-muted-foreground mt-2">{t('catalogueSubtitle')}</p>

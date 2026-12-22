@@ -5,6 +5,11 @@ vi.mock('@/features/discovery/api/get-schools.server', () => ({
   listPublicSchools: () => listPublicSchools(),
 }));
 
+const readPublicCourses = vi.fn();
+vi.mock('@/features/marketing/components/course-cards', () => ({
+  readPublicCourses: () => readPublicCourses(),
+}));
+
 import { MARKETING_ROUTES } from '@/features/marketing/routes';
 import { LOCALES } from '@/lib/i18n/config';
 import { localePath, siteUrl } from '@/lib/seo';
@@ -14,6 +19,8 @@ import sitemap from './sitemap';
 describe('sitemap', () => {
   beforeEach(() => {
     listPublicSchools.mockReset();
+    readPublicCourses.mockReset();
+    readPublicCourses.mockResolvedValue([]);
   });
 
   it('lists every page of the public site in every locale, with hreflang alternates', async () => {
@@ -39,6 +46,17 @@ describe('sitemap', () => {
     listPublicSchools.mockRejectedValue(new Error('organization-service down'));
     const entries = await sitemap();
     expect(entries).toHaveLength(Object.keys(MARKETING_ROUTES).length * LOCALES.length);
+  });
+
+  it('adds the page of each public course, by slug or else by id', async () => {
+    listPublicSchools.mockResolvedValue([]);
+    readPublicCourses.mockResolvedValue([
+      { id: 'c1', slug: 'norsk-it' },
+      { id: 'c2', slug: null },
+    ]);
+    const urls = (await sitemap()).map((entry) => entry.url);
+    expect(urls).toContain(`${siteUrl().origin}/ru/catalogue/norsk-it`);
+    expect(urls).toContain(`${siteUrl().origin}/nb/catalogue/c2`);
   });
 
   it('adds the public page of each school', async () => {

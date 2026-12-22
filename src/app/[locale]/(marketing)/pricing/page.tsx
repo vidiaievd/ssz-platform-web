@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 
 import { getCurrentUser } from '@/features/auth/api/get-current-user';
 import { actionsForViewer, type MarketingAction } from '@/features/marketing/actions';
 import { CtaBand } from '@/features/marketing/components/cta-band';
 import { FaqList } from '@/features/marketing/components/faq-list';
+import { JsonLd } from '@/features/marketing/components/json-ld';
 import { FeatureTile, FeatureTileGrid } from '@/features/marketing/components/feature-tile';
 import { MarketingSection } from '@/features/marketing/components/marketing-section';
 import { MoreLink } from '@/features/marketing/components/more-link';
@@ -22,6 +23,8 @@ import {
   PRICES_PRELIMINARY,
   type MarketingPlanId,
 } from '@/features/marketing/pricing';
+import { offersData } from '@/features/marketing/structured-data';
+import { ogImagePath } from '@/features/marketing/og';
 import { MARKETING_ROUTES, SIGN_UP_PATHS } from '@/features/marketing/routes';
 import { readWorkspacePlans, type PlanCardSpec } from '@/features/marketing/workspace-plans';
 import type { Locale } from '@/lib/i18n/config';
@@ -255,8 +258,24 @@ export default async function PricingPage({ searchParams }: Partial<Props> = {})
     ),
   };
 
+  // The same names and sentences the cards show; only the free plans are marked up (OQ-175).
+  const locale = (await getLocale()) as Locale;
   return (
     <>
+      <JsonLd
+        data={offersData(
+          [
+            { plan: PLANS.free, name: tPlans('names.free'), description: t('student.freeSummary') },
+            {
+              plan: PLANS.start,
+              name: tPlans('names.start'),
+              description: t('workspace.startSummaryTutor'),
+            },
+          ],
+          locale,
+          ogImagePath(locale, 'pricing'),
+        )}
+      />
       <PageHero headline={t('hero.headline')} subline={t('hero.subline')} actions={[]} />
 
       <MarketingSection id="plans" className="pt-0 md:pt-0">
