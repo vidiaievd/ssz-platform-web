@@ -650,7 +650,17 @@
     "inflectionTableInstructions": "Заповніть форми слів.",
     "groupMaterial": "Читання і лексика",
     "groupExercises": "Вправи",
-    "intoSection": "Новий матеріал потрапить до «{section}»."
+    "intoSection": "Новий матеріал потрапить до «{section}».",
+    "titleFor": {
+      "text": "Вправа до цього тексту",
+      "rule": "Вправа до цього правила"
+    },
+    "homeQuestion": "До чого вправа",
+    "homeChoice": {
+      "text": "Текст «{title}»",
+      "rule": "Правило «{title}»"
+    },
+    "homeNone": "Ні до чого"
   },
   "editor": {
     "backToCourse": "Назад до курсу",

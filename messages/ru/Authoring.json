@@ -650,7 +650,17 @@
     "inflectionTableInstructions": "Заполните формы слов.",
     "groupMaterial": "Чтение и лексика",
     "groupExercises": "Упражнения",
-    "intoSection": "Новый материал попадёт в «{section}»."
+    "intoSection": "Новый материал попадёт в «{section}».",
+    "titleFor": {
+      "text": "Упражнение к этому тексту",
+      "rule": "Упражнение к этому правилу"
+    },
+    "homeQuestion": "К чему упражнение",
+    "homeChoice": {
+      "text": "Текст «{title}»",
+      "rule": "Правило «{title}»"
+    },
+    "homeNone": "Ни к чему"
   },
   "editor": {
     "backToCourse": "Назад к курсу",

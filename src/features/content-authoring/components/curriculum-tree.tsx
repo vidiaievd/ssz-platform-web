@@ -49,6 +49,7 @@ import { wsHref } from '@/features/workspaces/lib/href';
 
 import type { CurriculumTreeSelection, RecipeIssue } from '../types';
 import { getMaterialKind } from '../lib/material-kind';
+import { exerciseHomesOf } from '../lib/exercise-homes-of';
 import { BlockTypeIcon } from './block-type-icon';
 import {
   isFiltering,
@@ -1089,6 +1090,7 @@ function ModuleCard({
         difficultyLevel={difficultyLevel}
         visibility={visibility}
         ownerSchoolId={ownerSchoolId}
+        homeChoices={exerciseHomesOf(allItems)}
         onCreated={(itemId) => {
           setAddLessonIn(undefined);
           onChanged(itemId);
@@ -2334,6 +2336,10 @@ export function CurriculumTree({
             difficultyLevel={difficultyLevel}
             visibility={visibility}
             ownerSchoolId={ownerSchoolId}
+            homeChoices={exerciseHomesOf([
+              ...tree.levels.flatMap((level) => level.items),
+              ...tree.ungroupedItems,
+            ])}
             onCreated={(itemId) => {
               setAddOwnLessonIn(null);
               onChanged(itemId);

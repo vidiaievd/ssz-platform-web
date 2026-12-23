@@ -650,7 +650,17 @@
     "inflectionTableInstructions": "Fyll ut bøyingen.",
     "groupMaterial": "Lesing og ordforråd",
     "groupExercises": "Øvelser",
-    "intoSection": "Det nye materialet havner i «{section}»."
+    "intoSection": "Det nye materialet havner i «{section}».",
+    "titleFor": {
+      "text": "Oppgave til denne teksten",
+      "rule": "Oppgave til denne regelen"
+    },
+    "homeQuestion": "Hva er oppgaven til",
+    "homeChoice": {
+      "text": "Teksten «{title}»",
+      "rule": "Regelen «{title}»"
+    },
+    "homeNone": "Ingenting"
   },
   "editor": {
     "backToCourse": "Tilbake til kurset",

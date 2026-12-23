@@ -28,6 +28,7 @@ vi.mock('../actions/translate', () => ({
   createTranslateToTargetAction: vi.fn(),
   createTranslateFromTargetAction: vi.fn(),
 }));
+vi.mock('../actions/exercise-home', () => ({ settleNewExerciseAction: vi.fn() }));
 vi.mock('../actions/container-item', () => ({ assignItemSectionAction: vi.fn() }));
 
 const { AddLessonPicker } = await import('./add-lesson-picker');
@@ -46,6 +47,7 @@ const { createReadAloudAction } = await import('../actions/read-aloud');
 const { createMinimalPairsAction } = await import('../actions/minimal-pairs');
 const { createInformationTransferAction } = await import('../actions/information-transfer');
 const { assignItemSectionAction } = await import('../actions/container-item');
+const { settleNewExerciseAction } = await import('../actions/exercise-home');
 const { defaultInstructionAction } = await import('../actions/default-instruction');
 
 const DEFAULT_PROPS = {
@@ -75,6 +77,8 @@ beforeEach(() => {
   vi.mocked(createGapFillAction).mockReset();
   vi.mocked(assignItemSectionAction).mockReset();
   vi.mocked(defaultInstructionAction).mockReset();
+  vi.mocked(settleNewExerciseAction).mockReset();
+  vi.mocked(settleNewExerciseAction).mockResolvedValue({ ok: true, value: undefined });
   // A course explained in Ukrainian under an English interface.
   vi.mocked(defaultInstructionAction).mockResolvedValue({
     ok: true,
@@ -425,5 +429,70 @@ describe('AddLessonPicker', () => {
 
     await waitFor(() => expect(createLessonAction).toHaveBeenCalled());
     expect(assignItemSectionAction).not.toHaveBeenCalled();
+  });
+
+  describe('what the exercise is for (plan 101, step 39)', () => {
+    const TEXT = { kind: 'text' as const, id: 'lesson-1', title: 'Butikken' };
+    const RULE = { kind: 'rule' as const, id: 'rule-1', title: 'Passiv' };
+
+    function renderWith(props: Partial<React.ComponentProps<typeof AddLessonPicker>>) {
+      vi.mocked(createMultipleChoiceAction).mockResolvedValue({
+        ok: true,
+        value: { exerciseId: 'ex-1', itemId: 'item-1' },
+      });
+      render(
+        <NextIntlClientProvider locale="en" messages={enMessages}>
+          <AddLessonPicker {...DEFAULT_PROPS} {...props} onCreated={vi.fn()} />
+        </NextIntlClientProvider>,
+      );
+    }
+
+    const settledWith = (home: object | null, keepPlace = false) =>
+      waitFor(() =>
+        expect(settleNewExerciseAction).toHaveBeenCalledWith(
+          'module-1',
+          { exerciseId: 'ex-1', itemId: 'item-1' },
+          home,
+          keepPlace,
+        ),
+      );
+
+    it('asks nothing and offers only exercises when created from a rule', async () => {
+      renderWith({ home: RULE });
+
+      expect(screen.getByText('Exercise for this rule')).toBeInTheDocument();
+      expect(screen.queryByText('Reading')).not.toBeInTheDocument();
+      expect(screen.queryByText('What is the exercise for')).not.toBeInTheDocument();
+      fireEvent.click(screen.getByText('Multiple choice'));
+
+      await settledWith(RULE);
+    });
+
+    it('preselects the only text of the module', async () => {
+      renderWith({ homeChoices: [TEXT] });
+
+      expect(screen.getByRole('radio', { name: 'Text «Butikken»' })).toBeChecked();
+      fireEvent.click(screen.getByText('Multiple choice'));
+
+      await settledWith(TEXT);
+    });
+
+    it('guesses nothing between a text and a rule', async () => {
+      renderWith({ homeChoices: [TEXT, RULE] });
+
+      expect(screen.getByRole('radio', { name: 'Nothing' })).toBeChecked();
+      fireEvent.click(screen.getByText('Multiple choice'));
+
+      await waitFor(() => expect(createMultipleChoiceAction).toHaveBeenCalled());
+      expect(settleNewExerciseAction).not.toHaveBeenCalled();
+    });
+
+    it('keeps the section the author opened the picker from', async () => {
+      renderWith({ homeChoices: [TEXT], sectionId: 'section-1' });
+
+      fireEvent.click(screen.getByText('Multiple choice'));
+
+      await settledWith(TEXT, true);
+    });
   });
 });

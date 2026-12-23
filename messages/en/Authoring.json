@@ -650,7 +650,17 @@
     "inflectionTableInstructions": "Fill in the word forms.",
     "groupMaterial": "Reading & vocabulary",
     "groupExercises": "Exercises",
-    "intoSection": "The new material goes into “{section}”."
+    "intoSection": "The new material goes into “{section}”.",
+    "titleFor": {
+      "text": "Exercise for this text",
+      "rule": "Exercise for this rule"
+    },
+    "homeQuestion": "What is the exercise for",
+    "homeChoice": {
+      "text": "Text «{title}»",
+      "rule": "Rule «{title}»"
+    },
+    "homeNone": "Nothing"
   },
   "editor": {
     "backToCourse": "Back to course",
