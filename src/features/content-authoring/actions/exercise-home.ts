@@ -50,13 +50,18 @@ export async function settleNewExerciseAction(
     }
 
     if (!keepPlace) {
-      const linked = await serverFetch<{ exerciseId: string }[]>({
-        service: 'content',
-        path:
-          home.kind === 'text'
-            ? `/lessons/${home.id}/exercises`
-            : `/grammar-rules/${home.id}/pool`,
-      });
+      type Entry = { exerciseId: string };
+      // The text's links come as a list, the rule's pool as a page.
+      const linked =
+        home.kind === 'text'
+          ? await serverFetch<Entry[]>({ service: 'content', path: `/lessons/${home.id}/exercises` })
+          : (
+              await serverFetch<{ items: Entry[] }>({
+                service: 'content',
+                path: `/grammar-rules/${home.id}/pool`,
+                query: { limit: '500' },
+              })
+            ).items;
       const place = placeAfterHome(
         await listDraftItems(moduleContainerId),
         itemId,

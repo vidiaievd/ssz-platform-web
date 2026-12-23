@@ -11,12 +11,13 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   for (const [key, value] of request.nextUrl.searchParams.entries()) query[key] = value;
 
   try {
-    const data = await serverFetch<unknown>({
+    // The service pages the pool; the editor shows a rule's exercises as one list.
+    const data = await serverFetch<{ items: unknown[] }>({
       service: 'content',
       path: `/grammar-rules/${id}/pool`,
-      query,
+      query: { limit: '500', ...query },
     });
-    return NextResponse.json(data);
+    return NextResponse.json(data.items);
   } catch (e) {
     if (e instanceof AppError && e.code === 'not_found') {
       return NextResponse.json({ error: 'Not found' }, { status: 404 });
