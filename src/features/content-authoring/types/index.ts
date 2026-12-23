@@ -283,8 +283,11 @@ export type Modality = (typeof MODALITIES)[number];
 
 export type ModalityTally = Record<Modality, number>;
 
-/** Where a scope says it teaches an atom. Empty means it only practises it. */
-export type AtomIntroductionSource = 'relation' | 'glossary' | 'text_span' | 'exercise_pool';
+/** Where a scope says it teaches an atom. Empty means it only practises or shows it. */
+export type AtomIntroductionSource = 'placed' | 'relation' | 'glossary' | 'text_span';
+
+/** Where a scope touches a grammar atom without teaching it. */
+export type AtomOccurrence = 'text_span' | 'text_example' | 'exercise_pool';
 
 export interface AtomCoverageEntry {
   atomType: 'vocabulary_item' | 'grammar_rule_atom' | string;
@@ -294,6 +297,7 @@ export interface AtomCoverageEntry {
   parentId: string | null;
   parentTitle: string | null;
   introducedBy: AtomIntroductionSource[];
+  occursIn: AtomOccurrence[];
   exercises: number;
   /** Items that test it. Zero is what "never tested" counts. */
   focusItems: number;
