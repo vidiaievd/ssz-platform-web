@@ -338,7 +338,27 @@
     "examplePlaceholder": "f.eks. Jeg spiser et eple.",
     "addExample": "Legg til eksempel",
     "removeExample": "Fjern eksempel",
-    "saveSuccess": "Regel lagret."
+    "saveSuccess": "Regel lagret.",
+    "topic": "Tema",
+    "topicHint": "Foreslått ut fra det første atomet fra katalogen.",
+    "langLocked": "Settes når forklaringen lagres første gang.",
+    "topics": {
+      "verbs": "Verb",
+      "nouns": "Substantiv",
+      "adjectives": "Adjektiv",
+      "adverbs": "Adverb",
+      "pronouns": "Pronomen",
+      "articles": "Artikler",
+      "prepositions": "Preposisjoner",
+      "conjunctions": "Konjunksjoner",
+      "word_order": "Ordstilling",
+      "tenses": "Tider",
+      "cases": "Kasus",
+      "mood": "Modus",
+      "voice": "Diatese",
+      "numerals": "Tallord",
+      "other": "Annet"
+    }
   },
   "sharing": {
     "collaborators": "Samarbeidspartnere",
@@ -4507,7 +4527,10 @@
       "target": "Regelen det flyttes til",
       "keyPlaceholder": "Ny nøkkel, hvis opptatt",
       "action": "Flytt"
-    }
+    },
+    "examinedBy": "{count, plural, one {# oppgave} other {# oppgaver}}",
+    "notExamined": "testes ikke",
+    "newExercise": "Oppgave"
   },
   "targets": {
     "title": "Hva hver del av oppgaven handler om",
@@ -5576,5 +5599,36 @@
       "often": "Ofte"
     },
     "ruleHint": "En oppgave koblet til en regel kommer tilbake av seg selv i repetisjonen så lenge regelen læres."
+  },
+  "materialExercises": {
+    "title": {
+      "text": "Oppgaver til denne teksten",
+      "rule": "Oppgaver til denne regelen"
+    },
+    "create": {
+      "text": "Oppgave til denne teksten",
+      "rule": "Oppgave til denne regelen"
+    },
+    "linkExisting": "Koble til en ferdig",
+    "none": "Ingen oppgaver ennå.",
+    "elsewhere": "En oppgave utenfor dette kurset",
+    "loadFailed": "Kunne ikke hente oppgavene.",
+    "saveFailed": "Kunne ikke lagre koblingen.",
+    "detach": "Koble fra «{title}»",
+    "noAtom": "ingen atom angitt",
+    "saveFirst": "Lagre endringene først"
+  },
+  "textGrammar": {
+    "title": "Grammatikk i teksten",
+    "lede": "Merk det teksten skal vise ved siden av regelen. Å lese et eksempel er ikke å kunne det: ingenting vurderes.",
+    "count": "{count} av {max}",
+    "add": "Legg til",
+    "ruleAtoms": "Regler i denne leksjonen",
+    "nothingToAdd": "Ingen atomer i reglene og ingen katalog for dette språket.",
+    "places": "Steder: {list}",
+    "removedAtom": "Fjernet atom",
+    "remove": "Fjern «{title}»",
+    "loadFailed": "Kunne ikke hente grammatikken i teksten.",
+    "saveFailed": "Kunne ikke lagre grammatikken i teksten."
   }
 }

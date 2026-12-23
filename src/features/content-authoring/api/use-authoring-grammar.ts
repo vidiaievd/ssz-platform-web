@@ -41,3 +41,16 @@ export function useAuthoringGrammarExplanations(ruleId: string, enabled = true) 
     staleTime: 60_000,
   });
 }
+
+/** The rule itself — its topic is not in the module's item list. */
+export function useAuthoringGrammarRule(ruleId: string) {
+  return useQuery<{ topic?: string }>({
+    queryKey: authoringKeys.grammarRule(ruleId),
+    queryFn: async () => {
+      const res = await fetch(`/api/content/grammar-rules/${ruleId}`);
+      if (!res.ok) throw new Error('Failed to fetch the grammar rule');
+      return res.json() as Promise<{ topic?: string }>;
+    },
+    enabled: !!ruleId,
+  });
+}

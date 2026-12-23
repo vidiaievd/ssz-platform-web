@@ -75,7 +75,10 @@ export async function updateGrammarRuleAction(
       service: 'content',
       path: `/grammar-rules/${ruleId}`,
       method: 'PATCH',
-      body: { title: parsed.data.title },
+      body: {
+        title: parsed.data.title,
+        ...(parsed.data.topic && { topic: parsed.data.topic }),
+      },
     });
 
     revalidatePath(`/school/content/${containerId}`);

@@ -342,7 +342,27 @@
     "examplePlaceholder": "e.g. Jeg spiser et eple.",
     "addExample": "Add example",
     "removeExample": "Remove example",
-    "saveSuccess": "Rule saved."
+    "saveSuccess": "Rule saved.",
+    "topic": "Topic",
+    "topicHint": "Suggested from the first catalogue atom.",
+    "langLocked": "Set when the explanation was first saved.",
+    "topics": {
+      "verbs": "Verbs",
+      "nouns": "Nouns",
+      "adjectives": "Adjectives",
+      "adverbs": "Adverbs",
+      "pronouns": "Pronouns",
+      "articles": "Articles",
+      "prepositions": "Prepositions",
+      "conjunctions": "Conjunctions",
+      "word_order": "Word order",
+      "tenses": "Tenses",
+      "cases": "Cases",
+      "mood": "Mood",
+      "voice": "Voice",
+      "numerals": "Numerals",
+      "other": "Other"
+    }
   },
   "sharing": {
     "collaborators": "Collaborators",
@@ -4507,7 +4527,10 @@
       "target": "Destination rule",
       "keyPlaceholder": "New key, if taken",
       "action": "Move"
-    }
+    },
+    "examinedBy": "{count, plural, one {# exercise} other {# exercises}}",
+    "notExamined": "not examined",
+    "newExercise": "Exercise"
   },
   "targets": {
     "title": "What each piece of this is about",
@@ -5576,5 +5599,36 @@
       "often": "Often"
     },
     "ruleHint": "An exercise linked to a rule comes back on its own in spaced repetition while the rule is being learnt."
+  },
+  "materialExercises": {
+    "title": {
+      "text": "Exercises for this text",
+      "rule": "Exercises for this rule"
+    },
+    "create": {
+      "text": "Exercise for this text",
+      "rule": "Exercise for this rule"
+    },
+    "linkExisting": "Link an existing one",
+    "none": "No exercises yet.",
+    "elsewhere": "An exercise outside this course",
+    "loadFailed": "Could not load the exercises.",
+    "saveFailed": "Could not save the link.",
+    "detach": "Unlink «{title}»",
+    "noAtom": "no atom named",
+    "saveFirst": "Save your changes first"
+  },
+  "textGrammar": {
+    "title": "Grammar in this text",
+    "lede": "Mark what the text stands beside its rule to show. Reading an example is not knowing it: nothing is graded.",
+    "count": "{count} of {max}",
+    "add": "Add",
+    "ruleAtoms": "Rules of this Leksjon",
+    "nothingToAdd": "No rule atoms to offer and no catalogue for this language.",
+    "places": "Places: {list}",
+    "removedAtom": "Removed atom",
+    "remove": "Remove «{title}»",
+    "loadFailed": "Could not load the grammar of this text.",
+    "saveFailed": "Could not save the grammar of this text."
   }
 }

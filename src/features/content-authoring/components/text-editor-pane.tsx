@@ -15,7 +15,9 @@ import { useLesson, useUnitVocabularyItems } from '@/features/content';
 import type { Container } from '@/features/content/types';
 import type { MaterialKind } from '@/lib/content/lesson-types';
 
-import type { LevelGrammarRule } from '../lib/level-grammar-rules';
+import type { LevelExercise, LevelGrammarRule } from '../lib/level-grammar-rules';
+import { TextExercisesCard } from './text-exercises-card';
+import { TextGrammarCard } from './text-grammar-card';
 import { lessonFormSchema, type LessonFormValues } from '../schemas/lesson';
 import { updateLessonAction } from '../actions/lesson';
 import { useLessonVariants, useLessonGlossaryMarks } from '../api/use-authoring-lessons';
@@ -55,6 +57,8 @@ interface TextEditorPaneProps {
   /** Grammar rules of this module's Leksjon — the pool a grammar annotation may point at. */
   grammarRules?: LevelGrammarRule[];
   publishSlot: ReactNode;
+  levelExercises?: LevelExercise[];
+  courseExercises?: LevelExercise[];
 }
 
 export function TextEditorPane({
@@ -66,6 +70,8 @@ export function TextEditorPane({
   container,
   grammarRules = [],
   publishSlot,
+  levelExercises,
+  courseExercises,
 }: TextEditorPaneProps) {
   const t = useTranslations('Authoring');
   const saveScope = useSaveScopeText(isLive);
@@ -259,6 +265,22 @@ export function TextEditorPane({
               container={container}
             />
           </EditorCard>
+
+          <TextGrammarCard
+            lessonId={lessonId}
+            rules={grammarRules}
+            language={container.targetLanguage}
+            level={container.difficultyLevel}
+          />
+
+          <TextExercisesCard
+            lessonId={lessonId}
+            lessonTitle={titleValue || lessonTitle || ''}
+            container={container}
+            levelExercises={levelExercises}
+            courseExercises={courseExercises}
+            unsaved={unsaved.isDirty}
+          />
 
           <HeroImageSlot
             body={bodyValue ?? ''}

@@ -84,6 +84,37 @@ export function useSetTextLink() {
   });
 }
 
+/** The same link from the rule's side: its exercise pool. */
+export function useSetRuleLink() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({
+      ruleId,
+      exerciseId,
+      linked,
+    }: {
+      ruleId: string;
+      exerciseId: string;
+      linked: boolean;
+    }) => {
+      if (!linked) return send(`/api/content/grammar-rules/${ruleId}/pool/${exerciseId}`, 'DELETE');
+      const res = await fetch(`/api/content/grammar-rules/${ruleId}/pool`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ exerciseId }),
+      });
+      // Already there: the state the author asked for.
+      if (!res.ok && res.status !== 409) throw new Error('Failed to add to the pool');
+    },
+    onSettled: (_data, _error, { ruleId, exerciseId }) => {
+      void queryClient.invalidateQueries({ queryKey: authoringKeys.rulePool(ruleId) });
+      void queryClient.invalidateQueries({
+        queryKey: authoringKeys.exerciseRuleLinks(exerciseId),
+      });
+    },
+  });
+}
+
 /** Names of catalogue atoms follow the reader's language. */
 export function useGrammarExamples(lessonId: string) {
   const locale = useLocale();

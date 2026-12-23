@@ -6,12 +6,15 @@ import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 import { enMessages } from '@/lib/i18n/messages';
 import type { Container } from '@/features/content/types';
 
+// Creating an exercise is the picker's own business, and it reaches server actions.
+vi.mock('./new-exercise-button', () => ({ NewExerciseButton: () => null }));
 vi.mock('../actions/grammar', () => ({
   updateGrammarRuleAction: vi.fn(),
   saveGrammarExplanationAction: vi.fn(),
 }));
 vi.mock('../api/use-authoring-grammar', () => ({
   useAuthoringGrammarExplanations: vi.fn(),
+  useAuthoringGrammarRule: () => ({ data: undefined }),
   // The pane reads the course's other rules to offer them as somewhere to move an atom.
   useAuthoringGrammarRules: () => ({ data: [] }),
 }));

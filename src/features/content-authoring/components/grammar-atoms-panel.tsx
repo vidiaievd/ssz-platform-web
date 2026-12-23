@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { ArrowDown, ArrowUp, BookOpen, Check, Link2, Pencil, Plus, Unlink, X } from 'lucide-react';
@@ -69,6 +69,8 @@ export interface GrammarAtomsPanelProps {
   language?: string;
   /** The level of the material, so higher atoms are folded away. */
   level?: string;
+  /** What the editor around the panel knows about one atom — how often it is examined. */
+  atomExtra?: (atom: GrammarRuleAtom) => ReactNode;
 }
 
 /**
@@ -87,6 +89,7 @@ export function GrammarAtomsPanel({
   otherRules,
   language = '',
   level,
+  atomExtra,
 }: GrammarAtomsPanelProps) {
   const t = useTranslations('Authoring');
 
@@ -249,6 +252,8 @@ export function GrammarAtomsPanel({
                     </span>
                   ) : null}
                 </span>
+
+                {atomExtra?.(atom)}
 
                 <span className="flex items-center gap-1">
                   {atom.catalogAtomId ? (

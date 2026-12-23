@@ -17,6 +17,8 @@ import { GrammarEditorPane } from '@/features/content-authoring/components/gramm
 import { ExerciseEditorPane } from '@/features/content-authoring/components/exercise-editor-pane';
 import { findItemWithModule } from '@/features/content-authoring/lib/find-tree-item';
 import {
+  collectCourseExercises,
+  collectLevelExercises,
   collectLevelGrammarRules,
   collectLevelTexts,
 } from '@/features/content-authoring/lib/level-grammar-rules';
@@ -89,6 +91,8 @@ export default async function LessonEditorPage({
   // Annotating grammar in a text points at the rules of its own Leksjon; the
   // tree above already holds them, so the editor needs no request of its own.
   const levelGrammarRules = collectLevelGrammarRules(tree, moduleContainerId);
+  const levelExercises = collectLevelExercises(tree, moduleContainerId);
+  const courseExercises = collectCourseExercises(tree);
   const backHref = wsHref(workspaceId, `content/${id}`);
   const t = await getTranslations('Authoring');
   // Deliberately not a publish button: students read the *module's* published
@@ -130,6 +134,8 @@ export default async function LessonEditorPage({
           isLive={item.isLive}
           container={moduleContainer}
           grammarRules={levelGrammarRules}
+          levelExercises={levelExercises}
+          courseExercises={courseExercises}
           publishSlot={publishSlot}
         />
       ) : kind === 'video' ? (
@@ -140,6 +146,8 @@ export default async function LessonEditorPage({
           state={item.state}
           isLive={item.isLive}
           container={moduleContainer}
+          levelExercises={levelExercises}
+          courseExercises={courseExercises}
           publishSlot={publishSlot}
         />
       ) : kind === 'audio' ? (
@@ -150,6 +158,8 @@ export default async function LessonEditorPage({
           state={item.state}
           isLive={item.isLive}
           container={moduleContainer}
+          levelExercises={levelExercises}
+          courseExercises={courseExercises}
           publishSlot={publishSlot}
         />
       ) : kind === 'vocab' ? (
@@ -169,6 +179,8 @@ export default async function LessonEditorPage({
           state={item.state}
           isLive={item.isLive}
           container={moduleContainer}
+          levelExercises={levelExercises}
+          courseExercises={courseExercises}
           publishSlot={publishSlot}
         />
       ) : kind === 'exercise' ? (

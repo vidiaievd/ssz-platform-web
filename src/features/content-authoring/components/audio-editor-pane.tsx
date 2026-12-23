@@ -18,6 +18,8 @@ import { updateLessonAction } from '../actions/lesson';
 import { useLessonVariants, useListeningStages } from '../api/use-authoring-lessons';
 import { authoringKeys } from '../api/keys';
 import { useUnsavedChanges } from '../hooks/use-unsaved-changes';
+import type { LevelExercise } from '../lib/level-grammar-rules';
+import { TextExercisesCard } from './text-exercises-card';
 import { LessonEditorShell } from './lesson-editor-shell';
 import { useSaveScopeText } from './save-scope';
 import { EditorCard } from './editor-card';
@@ -35,6 +37,8 @@ interface AudioEditorPaneProps {
   isLive: boolean | null;
   container: Container;
   publishSlot: ReactNode;
+  levelExercises?: LevelExercise[];
+  courseExercises?: LevelExercise[];
 }
 
 export function AudioEditorPane({
@@ -45,6 +49,8 @@ export function AudioEditorPane({
   isLive,
   container,
   publishSlot,
+  levelExercises,
+  courseExercises,
 }: AudioEditorPaneProps) {
   const t = useTranslations('Authoring');
   const saveScope = useSaveScopeText(isLive);
@@ -164,6 +170,15 @@ export function AudioEditorPane({
           >
             {t('form.save')}
           </Button>
+
+          <TextExercisesCard
+            lessonId={lessonId}
+            lessonTitle={titleValue || lessonTitle || ''}
+            container={container}
+            levelExercises={levelExercises}
+            courseExercises={courseExercises}
+            unsaved={unsaved.isDirty}
+          />
 
           <ListeningStageListEditor
             lessonId={lessonId}

@@ -48,19 +48,62 @@ export function collectLevelTexts(tree: CurriculumTree, moduleContainerId: strin
   );
 }
 
+/** An exercise of the course, as the rule and text editors name it. */
+export interface LevelExercise extends LevelMaterial {
+  templateCode?: string | null;
+}
+
+/** The exercises of the same Leksjon — what «link an existing one» offers. */
+export function collectLevelExercises(
+  tree: CurriculumTree,
+  moduleContainerId: string,
+): LevelExercise[] {
+  return collectLevel(tree, moduleContainerId, (item) => item.itemType === 'exercise');
+}
+
+/** Every exercise of the tree, to name one that is linked from another Leksjon. */
+export function collectCourseExercises(tree: CurriculumTree): LevelExercise[] {
+  const items = [
+    ...tree.levels.flatMap((level) => [
+      ...level.items,
+      ...level.modules.flatMap((node) => [
+        ...node.sections.flatMap((section) => section.items),
+        ...node.ungroupedItems,
+      ]),
+    ]),
+    ...tree.ungroupedItems,
+  ];
+  const byId = new Map<string, LevelExercise>();
+  for (const item of items) {
+    if (item.itemType !== 'exercise' || byId.has(item.refId)) continue;
+    byId.set(item.refId, {
+      id: item.refId,
+      title: item.title ?? '',
+      moduleTitle: null,
+      templateCode: item.templateCode ?? null,
+    });
+  }
+  return [...byId.values()];
+}
+
 function collectLevel(
   tree: CurriculumTree,
   moduleContainerId: string,
   wanted: (item: CurriculumTreeItemNode) => boolean,
-): LevelMaterial[] {
-  const byId = new Map<string, LevelMaterial>();
+): LevelExercise[] {
+  const byId = new Map<string, LevelExercise>();
 
   function add(items: CurriculumTreeItemNode[], moduleTitle: string | null) {
     for (const item of items) {
       // First occurrence wins: the same material placed in two modules of a Leksjon
       // is one thing to point at, not two entries to choose between.
       if (!wanted(item) || byId.has(item.refId)) continue;
-      byId.set(item.refId, { id: item.refId, title: item.title ?? '', moduleTitle });
+      byId.set(item.refId, {
+        id: item.refId,
+        title: item.title ?? '',
+        moduleTitle,
+        ...(item.itemType === 'exercise' && { templateCode: item.templateCode ?? null }),
+      });
     }
   }
 
