@@ -84,13 +84,11 @@ export function MaterialExercisesCard({
         <ul className="flex flex-col gap-2">
           {linked.map((entry) => {
             const inCourse = known.get(entry.exerciseId);
-            const title = entry.title || inCourse?.title || t('elsewhere');
-            const details = [
-              typeOf(entry.templateCode ?? inCourse?.templateCode),
-              inCourse?.moduleTitle,
-            ]
-              .filter(Boolean)
-              .join(' · ');
+            const type = typeOf(entry.templateCode ?? inCourse?.templateCode);
+            // An exercise often has no title of its own; its type then names it.
+            const named = entry.title || inCourse?.title;
+            const title = named || (inCourse || type ? type : '') || t('elsewhere');
+            const details = [named ? type : null, inCourse?.moduleTitle].filter(Boolean).join(' · ');
             return (
               <li
                 key={entry.exerciseId}
