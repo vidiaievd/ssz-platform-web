@@ -66,6 +66,8 @@ vi.mock('@/features/content/api/use-exercise', () => ({
     refetch: vi.fn(),
   }),
 }));
+// Its own queries are covered by its own test.
+vi.mock('./related-material', () => ({ RelatedMaterial: () => null }));
 vi.mock('@/features/profile', () => ({ useMyStudentProfile: () => useMyStudentProfile() }));
 vi.mock('@/features/media', () => ({ useMediaAsset: (id?: string) => useMediaAsset(id) }));
 vi.mock('next-themes', () => ({ useTheme: () => ({ resolvedTheme: 'light', setTheme: vi.fn() }) }));

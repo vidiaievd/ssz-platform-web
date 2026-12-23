@@ -32,6 +32,7 @@ import { LiveLessonPage } from './live-lesson-page';
 import { ExercisePage } from './exercise-page';
 import { UnitEntryRedirect } from './unit-entry-redirect';
 import { PracticePage } from './practice-page';
+import { RelatedMaterial } from './related-material';
 import {
   buildItemHref,
   findNextUnit,
@@ -302,6 +303,15 @@ export function ReaderShell({
       />
     );
   }
+  // A recording and a video are texts an exercise may be written to, as a reading is.
+  const relatedKind =
+    practiceSection || !activeContentItem
+      ? null
+      : activeKind === 'grammar'
+        ? 'rule'
+        : activeKind === 'text' || activeKind === 'audio' || activeKind === 'video'
+          ? 'text'
+          : null;
   // Only prose is reader-adjustable: the other kinds are laid out around media
   // and cards, where width is a design decision rather than a reading-comfort one.
   //
@@ -386,7 +396,19 @@ export function ReaderShell({
                       className="mb-6"
                     />
                   )}
-                  <SchoolWritableProvider status={courseInfo.schoolStatus}>{content}</SchoolWritableProvider>
+                  <SchoolWritableProvider status={courseInfo.schoolStatus}>
+                    {content}
+                    {relatedKind && activeContentItem ? (
+                      <RelatedMaterial
+                        key={activeContentItem.contentId}
+                        kind={relatedKind}
+                        materialId={activeContentItem.contentId}
+                        contents={contents}
+                        courseId={courseId}
+                        unitId={unitId}
+                      />
+                    ) : null}
+                  </SchoolWritableProvider>
                 </div>
               </div>
               {footer && (

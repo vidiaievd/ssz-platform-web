@@ -537,6 +537,15 @@
     "unsupportedStages": {
       "title": "{count, plural, one {Ett spørsmål vises ikke her} other {# spørsmål vises ikke her}}",
       "body": "De er skrevet i et format denne leksjonen ennå ikke spiller. Resten av leksjonen fungerer som vanlig."
+    },
+    "related": {
+      "inThisText": "I denne teksten:",
+      "exercises": {
+        "text": "Oppgaver til denne teksten",
+        "rule": "Oppgaver til denne regelen"
+      },
+      "task": "Oppgave {n}",
+      "taskCount": "{n, plural, one {# oppgave} other {# oppgaver}}"
     }
   },
   "myWords": {
