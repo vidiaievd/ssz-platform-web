@@ -16,6 +16,10 @@ vi.mock('sonner', () => ({
 
 const { ExerciseTargetsPanel } = await import('./exercise-targets-panel');
 
+/** What the exercise is linked to; empty unless a test says otherwise. */
+let textLinks: { lessonId: string; title: string; kind: string }[] = [];
+let ruleLinks: { ruleId: string; title: string }[] = [];
+
 const TARGETS: ExerciseTargets = {
   exerciseId: 'ex-1',
   templateCode: 'word_bank_gap_fill',
@@ -113,6 +117,12 @@ function renderPanel(targets: ExerciseTargets = TARGETS, props: { level?: string
     if (href.startsWith('/api/content/grammar-catalog')) {
       return Promise.resolve(new Response(JSON.stringify(CATALOG), { status: 200 }));
     }
+    if (href.endsWith('/texts')) {
+      return Promise.resolve(new Response(JSON.stringify(textLinks), { status: 200 }));
+    }
+    if (href.endsWith('/grammar-rules')) {
+      return Promise.resolve(new Response(JSON.stringify(ruleLinks), { status: 200 }));
+    }
     // The rule pool, and the atoms of each rule in it.
     return Promise.resolve(new Response('[]', { status: 200 }));
   });
@@ -134,10 +144,34 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  textLinks = [];
+  ruleLinks = [];
   vi.clearAllMocks();
 });
 
+const NOTHING_ADDRESSED: ExerciseTargets = {
+  ...TARGETS,
+  items: [{ itemKey: null, label: null, targets: [] }],
+};
+
 describe('ExerciseTargetsPanel', () => {
+  /** A question about a text examines no rule, so no empty field asks to be filled. */
+  it('keeps grammar folded for an exercise written to a text', async () => {
+    textLinks = [{ lessonId: 'lesson-1', title: 'Butikken', kind: 'text' }];
+    const { user } = renderPanel(NOTHING_ADDRESSED);
+
+    await user.click(await screen.findByRole('button', { name: 'Also tests grammar?' }));
+
+    expect(await screen.findByText('The exercise as a whole')).toBeInTheDocument();
+  });
+
+  it('says that a rule learns nothing from an exercise with no atom', async () => {
+    ruleLinks = [{ ruleId: 'rule-1', title: 'Passiv' }];
+    renderPanel(NOTHING_ADDRESSED);
+
+    expect(await screen.findByText(/will not change what the learner knows/i)).toBeInTheDocument();
+  });
+
   /** The unaddressed gap is the one worth seeing — it is the work left to do. */
   it('lists every item, including the ones that say nothing about themselves', async () => {
     renderPanel();

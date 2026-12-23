@@ -1893,24 +1893,6 @@
       },
       "audioItemNoun": "sentences"
     },
-    "pool": {
-      "title": "What does this practise",
-      "lede": "Attach the exercise to a grammar rule and it comes back on its own through spaced repetition, for as long as the rule is being learnt. Unattached, it is asked once — where it sits in the lesson.",
-      "loading": "Looking…",
-      "loadFailed": "Could not load the rules this exercise is attached to.",
-      "none": "Not attached to a rule yet — this exercise is asked once, in its lesson.",
-      "noRules": "This Leksjon has no grammar rules to attach to yet.",
-      "noMatches": "No rule of this Leksjon matches — and the ones already attached are listed above.",
-      "searchLabel": "Find a rule of this Leksjon",
-      "searchPlaceholder": "Search the rules of this Leksjon…",
-      "weightLabel": "How often «{rule}» should pick this exercise",
-      "weight": {
-        "rare": "Rarely",
-        "normal": "Normally",
-        "often": "Often"
-      },
-      "detach": "Detach from «{rule}»"
-    },
     "queue": {
       "title": "The marking queue",
       "lede": "How a handed-in set will look on your side. Write the answers you expect and the same engine the server runs will place them.",
@@ -4546,7 +4528,9 @@
       "rule_candidate": "One atom of a rule this exercise practises — you choose."
     },
     "ruleAtoms": "Rules of this exercise",
-    "farAbove": "Usually introduced at {atomLevel}, well above this {level} material."
+    "farAbove": "Usually introduced at {atomLevel}, well above this {level} material.",
+    "askGrammar": "Also tests grammar?",
+    "noAtomHint": "What is examined is not said, so this will not change what the learner knows about the rule."
   },
   "atomCoverage": {
     "title": "What this teaches, against what it asks",
@@ -5562,5 +5546,25 @@
       "body": "New answers will count for this course atom again. What has already moved stays on the shared one.",
       "action": "Unlink"
     }
+  },
+  "links": {
+    "title": "What is this exercise for",
+    "lede": "A text it asks about, a rule it practises, both or neither. Neither link is required.",
+    "loading": "Loading…",
+    "loadFailed": "Could not load what this exercise is linked to.",
+    "saveFailed": "Could not save the link.",
+    "none": "Linked to nothing. You can add a link later.",
+    "text": "text",
+    "rule": "rule",
+    "add": "Link",
+    "nothingToAdd": "Nothing else in this Leksjon to link to.",
+    "detach": "Unlink «{title}»",
+    "weightLabel": "How often «{rule}» should pick this exercise",
+    "weight": {
+      "rare": "Rarely",
+      "normal": "Normally",
+      "often": "Often"
+    },
+    "ruleHint": "An exercise linked to a rule comes back on its own in spaced repetition while the rule is being learnt."
   }
 }

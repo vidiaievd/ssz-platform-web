@@ -1893,24 +1893,6 @@
       },
       "audioItemNoun": "setningene"
     },
-    "pool": {
-      "title": "Hva øver dette på",
-      "lede": "Knytt oppgaven til en grammatikkregel, så kommer den tilbake av seg selv gjennom repetisjon så lenge regelen læres. Uknyttet blir den spurt én gang — der den står i leksjonen.",
-      "loading": "Ser etter…",
-      "loadFailed": "Fikk ikke hentet reglene oppgaven er knyttet til.",
-      "none": "Ikke knyttet til en regel ennå — oppgaven spørres én gang, i leksjonen sin.",
-      "noRules": "Denne leksjonen har ingen grammatikkregler å knytte til ennå.",
-      "noMatches": "Ingen regel i denne leksjonen passer — de som alt er knyttet til, står over.",
-      "searchLabel": "Finn en regel i denne leksjonen",
-      "searchPlaceholder": "Søk i reglene i denne leksjonen…",
-      "weightLabel": "Hvor ofte «{rule}» skal velge denne oppgaven",
-      "weight": {
-        "rare": "Sjelden",
-        "normal": "Vanlig",
-        "often": "Ofte"
-      },
-      "detach": "Løsne fra «{rule}»"
-    },
     "queue": {
       "title": "Vurderingskø",
       "lede": "Slik ser en innlevering ut hos deg. Skriv svarene du venter deg, så plasserer den samme motoren som serveren kjører dem.",
@@ -4546,7 +4528,9 @@
       "rule_candidate": "Ett atom i en regel oppgaven øver på — du velger."
     },
     "ruleAtoms": "Regler i denne oppgaven",
-    "farAbove": "Innføres vanligvis på {atomLevel}, langt over materiale på {level}."
+    "farAbove": "Innføres vanligvis på {atomLevel}, langt over materiale på {level}.",
+    "askGrammar": "Tester den også grammatikk?",
+    "noAtomHint": "Det er ikke sagt hva som testes, så dette endrer ikke det eleven kan om regelen."
   },
   "atomCoverage": {
     "title": "Hva dette lærer bort, mot hva det spør om",
@@ -5562,5 +5546,25 @@
       "body": "Nye svar teller igjen for kursets atom. Det som er flyttet, blir på det felles.",
       "action": "Koble fra"
     }
+  },
+  "links": {
+    "title": "Hva er oppgaven til",
+    "lede": "En tekst den spør om, en regel den øver på, begge deler eller ingen av delene. Ingen kobling er påkrevd.",
+    "loading": "Laster…",
+    "loadFailed": "Kunne ikke hente koblingene til oppgaven.",
+    "saveFailed": "Kunne ikke lagre koblingen.",
+    "none": "Ikke koblet til noe. Du kan koble den senere.",
+    "text": "tekst",
+    "rule": "regel",
+    "add": "Koble til",
+    "nothingToAdd": "Ikke mer i denne leksjonen å koble til.",
+    "detach": "Koble fra «{title}»",
+    "weightLabel": "Hvor ofte «{rule}» skal velge denne oppgaven",
+    "weight": {
+      "rare": "Sjelden",
+      "normal": "Vanlig",
+      "often": "Ofte"
+    },
+    "ruleHint": "En oppgave koblet til en regel kommer tilbake av seg selv i repetisjonen så lenge regelen læres."
   }
 }

@@ -1,13 +1,21 @@
 import type { CurriculumTree, CurriculumTreeItemNode } from '@/features/content/types';
 
-/** A grammar rule an annotation in this Leksjon's texts may point at. */
-export interface LevelGrammarRule {
-  /** The rule's own id — what a grammar span stores as its `refId`. */
+import { getMaterialKind } from './material-kind';
+
+/** One material of this Leksjon an exercise or an annotation may point at. */
+export interface LevelMaterial {
+  /** The material's own id — not the container item's. */
   id: string;
   title: string;
-  /** The module holding it, shown when several modules of the Leksjon carry rules. */
+  /** The module holding it, shown when several modules of the Leksjon carry one. */
   moduleTitle: string | null;
 }
+
+/** A grammar rule an annotation in this Leksjon's texts may point at. */
+export type LevelGrammarRule = LevelMaterial;
+
+/** A text an exercise of this Leksjon may be written to — a reading, a recording or a video. */
+export type LevelText = LevelMaterial;
 
 /**
  * The grammar rules of the Leksjon a module belongs to.
@@ -28,14 +36,30 @@ export function collectLevelGrammarRules(
   tree: CurriculumTree,
   moduleContainerId: string,
 ): LevelGrammarRule[] {
-  const byId = new Map<string, LevelGrammarRule>();
+  return collectLevel(tree, moduleContainerId, (item) => item.itemType === 'grammar_rule');
+}
+
+/** The texts of the same Leksjon, scoped the same way. A live session is not a text. */
+export function collectLevelTexts(tree: CurriculumTree, moduleContainerId: string): LevelText[] {
+  return collectLevel(
+    tree,
+    moduleContainerId,
+    (item) => item.itemType === 'lesson' && getMaterialKind(item) !== 'live',
+  );
+}
+
+function collectLevel(
+  tree: CurriculumTree,
+  moduleContainerId: string,
+  wanted: (item: CurriculumTreeItemNode) => boolean,
+): LevelMaterial[] {
+  const byId = new Map<string, LevelMaterial>();
 
   function add(items: CurriculumTreeItemNode[], moduleTitle: string | null) {
     for (const item of items) {
-      if (item.itemType !== 'grammar_rule') continue;
-      // First occurrence wins: the same rule placed in two modules of a Leksjon
-      // is one rule to annotate against, not two entries to choose between.
-      if (byId.has(item.refId)) continue;
+      // First occurrence wins: the same material placed in two modules of a Leksjon
+      // is one thing to point at, not two entries to choose between.
+      if (!wanted(item) || byId.has(item.refId)) continue;
       byId.set(item.refId, { id: item.refId, title: item.title ?? '', moduleTitle });
     }
   }

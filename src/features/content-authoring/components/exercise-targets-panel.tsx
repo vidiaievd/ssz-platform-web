@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 
+import { useExerciseTexts } from '../api/use-exercise-links';
 import { useExerciseRuleLinks } from '../api/use-exercise-rule-pool';
 import {
   useAtomsOfRules,
@@ -66,7 +67,9 @@ export function ExerciseTargetsPanel({
   const { data: suggestions } = useTargetSuggestions(exerciseId);
   const { data: ruleLinks = [] } = useExerciseRuleLinks(exerciseId);
   const { atoms } = useAtomsOfRules(ruleLinks.map((link) => link.ruleId));
+  const { data: textLinks = [] } = useExerciseTexts(exerciseId);
   const save = useSetItemTargets(exerciseId);
+  const [asked, setAsked] = useState(false);
 
   /** The catalogue atom behind a target's id: a rule's atom's link, or the id itself. */
   const catalogKeyOf = (atomId: string) =>
@@ -83,6 +86,19 @@ export function ExerciseTargetsPanel({
   function suggestionsFor(itemKey: string | null): TargetSuggestion[] {
     const item = suggestions?.items.find((candidate) => candidate.itemKey === itemKey);
     return item?.suggestions ?? [];
+  }
+
+  const unaddressed = data?.items.every((item) => item.targets.length === 0) ?? false;
+  // A question about a text's content examines no rule, so no empty field invites one.
+  const collapsed = !asked && unaddressed && textLinks.length > 0 && ruleLinks.length === 0;
+
+  if (collapsed) {
+    return (
+      <Button type="button" size="sm" variant="ghost" onClick={() => setAsked(true)}>
+        <Crosshair className="mr-1.5 size-3.5" aria-hidden />
+        {t('askGrammar')}
+      </Button>
+    );
   }
 
   return (
@@ -284,6 +300,13 @@ export function ExerciseTargetsPanel({
               </div>
             );
           })}
+
+          {/* Advice only (step 42): neither saving nor publishing waits for it. */}
+          {ruleLinks.length > 0 && unaddressed && data.items.length > 0 ? (
+            <p className="text-xs text-muted-foreground" role="status">
+              {t('noAtomHint')}
+            </p>
+          ) : null}
 
           {data.items.length === 0 ? (
             <p className="rounded-lg border border-dashed border-border px-4 py-3 text-sm text-muted-foreground">

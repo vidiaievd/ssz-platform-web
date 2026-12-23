@@ -41,9 +41,14 @@ export function useAttachExerciseToRule(exerciseId: string) {
       // else. Refetching below reconciles it; failing would ask the author to fix nothing.
       if (!res.ok && res.status !== 409) throw new Error('Failed to add to the pool');
     },
-    onSettled: () => {
+    onSettled: (_data, _error, { ruleId }) => {
       void queryClient.invalidateQueries({
         queryKey: authoringKeys.exerciseRuleLinks(exerciseId),
+      });
+      void queryClient.invalidateQueries({ queryKey: authoringKeys.rulePool(ruleId) });
+      // What the suggester offers comes from the rules an exercise is linked to.
+      void queryClient.invalidateQueries({
+        queryKey: authoringKeys.exerciseTargetSuggestions(exerciseId),
       });
     },
   });
@@ -61,9 +66,14 @@ export function useSetRulePoolWeight(exerciseId: string) {
       });
       if (!res.ok) throw new Error('Failed to update the pool entry');
     },
-    onSettled: () => {
+    onSettled: (_data, _error, { ruleId }) => {
       void queryClient.invalidateQueries({
         queryKey: authoringKeys.exerciseRuleLinks(exerciseId),
+      });
+      void queryClient.invalidateQueries({ queryKey: authoringKeys.rulePool(ruleId) });
+      // What the suggester offers comes from the rules an exercise is linked to.
+      void queryClient.invalidateQueries({
+        queryKey: authoringKeys.exerciseTargetSuggestions(exerciseId),
       });
     },
   });
@@ -79,9 +89,14 @@ export function useDetachExerciseFromRule(exerciseId: string) {
       });
       if (!res.ok && res.status !== 404) throw new Error('Failed to remove from the pool');
     },
-    onSettled: () => {
+    onSettled: (_data, _error, { ruleId }) => {
       void queryClient.invalidateQueries({
         queryKey: authoringKeys.exerciseRuleLinks(exerciseId),
+      });
+      void queryClient.invalidateQueries({ queryKey: authoringKeys.rulePool(ruleId) });
+      // What the suggester offers comes from the rules an exercise is linked to.
+      void queryClient.invalidateQueries({
+        queryKey: authoringKeys.exerciseTargetSuggestions(exerciseId),
       });
     },
   });

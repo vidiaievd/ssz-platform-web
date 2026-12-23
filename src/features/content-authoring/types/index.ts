@@ -509,3 +509,37 @@ export interface TargetSuggestions {
   /** Rules this exercise practises that nobody has cut into atoms yet. */
   rulesWithoutAtoms: Array<{ ruleId: string; title: string }>;
 }
+
+/** A text an exercise is written to (plan 101, K1). */
+export interface ExerciseTextLink {
+  lessonId: string;
+  title: string;
+  kind: 'text' | 'video' | 'audio' | 'live';
+}
+
+/** An exercise written to a text, seen from the text. */
+export interface LessonExerciseLink {
+  exerciseId: string;
+  title: string | null;
+  templateCode: string;
+  difficultyLevel: string;
+}
+
+export interface RulePoolEntry {
+  id: string;
+  grammarRuleId: string;
+  exerciseId: string;
+  position: number;
+  weight: number;
+}
+
+/** One atom «grammar in this text» names: an author's note, not knowledge (Р14). */
+export interface GrammarExample {
+  atomId: string;
+  catalogAtomId: string | null;
+  title: string | null;
+  level: string | null;
+  broken: boolean;
+  rules: { ruleId: string; title: string }[];
+  places: { variantId: string; spanId: string; text: string }[];
+}

@@ -16,7 +16,10 @@ import { VocabularyEditorPane } from '@/features/content-authoring/components/vo
 import { GrammarEditorPane } from '@/features/content-authoring/components/grammar-editor-pane';
 import { ExerciseEditorPane } from '@/features/content-authoring/components/exercise-editor-pane';
 import { findItemWithModule } from '@/features/content-authoring/lib/find-tree-item';
-import { collectLevelGrammarRules } from '@/features/content-authoring/lib/level-grammar-rules';
+import {
+  collectLevelGrammarRules,
+  collectLevelTexts,
+} from '@/features/content-authoring/lib/level-grammar-rules';
 import { getMaterialKind } from '@/features/content-authoring/lib/material-kind';
 import { wsHref } from '@/features/workspaces/lib/href';
 import { NoAccess } from '@/features/content-authoring/components/no-access';
@@ -177,6 +180,7 @@ export default async function LessonEditorPage({
           isLive={item.isLive}
           container={moduleContainer}
           grammarRules={levelGrammarRules}
+          levelTexts={collectLevelTexts(tree, moduleContainerId)}
           reviewHref={wsHref(workspaceId, `review?course=${id}`)}
           publishSlot={publishSlot}
         />
