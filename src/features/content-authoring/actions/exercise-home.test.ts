@@ -33,7 +33,7 @@ beforeEach(() => {
 describe('settleNewExerciseAction', () => {
   it('reads the pool as a page, links the atom and places the row', async () => {
     serverFetch.mockImplementation(({ method }: { method?: string }) =>
-      Promise.resolve(method ? {} : { items: [{ exerciseId: 'ex-old' }], total: 1 }),
+      Promise.resolve(method ? {} : { items: [{ exerciseId: 'ex-old' }], totalPages: 1 }),
     );
 
     const result = await settleNewExerciseAction(

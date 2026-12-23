@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 
+import { readRulePool, type PoolPageEntry } from '@/lib/api/rule-pool';
 import { serverFetch } from '@/lib/api/server-fetcher';
 import { tryAction } from '@/lib/result';
 
@@ -50,18 +51,14 @@ export async function settleNewExerciseAction(
     }
 
     if (!keepPlace) {
-      type Entry = { exerciseId: string };
-      // The text's links come as a list, the rule's pool as a page.
+      // The text's links come as a list, the rule's pool in pages.
       const linked =
         home.kind === 'text'
-          ? await serverFetch<Entry[]>({ service: 'content', path: `/lessons/${home.id}/exercises` })
-          : (
-              await serverFetch<{ items: Entry[] }>({
-                service: 'content',
-                path: `/grammar-rules/${home.id}/pool`,
-                query: { limit: '500' },
-              })
-            ).items;
+          ? await serverFetch<PoolPageEntry[]>({
+              service: 'content',
+              path: `/lessons/${home.id}/exercises`,
+            })
+          : await readRulePool(home.id);
       const place = placeAfterHome(
         await listDraftItems(moduleContainerId),
         itemId,

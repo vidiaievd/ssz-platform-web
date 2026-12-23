@@ -1,23 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server';
 
+import { readRulePool } from '@/lib/api/rule-pool';
 import { serverFetch } from '@/lib/api/server-fetcher';
 import { AppError } from '@/lib/errors';
 
 // The exercise pool of one grammar rule: what the review queue draws on, and what an
 // author attaches an exercise to.
-export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export async function GET(_request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const query: Record<string, string> = {};
-  for (const [key, value] of request.nextUrl.searchParams.entries()) query[key] = value;
 
   try {
     // The service pages the pool; the editor shows a rule's exercises as one list.
-    const data = await serverFetch<{ items: unknown[] }>({
-      service: 'content',
-      path: `/grammar-rules/${id}/pool`,
-      query: { limit: '500', ...query },
-    });
-    return NextResponse.json(data.items);
+    return NextResponse.json(await readRulePool(id));
   } catch (e) {
     if (e instanceof AppError && e.code === 'not_found') {
       return NextResponse.json({ error: 'Not found' }, { status: 404 });
