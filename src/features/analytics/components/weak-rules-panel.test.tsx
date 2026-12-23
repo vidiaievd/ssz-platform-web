@@ -17,6 +17,7 @@ const answer = (over: Partial<WeakRules> = {}): WeakRules => ({
     {
       atomId: 'a1',
       title: 'V2 in main clauses',
+      courseTitle: 'V2 after an adverbial',
       ruleId: 'r1',
       flags: 3,
       learners: 2,
@@ -57,8 +58,9 @@ describe('WeakRulesPanel', () => {
 
     expect(await screen.findByText('V2 in main clauses')).toBeInTheDocument();
     expect(screen.getByText('A rule without a name')).toBeInTheDocument();
+    expect(screen.getByText('V2 after an adverbial')).toBeInTheDocument();
     expect(screen.getByText(/3 flags · 2 learners/)).toBeInTheDocument();
-    expect(fetchMock).toHaveBeenCalledWith('/api/x/weak-rules?window=30');
+    expect(fetchMock).toHaveBeenCalledWith('/api/x/weak-rules?window=30&locale=en');
   });
 
   it('re-asks when the window changes', async () => {
@@ -69,7 +71,7 @@ describe('WeakRulesPanel', () => {
 
     await userEvent.click(screen.getByRole('radio', { name: '7 days' }));
 
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledWith('/api/x/weak-rules?window=7'));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledWith('/api/x/weak-rules?window=7&locale=en'));
   });
 
   it('says «no signal», not «no weak rules», when empty', async () => {

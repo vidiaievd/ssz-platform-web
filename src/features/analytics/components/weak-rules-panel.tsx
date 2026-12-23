@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { useQuery } from '@tanstack/react-query';
 
 import { Card, CardBody } from '@/components/ui/card';
@@ -27,11 +27,12 @@ export interface WeakRulesPanelProps {
  */
 export function WeakRulesPanel({ endpoint, showLearners = false }: WeakRulesPanelProps) {
   const t = useTranslations('Analytics.weakRules');
+  const locale = useLocale();
   const [window, setWindow] = useState<WeakRulesWindow>('30');
   const { data, isPending, isError } = useQuery<WeakRules>({
-    queryKey: ['weak-rules', endpoint, window],
+    queryKey: ['weak-rules', endpoint, window, locale],
     queryFn: async () => {
-      const res = await fetch(`${endpoint}?window=${window}`);
+      const res = await fetch(`${endpoint}?window=${window}&locale=${locale}`);
       if (!res.ok) throw new Error('Failed to fetch weak rules');
       const body = (await res.json()) as WeakRules;
       // A body of another shape is a failure to read, not a list with nothing in it.
@@ -89,6 +90,11 @@ function Rules({ data, showLearners }: { data: WeakRules; showLearners: boolean 
           <li key={rule.atomId} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-2">
             <span className="min-w-0 flex-1 text-sm font-semibold text-(--ssz-text-primary)">
               {rule.title ?? t('unnamed')}
+              {rule.courseTitle && (
+                <span className="block text-xs font-normal text-(--ssz-text-muted)">
+                  {rule.courseTitle}
+                </span>
+              )}
             </span>
             <span className="text-xs text-(--ssz-text-secondary) tabular-nums">
               {t('flags', { count: rule.flags })}
