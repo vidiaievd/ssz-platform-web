@@ -5,6 +5,7 @@ export * from './use-container-coverage';
 export * from './use-course-dictionary';
 export * from './use-course-result';
 export * from './use-exercise-axes';
+export * from './use-exercise-links';
 export * from './use-authoring-grammar';
 export * from './use-authoring-lessons';
 export * from './use-authoring-sections';

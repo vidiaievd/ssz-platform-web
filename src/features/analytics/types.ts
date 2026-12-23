@@ -163,6 +163,8 @@ export interface ModalityGapRow {
   atomId: string;
   /** `null` when content-service could not be asked; the finding still stands. */
   title: string | null;
+  /** For a catalogue atom in a chosen course: how that course words it (platform plan 101). */
+  courseTitle?: string | null;
   track: string | null;
   parentId: string | null;
   verdict: GapVerdict;
@@ -220,6 +222,8 @@ export interface WeakRule {
   atomId: string;
   /** `null` when content-service could not name the atom just now — the row stays. */
   title: string | null;
+  /** For a catalogue atom in a chosen course: how that course words it (platform plan 101). */
+  courseTitle?: string | null;
   ruleId: string | null;
   /** Signals in the window: one per learner, exercise, day and source. */
   flags: number;

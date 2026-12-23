@@ -1,10 +1,20 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
-import { ArrowDown, ArrowUp, Check, Pencil, Plus, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, BookOpen, Check, Link2, Pencil, Plus, Unlink, X } from 'lucide-react';
 
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import { Field, Input, Textarea } from '@/components/ui/input';
 import { Segmented } from '@/components/ui/segmented';
@@ -19,6 +29,7 @@ import type { AtomTrack, GrammarRule, GrammarRuleAtom } from '@/features/content
 
 import {
   AtomKeyTakenError,
+  AtomLinkedError,
   useCreateGrammarAtom,
   useDeleteGrammarAtom,
   useGrammarAtoms,
@@ -26,7 +37,14 @@ import {
   useReorderGrammarAtoms,
   useUpdateGrammarAtom,
 } from '../api/use-grammar-atoms';
+import {
+  useAddCatalogAtom,
+  useGrammarCatalog,
+  useSetCatalogLink,
+} from '../api/use-grammar-catalog';
+import { catalogAtomsById } from '../lib/grammar-catalog';
 import { EditorCard } from './editor-card';
+import { GrammarCatalogPicker } from './grammar-catalog-picker';
 
 /** `Definite plural (-ene)` → `definite-plural-ene`, the shape the backend accepts. */
 export function slugify(title: string): string {
@@ -47,6 +65,12 @@ export interface GrammarAtomsPanelProps {
   ruleId: string;
   /** The other grammar rules of this course — where an atom can be moved to. */
   otherRules: GrammarRule[];
+  /** The language the rule teaches — whose catalogue is offered. */
+  language?: string;
+  /** The level of the material, so higher atoms are folded away. */
+  level?: string;
+  /** What the editor around the panel knows about one atom — how often it is examined. */
+  atomExtra?: (atom: GrammarRuleAtom) => ReactNode;
 }
 
 /**
@@ -60,7 +84,13 @@ export interface GrammarAtomsPanelProps {
  * The lede carries the cutting criterion rather than leaving it in the plan: an author
  * cutting for the first time is the person who most needs it, and they are here, now.
  */
-export function GrammarAtomsPanel({ ruleId, otherRules }: GrammarAtomsPanelProps) {
+export function GrammarAtomsPanel({
+  ruleId,
+  otherRules,
+  language = '',
+  level,
+  atomExtra,
+}: GrammarAtomsPanelProps) {
   const t = useTranslations('Authoring');
 
   const { data: atoms = [], isLoading, isError } = useGrammarAtoms(ruleId);
@@ -72,9 +102,29 @@ export function GrammarAtomsPanel({ ruleId, otherRules }: GrammarAtomsPanelProps
 
   const [adding, setAdding] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [picking, setPicking] = useState(false);
+  const [linkingId, setLinkingId] = useState<string | null>(null);
+  /** A link or unlink waiting for the author to confirm it. */
+  const [pending, setPending] = useState<{ atomId: string; catalogAtomId: string | null } | null>(
+    null,
+  );
+
+  const catalog = useGrammarCatalog(language);
+  const catalogById = catalogAtomsById(catalog.data);
+  const hasCatalog = catalogById.size > 0;
+  const addFromCatalog = useAddCatalogAtom(ruleId);
+  const setLink = useSetCatalogLink(ruleId);
+  // One catalogue atom twice in a rule would be two atoms for one fact.
+  const linked = new Set(atoms.flatMap((atom) => atom.catalogAtomId ?? []));
 
   function reportError(e: unknown) {
-    toast.error(e instanceof AtomKeyTakenError ? t('atoms.keyTaken') : t('atoms.saveFailed'));
+    toast.error(
+      e instanceof AtomKeyTakenError
+        ? t('atoms.keyTaken')
+        : e instanceof AtomLinkedError
+          ? t('catalog.linkedNoLexis')
+          : t('atoms.saveFailed'),
+    );
   }
 
   function moveBy(index: number, delta: number) {
@@ -95,10 +145,35 @@ export function GrammarAtomsPanel({ ruleId, otherRules }: GrammarAtomsPanelProps
     <EditorCard
       title={t('atoms.title')}
       right={
-        <Button variant="ghost" size="sm" type="button" onClick={() => setAdding((v) => !v)}>
-          <Plus className="mr-1.5 h-4 w-4" />
-          {t('atoms.add')}
-        </Button>
+        <span className="flex flex-wrap items-center gap-1">
+          {hasCatalog ? (
+            <Button
+              variant="ghost"
+              size="sm"
+              type="button"
+              aria-expanded={picking}
+              onClick={() => {
+                setAdding(false);
+                setPicking((v) => !v);
+              }}
+            >
+              <BookOpen className="mr-1.5 h-4 w-4" />
+              {t('catalog.addFrom')}
+            </Button>
+          ) : null}
+          <Button
+            variant="ghost"
+            size="sm"
+            type="button"
+            onClick={() => {
+              setPicking(false);
+              setAdding((v) => !v);
+            }}
+          >
+            <Plus className="mr-1.5 h-4 w-4" />
+            {hasCatalog ? t('catalog.addOwn') : t('atoms.add')}
+          </Button>
+        </span>
       }
     >
       <p className="mb-3 text-xs text-muted-foreground">{t('atoms.lede')}</p>
@@ -146,7 +221,7 @@ export function GrammarAtomsPanel({ ruleId, otherRules }: GrammarAtomsPanelProps
             ) : (
               <li
                 key={atom.id}
-                className="flex items-start gap-3 rounded-lg border border-border bg-surface p-3"
+                className="flex flex-wrap items-start gap-3 rounded-lg border border-border bg-surface p-3"
               >
                 <span className="min-w-40 flex-1">
                   <span className="flex flex-wrap items-center gap-2">
@@ -155,6 +230,19 @@ export function GrammarAtomsPanel({ ruleId, otherRules }: GrammarAtomsPanelProps
                       {t(`atoms.track.${atom.track}` as 'atoms.track.grammar')}
                     </span>
                   </span>
+                  {atom.catalogAtomId ? (
+                    <span className="mt-0.5 block text-xs">
+                      {t('catalog.linkedTo', {
+                        atom: catalogById.get(atom.catalogAtomId)?.title ?? atom.catalogAtomId,
+                      })}
+                      {catalogById.get(atom.catalogAtomId) ? (
+                        <span className="text-muted-foreground">
+                          {' · '}
+                          {catalogById.get(atom.catalogAtomId)?.level}
+                        </span>
+                      ) : null}
+                    </span>
+                  ) : null}
                   <span className="mt-0.5 block font-mono text-xs text-muted-foreground">
                     {atom.key}
                   </span>
@@ -165,7 +253,26 @@ export function GrammarAtomsPanel({ ruleId, otherRules }: GrammarAtomsPanelProps
                   ) : null}
                 </span>
 
+                {atomExtra?.(atom)}
+
                 <span className="flex items-center gap-1">
+                  {atom.catalogAtomId ? (
+                    <IconButton
+                      label={t('catalog.unlink', { atom: atom.title })}
+                      disabled={setLink.isPending}
+                      onClick={() => setPending({ atomId: atom.id, catalogAtomId: null })}
+                    >
+                      <Unlink className="size-3.5" aria-hidden />
+                    </IconButton>
+                  ) : hasCatalog && atom.track === 'grammar' ? (
+                    <IconButton
+                      label={t('catalog.link', { atom: atom.title })}
+                      disabled={setLink.isPending}
+                      onClick={() => setLinkingId((id) => (id === atom.id ? null : atom.id))}
+                    >
+                      <Link2 className="size-3.5" aria-hidden />
+                    </IconButton>
+                  ) : null}
                   <IconButton
                     label={t('atoms.moveUp', { atom: atom.title })}
                     disabled={index === 0 || reorder.isPending}
@@ -202,11 +309,73 @@ export function GrammarAtomsPanel({ ruleId, otherRules }: GrammarAtomsPanelProps
                     <X className="size-3.5" aria-hidden />
                   </IconButton>
                 </span>
+
+                {linkingId === atom.id ? (
+                  <div className="w-full">
+                    <GrammarCatalogPicker
+                      catalog={catalog.data}
+                      materialLevel={level}
+                      excluded={linked}
+                      onPick={(picked) => {
+                        setLinkingId(null);
+                        setPending({ atomId: atom.id, catalogAtomId: picked.atomId });
+                      }}
+                    />
+                  </div>
+                ) : null}
               </li>
             ),
           )}
         </ul>
       )}
+
+      {picking ? (
+        <div className="mt-2">
+          <GrammarCatalogPicker
+            catalog={catalog.data}
+            materialLevel={level}
+            excluded={linked}
+            disabled={addFromCatalog.isPending}
+            onPick={(picked) =>
+              addFromCatalog.mutate(picked, {
+                onSuccess: () => setPicking(false),
+                onError: reportError,
+              })
+            }
+          />
+        </div>
+      ) : null}
+
+      <AlertDialog open={pending !== null} onOpenChange={(open) => !open && setPending(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>
+              {pending?.catalogAtomId
+                ? t('catalog.confirmLink.title', {
+                    atom: catalogById.get(pending.catalogAtomId)?.title ?? pending.catalogAtomId,
+                  })
+                : t('catalog.confirmUnlink.title')}
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              {pending?.catalogAtomId
+                ? t('catalog.confirmLink.body')
+                : t('catalog.confirmUnlink.body')}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t('atoms.cancel')}</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => {
+                if (pending) setLink.mutate(pending, { onError: reportError });
+              }}
+            >
+              {pending?.catalogAtomId
+                ? t('catalog.confirmLink.action')
+                : t('catalog.confirmUnlink.action')}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       {adding ? (
         <div className="mt-2">

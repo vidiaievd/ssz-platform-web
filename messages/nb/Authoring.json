@@ -338,7 +338,27 @@
     "examplePlaceholder": "f.eks. Jeg spiser et eple.",
     "addExample": "Legg til eksempel",
     "removeExample": "Fjern eksempel",
-    "saveSuccess": "Regel lagret."
+    "saveSuccess": "Regel lagret.",
+    "topic": "Tema",
+    "topicHint": "Foreslått ut fra det første atomet fra katalogen.",
+    "langLocked": "Settes når forklaringen lagres første gang.",
+    "topics": {
+      "verbs": "Verb",
+      "nouns": "Substantiv",
+      "adjectives": "Adjektiv",
+      "adverbs": "Adverb",
+      "pronouns": "Pronomen",
+      "articles": "Artikler",
+      "prepositions": "Preposisjoner",
+      "conjunctions": "Konjunksjoner",
+      "word_order": "Ordstilling",
+      "tenses": "Tider",
+      "cases": "Kasus",
+      "mood": "Modus",
+      "voice": "Diatese",
+      "numerals": "Tallord",
+      "other": "Annet"
+    }
   },
   "sharing": {
     "collaborators": "Samarbeidspartnere",
@@ -650,7 +670,17 @@
     "inflectionTableInstructions": "Fyll ut bøyingen.",
     "groupMaterial": "Lesing og ordforråd",
     "groupExercises": "Øvelser",
-    "intoSection": "Det nye materialet havner i «{section}»."
+    "intoSection": "Det nye materialet havner i «{section}».",
+    "titleFor": {
+      "text": "Oppgave til denne teksten",
+      "rule": "Oppgave til denne regelen"
+    },
+    "homeQuestion": "Hva er oppgaven til",
+    "homeChoice": {
+      "text": "Teksten «{title}»",
+      "rule": "Regelen «{title}»"
+    },
+    "homeNone": "Ingenting"
   },
   "editor": {
     "backToCourse": "Tilbake til kurset",
@@ -1892,24 +1922,6 @@
         "never": "Fasiten blir mellom deg og de andre lærerne."
       },
       "audioItemNoun": "setningene"
-    },
-    "pool": {
-      "title": "Hva øver dette på",
-      "lede": "Knytt oppgaven til en grammatikkregel, så kommer den tilbake av seg selv gjennom repetisjon så lenge regelen læres. Uknyttet blir den spurt én gang — der den står i leksjonen.",
-      "loading": "Ser etter…",
-      "loadFailed": "Fikk ikke hentet reglene oppgaven er knyttet til.",
-      "none": "Ikke knyttet til en regel ennå — oppgaven spørres én gang, i leksjonen sin.",
-      "noRules": "Denne leksjonen har ingen grammatikkregler å knytte til ennå.",
-      "noMatches": "Ingen regel i denne leksjonen passer — de som alt er knyttet til, står over.",
-      "searchLabel": "Finn en regel i denne leksjonen",
-      "searchPlaceholder": "Søk i reglene i denne leksjonen…",
-      "weightLabel": "Hvor ofte «{rule}» skal velge denne oppgaven",
-      "weight": {
-        "rare": "Sjelden",
-        "normal": "Vanlig",
-        "often": "Ofte"
-      },
-      "detach": "Løsne fra «{rule}»"
     },
     "queue": {
       "title": "Vurderingskø",
@@ -4515,7 +4527,10 @@
       "target": "Regelen det flyttes til",
       "keyPlaceholder": "Ny nøkkel, hvis opptatt",
       "action": "Flytt"
-    }
+    },
+    "examinedBy": "{count, plural, one {# oppgave} other {# oppgaver}}",
+    "notExamined": "testes ikke",
+    "newExercise": "Oppgave"
   },
   "targets": {
     "title": "Hva hver del av oppgaven handler om",
@@ -4544,7 +4559,11 @@
       "word_inflected": "Hullet svarer med en form av dette ordet.",
       "rule_single_atom": "Det eneste atomet i en regel oppgaven øver på.",
       "rule_candidate": "Ett atom i en regel oppgaven øver på — du velger."
-    }
+    },
+    "ruleAtoms": "Regler i denne oppgaven",
+    "farAbove": "Innføres vanligvis på {atomLevel}, langt over materiale på {level}.",
+    "askGrammar": "Tester den også grammatikk?",
+    "noAtomHint": "Det er ikke sagt hva som testes, så dette endrer ikke det eleven kan om regelen."
   },
   "atomCoverage": {
     "title": "Hva dette lærer bort, mot hva det spør om",
@@ -5536,5 +5555,81 @@
     "failed": "Kunne ikke laste — prøv igjen",
     "unresolved": "Ikke i ordboka (vises uten trykk hvis du ikke markerer dem): {words}",
     "appliesNow": "Merkene gjelder så snart de er lagret — leksjonsteksten har ikke versjoner."
+  },
+  "catalog": {
+    "addFrom": "Legg til fra katalogen",
+    "addOwn": "Eget atom",
+    "heading": "Katalog",
+    "search": "Søk etter atomer",
+    "nothing": "Fant ingenting.",
+    "loadFailed": "Kunne ikke laste katalogen.",
+    "onlyAbove": "Ingen treff på {level} eller lavere — det finnes treff høyere opp.",
+    "showAbove": "Vis over {level}",
+    "hideAbove": "Skjul over {level}",
+    "linkedTo": "Katalog: {atom}",
+    "link": "Koble «{atom}» til katalogen",
+    "unlink": "Koble «{atom}» fra katalogen",
+    "linkedNoLexis": "Et atom som er koblet til katalogen, blir i grammatikksporet. Koble det fra først.",
+    "confirmLink": {
+      "title": "Koble til «{atom}»?",
+      "body": "Det elevene allerede kan om dette atomet, flyttes til det felles. Flyttingen kan ikke angres.",
+      "action": "Koble til"
+    },
+    "confirmUnlink": {
+      "title": "Koble fra katalogen?",
+      "body": "Nye svar teller igjen for kursets atom. Det som er flyttet, blir på det felles.",
+      "action": "Koble fra"
+    }
+  },
+  "links": {
+    "title": "Hva er oppgaven til",
+    "lede": "En tekst den spør om, en regel den øver på, begge deler eller ingen av delene. Ingen kobling er påkrevd.",
+    "loading": "Laster…",
+    "loadFailed": "Kunne ikke hente koblingene til oppgaven.",
+    "saveFailed": "Kunne ikke lagre koblingen.",
+    "none": "Ikke koblet til noe. Du kan koble den senere.",
+    "text": "tekst",
+    "rule": "regel",
+    "add": "Koble til",
+    "nothingToAdd": "Ikke mer i denne leksjonen å koble til.",
+    "detach": "Koble fra «{title}»",
+    "weightLabel": "Hvor ofte «{rule}» skal velge denne oppgaven",
+    "weight": {
+      "rare": "Sjelden",
+      "normal": "Vanlig",
+      "often": "Ofte"
+    },
+    "ruleHint": "En oppgave koblet til en regel kommer tilbake av seg selv i repetisjonen så lenge regelen læres."
+  },
+  "materialExercises": {
+    "title": {
+      "text": "Oppgaver til denne teksten",
+      "rule": "Oppgaver til denne regelen"
+    },
+    "create": {
+      "text": "Oppgave til denne teksten",
+      "rule": "Oppgave til denne regelen"
+    },
+    "linkExisting": "Koble til en ferdig",
+    "none": "Ingen oppgaver ennå.",
+    "elsewhere": "En oppgave utenfor dette kurset",
+    "loadFailed": "Kunne ikke hente oppgavene.",
+    "saveFailed": "Kunne ikke lagre koblingen.",
+    "detach": "Koble fra «{title}»",
+    "noAtom": "ingen atom angitt",
+    "saveFirst": "Lagre endringene først"
+  },
+  "textGrammar": {
+    "title": "Grammatikk i teksten",
+    "lede": "Merk det teksten skal vise ved siden av regelen. Å lese et eksempel er ikke å kunne det: ingenting vurderes.",
+    "count": "{count} av {max}",
+    "add": "Legg til",
+    "ruleAtoms": "Regler i denne leksjonen",
+    "nothingToAdd": "Ingen atomer i reglene og ingen katalog for dette språket.",
+    "places": "Steder: {list}",
+    "removedAtom": "Fjernet atom",
+    "remove": "Fjern «{title}»",
+    "loadFailed": "Kunne ikke hente grammatikken i teksten.",
+    "saveFailed": "Kunne ikke lagre grammatikken i teksten."
   }
 }

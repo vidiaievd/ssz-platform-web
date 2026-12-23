@@ -6,6 +6,8 @@ import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 import { enMessages } from '@/lib/i18n/messages';
 import type { Container } from '@/features/content/types';
 
+// Creating an exercise is the picker's own business, and it reaches server actions.
+vi.mock('./new-exercise-button', () => ({ NewExerciseButton: () => null }));
 vi.mock('../actions/lesson', () => ({ updateLessonAction: vi.fn() }));
 vi.mock('../api/use-authoring-lessons', async () => {
   const actual = await vi.importActual<typeof import('../api/use-authoring-lessons')>(

@@ -33,11 +33,13 @@ export async function GET(req: NextRequest, { params }: Params) {
     if (!teaches) return NextResponse.json({ error: 'Group not found' }, { status: 404 });
   }
 
-  const window = req.nextUrl.searchParams.get('window') ?? '30';
+  const query = new URLSearchParams({ window: req.nextUrl.searchParams.get('window') ?? '30' });
+  const locale = req.nextUrl.searchParams.get('locale');
+  if (locale) query.set('locale', locale);
   try {
     const data = await serverFetch({
       service: 'analytics',
-      path: `/analytics/groups/${groupId}/weak-rules?window=${encodeURIComponent(window)}`,
+      path: `/analytics/groups/${groupId}/weak-rules?${query.toString()}`,
     });
     return NextResponse.json(data);
   } catch (e) {

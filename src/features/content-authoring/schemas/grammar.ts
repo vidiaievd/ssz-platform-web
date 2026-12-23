@@ -1,7 +1,28 @@
 import { z } from 'zod';
 
+/** The rule topics content-service accepts. */
+export const GRAMMAR_TOPICS = [
+  'verbs',
+  'nouns',
+  'adjectives',
+  'adverbs',
+  'pronouns',
+  'articles',
+  'prepositions',
+  'conjunctions',
+  'word_order',
+  'tenses',
+  'cases',
+  'mood',
+  'voice',
+  'numerals',
+  'other',
+] as const;
+export type GrammarRuleTopic = (typeof GRAMMAR_TOPICS)[number];
+
 export const grammarRuleFormSchema = z.object({
   title: z.string().min(1).max(200),
+  topic: z.enum(GRAMMAR_TOPICS).optional(),
 });
 export type GrammarRuleFormValues = z.infer<typeof grammarRuleFormSchema>;
 

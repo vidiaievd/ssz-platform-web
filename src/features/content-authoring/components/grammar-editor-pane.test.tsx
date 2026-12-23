@@ -1,4 +1,4 @@
-import { render, screen, fireEvent, act } from '@testing-library/react';
+import { render, screen, fireEvent, act, cleanup } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
@@ -6,12 +6,15 @@ import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 import { enMessages } from '@/lib/i18n/messages';
 import type { Container } from '@/features/content/types';
 
+// Creating an exercise is the picker's own business, and it reaches server actions.
+vi.mock('./new-exercise-button', () => ({ NewExerciseButton: () => null }));
 vi.mock('../actions/grammar', () => ({
   updateGrammarRuleAction: vi.fn(),
   saveGrammarExplanationAction: vi.fn(),
 }));
 vi.mock('../api/use-authoring-grammar', () => ({
   useAuthoringGrammarExplanations: vi.fn(),
+  useAuthoringGrammarRule: () => ({ data: undefined }),
   // The pane reads the course's other rules to offer them as somewhere to move an atom.
   useAuthoringGrammarRules: () => ({ data: [] }),
 }));
@@ -29,6 +32,24 @@ vi.mock('@/lib/i18n/navigation', () => ({
     </a>
   ),
 }));
+
+const examination = vi.hoisted(() => ({ atoms: [] as { catalogAtomId: string }[] }));
+vi.mock('../api/use-rule-examination', () => ({
+  useRuleExamination: () => ({
+    atoms: examination.atoms,
+    countOf: () => 0,
+    counted: false,
+    pool: { data: [] },
+    byExercise: new Map(),
+  }),
+}));
+vi.mock('../api/use-grammar-catalog', () => ({
+  useGrammarCatalog: () => ({
+    data: { topics: [{ category: 'VERBS', atoms: [{ atomId: 'nb:passive.s-form' }] }] },
+  }),
+}));
+// The atoms have their own tests; here only the topic above them matters.
+vi.mock('./grammar-atoms-panel', () => ({ GrammarAtomsPanel: () => null }));
 
 const { GrammarEditorPane } = await import('./grammar-editor-pane');
 const { updateGrammarRuleAction, saveGrammarExplanationAction } =
@@ -124,4 +145,17 @@ describe('GrammarEditorPane', () => {
       title: 'Present tense',
     });
   });
+
+  it('says the topic is suggested only when a catalogue atom suggested it', () => {
+    const hint = enMessages.Authoring.grammar.topicHint;
+    renderPane();
+    expect(screen.queryByText(hint)).not.toBeInTheDocument();
+
+    cleanup();
+    examination.atoms = [{ catalogAtomId: 'nb:passive.s-form' }];
+    renderPane();
+    expect(screen.getByText(hint)).toBeInTheDocument();
+    examination.atoms = [];
+  });
 });
+

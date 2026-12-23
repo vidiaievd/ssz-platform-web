@@ -49,6 +49,7 @@ import { wsHref } from '@/features/workspaces/lib/href';
 
 import type { CurriculumTreeSelection, RecipeIssue } from '../types';
 import { getMaterialKind } from '../lib/material-kind';
+import { exerciseHomesOf } from '../lib/exercise-homes-of';
 import { BlockTypeIcon } from './block-type-icon';
 import {
   isFiltering,
@@ -527,6 +528,7 @@ function BlockRow({
   onSelect,
   workspaceId,
   courseContainerId,
+  linkContainerId = courseContainerId,
   rename,
   check,
   drag,
@@ -540,6 +542,11 @@ function BlockRow({
   onSelect: (selection: CurriculumTreeSelection) => void;
   workspaceId: string;
   courseContainerId: string;
+  /**
+   * The container the editor opens under. A module's rows open under the course: the
+   * editor reads the grammar rules of the whole level from the tree it is opened in.
+   */
+  linkContainerId?: string;
   rename: RenameControls;
   check: CheckControls;
   /**
@@ -667,7 +674,7 @@ function BlockRow({
       <span className="flex-1" />
       <RowTools visible={selected}>
         <Link
-          href={wsHref(workspaceId, `content/${courseContainerId}/lessons/${item.id}`)}
+          href={wsHref(workspaceId, `content/${linkContainerId}/lessons/${item.id}`)}
           aria-label={t('structure.openLessonEditor')}
           onClick={(e) => e.stopPropagation()}
           className={TOOL_BUTTON}
@@ -708,8 +715,11 @@ function ModuleCard({
   courseModules,
   onDuplicate,
   onMoveToModule,
+  rootContainerId,
 }: {
   module: CurriculumTreeModuleNode;
+  /** The container being edited — the course, under which material opens. */
+  rootContainerId: string;
   /** Moves a block of this module into another one (plan 39, B3). Owned by the tree, which keeps the undo. */
   onMoveToModule: (
     item: CurriculumTreeItemNode,
@@ -848,6 +858,7 @@ function ModuleCard({
                 onSelect={onSelect}
                 workspaceId={workspaceId}
                 courseContainerId={mod.containerId}
+                linkContainerId={rootContainerId}
                 rename={rename}
                 check={check}
                 drag={{ type: 'block', itemId: item.id, moduleContainerId: mod.containerId }}
@@ -857,7 +868,7 @@ function ModuleCard({
                     kind="item"
                     nodeTitle={item.title ?? ''}
                     onRename={isRenamableItem(item) ? () => rename.begin(item.id) : undefined}
-                    editorHref={wsHref(workspaceId, `content/${mod.containerId}/lessons/${item.id}`)}
+                    editorHref={wsHref(workspaceId, `content/${rootContainerId}/lessons/${item.id}`)}
                     canMoveUp={index > 0}
                     canMoveDown={index < siblings.length - 1}
                     onMoveUp={() => onNudge(item.id, -1)}
@@ -1079,6 +1090,7 @@ function ModuleCard({
         difficultyLevel={difficultyLevel}
         visibility={visibility}
         ownerSchoolId={ownerSchoolId}
+        homeChoices={exerciseHomesOf(allItems)}
         onCreated={(itemId) => {
           setAddLessonIn(undefined);
           onChanged(itemId);
@@ -1853,7 +1865,7 @@ export function CurriculumTree({
       if (!found) return;
       event.preventDefault();
       router.push(
-        wsHref(workspaceId, `content/${found.moduleContainerId}/lessons/${found.item.id}`),
+        wsHref(workspaceId, `content/${courseContainerId}/lessons/${found.item.id}`),
       );
     }
   }
@@ -2155,6 +2167,7 @@ export function CurriculumTree({
 
                   {level.modules.map((mod, mi) => (
                     <ModuleCard
+                      rootContainerId={courseContainerId}
                       key={mod.id}
                       module={withPreview(mod)}
                       code={moduleCode(levelIndex, mi)}
@@ -2323,6 +2336,10 @@ export function CurriculumTree({
             difficultyLevel={difficultyLevel}
             visibility={visibility}
             ownerSchoolId={ownerSchoolId}
+            homeChoices={exerciseHomesOf([
+              ...tree.levels.flatMap((level) => level.items),
+              ...tree.ungroupedItems,
+            ])}
             onCreated={(itemId) => {
               setAddOwnLessonIn(null);
               onChanged(itemId);

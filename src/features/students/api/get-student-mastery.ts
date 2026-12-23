@@ -65,6 +65,7 @@ export async function getStudentMastery({
   schoolId,
   studentId,
   groupIds,
+  locale,
 }: {
   schoolId: string;
   studentId: string;
@@ -77,6 +78,8 @@ export async function getStudentMastery({
    * has been measured all term.
    */
   groupIds: readonly string[];
+  /** Interface language: the platform's grammar atoms are named in it. */
+  locale?: string;
 }): Promise<StudentMastery> {
   const { groupId, courseId } = await pickGroup(schoolId, groupIds);
 
@@ -109,7 +112,7 @@ export async function getStudentMastery({
       serverFetch<ModalityGap>({
         service: 'analytics',
         path: `/analytics/students/${studentId}/modality-gap`,
-        query: { courseId: courseId ?? undefined },
+        query: { courseId: courseId ?? undefined, locale },
       }),
     ),
   ]);

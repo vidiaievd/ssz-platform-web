@@ -14,13 +14,11 @@ import {
   type Translate,
 } from '@/lib/shared-kernel/translate';
 
-import type { LevelGrammarRule } from '@/features/content-authoring/lib/level-grammar-rules';
 import type { AudioDraft } from '@/lib/shared-kernel/audio';
 
 import { AudioRulesCard, AudioTranscriptCard } from '../audio';
 
 import { QueuePreview } from './queue-preview';
-import { RulePoolPanel } from './rule-pool-panel';
 import { ToggleRow } from '../toggle-row';
 
 /** Self-checks the student may spend before handing in — `flow.selfCheck` is 0–5. */
@@ -38,12 +36,6 @@ export interface StepFlowProps {
   /** The listening layer, held beside the document by the builder (plan 56 phase 6). */
   audio: AudioDraft;
   onAudioChange: (next: AudioDraft) => void;
-  /**
-   * The rules of this Leksjon, for the pool panel. Absent where the builder is mounted
-   * without a curriculum around it — the panel is then left out rather than shown empty,
-   * because an empty search is indistinguishable from a course with no grammar in it.
-   */
-  grammarRules?: LevelGrammarRule[];
 }
 
 /**
@@ -60,7 +52,6 @@ export interface StepFlowProps {
 export function StepFlow({
   exercise,
   onChange,
-  grammarRules,
   audio,
   onAudioChange,
 }: StepFlowProps) {
@@ -273,10 +264,6 @@ export function StepFlow({
           )}
         </Explain>
       </section>
-
-      {grammarRules !== undefined && (
-        <RulePoolPanel exerciseId={exercise.id} rules={grammarRules} />
-      )}
 
       <QueuePreview exercise={exercise} />
     </div>

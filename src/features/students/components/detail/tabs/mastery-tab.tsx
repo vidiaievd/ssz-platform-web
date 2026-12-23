@@ -1,4 +1,4 @@
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 
 import {
   MasteryCell,
@@ -94,6 +94,7 @@ export async function MasteryTab({
     schoolId,
     studentId,
     groupIds: groups.map((group) => group.id),
+    locale: await getLocale(),
   });
 
   const skill = (value: string) => tm(`skill.${value}` as 'skill.reading');
@@ -454,6 +455,10 @@ function GapRow({ row, t }: { row: ModalityGapRow; t: Translate }) {
           </span>
         )}
       </div>
+
+      {row.courseTitle && (
+        <p className="mb-1.5 text-xs text-(--ssz-text-secondary)">{row.courseTitle}</p>
+      )}
 
       <div className="mb-1.5 flex flex-wrap gap-3.5 text-[11.5px] text-(--ssz-text-muted)">
         {GAP_MODALITIES.filter((modality) => modality !== 'unknown').map((modality) => {

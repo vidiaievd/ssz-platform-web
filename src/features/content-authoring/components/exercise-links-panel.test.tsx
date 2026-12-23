@@ -7,12 +7,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { enMessages } from '@/lib/i18n/messages';
 import type { ExerciseRuleLink } from '@/features/content/types';
 
-import { RulePoolPanel } from './rule-pool-panel';
+import { ExerciseLinksPanel } from './exercise-links-panel';
 
 const RULES = [
   { id: 'rule-1', title: 'Perfektum', moduleTitle: 'Grammatikk' },
   { id: 'rule-2', title: 'Leddstilling', moduleTitle: 'Grammatikk' },
 ];
+
+const TEXTS = [{ id: 'lesson-1', title: 'Butikken', moduleTitle: 'Lesetekst' }];
 
 const LINK: ExerciseRuleLink = {
   ruleId: 'rule-1',
@@ -26,10 +28,14 @@ const LINK: ExerciseRuleLink = {
 
 const fetchMock = vi.fn();
 
-function renderPanel(links: ExerciseRuleLink[] = []) {
+function renderPanel(
+  links: ExerciseRuleLink[] = [],
+  textLinks: { lessonId: string; title: string; kind: string }[] = [],
+) {
   fetchMock.mockImplementation((url: string, init?: RequestInit) => {
     if ((init?.method ?? 'GET') === 'GET') {
-      return Promise.resolve(new Response(JSON.stringify(links), { status: 200 }));
+      const body = url.endsWith('/texts') ? textLinks : links;
+      return Promise.resolve(new Response(JSON.stringify(body), { status: 200 }));
     }
     return Promise.resolve(new Response(null, { status: 204 }));
   });
@@ -38,7 +44,7 @@ function renderPanel(links: ExerciseRuleLink[] = []) {
   render(
     <QueryClientProvider client={client}>
       <NextIntlClientProvider locale="en" messages={enMessages}>
-        <RulePoolPanel exerciseId="ex-1" rules={RULES} />
+        <ExerciseLinksPanel exerciseId="ex-1" rules={RULES} texts={TEXTS} />
       </NextIntlClientProvider>
     </QueryClientProvider>,
   );
@@ -54,21 +60,21 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-describe('RulePoolPanel', () => {
-  /** The difference the panel exists to explain, in words rather than in a tooltip. */
-  it('says what an unattached exercise means for the student', async () => {
+const openList = async (user: ReturnType<typeof userEvent.setup>) =>
+  user.click(await screen.findByRole('button', { name: 'Link' }));
+
+describe('ExerciseLinksPanel', () => {
+  it('says that linking to nothing is allowed', async () => {
     renderPanel();
 
     expect(
-      await screen.findByText(
-        'Not attached to a rule yet — this exercise is asked once, in its lesson.',
-      ),
+      await screen.findByText('Linked to nothing. You can add a link later.'),
     ).toBeInTheDocument();
   });
 
-  it('writes the attachment to the rule’s pool, not into the exercise document', async () => {
+  it('writes a rule link to the rule’s pool, not into the exercise document', async () => {
     const { user } = renderPanel();
-    await screen.findByRole('button', { name: /Perfektum/ });
+    await openList(user);
 
     await user.click(screen.getByRole('button', { name: /Perfektum/ }));
 
@@ -80,18 +86,36 @@ describe('RulePoolPanel', () => {
     );
   });
 
-  it('offers only the rules this exercise is not already practised by', async () => {
-    renderPanel([LINK]);
-    // The attached row, which is what tells the list which rules to drop.
-    await screen.findByText('Presens perfektum · B1');
+  it('writes a text link to the text', async () => {
+    const { user } = renderPanel();
+    await openList(user);
+
+    await user.click(screen.getByRole('button', { name: /Butikken/ }));
+
+    await waitFor(() =>
+      expect(fetchMock).toHaveBeenCalledWith(
+        '/api/content/lessons/lesson-1/exercises/ex-1',
+        expect.objectContaining({ method: 'PUT' }),
+      ),
+    );
+  });
+
+  it('offers only what this exercise is not already linked to', async () => {
+    const { user } = renderPanel(
+      [LINK],
+      [{ lessonId: 'lesson-1', title: 'Butikken', kind: 'text' }],
+    );
+    await screen.findByRole('button', { name: 'Unlink «Butikken»' });
+    await openList(user);
 
     expect(screen.getByRole('button', { name: /Leddstilling/ })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /^Perfektum$/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Perfektum/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Butikken/ })).not.toBeInTheDocument();
   });
 
   it('changes how often the queue picks the exercise for one rule', async () => {
     const { user } = renderPanel([LINK]);
-    const row = (await screen.findByText('Presens perfektum · B1')).closest('li')!;
+    const row = (await screen.findByText('Perfektum')).closest('li')!;
 
     await user.click(within(row).getByRole('radio', { name: 'Often' }));
 
@@ -103,16 +127,24 @@ describe('RulePoolPanel', () => {
     );
   });
 
-  it('detaches the exercise from a rule', async () => {
-    const { user } = renderPanel([LINK]);
+  it('unlinks a rule and a text', async () => {
+    const { user } = renderPanel(
+      [LINK],
+      [{ lessonId: 'lesson-1', title: 'Butikken', kind: 'text' }],
+    );
 
-    await user.click(await screen.findByRole('button', { name: 'Detach from «Perfektum»' }));
+    await user.click(await screen.findByRole('button', { name: 'Unlink «Perfektum»' }));
+    await user.click(screen.getByRole('button', { name: 'Unlink «Butikken»' }));
 
-    await waitFor(() =>
+    await waitFor(() => {
       expect(fetchMock).toHaveBeenCalledWith(
         '/api/content/grammar-rules/rule-1/pool/ex-1',
         expect.objectContaining({ method: 'DELETE' }),
-      ),
-    );
+      );
+      expect(fetchMock).toHaveBeenCalledWith(
+        '/api/content/lessons/lesson-1/exercises/ex-1',
+        expect.objectContaining({ method: 'DELETE' }),
+      );
+    });
   });
 });

@@ -26,7 +26,6 @@ import {
   type IssueStep,
   type Translate,
 } from '@/lib/shared-kernel/translate';
-import type { LevelGrammarRule } from '@/features/content-authoring/lib/level-grammar-rules';
 
 import type { AudioDraft, AudioStepMap, PlacedAudioIssue } from '@/lib/shared-kernel/audio';
 
@@ -57,8 +56,6 @@ const AUDIO_STEPS: AudioStepMap = { source: 2, segments: 2, rules: 4, transcript
 export interface TranslateBuilderProps {
   exerciseId: string;
   containerId: string;
-  /** The grammar rules of this Leksjon, for step 4's "what does this practise" panel. */
-  grammarRules?: LevelGrammarRule[];
   /** The document as loaded from `/exercises/:id/answers`, envelope included. */
   initialExercise: Translate;
   /**
@@ -94,7 +91,6 @@ export interface TranslateBuilderProps {
 export function TranslateBuilder({
   exerciseId,
   containerId,
-  grammarRules,
   initialExercise,
   initialAudio,
   onDocumentChange,
@@ -186,7 +182,6 @@ export function TranslateBuilder({
           <StepFlow
             exercise={exercise}
             onChange={setExercise}
-            grammarRules={grammarRules}
             audio={audio}
             onAudioChange={setAudio}
           />

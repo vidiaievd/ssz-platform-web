@@ -659,7 +659,7 @@ function InspectorFields({
       </div>
 
       <InspectorFooter
-        editorHref={wsHref(workspaceId, `content/${containerId}/lessons/${item.id}`)}
+        editorHref={wsHref(workspaceId, `content/${courseContainerId}/lessons/${item.id}`)}
         onDelete={() =>
           onDelete({
             kind: 'item',

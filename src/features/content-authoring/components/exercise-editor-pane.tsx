@@ -192,10 +192,11 @@ import { WritingTaskBuilder } from './writing-task/builder';
 import { WritingTaskPreview } from './writing-task/writing-task-preview';
 import type { SavedDocument as SavedWritingTask } from './writing-task/use-writing-task-autosave';
 import type { SavedDocument as SavedMatchPairs } from './match-pairs/use-match-pairs-autosave';
+import { ExerciseLinksPanel } from './exercise-links-panel';
 import { ExerciseTargetsPanel } from './exercise-targets-panel';
 import { ExerciseCoverageCard } from './exercise-coverage-card';
 import { ExerciseLessonPreview } from './exercise-lesson-preview';
-import type { LevelGrammarRule } from '../lib/level-grammar-rules';
+import type { LevelGrammarRule, LevelText } from '../lib/level-grammar-rules';
 import { useErrorMessage } from '@/lib/errors/use-error-message';
 
 interface ExerciseEditorPaneProps {
@@ -208,6 +209,8 @@ interface ExerciseEditorPaneProps {
   container: Container;
   /** The grammar rules of this Leksjon; only the translate builder uses them so far. */
   grammarRules?: LevelGrammarRule[];
+  /** The texts of this Leksjon, which an exercise may be written to. */
+  levelTexts?: LevelText[];
   /** Where this exercise's marking queue lives. Offered only where one can fill up. */
   reviewHref?: string;
   publishSlot: ReactNode;
@@ -220,6 +223,7 @@ export function ExerciseEditorPane({
   state,
   isLive,
   grammarRules,
+  levelTexts = [],
   container,
   reviewHref,
   publishSlot,
@@ -514,7 +518,6 @@ export function ExerciseEditorPane({
             containerId={container.id}
             initialExercise={translateDocumentFrom(exercise, container.id)}
             initialAudio={translateAudioFrom(exercise)}
-            grammarRules={grammarRules}
             onDocumentChange={setTranslate}
             onSavedRemote={(updatedAt, saved, audio) =>
               queryClient.setQueryData<ExerciseWithAnswers | null>(
@@ -822,7 +825,21 @@ export function ExerciseEditorPane({
           instead of thirteen builders each learning the shape of their own gaps. */}
         {!isLoading && exercise != null && (
           <div className="mt-6">
-            <ExerciseTargetsPanel exerciseId={exerciseId} />
+            <ExerciseLinksPanel
+              exerciseId={exerciseId}
+              rules={grammarRules ?? []}
+              texts={levelTexts}
+            />
+          </div>
+        )}
+
+        {!isLoading && exercise != null && (
+          <div className="mt-6">
+            <ExerciseTargetsPanel
+              exerciseId={exerciseId}
+              language={container.targetLanguage}
+              level={container.difficultyLevel}
+            />
           </div>
         )}
       </LessonEditorShell>

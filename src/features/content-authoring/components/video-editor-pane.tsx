@@ -25,6 +25,8 @@ import {
 import { useAuthoringVocabularyLists } from '../api/use-authoring-vocabulary';
 import { authoringKeys } from '../api/keys';
 import { useUnsavedChanges } from '../hooks/use-unsaved-changes';
+import type { LevelExercise } from '../lib/level-grammar-rules';
+import { TextExercisesCard } from './text-exercises-card';
 import { LessonEditorShell } from './lesson-editor-shell';
 import { useSaveScopeText } from './save-scope';
 import { VideoLessonPreview } from './video-lesson-preview';
@@ -42,6 +44,8 @@ interface VideoEditorPaneProps {
   isLive: boolean | null;
   container: Container;
   publishSlot: ReactNode;
+  levelExercises?: LevelExercise[];
+  courseExercises?: LevelExercise[];
 }
 
 export function VideoEditorPane({
@@ -52,6 +56,8 @@ export function VideoEditorPane({
   isLive,
   container,
   publishSlot,
+  levelExercises,
+  courseExercises,
 }: VideoEditorPaneProps) {
   const t = useTranslations('Authoring');
   const saveScope = useSaveScopeText(isLive);
@@ -169,6 +175,15 @@ export function VideoEditorPane({
           >
             {t('form.save')}
           </Button>
+
+          <TextExercisesCard
+            lessonId={lessonId}
+            lessonTitle={titleValue || lessonTitle || ''}
+            container={container}
+            levelExercises={levelExercises}
+            courseExercises={courseExercises}
+            unsaved={unsaved.isDirty}
+          />
 
           <CueListEditor lessonId={lessonId} variantId={defaultVariant?.id} />
 

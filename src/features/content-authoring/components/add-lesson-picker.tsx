@@ -60,6 +60,8 @@ import {
   createTranslateToTargetAction,
 } from '../actions/translate';
 import { assignItemSectionAction } from '../actions/container-item';
+import { settleNewExerciseAction } from '../actions/exercise-home';
+import { defaultHome, homeKey, type ExerciseHome } from '../lib/exercise-home';
 import { minimalExerciseValues } from '../lib/exercise-content';
 import { CREATABLE_EXERCISE_TYPES, type CreatableExerciseType } from '../schemas/exercise';
 import { exerciseType } from '../lib/exercise-type-registry';
@@ -83,6 +85,13 @@ interface AddLessonPickerProps {
   sectionTitle?: string | null;
   /** The course's owning school — required for `school_private` material. */
   ownerSchoolId?: string | null;
+  /**
+   * The text or rule the author is creating from: only exercises are offered and nothing is
+   * asked — the link is already known.
+   */
+  home?: ExerciseHome;
+  /** The texts and rules of this module, for the general button's «what is it for». */
+  homeChoices?: ExerciseHome[];
   /** Called after the draft item is created, so the caller can refetch the tree and select it. */
   onCreated: (itemId: string) => void;
 }
@@ -215,6 +224,8 @@ export function AddLessonPicker({
   difficultyLevel,
   visibility,
   ownerSchoolId,
+  home,
+  homeChoices = [],
   onCreated,
 }: AddLessonPickerProps) {
   const t = useTranslations('Authoring');
@@ -227,9 +238,14 @@ export function AddLessonPicker({
      template, and the template is immutable once the backend has bound it. So
      picking "exercise" opens a second step rather than creating anything. */
   const [pendingTemplate, setPendingTemplate] = useState<CreatableExerciseType | null>(null);
+  /** `undefined` until the author answers; the preselection then stands. */
+  const [answered, setAnswered] = useState<ExerciseHome | null>();
+  const chosenHome = home ?? (answered !== undefined ? answered : defaultHome(homeChoices));
+
   function reset() {
     setPendingKind(null);
     setPendingTemplate(null);
+    setAnswered(undefined);
   }
 
   function handleOpenChange(next: boolean) {
@@ -332,12 +348,15 @@ export function AddLessonPicker({
           );
 
       setPendingTemplate(null);
-      await finish(result);
+      await finish(result, chosenHome);
     });
   }
 
   /** Shared tail of both steps: report, close, and hand the new item to the caller. */
-  async function finish(result: Result<{ itemId?: string }>) {
+  async function finish(
+    result: Result<{ itemId?: string; exerciseId?: string }>,
+    target?: ExerciseHome | null,
+  ) {
     if (!result.ok) {
       toast.error(tErrors(result.error));
       return;
@@ -356,9 +375,20 @@ export function AddLessonPicker({
       );
       if (!assigned.ok) toast.error(tErrors(assigned.error));
     }
+    const { itemId, exerciseId } = result.value;
+    // Same rule as the filing: the exercise exists, so a failed link is a toast.
+    if (target && exerciseId) {
+      const settled = await settleNewExerciseAction(
+        moduleContainerId,
+        { exerciseId, itemId },
+        target,
+        Boolean(sectionId),
+      );
+      if (!settled.ok) toast.error(tErrors(settled.error));
+    }
     reset();
     onOpenChange(false);
-    onCreated(result.value.itemId);
+    onCreated(itemId);
   }
 
   const exerciseDef = getLessonTypeDefinition('exercise');
@@ -367,42 +397,78 @@ export function AddLessonPicker({
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>{t('addLesson.title')}</DialogTitle>
+          <DialogTitle>
+            {home ? t(`addLesson.titleFor.${home.kind}`) : t('addLesson.title')}
+          </DialogTitle>
           <DialogDescription>
-            {sectionTitle
-              ? t('addLesson.intoSection', { section: sectionTitle })
-              : t('addLesson.description')}
+            {home
+              ? home.title
+              : sectionTitle
+                ? t('addLesson.intoSection', { section: sectionTitle })
+                : t('addLesson.description')}
           </DialogDescription>
         </DialogHeader>
 
         <div className="max-h-[60vh] space-y-4 overflow-y-auto">
-          <section>
-            <h3 className="mb-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
-              {t('addLesson.groupMaterial')}
-            </h3>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {MATERIAL_GROUP.map((kind) => {
-                const def = getLessonTypeDefinition(kind);
-                const Icon = def.icon;
-                return (
-                  <PickerCard
-                    key={kind}
-                    label={tContent(`materialType.${kind}` as 'materialType.text')}
-                    hueVar={def.hueVar}
-                    icon={<Icon size={16} style={{ color: `var(${def.hueVar})` }} />}
-                    disabled={isPending}
-                    busy={pendingKind === kind}
-                    onClick={() => handlePick(kind)}
-                  />
-                );
-              })}
-            </div>
-          </section>
+          {home ? null : (
+            <section>
+              <h3 className="mb-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+                {t('addLesson.groupMaterial')}
+              </h3>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {MATERIAL_GROUP.map((kind) => {
+                  const def = getLessonTypeDefinition(kind);
+                  const Icon = def.icon;
+                  return (
+                    <PickerCard
+                      key={kind}
+                      label={tContent(`materialType.${kind}` as 'materialType.text')}
+                      hueVar={def.hueVar}
+                      icon={<Icon size={16} style={{ color: `var(${def.hueVar})` }} />}
+                      disabled={isPending}
+                      busy={pendingKind === kind}
+                      onClick={() => handlePick(kind)}
+                    />
+                  );
+                })}
+              </div>
+            </section>
+          )}
 
           <section>
             <h3 className="mb-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
               {t('addLesson.groupExercises')}
             </h3>
+            {!home && homeChoices.length > 0 ? (
+              <fieldset className="mb-3">
+                <legend className="mb-1.5 text-xs text-muted-foreground">
+                  {t('addLesson.homeQuestion')}
+                </legend>
+                <div className="flex flex-wrap gap-1.5">
+                  {[...homeChoices, null].map((choice) => {
+                    const key = choice ? homeKey(choice) : 'none';
+                    return (
+                      <label
+                        key={key}
+                        className="flex cursor-pointer items-center gap-1.5 rounded-full border border-border px-2.5 py-1 text-xs has-checked:border-primary has-checked:bg-primary/10 has-focus-visible:ring-2 has-focus-visible:ring-ring"
+                      >
+                        <input
+                          type="radio"
+                          name="exercise-home"
+                          className="sr-only"
+                          checked={(chosenHome ? homeKey(chosenHome) : 'none') === key}
+                          disabled={isPending}
+                          onChange={() => setAnswered(choice)}
+                        />
+                        {choice
+                          ? t(`addLesson.homeChoice.${choice.kind}`, { title: choice.title })
+                          : t('addLesson.homeNone')}
+                      </label>
+                    );
+                  })}
+                </div>
+              </fieldset>
+            ) : null}
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {CREATABLE_EXERCISE_TYPES.map((code) => {
                 // One picture per type here too, and the same picture the tree

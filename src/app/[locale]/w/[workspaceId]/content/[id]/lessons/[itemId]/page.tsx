@@ -16,7 +16,12 @@ import { VocabularyEditorPane } from '@/features/content-authoring/components/vo
 import { GrammarEditorPane } from '@/features/content-authoring/components/grammar-editor-pane';
 import { ExerciseEditorPane } from '@/features/content-authoring/components/exercise-editor-pane';
 import { findItemWithModule } from '@/features/content-authoring/lib/find-tree-item';
-import { collectLevelGrammarRules } from '@/features/content-authoring/lib/level-grammar-rules';
+import {
+  collectCourseExercises,
+  collectLevelExercises,
+  collectLevelGrammarRules,
+  collectLevelTexts,
+} from '@/features/content-authoring/lib/level-grammar-rules';
 import { getMaterialKind } from '@/features/content-authoring/lib/material-kind';
 import { wsHref } from '@/features/workspaces/lib/href';
 import { NoAccess } from '@/features/content-authoring/components/no-access';
@@ -78,16 +83,22 @@ export default async function LessonEditorPage({
     throw e;
   }
 
+  // A module of the course may be somebody else's: the course's right does not reach it.
+  const materialReadOnly =
+    readOnly || (moduleContainerId !== id && !(await canEditContainer(moduleContainerId)));
+
   const kind = getMaterialKind(item);
   // Annotating grammar in a text points at the rules of its own Leksjon; the
   // tree above already holds them, so the editor needs no request of its own.
   const levelGrammarRules = collectLevelGrammarRules(tree, moduleContainerId);
+  const levelExercises = collectLevelExercises(tree, moduleContainerId);
+  const courseExercises = collectCourseExercises(tree);
   const backHref = wsHref(workspaceId, `content/${id}`);
   const t = await getTranslations('Authoring');
   // Deliberately not a publish button: students read the *module's* published
   // version, so publishing the course from here changed nothing for this
   // lesson. Releasing happens in one place, against the whole course.
-  const publishSlot = readOnly ? null : (
+  const publishSlot = materialReadOnly ? null : (
     <Button asChild variant="outline" size="sm">
       <Link href={`${backHref}?publish=1`}>{t('reviewPublish.trigger')}</Link>
     </Button>
@@ -110,10 +121,10 @@ export default async function LessonEditorPage({
     <div className="flex h-full min-h-0 flex-col">
       {/* Into the app's top bar, where the specs put it. */}
       <TopbarBreadcrumb items={breadcrumbItems} />
-      <CourseReadOnlyProvider readOnly={readOnly}>
+      <CourseReadOnlyProvider readOnly={materialReadOnly}>
       <CourseReadOnlyNotice className="mx-4 mt-4 md:mx-6" />
       {/* A disabled fieldset switches off every field and save button of the editor at once. */}
-      <fieldset disabled={readOnly} className="contents">
+      <fieldset disabled={materialReadOnly} className="contents">
       {kind === 'text' ? (
         <TextEditorPane
           kind={kind}
@@ -123,6 +134,8 @@ export default async function LessonEditorPage({
           isLive={item.isLive}
           container={moduleContainer}
           grammarRules={levelGrammarRules}
+          levelExercises={levelExercises}
+          courseExercises={courseExercises}
           publishSlot={publishSlot}
         />
       ) : kind === 'video' ? (
@@ -133,6 +146,8 @@ export default async function LessonEditorPage({
           state={item.state}
           isLive={item.isLive}
           container={moduleContainer}
+          levelExercises={levelExercises}
+          courseExercises={courseExercises}
           publishSlot={publishSlot}
         />
       ) : kind === 'audio' ? (
@@ -143,6 +158,8 @@ export default async function LessonEditorPage({
           state={item.state}
           isLive={item.isLive}
           container={moduleContainer}
+          levelExercises={levelExercises}
+          courseExercises={courseExercises}
           publishSlot={publishSlot}
         />
       ) : kind === 'vocab' ? (
@@ -162,6 +179,8 @@ export default async function LessonEditorPage({
           state={item.state}
           isLive={item.isLive}
           container={moduleContainer}
+          levelExercises={levelExercises}
+          courseExercises={courseExercises}
           publishSlot={publishSlot}
         />
       ) : kind === 'exercise' ? (
@@ -173,6 +192,7 @@ export default async function LessonEditorPage({
           isLive={item.isLive}
           container={moduleContainer}
           grammarRules={levelGrammarRules}
+          levelTexts={collectLevelTexts(tree, moduleContainerId)}
           reviewHref={wsHref(workspaceId, `review?course=${id}`)}
           publishSlot={publishSlot}
         />

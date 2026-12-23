@@ -29,8 +29,12 @@ export function useGrammarRuleLinks(
   const courseHome = useCourseHome(courseId);
 
   const siblingUnitIds = useMemo(() => {
-    const level = courseHome.data?.levels.find((l) => l.units.some((u) => u.id === unitId));
-    return level?.units.map((u) => u.id) ?? [];
+    const levels = courseHome.data?.levels ?? [];
+    const level = levels.find((l) => l.units.some((u) => u.id === unitId));
+    if (level) return level.units.map((u) => u.id);
+    // A course of one level has no sections: its units stand outside `levels`.
+    const levelled = new Set(levels.flatMap((l) => l.units.map((u) => u.id)));
+    return (courseHome.data?.units ?? []).filter((u) => !levelled.has(u.id)).map((u) => u.id);
   }, [courseHome.data, unitId]);
 
   const wanted = useMemo(() => new Set(ruleIds), [ruleIds]);

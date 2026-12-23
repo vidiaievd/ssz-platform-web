@@ -411,7 +411,7 @@ describe('CurriculumTree', () => {
     const row = screen.getByRole('group', { name: 'En vanlig arbeidsdag' });
     expect(within(row).getByRole('link', { name: 'Open lesson editor' })).toHaveAttribute(
       'href',
-      '/w/my-school/content/module-1/lessons/item-1',
+      '/w/my-school/content/course-1/lessons/item-1',
     );
   });
 
@@ -502,7 +502,7 @@ describe('CurriculumTree', () => {
 
       expect(
         within(menu).getByRole('menuitem', { name: new RegExp('Open lesson editor') }),
-      ).toHaveAttribute('href', '/w/my-school/content/module-1/lessons/item-1');
+      ).toHaveAttribute('href', '/w/my-school/content/course-1/lessons/item-1');
     });
 
     // Per-block publishing has no backend (plan 38 §3), so the menu lists it but
@@ -1363,7 +1363,7 @@ describe('CurriculumTree', () => {
 
       fireEvent.keyDown(document, { key: 'Enter' });
 
-      expect(routerPush).toHaveBeenCalledWith('/w/my-school/content/module-1/lessons/item-1');
+      expect(routerPush).toHaveBeenCalledWith('/w/my-school/content/course-1/lessons/item-1');
     });
 
     // Enter on a menu item chooses the item; it must not also open the editor.

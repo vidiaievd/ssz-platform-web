@@ -13,11 +13,16 @@ const PATH = (id: string) => `/exercises/${id}/targets`;
  * say nothing about themselves, and an item left out would be indistinguishable from one
  * nobody has got to yet.
  */
-export async function GET(_request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  const locale = request.nextUrl.searchParams.get('locale') ?? undefined;
 
   try {
-    const targets = await serverFetch<ExerciseTargets>({ service: 'content', path: PATH(id) });
+    const targets = await serverFetch<ExerciseTargets>({
+      service: 'content',
+      path: PATH(id),
+      query: { locale },
+    });
     return NextResponse.json(targets);
   } catch (error) {
     return NextResponse.json(

@@ -342,7 +342,27 @@
     "examplePlaceholder": "e.g. Jeg spiser et eple.",
     "addExample": "Add example",
     "removeExample": "Remove example",
-    "saveSuccess": "Rule saved."
+    "saveSuccess": "Rule saved.",
+    "topic": "Topic",
+    "topicHint": "Suggested from the first catalogue atom.",
+    "langLocked": "Set when the explanation was first saved.",
+    "topics": {
+      "verbs": "Verbs",
+      "nouns": "Nouns",
+      "adjectives": "Adjectives",
+      "adverbs": "Adverbs",
+      "pronouns": "Pronouns",
+      "articles": "Articles",
+      "prepositions": "Prepositions",
+      "conjunctions": "Conjunctions",
+      "word_order": "Word order",
+      "tenses": "Tenses",
+      "cases": "Cases",
+      "mood": "Mood",
+      "voice": "Voice",
+      "numerals": "Numerals",
+      "other": "Other"
+    }
   },
   "sharing": {
     "collaborators": "Collaborators",
@@ -650,7 +670,17 @@
     "inflectionTableInstructions": "Fill in the word forms.",
     "groupMaterial": "Reading & vocabulary",
     "groupExercises": "Exercises",
-    "intoSection": "The new material goes into “{section}”."
+    "intoSection": "The new material goes into “{section}”.",
+    "titleFor": {
+      "text": "Exercise for this text",
+      "rule": "Exercise for this rule"
+    },
+    "homeQuestion": "What is the exercise for",
+    "homeChoice": {
+      "text": "Text «{title}»",
+      "rule": "Rule «{title}»"
+    },
+    "homeNone": "Nothing"
   },
   "editor": {
     "backToCourse": "Back to course",
@@ -1892,24 +1922,6 @@
         "never": "The key stays between you and the other teachers."
       },
       "audioItemNoun": "sentences"
-    },
-    "pool": {
-      "title": "What does this practise",
-      "lede": "Attach the exercise to a grammar rule and it comes back on its own through spaced repetition, for as long as the rule is being learnt. Unattached, it is asked once — where it sits in the lesson.",
-      "loading": "Looking…",
-      "loadFailed": "Could not load the rules this exercise is attached to.",
-      "none": "Not attached to a rule yet — this exercise is asked once, in its lesson.",
-      "noRules": "This Leksjon has no grammar rules to attach to yet.",
-      "noMatches": "No rule of this Leksjon matches — and the ones already attached are listed above.",
-      "searchLabel": "Find a rule of this Leksjon",
-      "searchPlaceholder": "Search the rules of this Leksjon…",
-      "weightLabel": "How often «{rule}» should pick this exercise",
-      "weight": {
-        "rare": "Rarely",
-        "normal": "Normally",
-        "often": "Often"
-      },
-      "detach": "Detach from «{rule}»"
     },
     "queue": {
       "title": "The marking queue",
@@ -4515,7 +4527,10 @@
       "target": "Destination rule",
       "keyPlaceholder": "New key, if taken",
       "action": "Move"
-    }
+    },
+    "examinedBy": "{count, plural, one {# exercise} other {# exercises}}",
+    "notExamined": "not examined",
+    "newExercise": "Exercise"
   },
   "targets": {
     "title": "What each piece of this is about",
@@ -4544,7 +4559,11 @@
       "word_inflected": "The gap answers a form of this word.",
       "rule_single_atom": "The only atom of a rule this exercise practises.",
       "rule_candidate": "One atom of a rule this exercise practises — you choose."
-    }
+    },
+    "ruleAtoms": "Rules of this exercise",
+    "farAbove": "Usually introduced at {atomLevel}, well above this {level} material.",
+    "askGrammar": "Also tests grammar?",
+    "noAtomHint": "What is examined is not said, so this will not change what the learner knows about the rule."
   },
   "atomCoverage": {
     "title": "What this teaches, against what it asks",
@@ -5536,5 +5555,81 @@
     "failed": "Could not load — retry",
     "unresolved": "Not in the dictionary (shown without stress unless you mark them): {words}",
     "appliesNow": "Marks apply as soon as they are saved — the lesson text is not versioned."
+  },
+  "catalog": {
+    "addFrom": "Add from catalogue",
+    "addOwn": "Own atom",
+    "heading": "Catalogue",
+    "search": "Search atoms",
+    "nothing": "Nothing found.",
+    "loadFailed": "The catalogue could not be loaded.",
+    "onlyAbove": "Nothing at {level} or below — there are matches higher up.",
+    "showAbove": "Show above {level}",
+    "hideAbove": "Hide above {level}",
+    "linkedTo": "Catalogue: {atom}",
+    "link": "Link “{atom}” to the catalogue",
+    "unlink": "Unlink “{atom}” from the catalogue",
+    "linkedNoLexis": "An atom linked to the catalogue stays in the grammar track. Unlink it first.",
+    "confirmLink": {
+      "title": "Link to “{atom}”?",
+      "body": "What learners already know about this atom moves to the shared one. The move cannot be undone.",
+      "action": "Link"
+    },
+    "confirmUnlink": {
+      "title": "Unlink from the catalogue?",
+      "body": "New answers will count for this course atom again. What has already moved stays on the shared one.",
+      "action": "Unlink"
+    }
+  },
+  "links": {
+    "title": "What is this exercise for",
+    "lede": "A text it asks about, a rule it practises, both or neither. Neither link is required.",
+    "loading": "Loading…",
+    "loadFailed": "Could not load what this exercise is linked to.",
+    "saveFailed": "Could not save the link.",
+    "none": "Linked to nothing. You can add a link later.",
+    "text": "text",
+    "rule": "rule",
+    "add": "Link",
+    "nothingToAdd": "Nothing else in this Leksjon to link to.",
+    "detach": "Unlink «{title}»",
+    "weightLabel": "How often «{rule}» should pick this exercise",
+    "weight": {
+      "rare": "Rarely",
+      "normal": "Normally",
+      "often": "Often"
+    },
+    "ruleHint": "An exercise linked to a rule comes back on its own in spaced repetition while the rule is being learnt."
+  },
+  "materialExercises": {
+    "title": {
+      "text": "Exercises for this text",
+      "rule": "Exercises for this rule"
+    },
+    "create": {
+      "text": "Exercise for this text",
+      "rule": "Exercise for this rule"
+    },
+    "linkExisting": "Link an existing one",
+    "none": "No exercises yet.",
+    "elsewhere": "An exercise outside this course",
+    "loadFailed": "Could not load the exercises.",
+    "saveFailed": "Could not save the link.",
+    "detach": "Unlink «{title}»",
+    "noAtom": "no atom named",
+    "saveFirst": "Save your changes first"
+  },
+  "textGrammar": {
+    "title": "Grammar in this text",
+    "lede": "Mark what the text stands beside its rule to show. Reading an example is not knowing it: nothing is graded.",
+    "count": "{count} of {max}",
+    "add": "Add",
+    "ruleAtoms": "Rules of this Leksjon",
+    "nothingToAdd": "No rule atoms to offer and no catalogue for this language.",
+    "places": "Places: {list}",
+    "removedAtom": "Removed atom",
+    "remove": "Remove «{title}»",
+    "loadFailed": "Could not load the grammar of this text.",
+    "saveFailed": "Could not save the grammar of this text."
   }
 }

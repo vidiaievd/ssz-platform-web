@@ -283,8 +283,11 @@ export type Modality = (typeof MODALITIES)[number];
 
 export type ModalityTally = Record<Modality, number>;
 
-/** Where a scope says it teaches an atom. Empty means it only practises it. */
-export type AtomIntroductionSource = 'relation' | 'glossary' | 'text_span' | 'exercise_pool';
+/** Where a scope says it teaches an atom. Empty means it only practises or shows it. */
+export type AtomIntroductionSource = 'placed' | 'relation' | 'glossary' | 'text_span';
+
+/** Where a scope touches a grammar atom without teaching it. */
+export type AtomOccurrence = 'text_span' | 'text_example' | 'exercise_pool';
 
 export interface AtomCoverageEntry {
   atomType: 'vocabulary_item' | 'grammar_rule_atom' | string;
@@ -294,6 +297,7 @@ export interface AtomCoverageEntry {
   parentId: string | null;
   parentTitle: string | null;
   introducedBy: AtomIntroductionSource[];
+  occursIn: AtomOccurrence[];
   exercises: number;
   /** Items that test it. Zero is what "never tested" counts. */
   focusItems: number;
@@ -459,6 +463,8 @@ export interface ResolvedTarget {
   /** `null` when the atom is gone; `broken` then says `atom_missing`. */
   atomTitle: string | null;
   track: string | null;
+  /** The catalogue atom a course atom is linked to. */
+  catalogAtomId?: string | null;
   broken: 'atom_missing' | 'item_missing' | null;
 }
 
@@ -502,4 +508,38 @@ export interface TargetSuggestions {
   items: ItemSuggestions[];
   /** Rules this exercise practises that nobody has cut into atoms yet. */
   rulesWithoutAtoms: Array<{ ruleId: string; title: string }>;
+}
+
+/** A text an exercise is written to (plan 101, K1). */
+export interface ExerciseTextLink {
+  lessonId: string;
+  title: string;
+  kind: 'text' | 'video' | 'audio' | 'live';
+}
+
+/** An exercise written to a text, seen from the text. */
+export interface LessonExerciseLink {
+  exerciseId: string;
+  title: string | null;
+  templateCode: string;
+  difficultyLevel: string;
+}
+
+export interface RulePoolEntry {
+  id: string;
+  grammarRuleId: string;
+  exerciseId: string;
+  position: number;
+  weight: number;
+}
+
+/** One atom «grammar in this text» names: an author's note, not knowledge (Р14). */
+export interface GrammarExample {
+  atomId: string;
+  catalogAtomId: string | null;
+  title: string | null;
+  level: string | null;
+  broken: boolean;
+  rules: { ruleId: string; title: string }[];
+  places: { variantId: string; spanId: string; text: string }[];
 }

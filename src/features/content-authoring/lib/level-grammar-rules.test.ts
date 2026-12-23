@@ -129,4 +129,27 @@ describe('collectLevelGrammarRules', () => {
   it('returns nothing for a module that is not in the tree', () => {
     expect(collectLevelGrammarRules(TREE, 'mod-unknown')).toEqual([]);
   });
+
+  it("finds the rules in a module's own tree, where nothing is nested in modules", () => {
+    const moduleTree: CurriculumTree = {
+      ...TREE,
+      containerId: 'mod-1g',
+      containerType: 'module' as CurriculumTree['containerType'],
+      levels: [
+        {
+          id: 'sec-1',
+          title: 'Grammatikk',
+          position: 0,
+          modules: [],
+          items: [item('i2', 'grammar_rule', 'rule-indirekte', 'Indirekte tale')],
+        },
+      ],
+      ungroupedItems: [item('i6', 'grammar_rule', 'rule-modale', 'Modale verb')],
+    };
+
+    expect(collectLevelGrammarRules(moduleTree, 'mod-1g').map((r) => r.id)).toEqual([
+      'rule-indirekte',
+      'rule-modale',
+    ]);
+  });
 });

@@ -28,6 +28,8 @@ export async function GET(req: NextRequest, { params }: Params) {
   const query = new URLSearchParams({ window: req.nextUrl.searchParams.get('window') ?? '30' });
   const courseId = req.nextUrl.searchParams.get('courseId');
   if (courseId) query.set('courseId', courseId);
+  const locale = req.nextUrl.searchParams.get('locale');
+  if (locale) query.set('locale', locale);
 
   try {
     const data = await serverFetch({

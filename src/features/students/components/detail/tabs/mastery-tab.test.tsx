@@ -14,6 +14,7 @@ import type { MasteryProfile, MasteryVerdict } from '@/features/mastery/types';
 import { FOCUSES, SKILLS } from '@/lib/shared-kernel/skills/model';
 
 vi.mock('next-intl/server', () => ({
+  getLocale: async () => 'en',
   getTranslations: async (namespace: 'Analytics' | 'Mastery') =>
     createTranslator({ locale: 'en', messages: en, namespace }),
 }));
@@ -345,5 +346,18 @@ describe('MasteryTab', () => {
 
     expect(screen.getByText('Skill × focus')).toBeInTheDocument();
     expect(screen.getByText(/could not load the profile/i)).toBeInTheDocument();
+  });
+});
+
+describe('a catalogue atom (platform plan 101)', () => {
+  it('prints the course wording under the catalogue name', async () => {
+    await draw({
+      modalityGap: gap({
+        gaps: [gapRow({ title: 'The s-passive', courseTitle: 's-passiv om rutiner' })],
+      }),
+    });
+
+    expect(screen.getByText('The s-passive')).toBeInTheDocument();
+    expect(screen.getByText('s-passiv om rutiner')).toBeInTheDocument();
   });
 });
