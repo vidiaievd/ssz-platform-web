@@ -131,7 +131,11 @@ export function GrammarCatalogPicker({
         ))}
 
         {first.length === 0 && topics.length === 0 && !isError ? (
-          <p className="px-1 py-1 text-xs text-muted-foreground">{t('nothing')}</p>
+          <p className="px-1 py-1 text-xs text-muted-foreground">
+            {materialLevel && hidden
+              ? t('onlyAbove', { level: materialLevel.toUpperCase() })
+              : t('nothing')}
+          </p>
         ) : null}
       </div>
 

@@ -5563,6 +5563,7 @@
     "search": "Search atoms",
     "nothing": "Nothing found.",
     "loadFailed": "The catalogue could not be loaded.",
+    "onlyAbove": "Nothing at {level} or below — there are matches higher up.",
     "showAbove": "Show above {level}",
     "hideAbove": "Hide above {level}",
     "linkedTo": "Catalogue: {atom}",

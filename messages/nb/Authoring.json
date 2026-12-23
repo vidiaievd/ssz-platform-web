@@ -5563,6 +5563,7 @@
     "search": "Søk etter atomer",
     "nothing": "Fant ingenting.",
     "loadFailed": "Kunne ikke laste katalogen.",
+    "onlyAbove": "Ingen treff på {level} eller lavere — det finnes treff høyere opp.",
     "showAbove": "Vis over {level}",
     "hideAbove": "Skjul over {level}",
     "linkedTo": "Katalog: {atom}",
