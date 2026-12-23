@@ -100,10 +100,9 @@ export function GrammarEditorPane({
   const asTopic = (value: string | undefined) =>
     GRAMMAR_TOPICS.find((topic) => topic === value?.toLowerCase());
   const storedTopic = asTopic(rule?.topic);
-  const topic =
-    chosenTopic ??
-    (storedTopic && storedTopic !== 'other' ? storedTopic : asTopic(suggested)) ??
-    'other';
+  const filed = chosenTopic ?? (storedTopic !== 'other' ? storedTopic : undefined);
+  const isSuggested = !filed && asTopic(suggested) !== undefined;
+  const topic = filed ?? asTopic(suggested) ?? 'other';
   const explanationId = localExplanationId ?? defaultExplanation?.id ?? null;
 
   const {
@@ -213,7 +212,11 @@ export function GrammarEditorPane({
             />
           </Field>
 
-          <Field label={t('grammar.topic')} htmlFor="gr-topic" hint={t('grammar.topicHint')}>
+          <Field
+            label={t('grammar.topic')}
+            htmlFor="gr-topic"
+            hint={isSuggested ? t('grammar.topicHint') : undefined}
+          >
             <Select
               value={topic}
               onValueChange={(value) => {
