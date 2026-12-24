@@ -50,17 +50,23 @@ function mockUpstream(routes: {
   due?: unknown;
   stats?: unknown;
   leafItems?: Record<string, unknown>;
-  vocabItems?: Record<string, unknown>;
+  /** item id → the list it sits in, as content-service answers. */
+  wordLists?: Record<string, string>;
 }) {
-  vi.mocked(serverFetch).mockImplementation(async (opts: { path: string }) => {
+  vi.mocked(serverFetch).mockImplementation(async (opts: { path: string; body?: unknown }) => {
     if (opts.path === '/srs/due') return routes.due ?? { cards: [] };
     if (opts.path === '/srs/stats/me') return routes.stats ?? null;
 
     const leaf = /^\/internal\/containers\/(.+)\/leaf-items$/.exec(opts.path);
     if (leaf?.[1]) return routes.leafItems?.[leaf[1]] ?? [];
 
-    const vocab = /^\/vocabulary-lists\/(.+)\/items$/.exec(opts.path);
-    if (vocab?.[1]) return routes.vocabItems?.[vocab[1]] ?? { items: [] };
+    if (opts.path === '/internal/vocabulary-items/batch-display') {
+      const { vocabularyItemIds } = opts.body as { vocabularyItemIds: string[] };
+      return vocabularyItemIds.flatMap((itemId) => {
+        const listId = routes.wordLists?.[itemId];
+        return listId ? [{ itemId, listId }] : [];
+      });
+    }
 
     throw new Error(`unexpected path ${opts.path}`);
   });
@@ -107,7 +113,7 @@ describe('getReviewsSummary', () => {
           { type: 'LESSON', id: 'lesson-1' },
         ],
       },
-      vocabItems: { 'list-1': { items: [{ id: 'word-1' }] } },
+      wordLists: { 'word-1': 'list-1' },
     });
 
     const summary = await getReviewsSummary(USER_ID);
@@ -250,7 +256,7 @@ describe('getReviewsSummary', () => {
     expect(summary.overdueCount).toBe(1);
   });
 
-  it('skips the vocabulary expansion when no word cards are due', async () => {
+  it('does not ask for word lists when no word cards are due', async () => {
     vi.mocked(getMyCourses).mockResolvedValue([course()]);
     mockUpstream({
       due: { cards: [card('EXERCISE', 'ex-1', '2026-07-20T08:00:00.000Z')] },
@@ -267,12 +273,43 @@ describe('getReviewsSummary', () => {
     const paths = vi
       .mocked(serverFetch)
       .mock.calls.map(([opts]) => (opts as { path: string }).path);
-    expect(paths).not.toContain('/vocabulary-lists/list-1/items');
+    expect(paths).not.toContain('/internal/vocabulary-items/batch-display');
+  });
+
+  // 1.8-201: one request per list of every course ran into the gateway's rate limit.
+  it('places words with one call however many lists the courses hold', async () => {
+    const lists = (prefix: string) =>
+      Array.from({ length: 40 }, (_, i) => ({ type: 'VOCABULARY_LIST', id: `${prefix}-${i}` }));
+    vi.mocked(getMyCourses).mockResolvedValue([
+      course(),
+      course({ containerId: 'course-it', title: 'Norsk IT' }),
+    ]);
+    mockUpstream({
+      due: {
+        cards: [
+          card('VOCABULARY_WORD', 'word-1', '2026-07-20T08:00:00.000Z'),
+          card('VOCABULARY_WORD', 'word-2', '2026-07-20T08:00:00.000Z'),
+          card('VOCABULARY_WORD', 'my-word', '2026-07-20T08:00:00.000Z'),
+        ],
+      },
+      leafItems: { 'course-nb': lists('nb'), 'course-it': lists('it') },
+      wordLists: { 'word-1': 'nb-39', 'word-2': 'it-39', 'my-word': 'personal' },
+    });
+
+    const summary = await getReviewsSummary(USER_ID);
+
+    expect(summary.breakdown.map((r) => [r.courseId, r.dueCount])).toEqual([
+      ['course-nb', 1],
+      ['course-it', 1],
+    ]);
+    expect(summary.unattributedDue).toBe(1);
+    // due, stats, one walk per course, one word lookup.
+    expect(serverFetch).toHaveBeenCalledTimes(5);
   });
 
   it('degrades to unattributed rather than failing when the course walk errors', async () => {
     vi.mocked(getMyCourses).mockResolvedValue([course()]);
-    vi.mocked(serverFetch).mockImplementation(async (opts: { path: string }) => {
+    vi.mocked(serverFetch).mockImplementation(async (opts: { path: string; body?: unknown }) => {
       if (opts.path === '/srs/due') {
         return { cards: [card('EXERCISE', 'ex-1', '2026-07-20T08:00:00.000Z')] };
       }
