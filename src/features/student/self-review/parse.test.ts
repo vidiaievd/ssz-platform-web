@@ -105,6 +105,9 @@ describe('readAdvisory (plan 91, 1.8-91)', () => {
       comment: null,
       remarks: [],
       marks: null,
+      speech: null,
+      speechMarks: [],
+      availableAt: null,
     });
   });
 
@@ -144,6 +147,8 @@ describe('readAdvisory (plan 91, 1.8-91)', () => {
       comment: 'Fine.',
       remarks: [
         {
+          index: 0,
+          disputed: false,
           itemId: 'i1',
           sentenceIndex: 1,
           aspect: 'grammar',
@@ -156,6 +161,9 @@ describe('readAdvisory (plan 91, 1.8-91)', () => {
         { criterionId: 'c1', criterionName: 'Content', mark: 3, reason: 'All points.' },
         { criterionId: 'c2', criterionName: 'Length', mark: 1, reason: 'Short.' },
       ],
+      speech: null,
+      speechMarks: [],
+      availableAt: null,
     });
     expect(JSON.stringify(advisory)).not.toContain('secret-model');
   });

@@ -14,7 +14,8 @@ import {
   aiFirstFromSubmit,
   type AiFirstTarget,
 } from '@/features/student/ai-review';
-import { WorkOutcome } from '@/features/student/self-review';
+import { WorkOutcome, type SpeechScreen } from '@/features/student/self-review';
+import { TakePlayer } from '@/features/student/exercises/runner/read-aloud-parts';
 import {
   AttemptRequestError,
   fetchDraft,
@@ -448,6 +449,8 @@ function ReadAloudSession({
   );
 
   const [stage, setStage] = useState<ReadAloudStage>(opening.stage);
+  /** The AI review of a live answer plays each recording under its prompt (plan 104). */
+  const [takesInReview, setTakesInReview] = useState(false);
   const [submitted, setSubmitted] = useState<SubmittedRecording[]>(
     opening.stage === 'draft' ? [] : opening.recordings,
   );
@@ -665,6 +668,38 @@ function ReadAloudSession({
     setStage('graded');
   });
 
+  /** A monologue or a dialogue: the AI review is drawn prompt by prompt (plan 104). */
+  const speech: SpeechScreen | undefined =
+    projection.mode === 'read'
+      ? undefined
+      : {
+          language: projection.language,
+          prompts: projection.prompts.map((p) => ({
+            id: p.id,
+            label: labelOf(p.id),
+            partner: p.turn?.partner.trim() || null,
+          })),
+          renderTake: (itemId) => {
+            const take = submitted.find((r) => r.itemId === itemId);
+            if (take === undefined) return null;
+            const source = sourceOf(null, take.assetId);
+            if (source.src === null) {
+              return <p className="text-[12.5px] text-(--ssz-text-secondary)">{t('takeGone')}</p>;
+            }
+            return (
+              <div className="flex items-center gap-2.5">
+                <TakePlayer
+                  source={source}
+                  seconds={take.seconds}
+                  label={t('submittedTake', { label: labelOf(itemId) })}
+                />
+              </div>
+            );
+          },
+          onRedo,
+          onTakesShown: setTakesInReview,
+        };
+
   const graded =
     verdict === null ? null : (
       <ReadAloudGraded
@@ -717,6 +752,7 @@ function ReadAloudSession({
         {...(unread ? { onRedo } : {})}
         sourceOf={sourceOf}
         submitted={submitted}
+        takesListed={!(takesInReview && stage === 'sent')}
         graded={graded}
         outcome={
           stage === 'graded' && verdict !== null ? (
@@ -725,6 +761,7 @@ function ReadAloudSession({
               attemptId={verdict.id}
               revision={verdict.status}
               showKey={projection.mode !== 'read'}
+              {...(speech === undefined ? {} : { speech })}
             />
           ) : stage === 'sent' && unread ? (
             <WorkOutcome
@@ -733,6 +770,7 @@ function ReadAloudSession({
               revision={dropped ? 'dropped' : 'unread'}
               // A passage read aloud is its own example: the text is on the screen already.
               showKey={projection.mode !== 'read'}
+              {...(speech === undefined ? {} : { speech })}
             />
           ) : undefined
         }

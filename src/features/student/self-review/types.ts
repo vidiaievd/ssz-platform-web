@@ -84,13 +84,63 @@ export const SELF_RATINGS: readonly SelfRating[] = ['GOOD', 'HARD', 'AGAIN'];
  */
 export type AdvisoryStatus = 'pending' | 'ready' | 'unavailable';
 
+/** A remark of the review, with its place in the engine's list: that is how it is disputed. */
+export interface AdvisoryRemark extends AiReviewRemark {
+  index: number;
+  /** «I said something else»: its rule is not brought back sooner (plan 104). */
+  disputed: boolean;
+}
+
+export type SpeechTaskResult = 'yes' | 'partly' | 'no';
+
+/** «Done / half done / not done» on a speech task, apart from the points (plan 104). */
+export interface AdvisorySpeechMark {
+  index: number;
+  /** The prompt; null — the work as a whole. */
+  itemKey: string | null;
+  taskKey: string;
+  result: SpeechTaskResult;
+  reason: string;
+  disputed: boolean;
+}
+
+export interface AdvisorySpeechWord {
+  text: string;
+  /** Both recognizers heard it. No remark is ever made on the others. */
+  agreed: boolean;
+}
+
+export interface AdvisorySpeechPrompt {
+  itemId: string;
+  /** `unclear` — the speech could not be made out: no marks, and not a zero. */
+  status: 'reviewed' | 'unclear';
+  words: AdvisorySpeechWord[];
+  marks: { criterionId: string; mark: 0 | 1 | 2 | 3 }[];
+  points: number | null;
+  max: number | null;
+}
+
+/** What only a live answer has — a `read_aloud` monologue or dialogue (plan 104). */
+export interface AdvisorySpeech {
+  points: number;
+  max: number;
+  criteria: { id: string; name: string; weight: 1 | 2; marked: boolean }[];
+  prompts: AdvisorySpeechPrompt[];
+}
+
 export interface AdvisoryReview {
   status: AdvisoryStatus;
   /** `ready` only. AGAIN is highlighted like the others but never chosen for the learner. */
   suggestedRating: SelfRating | null;
   /** The model's summary, written to the learner; `ready` only. */
   comment: string | null;
-  remarks: AiReviewRemark[];
+  remarks: AdvisoryRemark[];
+  /** A live answer only; null on a text work and unless `ready`. */
+  speech: AdvisorySpeech | null;
+  /** Speech tasks the model marked, on a live answer or a text work. */
+  speechMarks: AdvisorySpeechMark[];
+  /** `unavailable` because the month's reviews are spent: when they come back. */
+  availableAt: string | null;
   /** An essay with a rubric: the model's mark per criterion, named and in rubric order. */
   marks: AiReviewMark[] | null;
 }

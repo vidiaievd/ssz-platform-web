@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { Sparkles } from 'lucide-react';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 
@@ -269,15 +269,23 @@ export function AiReviewBody({
   items,
   marks,
   templateCode,
+  remarkFooter,
 }: {
   items: AiReviewRemark[];
   marks: AiReviewMark[] | null;
   templateCode: string;
+  /** Drawn under each remark — the learner's «not my mistake» on an advisory review. */
+  remarkFooter?: (remark: AiReviewRemark) => ReactNode;
 }) {
   const t = useTranslations('Review.aiReview');
   return (
     <>
-      <Remarks t={t} items={items} templateCode={templateCode} />
+      <Remarks
+        t={t}
+        items={items}
+        templateCode={templateCode}
+        {...(remarkFooter === undefined ? {} : { footer: remarkFooter })}
+      />
       {marks !== null && marks.length > 0 && <Marks t={t} marks={marks} />}
     </>
   );
@@ -288,10 +296,12 @@ function Remarks({
   t,
   items,
   templateCode,
+  footer,
 }: {
   t: T;
   items: AiReviewRemark[];
   templateCode: string;
+  footer?: (remark: AiReviewRemark) => ReactNode;
 }) {
   if (items.length === 0) {
     return <p className="text-[13px] text-(--ssz-text-secondary)">{t('noRemarks')}</p>;
@@ -317,7 +327,13 @@ function Remarks({
             </p>
           )}
           {remarks.map((remark, i) => (
-            <Remark key={`${remark.itemId}-${i}`} t={t} remark={remark} essay={essay} />
+            <Remark
+              key={`${remark.itemId}-${i}`}
+              t={t}
+              remark={remark}
+              essay={essay}
+              footer={footer?.(remark)}
+            />
           ))}
         </div>
       ))}
@@ -325,7 +341,17 @@ function Remarks({
   );
 }
 
-function Remark({ t, remark, essay }: { t: T; remark: AiReviewRemark; essay: boolean }) {
+function Remark({
+  t,
+  remark,
+  essay,
+  footer,
+}: {
+  t: T;
+  remark: AiReviewRemark;
+  essay: boolean;
+  footer?: ReactNode;
+}) {
   return (
     <div className="flex flex-col gap-1 rounded-[9px] bg-(--ssz-bg-surface-subtle) px-3 py-2">
       <p className="text-[11px] uppercase tracking-wide text-(--ssz-text-muted)">
@@ -351,6 +377,7 @@ function Remark({ t, remark, essay }: { t: T; remark: AiReviewRemark; essay: boo
         </p>
       )}
       <p className="text-[13px] leading-relaxed text-(--ssz-text-primary)">{remark.comment}</p>
+      {footer}
     </div>
   );
 }
