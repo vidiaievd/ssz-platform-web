@@ -168,7 +168,7 @@ describe('ReadAloudBody', () => {
     await flush();
 
     expect(screen.getByText(/The recording is shorter than 0:02/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Record again (2 left)' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Record again (3 left)' })).toBeInTheDocument();
     // The first prompt has a take now; the second still has none.
     expect(screen.getByText('1 recording left.')).toBeInTheDocument();
   });

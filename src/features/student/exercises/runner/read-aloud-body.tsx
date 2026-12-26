@@ -723,7 +723,7 @@ function RecorderBlock({
       <>
         <RecHead>
           <Headphones size={13} aria-hidden="true" />
-          {t('idle.head', { n: own.length, total: rec.takes })}
+          {t('idle.head', { n: rec.takes - remaining, total: rec.takes })}
           <RecHeadAside>
             {t('idle.range', {
               min: formatSeconds(prompt.minSeconds),
