@@ -5,7 +5,7 @@ export { useContainerItems } from './use-container-items';
 export {
   useLesson,
   useBestLessonVariant,
-  useLessonParagraphs,
+  useLessonParagraphs, useLessonReader,
   useLessonGlossaryMarks,
   useLessonTextSpans,
   useLessonVideoCues,

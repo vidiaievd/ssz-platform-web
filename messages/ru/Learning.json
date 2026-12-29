@@ -422,6 +422,13 @@
         "wide": "Широко"
       }
     },
+    "dialogue": {
+      "play": "Прослушать реплику",
+      "pause": "Остановить реплику",
+      "translation": "Перевод",
+      "hideTranslation": "Скрыть перевод",
+      "listenWord": "Слушать"
+    },
     "video": {
       "player": {
         "noSource": "В этом уроке пока нет видео.",

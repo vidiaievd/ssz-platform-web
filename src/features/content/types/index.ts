@@ -297,7 +297,43 @@ export interface LessonTextSpan {
 }
 
 /** `guide` — an explanation in the learner's language (plan 903): read like a text, never narrated. */
-export type LessonKind = 'text' | 'video' | 'audio' | 'live' | 'guide';
+export type LessonKind = 'text' | 'video' | 'audio' | 'live' | 'guide' | 'dialogue';
+
+/** A lesson word in a dialogue line; the pieces of a split phrase share the item. */
+export interface LessonReaderWord {
+  /** Offsets into the paragraph's `target` Markdown, end exclusive. */
+  start: number;
+  end: number;
+  vocabularyItemId: string;
+}
+
+export interface LessonReaderParagraph {
+  target: string;
+  translation: string | null;
+  /** Dialogue only: where the line sounds in the recording; null when it is not timed. */
+  startMs?: number | null;
+  endMs?: number | null;
+  words?: LessonReaderWord[];
+}
+
+export interface LessonReaderGlossaryEntry {
+  id: string;
+  word: string;
+  partOfSpeech: string | null;
+  translation: { language: string; text: string; definition: string | null } | null;
+}
+
+/** `GET lessons/:id/reader` — only the fields the web reads. */
+export interface LessonReaderContent {
+  lessonId: string;
+  variantId: string | null;
+  kind: LessonKind;
+  title: string;
+  displayTitle: string | null;
+  bodyMarkdown: string | null;
+  paragraphs: LessonReaderParagraph[] | null;
+  glossary: LessonReaderGlossaryEntry[];
+}
 
 export interface Lesson {
   id: string;

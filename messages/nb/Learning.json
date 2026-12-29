@@ -422,6 +422,13 @@
         "wide": "Bred"
       }
     },
+    "dialogue": {
+      "play": "Spill av replikken",
+      "pause": "Stopp replikken",
+      "translation": "Oversettelse",
+      "hideTranslation": "Skjul oversettelsen",
+      "listenWord": "Lytt"
+    },
     "video": {
       "player": {
         "noSource": "Denne leksjonen har ingen video ennå.",

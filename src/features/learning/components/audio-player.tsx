@@ -2,13 +2,20 @@
 
 import { Pause, Play, RotateCcw, RotateCw, Volume2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useEffect, useRef } from 'react';
+import { useEffect, useImperativeHandle, useRef, type Ref } from 'react';
 
 import { cn } from '@/lib/utils';
 
 import { useMediaPlayer } from '../hooks/use-media-player';
 
+/** What a page that plays parts of the same recording needs of its player. */
+export interface AudioPlayerHandle {
+  pause: () => void;
+  seekTo: (seconds: number) => void;
+}
+
 export interface AudioPlayerProps {
+  ref?: Ref<AudioPlayerHandle>;
   src?: string;
   label?: string;
   /** false = shell (renders UI but no actual audio; for SSR or missing src) */
@@ -16,7 +23,12 @@ export interface AudioPlayerProps {
   compact?: boolean;
   className?: string;
   /** Told the playback state whenever it changes — a reader follows the narration by it. */
-  onProgress?: (progress: { playing: boolean; current: number; duration: number }) => void;
+  onProgress?: (progress: {
+    playing: boolean;
+    current: number;
+    duration: number;
+    speed: number;
+  }) => void;
 }
 
 export function AudioPlayer({
@@ -26,6 +38,7 @@ export function AudioPlayer({
   compact = false,
   className,
   onProgress,
+  ref,
 }: AudioPlayerProps) {
   const t = useTranslations('Learning.audio');
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -34,8 +47,13 @@ export function AudioPlayer({
     useMediaPlayer(audioRef, hasAudio, { persistKey: hasAudio ? src : undefined });
 
   useEffect(() => {
-    onProgress?.({ playing, current, duration });
-  }, [onProgress, playing, current, duration]);
+    onProgress?.({ playing, current, duration, speed });
+  }, [onProgress, playing, current, duration, speed]);
+
+  useImperativeHandle(ref, () => ({
+    pause: () => audioRef.current?.pause(),
+    seekTo: scrubTo,
+  }));
 
   function onScrub(e: React.ChangeEvent<HTMLInputElement>) {
     scrubTo(parseFloat(e.target.value));

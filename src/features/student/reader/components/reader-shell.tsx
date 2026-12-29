@@ -25,6 +25,7 @@ import { ReaderTopBar } from './reader-top-bar';
 import { LessonFooterNav } from './lesson-footer-nav';
 import { VocabularyPage } from './vocabulary-page';
 import { GuidePage } from './guide-page';
+import { DialoguePage } from './dialogue-page';
 import { TextLessonPage } from './text-lesson-page';
 import { VideoLessonPage } from './video-lesson-page';
 import { ListeningLessonPage } from './listening-lesson-page';
@@ -265,6 +266,19 @@ export function ReaderShell({
         cefrLevel={courseInfo.cefrLevel}
       />
     );
+  } else if (activeKind === 'dialogue' && activeContentItem) {
+    content = (
+      <DialoguePage
+        // Not the bare id: `RelatedMaterial` beside it is keyed by that.
+        key={`dialogue:${activeContentItem.contentId}`}
+        lessonId={activeContentItem.contentId}
+        vocabularyListId={moduleVocabularyListId}
+        targetLanguage={courseInfo.targetLanguage}
+        unitPosition={activeUnit?.position ?? 0}
+        courseTitle={courseInfo.title}
+        cefrLevel={courseInfo.cefrLevel}
+      />
+    );
   } else if (activeKind === 'video' && activeContentItem) {
     content = (
       <VideoLessonPage
@@ -319,7 +333,10 @@ export function ReaderShell({
       ? null
       : activeKind === 'grammar'
         ? 'rule'
-        : activeKind === 'text' || activeKind === 'audio' || activeKind === 'video'
+        : activeKind === 'text' ||
+            activeKind === 'dialogue' ||
+            activeKind === 'audio' ||
+            activeKind === 'video'
           ? 'text'
           : null;
   // Only prose is reader-adjustable: the other kinds are laid out around media
@@ -383,7 +400,8 @@ export function ReaderShell({
           unitTitle={activeUnit?.title}
           itemKind={activeKind}
           itemTitle={activeTitle}
-          theory={teachesTheory(courseInfo.targetLanguage)}
+          // A dialogue is understood by ear; theory of pronunciation has no place on it.
+          theory={activeKind !== 'dialogue' && teachesTheory(courseInfo.targetLanguage)}
         />
         <ReaderRailProvider value={railValue}>
           <div className="flex flex-1 overflow-hidden">

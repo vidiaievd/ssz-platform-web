@@ -40,6 +40,13 @@ export interface WordCaptureSource {
   paragraphIndex: number | null;
   charStart: number | null;
   contextSentence: string | null;
+  /**
+   * The course's own item, when the word was opened from it: a phrase («se … ut») can only be
+   * added this way (plan 91, 1.8-158).
+   */
+  vocabularyItemId?: string;
+  /** That item's translation, shown when the lookup by form finds nothing. */
+  translation?: string;
 }
 
 export interface CaptureWordInput {
@@ -47,6 +54,7 @@ export interface CaptureWordInput {
   translationLanguage: string;
   surfaceForm: string;
   translation?: string;
+  vocabularyItemId?: string;
   contextSentence?: string;
   sourceVariantId?: string;
   sourceParagraph?: number;

@@ -9,6 +9,9 @@ interface WordCaptureRequest {
   surfaceForm: string;
   contextSentence: string | null;
   paragraphIndex: number | null;
+  /** See `WordCaptureSource`: set when a course's word card asks. */
+  vocabularyItemId?: string;
+  translation?: string;
 }
 
 interface WordCaptureContextValue {
@@ -46,6 +49,8 @@ export function WordCaptureProvider({
           // Offsets into the rendered text are not the markdown offsets the field means.
           charStart: null,
           contextSentence: request.contextSentence,
+          ...(request.vocabularyItemId ? { vocabularyItemId: request.vocabularyItemId } : {}),
+          ...(request.translation ? { translation: request.translation } : {}),
         },
       }),
     [targetLanguage, variantId],

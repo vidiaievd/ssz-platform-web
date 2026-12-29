@@ -80,7 +80,8 @@
     "grammar": "Grammar",
     "exercise": "Practice",
     "live": "Live class",
-    "guide": "Explanation"
+    "guide": "Explanation",
+    "dialogue": "Dialogue"
   },
   "exerciseTypes": {
     "multiple_choice": "Multiple choice",

@@ -422,6 +422,13 @@
         "wide": "Широко"
       }
     },
+    "dialogue": {
+      "play": "Прослухати репліку",
+      "pause": "Зупинити репліку",
+      "translation": "Переклад",
+      "hideTranslation": "Сховати переклад",
+      "listenWord": "Слухати"
+    },
     "video": {
       "player": {
         "noSource": "У цьому уроці ще немає відео.",

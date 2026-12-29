@@ -86,7 +86,7 @@ export type { SrsPhase, CardState, RatingError } from './stores/srs-session-stor
 
 /* ─── Components ─────────────────────────────────────────────────── */
 export { AudioPlayer } from './components/audio-player';
-export type { AudioPlayerProps } from './components/audio-player';
+export type { AudioPlayerProps, AudioPlayerHandle } from './components/audio-player';
 
 export { BottomBar } from './components/bottom-bar';
 export type { BottomBarProps } from './components/bottom-bar';

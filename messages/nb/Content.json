@@ -80,7 +80,8 @@
     "grammar": "Grammatikk",
     "exercise": "Øving",
     "live": "Direktetime",
-    "guide": "Forklaring"
+    "guide": "Forklaring",
+    "dialogue": "Dialog"
   },
   "exerciseTypes": {
     "multiple_choice": "Flervalg",

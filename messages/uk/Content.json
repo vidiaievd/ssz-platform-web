@@ -80,7 +80,8 @@
     "grammar": "Граматика",
     "exercise": "Практика",
     "live": "Живий урок",
-    "guide": "Пояснення"
+    "guide": "Пояснення",
+    "dialogue": "Діалог"
   },
   "exerciseTypes": {
     "multiple_choice": "Множинний вибір",

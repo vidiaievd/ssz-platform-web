@@ -10,6 +10,7 @@ export const contentKeys = keyFactory('content', {
     ['container', containerId, 'items', versionId] as const,
   lesson: (id: string) => ['lesson', id] as const,
   lessonVariant: (lessonId: string) => ['lesson', lessonId, 'variant'] as const,
+  lessonReader: (lessonId: string) => ['lesson', lessonId, 'reader'] as const,
   lessonParagraphs: (lessonId: string, variantId: string) =>
     ['lesson', lessonId, 'variant', variantId, 'paragraphs'] as const,
   lessonGlossaryMarks: (lessonId: string, variantId: string) =>
