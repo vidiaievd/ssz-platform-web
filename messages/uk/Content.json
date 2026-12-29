@@ -79,7 +79,8 @@
     "audio": "Аудіювання",
     "grammar": "Граматика",
     "exercise": "Практика",
-    "live": "Живий урок"
+    "live": "Живий урок",
+    "guide": "Пояснення"
   },
   "exerciseTypes": {
     "multiple_choice": "Множинний вибір",

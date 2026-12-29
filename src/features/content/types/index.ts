@@ -89,7 +89,7 @@ export interface CurriculumTreeItemNode {
   title: string | null;
   position: number;
   isRequired: boolean;
-  lessonKind: 'text' | 'video' | 'audio' | 'live' | null;
+  lessonKind: LessonKind | null;
   state: 'draft' | 'published' | null;
   /**
    * Whether the owning container's *currently published* version places this
@@ -296,7 +296,8 @@ export interface LessonTextSpan {
   reanchorCandidates: LessonSpanAnchorCandidate[];
 }
 
-export type LessonKind = 'text' | 'video' | 'audio' | 'live';
+/** `guide` — an explanation in the learner's language (plan 903): read like a text, never narrated. */
+export type LessonKind = 'text' | 'video' | 'audio' | 'live' | 'guide';
 
 export interface Lesson {
   id: string;

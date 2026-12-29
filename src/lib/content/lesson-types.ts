@@ -1,4 +1,4 @@
-import { BookOpen, Calendar, Headphones, Layers, Pen, Play, Target, type LucideIcon } from 'lucide-react';
+import { BookOpen, Calendar, Headphones, Info, Layers, Pen, Play, Target, type LucideIcon } from 'lucide-react';
 import type { ComponentType } from 'react';
 
 /**
@@ -8,8 +8,18 @@ import type { ComponentType } from 'react';
  * (`vocabulary_list`/`grammar_rule`/`exercise`); `text`/`video`/`audio`/`live`
  * are itemType `lesson` distinguished by `Lesson.kind` (plan 29 §0).
  */
-export type MaterialKind = 'vocab' | 'text' | 'video' | 'audio' | 'grammar' | 'exercise' | 'live';
+export type MaterialKind =
+  | 'vocab'
+  | 'text'
+  | 'video'
+  | 'audio'
+  | 'grammar'
+  | 'exercise'
+  | 'live'
+  /** An explanation of how a course or a day of it works (plan 903): `Lesson.kind = 'guide'`. */
+  | 'guide';
 
+/** The kinds an author can add; an explanation comes from a course seed, so it is not here. */
 export const MATERIAL_KINDS: readonly MaterialKind[] = [
   'vocab',
   'text',
@@ -75,6 +85,12 @@ export const LESSON_TYPE_REGISTRY: Readonly<Record<MaterialKind, LessonTypeDefin
     icon: Calendar,
     hueVar: '--ssz-type-live',
     labelKey: 'materialType.live',
+  },
+  guide: {
+    kind: 'guide',
+    icon: Info,
+    hueVar: '--ssz-type-text',
+    labelKey: 'materialType.guide',
   },
 };
 

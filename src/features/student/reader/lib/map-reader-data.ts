@@ -17,7 +17,7 @@ import type {
 /**
  * `contentType` is learning-service's uppercase ContentType wire value
  * (LESSON/VOCABULARY_LIST/GRAMMAR_RULE/EXERCISE); `lessonKind` is
- * content-service's lowercase Lesson.kind domain value (text/video/audio/live),
+ * content-service's lowercase Lesson.kind domain value (text/video/audio/live/guide),
  * already matching MaterialKind 1:1 for the LESSON case.
  */
 export function mapContentItemKind(contentType: string, lessonKind: string | null): MaterialKind {

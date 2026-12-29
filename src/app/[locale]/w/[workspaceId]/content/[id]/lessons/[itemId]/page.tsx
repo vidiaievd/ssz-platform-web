@@ -125,7 +125,7 @@ export default async function LessonEditorPage({
       <CourseReadOnlyNotice className="mx-4 mt-4 md:mx-6" />
       {/* A disabled fieldset switches off every field and save button of the editor at once. */}
       <fieldset disabled={materialReadOnly} className="contents">
-      {kind === 'text' ? (
+      {kind === 'text' || kind === 'guide' ? (
         <TextEditorPane
           kind={kind}
           lessonId={item.refId}

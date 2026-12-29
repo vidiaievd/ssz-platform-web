@@ -24,6 +24,7 @@ import { TEXT_WIDTH_PX, useReadingModeStore } from '../stores/reading-mode-store
 import { ReaderTopBar } from './reader-top-bar';
 import { LessonFooterNav } from './lesson-footer-nav';
 import { VocabularyPage } from './vocabulary-page';
+import { GuidePage } from './guide-page';
 import { TextLessonPage } from './text-lesson-page';
 import { VideoLessonPage } from './video-lesson-page';
 import { ListeningLessonPage } from './listening-lesson-page';
@@ -253,6 +254,15 @@ export function ReaderShell({
         status={activeContentItem.status}
         courseId={courseId}
         unitId={unitId}
+      />
+    );
+  } else if (activeKind === 'guide' && activeContentItem) {
+    content = (
+      <GuidePage
+        lessonId={activeContentItem.contentId}
+        unitPosition={activeUnit?.position ?? 0}
+        courseTitle={courseInfo.title}
+        cefrLevel={courseInfo.cefrLevel}
       />
     );
   } else if (activeKind === 'video' && activeContentItem) {
