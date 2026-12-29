@@ -7,65 +7,18 @@ import { toast } from 'sonner';
 import { CheckCircle2 } from 'lucide-react';
 
 import { onboardingSteps, resolveNextStatus } from '@/lib/enrollment/status';
-import { resolvePlacement } from '@/features/enrollment/lib/resolve-placement';
-import { PlacementTest } from '@/features/enrollment/components/placement-test';
 import { AvailabilityStep } from '@/features/enrollment/components/availability-step';
 import { AgeBandStep } from '@/features/enrollment/components/age-band-step';
 import { InterviewBookingStep } from '@/features/enrollment/components/interview-booking-step';
-import type { PlacementQuestion } from '@/features/enrollment/components/placement-test';
-import type { Membership, SchoolOnboardingSettings, PlacementResult } from '@/features/enrollment/types';
-import type { ISODate } from '@/features/groups/types';
-
-// Fixture questions until scheduling service provides them.
-const FIXTURE_QUESTIONS: PlacementQuestion[] = [
-  {
-    id: 'q1',
-    text: 'Hva heter du?',
-    options: [
-      { id: 'a', text: 'Jeg heter Maria.' },
-      { id: 'b', text: 'Jeg er Maria.' },
-      { id: 'c', text: 'Mitt navn er Maria.' },
-      { id: 'd', text: 'All of the above are correct.' },
-    ],
-    correctId: 'd',
-    weight: 1,
-  },
-  {
-    id: 'q2',
-    text: 'Velg riktig form: "Han ___ til jobben hver dag."',
-    options: [
-      { id: 'a', text: 'går' },
-      { id: 'b', text: 'gå' },
-      { id: 'c', text: 'gikk' },
-      { id: 'd', text: 'gående' },
-    ],
-    correctId: 'a',
-    weight: 2,
-  },
-  {
-    id: 'q3',
-    text: 'Which sentence uses the subjunctive mood correctly?',
-    options: [
-      { id: 'a', text: 'Hvis jeg var rik, ville jeg reise verden rundt.' },
-      { id: 'b', text: 'Hvis jeg er rik, vil jeg reise verden rundt.' },
-      { id: 'c', text: 'Hvis jeg er rik, ville jeg reise verden rundt.' },
-      { id: 'd', text: 'Hvis jeg var rik, vil jeg reise verden rundt.' },
-    ],
-    correctId: 'a',
-    weight: 3,
-  },
-];
+import type { Membership, SchoolOnboardingSettings } from '@/features/enrollment/types';
 
 type Props = {
   membership: Membership;
   settings: SchoolOnboardingSettings;
-  platformResults: PlacementResult[];
-  today: ISODate;
 };
 
-export function OnboardingStepper({ membership, settings, platformResults, today }: Props) {
+export function OnboardingStepper({ membership, settings }: Props) {
   const t = useTranslations('Enrollment.Onboarding');
-  const tPlacement = useTranslations('Enrollment.PlacementTest');
   const router = useRouter();
 
   const steps = onboardingSteps(settings);
@@ -80,13 +33,6 @@ export function OnboardingStepper({ membership, settings, platformResults, today
       stepContentRef.current?.focus();
     }
   }, [stepIndex]);
-
-  const placementDecision = resolvePlacement(
-    platformResults,
-    membership.language,
-    settings,
-    today,
-  );
 
   async function advanceOrFinish() {
     const next = stepIndex + 1;
@@ -112,41 +58,13 @@ export function OnboardingStepper({ membership, settings, platformResults, today
     }
   }
 
-  async function handlePlacementComplete({
-    score,
-    cefrLevel,
-  }: {
-    score: number;
-    cefrLevel: import('@/features/groups/types').CEFR;
-  }) {
-    const scope = settings.placement.mode === 'school' ? 'membership' : 'platform';
-    const endpoint =
-      scope === 'platform'
-        ? '/api/enrollment/platform-placement'
-        : `/api/enrollment/memberships/${membership.id}/placement`;
-
-    const body =
-      scope === 'platform'
-        ? { language: membership.language, score, cefrLevel }
-        : {
-            schoolId: membership.schoolId,
-            language: membership.language,
-            cefrLevel,
-            score,
-            takenAt: today,
-            scope,
-            sourceLabel: scope === 'membership' ? 'school' : 'platform',
-          };
-
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-    });
-    if (!res.ok) throw new Error(tPlacement('saveFailed'));
-    toast.success(tPlacement('resultSaved', { level: cefrLevel }));
-    await advanceOrFinish();
-  }
+  // A school that asks for nothing: onboarding completes by itself, once.
+  const autoFinished = useRef(false);
+  useEffect(() => {
+    if (steps.length > 0 || autoFinished.current) return;
+    autoFinished.current = true;
+    void finish();
+  });
 
   if (done) {
     return (
@@ -168,22 +86,11 @@ export function OnboardingStepper({ membership, settings, platformResults, today
     );
   }
 
-  if (steps.length === 0) {
-    // No onboarding steps — auto-finish immediately
-    void finish();
-    return null;
-  }
+  if (steps.length === 0) return null;
 
-  // Skip placement if platform result can be reused
   const currentStep = steps[stepIndex];
-  if (currentStep === 'placement' && placementDecision.action === 'reuse') {
-    // Fast-path: reuse existing result and move on
-    void advanceOrFinish();
-    return null;
-  }
 
   const stepLabel = (s: (typeof steps)[number]) => {
-    if (s === 'placement') return t('stepPlacement');
     if (s === 'availability') return t('stepAvailability');
     if (s === 'ageBand') return t('stepAgeBand');
     return t('stepInterview');
@@ -231,14 +138,6 @@ export function OnboardingStepper({ membership, settings, platformResults, today
 
       {/* Step content — tabIndex=-1 so focus() works without showing an outline */}
       <div ref={stepContentRef} tabIndex={-1} className="outline-none">
-      {currentStep === 'placement' && (
-        <PlacementTest
-          language={membership.language}
-          questions={FIXTURE_QUESTIONS}
-          onComplete={handlePlacementComplete}
-        />
-      )}
-
       {currentStep === 'availability' && (
         <AvailabilityStep
           membershipId={membership.id}

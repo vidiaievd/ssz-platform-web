@@ -6,12 +6,15 @@ import type {
 } from '@/features/enrollment/types';
 import type { ISODate } from '@/features/groups/types';
 
-export type OnboardingStep = 'placement' | 'availability' | 'ageBand' | 'interview';
+export type OnboardingStep = 'availability' | 'ageBand' | 'interview';
 
-/** Returns the ordered list of onboarding steps required by these settings. */
+/**
+ * Returns the ordered list of onboarding steps required by these settings. There is no level test
+ * to give yet, so `placement.mode` adds none whatever a school has stored (plan 91, 1.8-212); the
+ * test of plan 105 (У4) brings the step back.
+ */
 export function onboardingSteps(s: SchoolOnboardingSettings): OnboardingStep[] {
   const steps: OnboardingStep[] = [];
-  if (s.placement.mode !== 'none') steps.push('placement');
   if (s.availability.collect) steps.push('availability');
   if (s.ageBands.collect) steps.push('ageBand');
   if (s.interview.required) steps.push('interview');
