@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { Loader2, Pause, Play, Volume2 } from 'lucide-react';
+import { Languages, Loader2, Pause, Play, Volume2, type LucideIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -29,6 +29,7 @@ import { findAudioNarration, isShownOutsideProse } from '@/lib/content/lesson-me
 import { cn } from '@/lib/utils';
 
 import { parseDialogueLine, type DialogueLine, type LineSegment } from '../lib/dialogue-line';
+import { WaveDivider } from './wave-divider';
 
 export interface DialoguePageProps {
   lessonId: string;
@@ -45,6 +46,9 @@ const TAIL_MS = 120;
 
 /** Module-level so the prose does not re-render on an identity change alone. */
 const EMPTY_GLOSSARY = buildGlossaryIndex([]);
+
+/** The narrator's words («Ingrid sover.»): told apart from what is said. */
+const REMARK = 'italic [&_p]:text-(--ssz-text-muted)';
 
 const SPEAKER_HUES = [
   '--ssz-type-vocab',
@@ -75,10 +79,11 @@ function lineAt(paragraphs: readonly LessonReaderParagraph[], ms: number): numbe
 }
 
 /**
- * A conversation to understand by ear (platform plan 107), laid out as in a textbook: ▷ beside
- * each line of the recording, the translation of a line behind a word that appears once the line
- * was played, the lesson's words underlined. No reading modes, no colours following the
- * recording, no pronunciation marks.
+ * A conversation to understand by ear (platform plan 107), laid out as in a textbook, the lesson's
+ * words underlined. At the right edge of every line stand its two buttons, always in the same
+ * place: ▷ plays the line alone, 文A opens its translation under it. What stands before the
+ * recording's token is the task; a rule parts it from the dialogue. Remarks are italic and muted.
+ * No reading modes, no colours following the recording, no pronunciation marks.
  */
 export function DialoguePage({
   lessonId,
@@ -168,11 +173,13 @@ function Lines({ paragraphs, glossary, mediaId, audioByItem, lang }: LinesProps)
     [paragraphs],
   );
 
+  // -1 without a recording: then nothing tells the task from the dialogue.
+  const recordingAt = paragraphs.findIndex((p) => findAudioNarration(p.target) !== null);
+  const hasTask = paragraphs.some((p, i) => i < recordingAt && !isShownOutsideProse(p.target, i));
+
   const bar = useRef<AudioPlayerHandle>(null);
   const [whole, setWhole] = useState({ playing: false, current: 0, speed: 1 });
   const wasPlaying = useRef(false);
-  /** The line the learner last played or stopped: its translation is on offer. */
-  const [touched, setTouched] = useState<number | null>(null);
   const [opened, setOpened] = useState<ReadonlySet<number>>(new Set());
   const { key: waveKey, loading: waveLoading, play, stop } = useWavePlayer();
 
@@ -181,13 +188,10 @@ function Lines({ paragraphs, glossary, mediaId, audioByItem, lang }: LinesProps)
       // The lesson's player started: a line sounding alone gives way. Only the start counts —
       // moving the player before a line is played reports the old state once more.
       if (next.playing && !wasPlaying.current) stop();
-      if (!next.playing && wasPlaying.current) {
-        setTouched(lineAt(paragraphs, next.current * 1000));
-      }
       wasPlaying.current = next.playing;
       setWhole({ playing: next.playing, current: next.current, speed: next.speed });
     },
-    [paragraphs, stop],
+    [stop],
   );
 
   const alone = waveKey === null ? null : Number(waveKey);
@@ -196,7 +200,6 @@ function Lines({ paragraphs, glossary, mediaId, audioByItem, lang }: LinesProps)
   function toggleLine(index: number) {
     const paragraph = paragraphs[index];
     if (!url || !paragraph || !isTimed(paragraph)) return;
-    setTouched(index);
     if (index === current) {
       if (alone === null) bar.current?.pause();
       else stop();
@@ -232,7 +235,9 @@ function Lines({ paragraphs, glossary, mediaId, audioByItem, lang }: LinesProps)
       <WordContextMenu lang={lang}>
         <div className="flex flex-col gap-2.5">
           {paragraphs.map((paragraph, i) => {
-            if (isShownOutsideProse(paragraph.target, i)) return null;
+            if (isShownOutsideProse(paragraph.target, i)) {
+              return hasTask && i === recordingAt ? <WaveDivider key={i} /> : null;
+            }
             const line = lines[i];
             if (!line) {
               return (
@@ -241,10 +246,10 @@ function Lines({ paragraphs, glossary, mediaId, audioByItem, lang }: LinesProps)
                   text={paragraph.target}
                   glossary={EMPTY_GLOSSARY}
                   authoredVocabulary
+                  className={i < recordingAt ? undefined : REMARK}
                 />
               );
             }
-            const timed = !!url && isTimed(paragraph);
             return (
               <Line
                 key={i}
@@ -255,7 +260,7 @@ function Lines({ paragraphs, glossary, mediaId, audioByItem, lang }: LinesProps)
                 audioByItem={audioByItem}
                 lang={lang}
                 play={
-                  timed
+                  url && isTimed(paragraph)
                     ? {
                         on: current === i,
                         loading: alone === i && waveLoading,
@@ -263,8 +268,6 @@ function Lines({ paragraphs, glossary, mediaId, audioByItem, lang }: LinesProps)
                       }
                     : null
                 }
-                // Without ▷ there is nothing to press first.
-                translationOffered={!timed || touched === i}
                 translationOpen={opened.has(i)}
                 onToggleTranslation={() => toggleTranslation(i)}
               />
@@ -285,7 +288,6 @@ interface LineProps {
   lang: string;
   /** Null for a line without its time in the recording. */
   play: { on: boolean; loading: boolean; toggle: () => void } | null;
-  translationOffered: boolean;
   translationOpen: boolean;
   onToggleTranslation: () => void;
 }
@@ -298,38 +300,16 @@ function Line({
   audioByItem,
   lang,
   play,
-  translationOffered,
   translationOpen,
   onToggleTranslation,
 }: LineProps) {
   const t = useTranslations('Learning.reader.dialogue');
-  const PlayIcon = play?.loading ? Loader2 : play?.on ? Pause : Play;
 
   return (
-    <div className="flex gap-2">
-      {/* Kept empty beside a line without its time, so the lines stand under one another. */}
-      <div className="flex h-7 w-7 shrink-0 items-center justify-center">
-        {play && (
-          <button
-            type="button"
-            onClick={play.toggle}
-            aria-label={`${play.on ? t('pause') : t('play')}: ${line.text}`}
-            className={cn(
-              'flex size-7 items-center justify-center rounded-full hover:bg-subtle',
-              'focus-visible:ring-2 focus-visible:ring-(--ssz-border-focus) focus-visible:outline-none',
-              play.on ? 'text-(--ssz-text-accent)' : 'text-(--ssz-text-muted)',
-            )}
-          >
-            <PlayIcon
-              size={15}
-              className={cn(play.loading && 'animate-spin')}
-              aria-hidden="true"
-            />
-          </button>
-        )}
-      </div>
-      <div className="min-w-0 flex-1">
-        <p className="font-reading m-0 leading-7 text-(--ssz-text-primary)">
+    // A short line stands far from its buttons on a wide page: the row under the pointer is lit.
+    <div className="-mx-2 rounded-lg px-2 py-0.5 hover:bg-subtle">
+      <div className="flex items-start gap-3">
+        <p className="font-reading m-0 min-w-0 flex-1 pt-0.5 leading-7 text-(--ssz-text-primary)">
           <span className="font-bold" style={{ color: speakerHue(line.speaker) }}>
             {line.speaker}:{' '}
           </span>
@@ -353,24 +333,74 @@ function Line({
             })}
           </span>
         </p>
-        {translation && (translationOpen || translationOffered) ? (
-          <button
-            type="button"
-            onClick={onToggleTranslation}
-            aria-expanded={translationOpen}
-            aria-label={translationOpen ? `${t('hideTranslation')}: ${translation}` : undefined}
-            className={cn(
-              'block text-left',
-              translationOpen
-                ? 'text-[15px] text-(--ssz-text-muted) italic'
-                : 'text-sm font-semibold text-(--ssz-text-accent)',
-            )}
-          >
-            {translationOpen ? translation : t('translation')}
-          </button>
-        ) : null}
+        {/* Both places are kept, so the buttons of all lines stand under one another. */}
+        <div className="flex w-18 shrink-0 justify-end gap-2">
+          {play && (
+            <LineButton
+              icon={play.loading ? Loader2 : play.on ? Pause : Play}
+              title={play.on ? t('pause') : t('play')}
+              lineText={line.text}
+              active={play.on}
+              spinning={play.loading}
+              onClick={play.toggle}
+            />
+          )}
+          {translation ? (
+            <LineButton
+              icon={Languages}
+              title={t('translation')}
+              lineText={line.text}
+              active={translationOpen}
+              expanded={translationOpen}
+              onClick={onToggleTranslation}
+            />
+          ) : (
+            <span className="size-8" />
+          )}
+        </div>
       </div>
+      {translation && translationOpen && (
+        <p className="m-0 mt-0.5 text-[15px] text-(--ssz-text-muted)">{translation}</p>
+      )}
     </div>
+  );
+}
+
+/** One of a line's two buttons: outlined, coloured while it is on. */
+function LineButton({
+  icon: Icon,
+  title,
+  lineText,
+  active,
+  spinning = false,
+  expanded,
+  onClick,
+}: {
+  icon: LucideIcon;
+  title: string;
+  lineText: string;
+  active: boolean;
+  spinning?: boolean;
+  expanded?: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      title={title}
+      aria-label={`${title}: ${lineText}`}
+      aria-expanded={expanded}
+      className={cn(
+        'flex size-8 items-center justify-center rounded-lg border bg-surface',
+        'focus-visible:ring-2 focus-visible:ring-(--ssz-border-focus) focus-visible:outline-none',
+        active
+          ? 'border-(--ssz-color-primary-500) text-(--ssz-text-accent)'
+          : 'border-(--ssz-border-strong) text-(--ssz-text-muted) hover:text-(--ssz-text-primary)',
+      )}
+    >
+      <Icon size={15} className={cn(spinning && 'animate-spin')} aria-hidden="true" />
+    </button>
   );
 }
 

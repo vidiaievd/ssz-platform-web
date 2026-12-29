@@ -33,6 +33,9 @@ vi.mock('@/features/content', () => ({
       bodyMarkdown: '[audio:m1]',
       glossary: [],
       paragraphs: [
+        { target: 'Послухайте ще раз.', translation: null, startMs: null, endMs: null },
+        { target: '[audio:m1]', translation: null, startMs: null, endMs: null },
+        { target: 'Ingrid sover.', translation: null, startMs: null, endMs: null },
         { target: '**Ingrid:** Bra!', translation: 'Добре!', startMs: 0, endMs: 1000 },
         { target: '**Sara:** Bra?', translation: 'Добре?', startMs: 1050, endMs: 2000 },
         { target: '**Ingrid:** Ja.', translation: 'Так.', startMs: null, endMs: null },
@@ -70,13 +73,35 @@ describe('DialoguePage', () => {
     );
   });
 
-  it('offers a translation only for the line played, and for a line without its time', () => {
+  it('offers the translation of every line at once; an open one stays till its button is pressed', () => {
     page();
-    // The untimed line's translation is there from the start.
-    expect(screen.getAllByRole('button', { name: 'Translation' })).toHaveLength(1);
-    fireEvent.click(screen.getByRole('button', { name: 'Play line: Bra!' }));
-    expect(screen.getAllByRole('button', { name: 'Translation' })).toHaveLength(2);
-    fireEvent.click(screen.getAllByRole('button', { name: 'Translation' })[0]!);
+    expect(screen.getAllByRole('button', { name: /^Translation: / })).toHaveLength(3);
+    expect(screen.queryByText('Добре!')).not.toBeInTheDocument();
+
+    const button = screen.getByRole('button', { name: 'Translation: Bra!' });
+    fireEvent.click(button);
     expect(screen.getByText('Добре!')).toBeInTheDocument();
+    expect(button).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.click(screen.getByRole('button', { name: 'Play line: Bra?' }));
+    expect(screen.getByText('Добре!')).toBeInTheDocument();
+
+    fireEvent.click(button);
+    expect(screen.queryByText('Добре!')).not.toBeInTheDocument();
+  });
+
+  it('has no ▷ on a line without its time', () => {
+    page();
+    expect(screen.queryByRole('button', { name: 'Play line: Ja.' })).not.toBeInTheDocument();
+  });
+
+  it('parts the task from the dialogue, and sets only the remark in italics', () => {
+    page();
+    const divider = screen.getByTestId('wave-divider');
+    const task = screen.getByText('Послухайте ще раз.');
+    const remark = screen.getByText('Ingrid sover.');
+    expect(task.compareDocumentPosition(divider)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(divider.compareDocumentPosition(remark)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(remark.closest('.italic')).not.toBeNull();
+    expect(task.closest('.italic')).toBeNull();
   });
 });
