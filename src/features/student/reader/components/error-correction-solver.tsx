@@ -444,7 +444,11 @@ export function ErrorCorrectionSolver({
                     ? t('errorCorrection.selfCheck.checking')
                     : checksAvailable === 0
                       ? t('errorCorrection.selfCheck.spent')
-                      : t('errorCorrection.selfCheck.button', { left: checksAvailable })}
+                      : schoolLearner
+                        ? t('errorCorrection.selfCheck.button', { left: checksAvailable })
+                        : // The engine barely rations a learner on their own (plan 903), so
+                          // a count would only look like a limit.
+                          t('gapFill.check')}
                 </button>
               )
             )}

@@ -156,7 +156,10 @@ function renderSolver(fetchMock: ReturnType<typeof mockApi>, onChecked?: (ok: bo
 
 const gap = () => screen.getByRole('button', { name: /^G1:/ });
 
-beforeEach(() => vi.restoreAllMocks());
+beforeEach(() => {
+  vi.restoreAllMocks();
+  window.localStorage.clear();
+});
 afterEach(() => vi.unstubAllGlobals());
 
 describe('GapFillSolver', () => {
@@ -433,6 +436,46 @@ describe('GapFillSolver', () => {
     );
     expect(screen.getByText(/Your last answer, saved/)).toBeInTheDocument();
     expect(screen.getByText(/1 of 1 gaps correct/)).toBeInTheDocument();
+  });
+
+  it('brings back words that were put in and never checked', async () => {
+    const user = userEvent.setup();
+    const first = renderSolver(mockApi({}));
+    await waitFor(() => expect(gap()).toBeInTheDocument());
+    await user.click(screen.getByRole('button', { name: 'bestilt' }));
+    first.unmount();
+
+    renderSolver(mockApi({ last: LAST_ATTEMPT }));
+
+    await waitFor(() => expect(gap()).toHaveAccessibleName(/bestilt/));
+    expect(screen.getByRole('button', { name: 'Check' })).toBeInTheDocument();
+  });
+
+  it('prefers a check made since to an older draft', async () => {
+    window.localStorage.setItem(
+      'exercise-answer-draft:ex-1',
+      JSON.stringify({
+        savedAt: Date.now(),
+        answer: { value: { 's1#3': 'bestilt' }, at: Date.parse('2026-08-07T10:00:00.000Z') },
+      }),
+    );
+    renderSolver(mockApi({ last: LAST_ATTEMPT }));
+
+    await waitFor(() => expect(gap()).toHaveAccessibleName(/bestille/));
+  });
+
+  it('forgets the draft once it has been checked', async () => {
+    const user = userEvent.setup();
+    renderSolver(mockApi({ submit: WRONG }));
+    await waitFor(() => expect(gap()).toBeInTheDocument());
+    await user.click(screen.getByRole('button', { name: 'bestilt' }));
+    expect(window.localStorage.getItem('exercise-answer-draft:ex-1')).not.toBeNull();
+
+    await user.click(screen.getByRole('button', { name: 'Check' }));
+
+    await waitFor(() =>
+      expect(window.localStorage.getItem('exercise-answer-draft:ex-1')).toBeNull(),
+    );
   });
 
   it('clears the restored answer when the learner wants to answer again', async () => {
