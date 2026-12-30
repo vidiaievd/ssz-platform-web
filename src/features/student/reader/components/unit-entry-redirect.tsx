@@ -14,11 +14,15 @@ export interface UnitEntryRedirectProps {
   unitId: string;
 }
 
-/** First in-progress item, else first available item, else the very first item. */
-function pickEntryItem(items: UnitContentsItem[]): UnitContentsItem | undefined {
+/**
+ * The first item begun, else the first new one, else one done with mistakes (it has a score), else
+ * the very first: finished work below the pass mark must not pull the learner back.
+ */
+export function pickEntryItem(items: UnitContentsItem[]): UnitContentsItem | undefined {
   return (
-    items.find((i) => i.status === 'in_progress') ??
+    items.find((i) => i.status === 'in_progress' && typeof i.lastScore !== 'number') ??
     items.find((i) => i.status === 'available') ??
+    items.find((i) => i.status === 'in_progress') ??
     items[0]
   );
 }
