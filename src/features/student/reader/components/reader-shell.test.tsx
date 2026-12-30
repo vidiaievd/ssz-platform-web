@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -81,6 +81,13 @@ vi.mock('@/lib/i18n/navigation', () => ({
       {children}
     </a>
   ),
+}));
+
+vi.mock('@/features/profile/api/use-my-profile', () => ({
+  useMyProfile: () => ({ data: { firstName: 'Kari', lastName: 'Nordmann' } }),
+}));
+vi.mock('@/features/auth/api/use-current-user', () => ({
+  useCurrentUser: () => ({ data: null }),
 }));
 
 const { ReaderShell } = await import('./reader-shell');
@@ -327,11 +334,33 @@ describe('ReaderShell', () => {
     useUpsertProgress.mockReturnValue({ mutate: vi.fn() });
   });
 
+  it('keeps the contents closed on a narrow screen until asked, and closes it again', async () => {
+    const wide = window.matchMedia;
+    window.matchMedia = ((query: string) => ({
+      ...wide(query),
+      matches: query === '(max-width: 1023px)',
+    })) as typeof window.matchMedia;
+    try {
+      setup();
+      renderShell();
+      expect(screen.queryByText('Norsk B1')).not.toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole('button', { name: 'Show contents' }));
+      expect(screen.getByRole('dialog')).toHaveTextContent('Norsk B1');
+
+      fireEvent.click(screen.getByRole('button', { name: 'Hide contents' }));
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    } finally {
+      window.matchMedia = wide;
+    }
+  });
+
   it('renders the sidebar, topbar, content, and footer nav once data loads', () => {
     setup();
     renderShell();
 
     expect(screen.getByText('Norsk B1')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Kari Nordmann' })).toHaveTextContent('KN');
     // The exercise item renders ExercisePage in the content slot.
     expect(screen.getByText('Exercise question')).toBeInTheDocument();
     expect(screen.getByText('Practice · En vanlig arbeidsdag')).toBeInTheDocument();

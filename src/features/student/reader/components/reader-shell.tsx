@@ -13,7 +13,11 @@ import {
   useRefreshProgress,
 } from '@/features/learning';
 import { LANG_EMOJI } from '@/features/student/course-home';
+import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
+import { useMediaQuery } from '@/hooks';
 import { SchoolStatusBanner, SchoolWritableProvider } from '@/features/school-lifecycle';
+import { useCurrentUser } from '@/features/auth/api/use-current-user';
+import { useMyProfile } from '@/features/profile/api/use-my-profile';
 import { teachesTheory } from '@/features/pronunciation-theory';
 
 import { cn } from '@/lib/utils';
@@ -48,6 +52,12 @@ import {
   practiceSectionIdOf,
 } from '../lib/map-reader-data';
 
+/**
+ * Below Tailwind's `lg` the open contents beside the app's own sidebar leave the text no
+ * room (on a phone, under 100px), so there it is a narrow strip that opens over the page.
+ */
+export const NARROW_READER_QUERY = '(max-width: 1023px)';
+
 export interface ReaderShellProps {
   courseId: string;
   unitId: string;
@@ -70,13 +80,22 @@ export function ReaderShell({
 }: ReaderShellProps) {
   const t = useTranslations('Learning.reader.sidebar');
   const locale = useLocale();
+  const narrow = useMediaQuery(NARROW_READER_QUERY);
   const [collapsed, setCollapsed] = useState(false);
+  // The item the drawer was opened on, not a flag: going anywhere else closes it.
+  const [drawerItemId, setDrawerItemId] = useState<string | null>(null);
   // Destructured, not held as one object: passing `rail.setContainer` to a
   // `ref` makes the compiler treat the whole object as a ref, and reading
   // `rail.occupied` during render then trips its refs rule.
   const { value: railValue, setContainer: setRailContainer, occupied: railOccupied } =
     useReaderRailHost();
   const textWidth = useReadingModeStore((s) => s.textWidth);
+
+  const { data: profile } = useMyProfile();
+  const { data: currentUser } = useCurrentUser();
+  // The same name the app's user menu shows, so both circles carry one initial.
+  const avatarName =
+    [profile?.firstName, profile?.lastName].filter(Boolean).join(' ') || currentUser?.email;
 
   const courseHome = useCourseHome(courseId);
   const unitContents = useUnitContents(unitId);
@@ -367,6 +386,21 @@ export function ReaderShell({
             ? TEXT_WIDTH_PX[textWidth]
             : 680);
 
+  const sidebarProps = {
+    course: {
+      title: courseInfo.title,
+      flag: LANG_EMOJI[courseInfo.targetLanguage],
+      subtitle: [courseInfo.schoolName, courseInfo.groupName].filter(Boolean).join(' · ') || undefined,
+      percentComplete: progress.percentComplete,
+      itemsDone: progress.completedLessons,
+      itemsTotal: progress.totalLessons,
+    },
+    units: sidebarUnits,
+    levels: sidebarLevels,
+    activeItemId: itemId,
+    activeUnitId: unitId,
+  };
+
   return (
     /*
       h-full, not h-screen: this renders inside AppShell's <main>, which is
@@ -376,22 +410,40 @@ export function ReaderShell({
       nav below the fold no matter how the footer itself was positioned.
     */
     <div className="flex h-full overflow-hidden">
-      <ContentsSidebar
-        course={{
-          title: courseInfo.title,
-          flag: LANG_EMOJI[courseInfo.targetLanguage],
-          subtitle: [courseInfo.schoolName, courseInfo.groupName].filter(Boolean).join(' · ') || undefined,
-          percentComplete: progress.percentComplete,
-          itemsDone: progress.completedLessons,
-          itemsTotal: progress.totalLessons,
-        }}
-        units={sidebarUnits}
-        levels={sidebarLevels}
-        activeItemId={itemId}
-        activeUnitId={unitId}
-        collapsed={collapsed}
-        onToggleCollapse={() => setCollapsed((c) => !c)}
-      />
+      {narrow ? (
+        <>
+          <ContentsSidebar
+            {...sidebarProps}
+            collapsed
+            onToggleCollapse={() => setDrawerItemId(itemId)}
+          />
+          <Sheet
+            open={drawerItemId === itemId}
+            onOpenChange={(open) => setDrawerItemId(open ? itemId : null)}
+          >
+            <SheetContent
+              side="left"
+              showCloseButton={false}
+              aria-describedby={undefined}
+              className="gap-0 data-[side=left]:w-74 data-[side=left]:max-w-[85%]"
+            >
+              <SheetTitle className="sr-only">{t('contentsHeading')}</SheetTitle>
+              <ContentsSidebar
+                {...sidebarProps}
+                collapsed={false}
+                onToggleCollapse={() => setDrawerItemId(null)}
+                className="min-h-0 w-full flex-1 border-r-0"
+              />
+            </SheetContent>
+          </Sheet>
+        </>
+      ) : (
+        <ContentsSidebar
+          {...sidebarProps}
+          collapsed={collapsed}
+          onToggleCollapse={() => setCollapsed((c) => !c)}
+        />
+      )}
       <main className="flex flex-1 flex-col overflow-hidden bg-(--ssz-bg-base)">
         <ReaderTopBar
           courseHref={`/student/courses/${courseId}`}
@@ -400,6 +452,8 @@ export function ReaderShell({
           unitTitle={activeUnit?.title}
           itemKind={activeKind}
           itemTitle={activeTitle}
+          {...(avatarName ? { avatarName } : {})}
+          {...(profile?.avatarUrl ? { avatarSrc: profile.avatarUrl } : {})}
           // A dialogue is understood by ear; theory of pronunciation has no place on it.
           theory={activeKind !== 'dialogue' && teachesTheory(courseInfo.targetLanguage)}
         />
@@ -414,7 +468,7 @@ export function ReaderShell({
             */}
             <div className="flex min-w-0 flex-1 flex-col">
               <div className="flex-1 overflow-auto">
-                <div className="mx-auto w-full px-8 py-8" style={{ maxWidth: effectiveMaxWidth }}>
+                <div className="mx-auto w-full px-4 py-6 sm:px-8 sm:py-8" style={{ maxWidth: effectiveMaxWidth }}>
                   {/* Tasks of a school that takes no new work are locked below; this says why. */}
                   {(practiceSection || activeKind === 'exercise') && (
                     <SchoolStatusBanner

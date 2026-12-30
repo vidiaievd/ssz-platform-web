@@ -36,7 +36,7 @@ export function AddToMyWordsButton({
           ...(translation ? { translation } : {}),
         })
       }
-      className={cn('text-left text-xs font-semibold text-(--ssz-color-primary-600)', className)}
+      className={cn('text-left text-xs font-semibold text-(--ssz-color-primary-600) dark:text-(--ssz-text-accent)', className)}
     >
       {t('add')}
     </button>

@@ -63,7 +63,7 @@ export function TextComprehensionCheck({ gapFillItems, compItems }: TextComprehe
               className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
               style={{ background: 'var(--ssz-bg-accent)' }}
             >
-              <Target size={17} className="text-(--ssz-color-primary-600)" aria-hidden="true" />
+              <Target size={17} className="text-(--ssz-color-primary-600) dark:text-(--ssz-text-accent)" aria-hidden="true" />
             </span>
             <div>
               <h2 className="font-reading text-[18px] font-semibold text-(--ssz-text-primary)">

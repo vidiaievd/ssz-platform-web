@@ -243,9 +243,14 @@ function buildStudentNav(reviewsDue: number): NavSection[] {
   ];
 }
 
-/** Student mobile bottom tab bar omits Progress, matching the design handoff. */
+/**
+ * Five tabs is what a phone holds with readable labels (eight left 48px each). The rest of
+ * the student's sections are in the menu behind the top bar's button.
+ */
+const STUDENT_TABS = new Set(['home', 'myCourses', 'training', 'reviews', 'myWords']);
+
 function buildStudentMobileNav(sections: NavSection[]): NavSection['items'] {
-  return sections[0]?.items.filter((item) => item.labelKey !== 'progress') ?? [];
+  return sections[0]?.items.filter((item) => STUDENT_TABS.has(item.labelKey)) ?? [];
 }
 
 export type AppShellVariant = 'school' | 'student' | 'tutor';
@@ -353,7 +358,7 @@ export function AppShell({
 
   return (
     <TopbarSlotProvider>
-      <div className="flex h-screen overflow-hidden bg-(--ssz-bg-base)">
+      <div className="flex h-dvh overflow-hidden bg-(--ssz-bg-base)">
         <Sidebar
           sections={sections}
           schoolType={variant === 'school' ? (schoolContext?.schoolType ?? 'online') : undefined}

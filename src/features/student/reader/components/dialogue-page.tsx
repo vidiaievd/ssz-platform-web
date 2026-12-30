@@ -133,7 +133,7 @@ export function DialoguePage({
   return (
     <WordCaptureProvider targetLanguage={targetLanguage} variantId={reader.data.variantId}>
       <article>
-        <div className="mb-1.5 text-[11px] font-bold tracking-wider text-(--ssz-color-primary-600) uppercase">
+        <div className="mb-1.5 text-[11px] font-bold tracking-wider text-(--ssz-color-primary-600) dark:text-(--ssz-text-accent) uppercase">
           {t('eyebrow', {
             unit: unitPosition,
             course: courseTitle,

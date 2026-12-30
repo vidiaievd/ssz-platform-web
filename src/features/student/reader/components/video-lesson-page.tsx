@@ -135,7 +135,7 @@ export function VideoLessonPage({
   return (
     <div>
       <div className="mb-4.5">
-        <div className="mb-1.5 text-[11px] font-bold tracking-wider text-(--ssz-color-primary-600) uppercase">
+        <div className="mb-1.5 text-[11px] font-bold tracking-wider text-(--ssz-color-primary-600) dark:text-(--ssz-text-accent) uppercase">
           {t('eyebrow', { unit: unitPosition, course: courseTitle, type: tContent('materialType.video') })}
         </div>
         <h1 className="font-reading mb-1.5 text-[29px] leading-[1.15] font-semibold tracking-tight text-(--ssz-text-primary)">
@@ -178,7 +178,7 @@ export function VideoLessonPage({
       <div className="grid grid-cols-1 items-start gap-5.5 lg:grid-cols-[1.5fr_1fr]">
         <div>
           <div className="mb-2.5 flex items-center gap-1.75 text-[13px] font-bold text-(--ssz-text-primary)">
-            <BookOpen size={15} className="text-(--ssz-color-primary-700)" aria-hidden="true" />
+            <BookOpen size={15} className="text-(--ssz-color-primary-700) dark:text-(--ssz-text-accent)" aria-hidden="true" />
             {tTranscript('heading')}
             <span className="text-[11px] font-medium text-(--ssz-text-muted)">
               · {tTranscript('clickToJump')}
