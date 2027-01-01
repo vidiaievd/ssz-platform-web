@@ -7,7 +7,7 @@ import { AppError } from '@/lib/errors';
 import { resolveOnboardingSettings } from '@/lib/enrollment/settings-defaults';
 import { OnboardingStepper } from '@/features/enrollment/components/onboarding-stepper';
 import type { Membership, MembershipStatus, MembershipSource } from '@/features/enrollment/types';
-import type { LangCode, ISODate } from '@/features/groups/types';
+import type { AgeBand, LangCode, ISODate } from '@/features/groups/types';
 
 type Props = {
   params: Promise<{ locale: string; schoolSlug: string }>;
@@ -31,6 +31,8 @@ type BackendSettings = {
   interviewRequired: boolean;
   autoPlaceByScore: boolean;
   collectAvailability: boolean;
+  ageBands: AgeBand[];
+  collectAgeBand: boolean;
   approvalMode: string;
 };
 
@@ -92,6 +94,7 @@ export default async function OnboardingPage({ params, searchParams }: Props) {
             autoPlaceByScore: backendSettings.autoPlaceByScore,
           },
           availability: { collect: backendSettings.collectAvailability },
+          ageBands: { values: backendSettings.ageBands, collect: backendSettings.collectAgeBand },
           approval: { mode: backendSettings.approvalMode as 'auto' | 'manual' },
         }
       : undefined,
@@ -106,12 +109,7 @@ export default async function OnboardingPage({ params, searchParams }: Props) {
         <p className="text-sm text-(--ssz-text-muted)">{t('subtitle')}</p>
       </div>
 
-      <OnboardingStepper
-        membership={membership}
-        settings={settings}
-        platformResults={[]}
-        today={new Date().toISOString().slice(0, 10) as ISODate}
-      />
+      <OnboardingStepper membership={membership} settings={settings} />
     </div>
   );
 }

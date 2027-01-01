@@ -29,13 +29,15 @@ function Crumb({
   children,
   className,
   hiddenOnNarrow,
+  hiddenOnPhone,
 }: {
   children: React.ReactNode;
   className?: string;
   hiddenOnNarrow?: boolean;
+  hiddenOnPhone?: boolean;
 }) {
   return (
-    <span className={cn('flex min-w-0 items-center gap-2', hiddenOnNarrow && 'hidden lg:flex')}>
+    <span className={cn('flex min-w-0 items-center gap-2', hiddenOnNarrow && 'hidden lg:flex', hiddenOnPhone && 'hidden sm:flex')}>
       <ChevronRight size={13} className="shrink-0 text-muted-foreground" aria-hidden="true" />
       <span className={cn('truncate', className ?? 'max-w-44 font-semibold')}>{children}</span>
     </span>
@@ -87,8 +89,9 @@ export function ReaderTopBar({
         {/* The level crumb is the first to go on a narrow viewport — the
             sub-lesson and the open material matter more for orientation. */}
         {levelTitle && <Crumb hiddenOnNarrow>{levelTitle}</Crumb>}
-        <Crumb>{unitTitle ?? tSidebar('unitLabel', { n: unitPosition })}</Crumb>
-        <Crumb className="font-bold text-foreground">
+        {/* On a phone there is no room for a readable word of either; the page's heading says both. */}
+        <Crumb hiddenOnPhone>{unitTitle ?? tSidebar('unitLabel', { n: unitPosition })}</Crumb>
+        <Crumb hiddenOnPhone className="font-bold text-foreground">
           {tContent(itemKind)} · {itemTitle}
         </Crumb>
       </div>

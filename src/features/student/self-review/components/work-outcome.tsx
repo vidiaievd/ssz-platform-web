@@ -1,17 +1,26 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Loader2, Sparkles, X } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useFormatter, useLocale, useTranslations } from 'next-intl';
 
 import { AiReviewBody } from '@/features/student/ai-review/components/ai-review-panel';
 import { useOnFreeOwnPlan } from '@/features/entitlements';
 
 import { closePlusHint, takePlusHint } from '../plus-hint';
-import { SELF_RATINGS, type AdvisoryReview, type SelfRating } from '../types';
+import { SELF_RATINGS, type AdvisoryRemark, type AdvisoryReview, type SelfRating } from '../types';
 import { sendSelfRating, useAttemptKey } from '../use-attempt-key';
+import { useDispute, type Dispute } from '../use-dispute';
+import { useSpeechTaskNames } from '../use-speech-task-names';
 
+import { DisputeProblem, RemarkDispute, SpeechMarkBox } from './advisory-rows';
 import { LearnerKeyPanel } from './learner-key-panel';
+import {
+  SpeechNotMadeOut,
+  SpeechReviewCards,
+  anyReviewed,
+  type SpeechScreen,
+} from './speech-review';
 
 export interface WorkOutcomeProps {
   exerciseId: string;
@@ -27,6 +36,11 @@ export interface WorkOutcomeProps {
    * questions one by one with the model answer under each.
    */
   showKey?: boolean;
+  /**
+   * A monologue or a dialogue (plan 104): what the screen knows of its prompts, so the review
+   * is drawn prompt by prompt. Absent for every text work and for a passage read aloud.
+   */
+  speech?: SpeechScreen;
 }
 
 /**
@@ -42,24 +56,66 @@ export interface WorkOutcomeProps {
  * highlighted among the three buttons. The choice stays the learner's — nothing is preselected,
  * and the buttons work while the model is still reading or when its review never comes.
  */
-export function WorkOutcome({ exerciseId, attemptId, revision, showKey = true }: WorkOutcomeProps) {
+export function WorkOutcome({
+  exerciseId,
+  attemptId,
+  revision,
+  showKey = true,
+  speech,
+}: WorkOutcomeProps) {
   const state = useAttemptKey(exerciseId, attemptId, revision);
   const selfRated = state.status === 'NO_REVIEWER';
+  const locale = useLocale();
+  const dispute = useDispute(exerciseId, attemptId, state.setAdvisory);
+  const review = selfRated ? state.advisory : null;
+  const names = useSpeechTaskNames(
+    review !== null && review.speechMarks.length > 0 ? (speech?.language ?? 'nb') : null,
+    locale,
+  );
+  const spoken = speech !== undefined && review?.status === 'ready' ? review.speech : null;
+  const cards = anyReviewed(spoken);
+
+  const onTakesShown = speech?.onTakesShown;
+  useEffect(() => {
+    onTakesShown?.(cards);
+  }, [cards, onTakesShown]);
 
   if (state.loading && state.status === null) return null;
   if (state.failed && state.status === null) return null;
 
   const keyShown = showKey && state.key !== null;
   if (!keyShown && !selfRated) return null;
-  const advisory = selfRated ? state.advisory : null;
+  const advisory = review;
+  const rated = state.rating !== null;
   const suggested = advisory?.status === 'ready' ? advisory.suggestedRating : null;
 
   return (
     <div className="mt-3 flex flex-col gap-3">
-      {advisory !== null && (
-        <AdvisoryPanel advisory={advisory} templateCode={state.templateCode ?? ''} />
-      )}
-      {keyShown && state.key !== null && (
+      {advisory !== null &&
+        (speech !== undefined && spoken !== null && cards ? (
+          <SpeechReviewCards
+            advisory={advisory}
+            speech={spoken}
+            screen={speech}
+            examples={state.key !== null && 'prompts' in state.key ? state.key.prompts : []}
+            names={names}
+            rated={rated}
+            dispute={dispute}
+          />
+        ) : spoken !== null ? (
+          <SpeechNotMadeOut onRedo={speech?.onRedo} />
+        ) : (
+          <AdvisoryPanel
+            advisory={advisory}
+            templateCode={state.templateCode ?? ''}
+            spoken={speech !== undefined}
+            names={names}
+            rated={rated}
+            dispute={dispute}
+          />
+        ))}
+      {/* The cards carry each prompt's example themselves. */}
+      {keyShown && !cards && state.key !== null && (
         <LearnerKeyPanel learnerKey={state.key} showRubric={selfRated} />
       )}
       {selfRated && (
@@ -69,6 +125,7 @@ export function WorkOutcome({ exerciseId, attemptId, revision, showKey = true }:
           rating={state.rating}
           hasKey={keyShown}
           suggested={suggested}
+          bringsRules={advisory?.remarks.some((r) => !r.disputed) === true}
           onRated={state.setRating}
         />
       )}
@@ -83,6 +140,7 @@ function SelfRatingCard({
   rating,
   hasKey,
   suggested,
+  bringsRules,
   onRated,
 }: {
   exerciseId: string;
@@ -91,6 +149,8 @@ function SelfRatingCard({
   hasKey: boolean;
   /** The rating a model's ready advisory review suggests; highlighted, never chosen for them. */
   suggested: SelfRating | null;
+  /** The review has remarks whose rules the rating will bring back sooner (plan 104). */
+  bringsRules: boolean;
   onRated: (rating: SelfRating) => void;
 }) {
   const t = useTranslations('ExerciseRunner.selfReview');
@@ -129,6 +189,7 @@ function SelfRatingCard({
         {suggested !== null
           ? t('advisory.askWhy', { rating: ratingLabel(t, suggested) })
           : t('askWhy')}
+        {bringsRules && <> {t('speech.rulesSooner')}</>}
       </p>
       <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={t('askWithKey')}>
         {SELF_RATINGS.map((choice) => {
@@ -185,11 +246,38 @@ function ratingLabel(
 function AdvisoryPanel({
   advisory,
   templateCode,
+  spoken,
+  names,
+  rated,
+  dispute,
 }: {
   advisory: AdvisoryReview;
   templateCode: string;
+  /** A live answer: the machine listens rather than reads. */
+  spoken: boolean;
+  names: ReadonlyMap<string, string>;
+  rated: boolean;
+  dispute: Dispute;
 }) {
   const t = useTranslations('ExerciseRunner.selfReview.advisory');
+  const ts = useTranslations('ExerciseRunner.selfReview.speech');
+  const format = useFormatter();
+
+  if (advisory.status === 'unavailable' && advisory.availableAt !== null) {
+    return (
+      <section className="flex flex-col gap-1.5 rounded-[11px] border-[1.5px] border-(--ssz-border-default) bg-(--ssz-bg-surface) px-3.5 py-3">
+        <h3 className="text-[15px] font-bold">{ts('spentTitle')}</h3>
+        <p role="status" className="text-[13px] leading-relaxed">
+          {ts('spentBody', {
+            date: format.dateTime(new Date(advisory.availableAt), {
+              day: 'numeric',
+              month: 'long',
+            }),
+          })}
+        </p>
+      </section>
+    );
+  }
 
   if (advisory.status === 'unavailable') {
     return (
@@ -221,7 +309,7 @@ function AdvisoryPanel({
           className="flex items-center gap-2 text-[13px] text-(--ssz-text-secondary)"
         >
           <Loader2 aria-hidden className="h-4 w-4 shrink-0 motion-safe:animate-spin" />
-          {t('reading')}
+          {spoken ? ts('listening') : t('reading')}
         </p>
       ) : (
         <>
@@ -233,11 +321,29 @@ function AdvisoryPanel({
               {advisory.comment}
             </p>
           )}
+          {advisory.speechMarks.map((mark) => (
+            <SpeechMarkBox
+              key={mark.index}
+              mark={mark}
+              name={names.get(mark.taskKey) ?? null}
+              dispute={dispute}
+            />
+          ))}
           <AiReviewBody
             items={advisory.remarks}
             marks={advisory.marks}
             templateCode={templateCode}
+            // The body hands back the very rows it was given.
+            remarkFooter={(remark) => (
+              <RemarkDispute
+                remark={remark as AdvisoryRemark}
+                rated={rated}
+                spoken={false}
+                dispute={dispute}
+              />
+            )}
           />
+          <DisputeProblem dispute={dispute} />
         </>
       )}
     </section>

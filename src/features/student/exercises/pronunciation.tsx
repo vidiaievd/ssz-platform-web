@@ -3,7 +3,7 @@
  * exercises (placement, unit-flow practice) and the realigned authoring
  * exercise contract. No live consumers; slated for full removal.
  */
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Smartphone } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -21,6 +21,7 @@ const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.voxord
 
 export function PronunciationExercise({ exercise }: PronunciationExerciseProps) {
   const t = useTranslations('Exercise');
+  const locale = useLocale();
   const content = exercise.content;
 
   const text = typeof content.text === 'string' ? content.text : '';
@@ -28,9 +29,9 @@ export function PronunciationExercise({ exercise }: PronunciationExerciseProps) 
 
   return (
     <div className="space-y-4">
-      {primaryInstructionText(exercise.instructions, { sourceLanguage: exercise.sourceLanguage }) && (
+      {primaryInstructionText(exercise.instructions, { learnerLanguage: locale, sourceLanguage: exercise.sourceLanguage }) && (
         <p className="text-muted-foreground text-sm">
-          {primaryInstructionText(exercise.instructions, { sourceLanguage: exercise.sourceLanguage })}
+          {primaryInstructionText(exercise.instructions, { learnerLanguage: locale, sourceLanguage: exercise.sourceLanguage })}
         </p>
       )}
 

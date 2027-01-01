@@ -25,7 +25,7 @@ import {
 } from '@/features/marketing/pricing';
 import { offersData } from '@/features/marketing/structured-data';
 import { ogImagePath } from '@/features/marketing/og';
-import { MARKETING_ROUTES, SIGN_UP_PATHS } from '@/features/marketing/routes';
+import { CONTACT_PATH, MARKETING_ROUTES, SIGN_UP_PATHS } from '@/features/marketing/routes';
 import { readWorkspacePlans, type PlanCardSpec } from '@/features/marketing/workspace-plans';
 import type { Locale } from '@/lib/i18n/config';
 
@@ -48,8 +48,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * `?for=`; the month / year switch on the learner's tab only, while schools do not pay. Every
  * number comes from `pricing.ts`; the words never say «credits» or name a feature key.
  *
- * Told as built: «Plus» cannot be bought yet (payment is plan 91, phase 3), so its card has no
- * button and the page says payment opens later; workspace plans are free in early access and their
+ * Told as built: «Plus» cannot be bought online yet (payment is plan 91, phase 3), so an admin
+ * switches it on by agreement — its button is «Write to us» and the page says so; workspace plans are free in early access and their
  * prices are a guide; «Tutor» and «School» are switched on by us on request, so their button is
  * «Write to us». The «Exam» plan and its column stay out while `examTrack` is off.
  */
@@ -133,6 +133,7 @@ export default async function PricingPage({ searchParams }: Partial<Props> = {})
         t('student.plusFeatures.sessions'),
         t('student.plusFeatures.writingReview'),
       ],
+      action: { label: t('actions.writeToUs'), href: CONTACT_PATH },
       highlighted: true,
     },
     {

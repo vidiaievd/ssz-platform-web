@@ -1,7 +1,11 @@
-import type { AiReviewMark, AiReviewRemark } from '@/features/student/ai-review/types';
+import type { AiReviewMark } from '@/features/student/ai-review/types';
 
 import type {
+  AdvisoryRemark,
   AdvisoryReview,
+  AdvisorySpeech,
+  AdvisorySpeechMark,
+  AdvisorySpeechPrompt,
   AdvisoryStatus,
   LearnerKey,
   LearnerKeyCriterion,
@@ -139,12 +143,24 @@ export function readAdvisory(
   const status = raw.status as AdvisoryStatus;
   if (!ADVISORY_STATUSES.includes(status)) return null;
   if (status !== 'ready') {
-    return { status, suggestedRating: null, comment: null, remarks: [], marks: null };
+    return {
+      status,
+      suggestedRating: null,
+      comment: null,
+      remarks: [],
+      marks: null,
+      speech: null,
+      speechMarks: [],
+      availableAt: nonEmpty(raw.availableAt),
+    };
   }
 
-  const remarks = arrayOf<AiReviewRemark>(raw.remarks, (r) =>
+  // The index is the row's place in the engine's list, kept past rows this screen cannot read.
+  const remarks = indexed<AdvisoryRemark>(raw.remarks, (r, index) =>
     typeof r.itemId === 'string' && typeof r.comment === 'string'
       ? {
+          index,
+          disputed: r.disputed === true,
           itemId: r.itemId,
           sentenceIndex: typeof r.sentenceIndex === 'number' ? r.sentenceIndex : 0,
           aspect: typeof r.aspect === 'string' ? r.aspect : '',
@@ -182,7 +198,72 @@ export function readAdvisory(
     comment: nonEmpty(raw.comment),
     remarks,
     marks,
+    speech: readSpeech(raw.speech),
+    speechMarks: indexed<AdvisorySpeechMark>(raw.speechMarks, (m, index) =>
+      typeof m.taskKey === 'string' &&
+      (m.result === 'yes' || m.result === 'partly' || m.result === 'no')
+        ? {
+            index,
+            itemKey: nonEmpty(m.itemKey),
+            taskKey: m.taskKey,
+            result: m.result,
+            reason: typeof m.reason === 'string' ? m.reason : '',
+            disputed: m.disputed === true,
+          }
+        : null,
+    ),
+    availableAt: null,
   };
+}
+
+function readSpeech(raw: unknown): AdvisorySpeech | null {
+  if (!isRecord(raw) || typeof raw.points !== 'number' || typeof raw.max !== 'number') return null;
+  const prompts = arrayOf<AdvisorySpeechPrompt>(raw.prompts, (p) =>
+    typeof p.itemId === 'string' && (p.status === 'reviewed' || p.status === 'unclear')
+      ? {
+          itemId: p.itemId,
+          status: p.status,
+          words: arrayOf(p.words, (w) =>
+            typeof w.text === 'string' ? { text: w.text, agreed: w.agreed === true } : null,
+          ),
+          marks: arrayOf(p.marks, (m) =>
+            typeof m.criterionId === 'string' &&
+            (m.mark === 0 || m.mark === 1 || m.mark === 2 || m.mark === 3)
+              ? { criterionId: m.criterionId, mark: m.mark as 0 | 1 | 2 | 3 }
+              : null,
+          ),
+          points: typeof p.points === 'number' ? p.points : null,
+          max: typeof p.max === 'number' ? p.max : null,
+        }
+      : null,
+  );
+  if (prompts.length === 0) return null;
+  return {
+    points: raw.points,
+    max: raw.max,
+    criteria: arrayOf(raw.criteria, (c) =>
+      typeof c.id === 'string' && typeof c.name === 'string'
+        ? {
+            id: c.id,
+            name: c.name,
+            weight: c.weight === 2 ? (2 as const) : (1 as const),
+            marked: c.marked === true,
+          }
+        : null,
+    ),
+    prompts,
+  };
+}
+
+function indexed<T>(
+  raw: unknown,
+  read: (row: Record<string, unknown>, index: number) => T | null,
+): T[] {
+  if (!Array.isArray(raw)) return [];
+  return raw.flatMap((row: unknown, index) => {
+    const value = isRecord(row) ? read(row, index) : null;
+    return value === null ? [] : [value];
+  });
 }
 
 function readRubric(raw: unknown): LearnerKeyCriterion[] | null {

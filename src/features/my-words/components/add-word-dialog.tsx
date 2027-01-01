@@ -53,7 +53,7 @@ export function AddWordDialog({
 
   const existing = lookup.data?.entry ?? null;
   const catalog = lookup.data?.catalog ?? null;
-  const catalogTranslation = catalog?.translation ?? null;
+  const catalogTranslation = catalog?.translation ?? source.translation ?? null;
   const headword = existing?.word ?? catalog?.word ?? surfaceForm;
   const partOfSpeech = existing?.partOfSpeech ?? catalog?.partOfSpeech ?? null;
   const refused =
@@ -66,6 +66,7 @@ export function AddWordDialog({
       translationLanguage,
       surfaceForm,
       ...(own && !catalogTranslation ? { translation: own } : {}),
+      ...(source.vocabularyItemId ? { vocabularyItemId: source.vocabularyItemId } : {}),
       ...(source.contextSentence ? { contextSentence: source.contextSentence } : {}),
       ...(source.variantId ? { sourceVariantId: source.variantId } : {}),
       ...(source.paragraphIndex !== null ? { sourceParagraph: source.paragraphIndex } : {}),

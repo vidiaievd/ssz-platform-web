@@ -79,7 +79,9 @@
     "audio": "Listening",
     "grammar": "Grammar",
     "exercise": "Practice",
-    "live": "Live class"
+    "live": "Live class",
+    "guide": "Explanation",
+    "dialogue": "Dialogue"
   },
   "exerciseTypes": {
     "multiple_choice": "Multiple choice",

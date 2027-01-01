@@ -199,9 +199,11 @@ const WRITES_OWN_INSTRUCTION: ReadonlySet<string> = new Set([
   INFORMATION_TRANSFER_TEMPLATE_CODE,
 ]);
 
-const LESSON_KINDS: readonly LessonKind[] = ['text', 'video', 'audio', 'live'];
+// An explanation page and a dialogue come from a course seed; the picker does not offer them yet.
+type PickableLessonKind = Exclude<LessonKind, 'guide' | 'dialogue'>;
+const LESSON_KINDS: readonly PickableLessonKind[] = ['text', 'video', 'audio', 'live'];
 
-function isLessonKind(kind: MaterialKind): kind is LessonKind {
+function isLessonKind(kind: MaterialKind): kind is PickableLessonKind {
   return (LESSON_KINDS as readonly MaterialKind[]).includes(kind);
 }
 

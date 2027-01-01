@@ -41,7 +41,10 @@ export function useAttemptKey(
   exerciseId: string,
   attemptId: string,
   revision: string,
-): AttemptKeyState & { setRating: (rating: SelfRating) => void } {
+): AttemptKeyState & {
+  setRating: (rating: SelfRating) => void;
+  setAdvisory: (advisory: AdvisoryReview) => void;
+} {
   const [state, setState] = useState<AttemptKeyState>({
     loading: true,
     failed: false,
@@ -104,7 +107,11 @@ export function useAttemptKey(
     setState((s) => ({ ...s, rating }));
   }, []);
 
-  return { ...state, setRating };
+  const setAdvisory = useCallback((advisory: AdvisoryReview) => {
+    setState((s) => ({ ...s, advisory }));
+  }, []);
+
+  return { ...state, setRating, setAdvisory };
 }
 
 export type SelfRateOutcome =
@@ -141,6 +148,38 @@ export async function sendSelfRating(
     }
     if (res.status === 409) return { ok: false, reason: 'closed' };
     return { ok: false, reason: 'failed' };
+  } catch {
+    return { ok: false, reason: 'failed' };
+  }
+}
+
+/** Which row of the review the learner disagrees with. */
+export type DisputeRow = 'remarks' | 'speech-marks';
+
+/**
+ * Withdraw a remark, or disagree with a speech task's mark (plan 104). Answers the review as it
+ * now stands, or `rated` — the rules of the remarks left with the rating — or `failed`.
+ */
+export async function sendDispute(
+  exerciseId: string,
+  attemptId: string,
+  row: DisputeRow,
+  index: number,
+  disputed: boolean,
+): Promise<{ ok: true; advisory: AdvisoryReview } | { ok: false; reason: 'rated' | 'failed' }> {
+  try {
+    const res = await fetch(
+      `/api/exercises/${exerciseId}/attempts/${attemptId}/advisory/${row}/${index}`,
+      {
+        method: 'PUT',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ disputed }),
+      },
+    );
+    if (res.status === 409) return { ok: false, reason: 'rated' };
+    if (!res.ok) return { ok: false, reason: 'failed' };
+    const advisory = readAdvisory(await res.json());
+    return advisory === null ? { ok: false, reason: 'failed' } : { ok: true, advisory };
   } catch {
     return { ok: false, reason: 'failed' };
   }

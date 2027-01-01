@@ -19,9 +19,6 @@ import type { ReviewCourseBreakdown, ReviewKind, ReviewsSummary, UpcomingReview 
  */
 const DUE_CARD_LIMIT = 100;
 
-/** Page size when expanding a vocabulary list into its item ids. */
-const VOCAB_ITEM_LIMIT = 200;
-
 const EMPTY: ReviewsSummary = {
   totalDue: 0,
   overdueCount: 0,
@@ -53,9 +50,7 @@ const RawSrsStats = z.object({ dueNowCount: z.number().int().nonnegative() });
 const RawLeafItem = z.object({ type: z.string(), id: z.string() });
 const RawLeafItems = z.array(RawLeafItem);
 
-const RawVocabItems = z.object({
-  items: z.array(z.object({ id: z.string() })).default([]),
-});
+const RawWordLists = z.array(z.object({ itemId: z.string(), listId: z.string() }));
 
 type DueCard = z.infer<typeof RawDueCard>;
 
@@ -99,6 +94,23 @@ function leafItems(courseId: string): Promise<unknown> {
   });
 }
 
+/**
+ * Which vocabulary list each due word sits in — one call for the whole queue (1.8-201:
+ * expanding every list of every course instead ran into the gateway's rate limit).
+ * The route also renders translations; only the ids are read here.
+ */
+function wordLists(itemIds: string[]): Promise<unknown> {
+  return serverFetch({
+    service: 'content',
+    path: '/internal/vocabulary-items/batch-display',
+    method: 'POST',
+    body: { vocabularyItemIds: itemIds, translationLanguage: 'en' },
+    directBaseUrl: env.CONTENT_SERVICE_INTERNAL_URL,
+    headers: { 'x-internal-token': env.INTERNAL_SERVICE_TOKEN ?? '' },
+    anonymous: true,
+  });
+}
+
 /** The id the content index knows a card by: its exercise for exercise and gap cards. */
 function indexKey(card: DueCard): string {
   return exerciseIdOf(card) ?? card.contentId;
@@ -130,65 +142,46 @@ function openableCards(cards: DueCard[]): DueCard[] {
 }
 
 /**
- * `contentId → courseId` for every practisable leaf in the student's courses.
+ * `contentId → courseId` for the due cards that sit in one of the student's courses.
  *
- * The map is built course-first rather than card-first on purpose: an SRS card
- * carries no course reference, so the alternative is one content lookup per due
- * card. Walking each course once costs a bounded number of calls no matter how
- * deep the review backlog gets.
- *
- * Vocabulary needs the extra hop — a card points at a vocabulary *item*, while
- * a course only lists the *lists* — so lists are expanded only when the backlog
- * actually contains word cards.
+ * An SRS card carries no course reference, so each course is walked once for its
+ * exercises and vocabulary lists. A word card points at a vocabulary *item*, which
+ * the course does not list, so the queue's words are asked for their lists in one
+ * call. The number of calls does not grow with the number of lists or cards.
  */
 async function buildContentIndex(
   courses: StudentCourse[],
-  kinds: Set<ReviewKind>,
+  cards: DueCard[],
 ): Promise<Map<string, string>> {
   const index = new Map<string, string>();
-  if (!kinds.size || !env.CONTENT_SERVICE_INTERNAL_URL) return index;
+  if (!cards.length || !env.CONTENT_SERVICE_INTERNAL_URL) return index;
 
-  const perCourse = await Promise.all(
-    courses.map(async (course) => {
-      const raw = await safe(() => leafItems(course.containerId), null);
-      const items = RawLeafItems.safeParse(raw).data ?? [];
+  const wordIds = cards.filter((c) => toKind(c.contentType) === 'vocabulary_word').map(indexKey);
 
-      const exerciseIds = kinds.has('exercise')
-        ? items.filter((i) => i.type === 'EXERCISE').map((i) => i.id)
-        : [];
+  const [perCourse, rawWords] = await Promise.all([
+    Promise.all(
+      courses.map(async (course) => {
+        const raw = await safe(() => leafItems(course.containerId), null);
+        return { courseId: course.containerId, items: RawLeafItems.safeParse(raw).data ?? [] };
+      }),
+    ),
+    wordIds.length ? safe(() => wordLists(wordIds), null) : null,
+  ]);
 
-      const listIds = kinds.has('vocabulary_word')
-        ? items.filter((i) => i.type === 'VOCABULARY_LIST').map((i) => i.id)
-        : [];
-
-      const wordIdBatches = await Promise.all(
-        listIds.map(async (listId) => {
-          const rawItems = await safe(
-            () =>
-              serverFetch({
-                service: 'content',
-                path: `/vocabulary-lists/${listId}/items`,
-                query: { limit: String(VOCAB_ITEM_LIMIT) },
-              }),
-            null,
-          );
-          return (RawVocabItems.safeParse(rawItems).data?.items ?? []).map((i) => i.id);
-        }),
-      );
-
-      return {
-        courseId: course.containerId,
-        contentIds: [...exerciseIds, ...wordIdBatches.flat()],
-      };
-    }),
-  );
-
-  for (const { courseId, contentIds } of perCourse) {
-    for (const contentId of contentIds) {
-      // First course wins: content shared between two courses still needs one
-      // home, and attributing it twice would double-count the backlog.
-      if (!index.has(contentId)) index.set(contentId, courseId);
+  // First course wins: content shared between two courses still needs one home, and
+  // attributing it twice would double-count the backlog.
+  const listCourse = new Map<string, string>();
+  for (const { courseId, items } of perCourse) {
+    for (const item of items) {
+      const target =
+        item.type === 'EXERCISE' ? index : item.type === 'VOCABULARY_LIST' ? listCourse : null;
+      if (target && !target.has(item.id)) target.set(item.id, courseId);
     }
+  }
+
+  for (const { itemId, listId } of RawWordLists.safeParse(rawWords).data ?? []) {
+    const courseId = listCourse.get(listId);
+    if (courseId) index.set(itemId, courseId);
   }
 
   return index;
@@ -308,16 +301,13 @@ export async function getReviewsSummary(myUserId: string): Promise<ReviewsSummar
   const totalDue = openableDue(splitDue(sample), sample.length, totalCards);
 
   const byKind: Record<ReviewKind, number> = { exercise: 0, vocabulary_word: 0 };
-  const kinds = new Set<ReviewKind>();
   for (const card of cards) {
     const kind = toKind(card.contentType);
-    if (!kind) continue;
-    byKind[kind] += 1;
-    kinds.add(kind);
+    if (kind) byKind[kind] += 1;
   }
 
   const courses = new Map(courseList.map((c) => [c.containerId, c]));
-  const index = await buildContentIndex(courseList, kinds);
+  const index = await buildContentIndex(courseList, cards);
   const { breakdown, unattributedDue } = buildBreakdown(cards, index, courses);
 
   const dayStart = startOfDay(now);

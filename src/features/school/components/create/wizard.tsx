@@ -193,7 +193,7 @@ export function CreateSchoolWizard({ tutorEmail: _ }: CreateSchoolWizardProps) {
       >
         {/* Header */}
         <div className="sticky top-0 z-10 flex items-center justify-between gap-4 px-6 py-4 bg-surface border-b border-(--ssz-border-default)">
-          <span className="font-[Lora] font-semibold text-(--ssz-color-primary-600)">SSZ</span>
+          <span className="font-[Lora] font-semibold text-(--ssz-color-primary-600)">Voxamica</span>
           <button
             type="button"
             onClick={handleClose}

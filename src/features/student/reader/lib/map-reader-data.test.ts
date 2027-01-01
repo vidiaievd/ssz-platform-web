@@ -257,6 +257,13 @@ describe('findSourceLessonItemId', () => {
     expect(findSourceLessonItemId(contents)).toBe('t1');
   });
 
+  it('passes over an explanation: it is not the text of the tasks', () => {
+    const guide: UnitContentsItem = { ...textItem('g1'), lessonKind: 'guide' };
+    const contents = contentsWith([{ id: 'sec', title: 'Dag 1', items: [guide, textItem('t1')] }]);
+
+    expect(findSourceLessonItemId(contents)).toBe('t1');
+  });
+
   it('has nothing to offer a unit with no text', () => {
     const contents = contentsWith([
       { id: 'sec-ex', title: 'Øvelser', items: [exerciseItem('e1', 'available')] },

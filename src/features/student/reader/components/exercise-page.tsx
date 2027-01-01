@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { ListChecks } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 import { useExerciseForRunner } from '@/features/content/api/use-exercise';
 import { primaryHintText, primaryInstructionText } from '@/features/content/lib/instruction-text';
@@ -124,8 +124,15 @@ function useRunnerAudio(display: ExerciseWithAnswers, phase: 'answering' | 'feed
 const str = (v: unknown): string => (typeof v === 'string' ? v : '');
 const strArr = (v: unknown): string[] =>
   Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
-const instr = (d: ExerciseWithAnswers): string | undefined =>
-  primaryInstructionText(d.instructions, { sourceLanguage: d.sourceLanguage }) ?? undefined;
+/** The instruction in the language the learner reads the app in, else the exercise's own. */
+function useInstr() {
+  const locale = useLocale();
+  return (d: ExerciseWithAnswers): string | undefined =>
+    primaryInstructionText(d.instructions, {
+      learnerLanguage: locale,
+      sourceLanguage: d.sourceLanguage,
+    }) ?? undefined;
+}
 /** `content.word_notes` — a bank word → why it does or doesn't fit. */
 const wordNotes = (v: unknown): WordNotes | undefined => {
   if (typeof v !== 'object' || v === null) return undefined;
@@ -160,6 +167,7 @@ function CheckFooter({ canSubmit, onCheck }: { canSubmit: boolean; onCheck: () =
  * comparison of option ids, and there is no second try to dose.
  */
 function McqLegacySolver({ display, phase, ok, onCheck }: SolverProps) {
+  const instr = useInstr();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const c = display.content;
   const options = useMemo(
@@ -203,6 +211,7 @@ function McqLegacySolver({ display, phase, ok, onCheck }: SolverProps) {
 }
 
 function McqGroupSolver({ display, phase, ok, revealed, retryNonce, onCheck }: SolverProps) {
+  const instr = useInstr();
   const [value, setValue] = useState<McqGroupValue>({});
   const [results, setResults] = useState<McqGroupResults>({});
   const [canSubmit, setCanSubmit] = useState(false);
@@ -286,6 +295,7 @@ function McqGroupSolver({ display, phase, ok, revealed, retryNonce, onCheck }: S
 }
 
 function FillSolver({ display, phase, ok, revealed, retryNonce, onCheck }: SolverProps) {
+  const instr = useInstr();
   const { audio, transcript } = useRunnerAudio(display, phase);
   const [value, setValue] = useState('');
   const [seenRetry, setSeenRetry] = useState(retryNonce);
@@ -352,6 +362,7 @@ function FillSolver({ display, phase, ok, revealed, retryNonce, onCheck }: Solve
  * `gradedOnServer` below — never by the template code, which is the same for both.
  */
 function ShortAnswerLegacySolver({ display, phase, ok, retryNonce, onCheck }: SolverProps) {
+  const instr = useInstr();
   const t = useTranslations('ExerciseRunner');
   const [value, setValue] = useState('');
   const [diff, setDiff] = useState<DiffToken[] | null>(null);
@@ -420,6 +431,7 @@ function issueSummary(
 }
 
 function WordBankFillSolver({ display, phase, ok, revealed, retryNonce, onCheck }: SolverProps) {
+  const instr = useInstr();
   const { audio, transcript } = useRunnerAudio(display, phase);
   const [value, setValue] = useState<WordBankFillValue>({});
   const [results, setResults] = useState<WordBankFillResults>({});
@@ -507,6 +519,7 @@ function WordBankFillSolver({ display, phase, ok, revealed, retryNonce, onCheck 
 }
 
 function TextOrderSolver({ display, phase, ok, onCheck }: SolverProps) {
+  const instr = useInstr();
   const t = useTranslations('ExerciseRunner');
   const c = display.content;
   const { audio, transcript } = useRunnerAudio(display, phase);
@@ -842,8 +855,7 @@ function setSize(data: ExerciseWithAnswers): number | null {
  * where it has one, its own instruction where it does not. Never both: the folded card is
  * a promise of what is inside, not a preview of it.
  */
-function foldedLine(data: ExerciseWithAnswers): string {
-  const instruction = instr(data);
+function foldedLine(data: ExerciseWithAnswers, instruction: string | undefined): string {
   if (instruction !== undefined && instruction.trim() !== '') return instruction;
   // The code as well as the shape: `isShortAnswerDocument` only asks whether `questions`
   // is an array, and since plan 53 a `multiple_choice` set answers yes to that too — which
@@ -896,6 +908,8 @@ export function ExerciseSolver({
   sourceHref,
   title,
 }: ExerciseSolverProps) {
+  const locale = useLocale();
+  const instr = useInstr();
   const t = useTranslations('ExerciseRunner');
   const { data, isLoading, isError, refetch } = useExerciseForRunner(exerciseId);
   /** False while the course's school is not active — the reader provides it. */
@@ -929,9 +943,9 @@ export function ExerciseSolver({
             </div>
           )}
           {data.templateCode === 'writing_task' ? (
-            <LockedWritingTask exerciseId={exerciseId} line={foldedLine(data) || title} bare={stacked === true} />
+            <LockedWritingTask exerciseId={exerciseId} line={foldedLine(data, instr(data)) || title} bare={stacked === true} />
           ) : (
-            <SchoolTaskLocked line={foldedLine(data) || title} bare={stacked === true} />
+            <SchoolTaskLocked line={foldedLine(data, instr(data)) || title} bare={stacked === true} />
           )}
         </div>
       );
@@ -963,9 +977,9 @@ export function ExerciseSolver({
         )}
         {folded ? (
           <>
-            {foldedLine(data) !== '' && (
+            {foldedLine(data, instr(data)) !== '' && (
               <p className="mb-4 text-[14px] leading-relaxed text-(--ssz-text-secondary)">
-                {foldedLine(data)}
+                {foldedLine(data, instr(data))}
               </p>
             )}
             <button
@@ -1032,7 +1046,10 @@ export function ExerciseSolver({
         <FeedbackBanner
           graded={graded}
           revealed={revealed}
-          hint={primaryHintText(data.instructions, { sourceLanguage: data.sourceLanguage }) ?? undefined}
+          hint={primaryHintText(data.instructions, {
+              learnerLanguage: locale,
+              sourceLanguage: data.sourceLanguage,
+            }) ?? undefined}
           onRetry={() => {
             setPhase('answering');
             setGraded(null);

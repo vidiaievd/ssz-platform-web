@@ -122,6 +122,8 @@ export interface ReadAloudBodyProps {
    * 1a.4) — drawn under the `unread` card and under the verdict.
    */
   outcome?: ReactNode;
+  /** Off while the outcome below plays the handed-in recordings itself (plan 104). */
+  takesListed?: boolean;
   onSubmit: () => void;
   onRetryUpload: (itemId: string, n: number) => void;
   submitting?: boolean;
@@ -188,6 +190,7 @@ export function ReadAloudBody({
   graded,
   aiFirst,
   outcome,
+  takesListed = true,
   onSubmit,
   onRetryUpload,
   submitting = false,
@@ -348,7 +351,7 @@ export function ReadAloudBody({
       ) : (
         <>
           {!unread && <ReviewSteps graded={stage === 'graded'} byAi={byAi} />}
-          {submitted.map((r, i) => (
+          {(takesListed ? submitted : []).map((r, i) => (
             <div key={r.itemId} className="flex items-center gap-2.5" style={takeRowStyle(false)}>
               <TakeNumber n={i + 1} />
               <TakePlayer
@@ -720,7 +723,7 @@ function RecorderBlock({
       <>
         <RecHead>
           <Headphones size={13} aria-hidden="true" />
-          {t('idle.head', { n: own.length, total: rec.takes })}
+          {t('idle.head', { n: rec.takes - remaining, total: rec.takes })}
           <RecHeadAside>
             {t('idle.range', {
               min: formatSeconds(prompt.minSeconds),

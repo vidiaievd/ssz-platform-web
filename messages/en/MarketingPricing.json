@@ -44,7 +44,7 @@
       "plus": "Everything in Plus",
       "mockExam": "A mock exam"
     },
-    "paymentLater": "Payment for Plus opens later — for now everyone starts on the free plan.",
+    "paymentLater": "There is no online payment yet, so we switch Plus on by email: write to us about how you study, and we agree the terms and the period before you start.",
     "tableCaption": "Learner plans: what is included"
   },
   "rows": {
@@ -103,7 +103,7 @@
     "soundOutTitle": "When the audio hours run out",
     "soundOutBody": "Your study does not stop: you hand in reading aloud as usual and rate yourself against the model answer — as on the free plan. Audio hours renew at the start of next month.",
     "cancelTitle": "How to cancel",
-    "cancelBody": "Payment is not open yet. Once it is, you can cancel Plus at any time: it runs to the end of the paid period, then your account moves to the free plan.",
+    "cancelBody": "For now we switch Plus on by email and agree the period and the terms before you start. If you no longer need it, write to us: Plus runs to the end of the agreed period, then your account moves to the free plan.",
     "vatTitle": "Prices include VAT",
     "vatBody": "Learner prices are in Norwegian kroner and include VAT. Tutor and school prices exclude VAT.",
     "earlyAccessTitle": "Early access",

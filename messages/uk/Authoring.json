@@ -3570,7 +3570,7 @@
       "noOrphans": "Після правок тексту немає загублених позначок"
     },
     "preview": {
-      "phone": "VoxOrd",
+      "phone": "Телефон",
       "desktop": "Web",
       "deviceLabel": "Пристрій",
       "modeLabel": "Режим перегляду",
@@ -3780,7 +3780,7 @@
       }
     },
     "preview": {
-      "phone": "VoxOrd",
+      "phone": "Телефон",
       "desktop": "Веб",
       "reader": "Читалка",
       "deviceLabel": "Пристрій",
@@ -4006,7 +4006,7 @@
       "linked": "{count, plural, one {# рядок прив’язаний} few {# рядки прив’язані} many {# рядків прив’язані} other {# рядка прив’язані}} до словника курсу й живлять атом лексики"
     },
     "preview": {
-      "phone": "VoxOrd",
+      "phone": "Телефон",
       "desktop": "Веб",
       "reader": "Читалка",
       "deviceLabel": "Пристрій",

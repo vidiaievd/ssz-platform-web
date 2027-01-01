@@ -7,6 +7,7 @@ import type {
   Lesson,
   LessonListeningStage,
   LessonParagraph,
+  LessonReaderContent,
   LessonTextSpan,
   LessonVariant,
   LessonVideoCue,
@@ -39,6 +40,26 @@ export function useBestLessonVariant(
       const res = await fetch(`/api/content/lessons/${lessonId}/variant?${params}`);
       if (!res.ok) throw new Error('Failed to fetch lesson variant');
       return res.json() as Promise<LessonVariant>;
+    },
+    staleTime: 120_000,
+    enabled: enabled && !!lessonId && !!nativeLanguage && !!level,
+  });
+}
+
+/** Lines, their times in the recording and the lesson's words — a dialogue in one request. */
+export function useLessonReader(
+  lessonId: string,
+  nativeLanguage: string,
+  level: string,
+  enabled = true,
+) {
+  return useQuery<LessonReaderContent>({
+    queryKey: [...contentKeys.lessonReader(lessonId), nativeLanguage, level],
+    queryFn: async () => {
+      const params = new URLSearchParams({ nativeLanguage, level });
+      const res = await fetch(`/api/content/lessons/${lessonId}/reader?${params}`);
+      if (!res.ok) throw new Error('Failed to fetch the lesson');
+      return res.json() as Promise<LessonReaderContent>;
     },
     staleTime: 120_000,
     enabled: enabled && !!lessonId && !!nativeLanguage && !!level,

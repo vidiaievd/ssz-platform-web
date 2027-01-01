@@ -68,7 +68,7 @@ export default function TokensPage() {
       <div className="mx-auto max-w-4xl">
         <div className="mb-8 flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold">SSZ Design Tokens</h1>
+            <h1 className="text-2xl font-bold">Voxamica Design Tokens</h1>
             <p className="mt-1 text-sm text-(--ssz-text-muted)">
               Verify token values resolve correctly in both themes. Toggle theme to check dark mode.
             </p>

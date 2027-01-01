@@ -26,8 +26,8 @@
   },
   "pronunciation": {
     "mobilePrompt": "Лучше на мобильном",
-    "mobileDescription": "Упражнения на произношение лучше выполнять в приложении VoxOrd.",
-    "openApp": "Открыть в VoxOrd"
+    "mobileDescription": "Упражнения на произношение лучше выполнять в приложении Voxamica.",
+    "openApp": "Открыть в Voxamica"
   },
   "unsupportedType": "Тип упражнения \"{type}\" пока не поддерживается на веб."
 }

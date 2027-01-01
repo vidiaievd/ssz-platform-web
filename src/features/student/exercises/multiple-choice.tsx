@@ -7,7 +7,7 @@
  */
 
 import { useEffect, useRef, useState, useTransition } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 
 import { Button } from '@/components/ui/button';
@@ -26,6 +26,7 @@ interface MultipleChoiceExerciseProps {
 
 export function MultipleChoiceExercise({ exercise, onAnswered }: MultipleChoiceExerciseProps) {
   const t = useTranslations('Exercise');
+  const locale = useLocale();
   const tErrors = useErrorMessage();
   const content = exercise.content;
 
@@ -85,9 +86,9 @@ export function MultipleChoiceExercise({ exercise, onAnswered }: MultipleChoiceE
 
   return (
     <div className="space-y-4">
-      {primaryInstructionText(exercise.instructions, { sourceLanguage: exercise.sourceLanguage }) && (
+      {primaryInstructionText(exercise.instructions, { learnerLanguage: locale, sourceLanguage: exercise.sourceLanguage }) && (
         <p className="text-muted-foreground text-sm">
-          {primaryInstructionText(exercise.instructions, { sourceLanguage: exercise.sourceLanguage })}
+          {primaryInstructionText(exercise.instructions, { learnerLanguage: locale, sourceLanguage: exercise.sourceLanguage })}
         </p>
       )}
 

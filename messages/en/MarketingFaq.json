@@ -38,11 +38,11 @@
     },
     "payCancel": {
       "question": "How do I cancel Plus?",
-      "answer": "Payment for Plus is not open yet — there is nothing to pay for now. Once it opens, you can cancel at any time: Plus runs to the end of the paid period, then your account moves to the free plan. Your words, review and handed-in work stay."
+      "answer": "Write to us. While there is no online payment, we switch Plus on by email: it runs to the end of the agreed period, then your account moves to the free plan. Your words, review and handed-in work stay."
     },
     "payRefund": {
       "question": "Can I get a refund?",
-      "answer": "No money is taken yet: payment is not open. Refund terms will be in the terms of use when payment opens."
+      "answer": "There is no online payment yet. We agree the terms of Plus, refunds included, by email before it is switched on."
     },
     "micNeeded": {
       "question": "Do I need a microphone?",

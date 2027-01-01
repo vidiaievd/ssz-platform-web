@@ -17,7 +17,7 @@ import type {
 /**
  * `contentType` is learning-service's uppercase ContentType wire value
  * (LESSON/VOCABULARY_LIST/GRAMMAR_RULE/EXERCISE); `lessonKind` is
- * content-service's lowercase Lesson.kind domain value (text/video/audio/live),
+ * content-service's lowercase Lesson.kind domain value (text/video/audio/live/guide/dialogue),
  * already matching MaterialKind 1:1 for the LESSON case.
  */
 export function mapContentItemKind(contentType: string, lessonKind: string | null): MaterialKind {
@@ -167,7 +167,10 @@ export function mapCourseUnitsToSidebarUnits(
  */
 export function findSourceLessonItemId(contents: UnitContentsResult): string | null {
   const items = [...contents.sections.flatMap((s) => s.items), ...contents.ungroupedItems];
-  const lesson = items.find((i) => mapContentItemKind(i.contentType, i.lessonKind) === 'text');
+  const lesson = items.find((i) => {
+    const kind = mapContentItemKind(i.contentType, i.lessonKind);
+    return kind === 'text' || kind === 'dialogue';
+  });
   return lesson?.id ?? null;
 }
 

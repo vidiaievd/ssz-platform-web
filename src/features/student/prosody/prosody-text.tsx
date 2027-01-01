@@ -332,7 +332,7 @@ export function ProsodyWord({
       {...(byAgent ? { 'data-source': 'ai' } : {})}
       className={
         lens === 'melody' && marks.linked === true
-          ? "after:text-(--ssz-color-primary-600) after:content-['‿']"
+          ? "after:text-(--ssz-color-primary-600) dark:after:text-(--ssz-text-accent) after:content-['‿']"
           : undefined
       }
       style={{

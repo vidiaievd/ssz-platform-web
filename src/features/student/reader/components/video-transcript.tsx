@@ -77,7 +77,7 @@ export function VideoTranscript({
                 lang={targetLang}
                 className={cn(
                   'text-[15.5px] leading-relaxed',
-                  active ? 'font-semibold text-(--ssz-color-primary-700)' : 'text-(--ssz-text-primary)',
+                  active ? 'font-semibold text-(--ssz-color-primary-700) dark:text-(--ssz-text-accent)' : 'text-(--ssz-text-primary)',
                 )}
               />
               {showTranslation && cue.translationLine && (

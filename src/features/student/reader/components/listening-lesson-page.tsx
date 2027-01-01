@@ -155,7 +155,7 @@ export function ListeningLessonPage({
   return (
     <div>
       <div className="mb-4.5">
-        <div className="mb-1.5 text-[11px] font-bold tracking-wider text-(--ssz-color-primary-600) uppercase">
+        <div className="mb-1.5 text-[11px] font-bold tracking-wider text-(--ssz-color-primary-600) dark:text-(--ssz-text-accent) uppercase">
           {t('eyebrow', { unit: unitPosition, course: courseTitle, type: tContent('materialType.audio') })}
         </div>
         <h1 className="font-reading mb-1.5 text-[29px] leading-[1.15] font-semibold tracking-tight text-(--ssz-text-primary)">

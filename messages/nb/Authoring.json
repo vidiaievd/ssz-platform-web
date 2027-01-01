@@ -3570,7 +3570,7 @@
       "noOrphans": "Ingen markeringer flyter løst etter tekstendringer"
     },
     "preview": {
-      "phone": "VoxOrd",
+      "phone": "Mobil",
       "desktop": "Web",
       "deviceLabel": "Enhet",
       "modeLabel": "Forhåndsvisning",
@@ -3780,7 +3780,7 @@
       }
     },
     "preview": {
-      "phone": "VoxOrd",
+      "phone": "Mobil",
       "desktop": "Web",
       "reader": "Leser",
       "deviceLabel": "Enhet",
@@ -4006,7 +4006,7 @@
       "linked": "{count, plural, one {# rad er} other {# rader er}} knyttet til kursordboka og mater ordforrådsatomet"
     },
     "preview": {
-      "phone": "VoxOrd",
+      "phone": "Mobil",
       "desktop": "Web",
       "reader": "Leser",
       "deviceLabel": "Enhet",

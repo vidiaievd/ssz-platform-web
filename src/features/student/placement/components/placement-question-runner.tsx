@@ -2,7 +2,7 @@
 
 import { useCallback } from 'react';
 import { ArrowRight, HelpCircle } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 import type { ExerciseDisplay } from '@/features/content/types';
 import { primaryInstructionText } from '@/features/content/lib/instruction-text';
@@ -25,7 +25,7 @@ interface ParsedMcq {
   expected: McqExpectedAnswers;
 }
 
-function parseMcq(display: ExerciseDisplay): ParsedMcq | null {
+function parseMcq(display: ExerciseDisplay, locale: string): ParsedMcq | null {
   const c = display.content;
   const question = typeof c.question === 'string' ? c.question : null;
   const rawOpts = Array.isArray(c.options) ? c.options : null;
@@ -45,7 +45,7 @@ function parseMcq(display: ExerciseDisplay): ParsedMcq | null {
     content: {
       question,
       options,
-      instruction: primaryInstructionText(display.instructions, { sourceLanguage: display.sourceLanguage }) ?? undefined,
+      instruction: primaryInstructionText(display.instructions, { learnerLanguage: locale, sourceLanguage: display.sourceLanguage }) ?? undefined,
     },
     expected: { correct_option_ids: correctIds },
   };
@@ -56,7 +56,7 @@ interface ParsedFreeText {
   expected: FreeTextExpectedAnswers;
 }
 
-function parseFreeText(display: ExerciseDisplay): ParsedFreeText | null {
+function parseFreeText(display: ExerciseDisplay, locale: string): ParsedFreeText | null {
   const c = display.content;
   const sourceText = typeof c.source_text === 'string' ? c.source_text : null;
   if (!sourceText) return null;
@@ -75,7 +75,7 @@ function parseFreeText(display: ExerciseDisplay): ParsedFreeText | null {
       toLabel,
       sourceText,
       sampleAnswer,
-      instruction: primaryInstructionText(display.instructions, { sourceLanguage: display.sourceLanguage }) ?? undefined,
+      instruction: primaryInstructionText(display.instructions, { learnerLanguage: locale, sourceLanguage: display.sourceLanguage }) ?? undefined,
     },
     expected: { accepted_answers: rawAccepted },
   };
@@ -153,7 +153,8 @@ function PlacementMcqQuestion({
   isLast,
 }: PlacementMcqProps) {
   const t = useTranslations('Placement');
-  const mcq = parseMcq(display);
+  const locale = useLocale();
+  const mcq = parseMcq(display, locale);
   const noop = useCallback(() => {}, []);
 
   if (!mcq) return <PlacementUnplayableQuestion onSkip={onSkipQuestion} />;
@@ -184,12 +185,12 @@ function PlacementMcqQuestion({
       </h2>
 
       {/* Optional English gloss */}
-      {primaryInstructionText(display.instructions, { sourceLanguage: display.sourceLanguage }) && (
+      {primaryInstructionText(display.instructions, { learnerLanguage: locale, sourceLanguage: display.sourceLanguage }) && (
         <p
           className="mb-[18px] italic"
           style={{ fontSize: 15, color: 'var(--ssz-text-secondary)' }}
         >
-          {primaryInstructionText(display.instructions, { sourceLanguage: display.sourceLanguage })}
+          {primaryInstructionText(display.instructions, { learnerLanguage: locale, sourceLanguage: display.sourceLanguage })}
         </p>
       )}
 
@@ -238,7 +239,8 @@ function PlacementFreeTextQuestion({
   isLast,
 }: PlacementFreeTextProps) {
   const t = useTranslations('Placement');
-  const parsed = parseFreeText(display);
+  const locale = useLocale();
+  const parsed = parseFreeText(display, locale);
   const noop = useCallback(() => {}, []);
 
   if (!parsed) return <PlacementUnplayableQuestion onSkip={onSkipQuestion} />;

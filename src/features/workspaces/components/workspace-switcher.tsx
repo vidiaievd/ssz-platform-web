@@ -116,7 +116,13 @@ export function WorkspaceSwitcher({ activeContextKey, collapsed }: Props) {
   // 2. Error with no cached data — hide silently
   if (isError && !data) return null;
 
-  const contexts = data?.contexts ?? [];
+  const listed = data?.contexts ?? [];
+  // The tutor shell is itself the proof of a tutor workspace. The list names one only for a tutor
+  // with a tutoring group, which a tutor whose groups live in their workspace does not have.
+  const contexts: WorkspaceContext[] =
+    activeContextKey === 'private_tutor' && !listed.some((c) => c.type === 'private_tutor')
+      ? [...listed, { type: 'private_tutor', tutorGroupId: '', tutorGroupName: '' }]
+      : listed;
   const activeCtx = contexts.find((c) => toContextKey(c) === activeContextKey) ?? contexts[0];
 
   // 3. No matching context at all — nothing to show

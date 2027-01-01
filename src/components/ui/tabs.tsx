@@ -57,7 +57,7 @@ const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>(
         aria-selected={active}
         onClick={() => ctx.onValueChange(value)}
         className={cn(
-          "px-5 py-2.25 text-sm capitalize cursor-pointer",
+          "px-5 py-2.25 text-sm cursor-pointer",
           "border-b-2 -mb-0.5 transition-all duration-base ease-out-ssz",
           "focus-visible:outline-none focus-visible:shadow-focus-primary rounded-t-sm",
           // Two separate signals, not one: the label goes dark and bold

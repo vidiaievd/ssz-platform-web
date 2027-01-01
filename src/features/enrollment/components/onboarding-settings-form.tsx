@@ -10,14 +10,6 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Checkbox } from '@/components/ui/checkbox';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
-import { Input } from '@/components/ui/input';
 import { onboardingSteps } from '@/lib/enrollment/status';
 import {
   onboardingSettingsSchema,
@@ -36,17 +28,15 @@ export function OnboardingSettingsForm({ workspaceId, initialSettings }: Props) 
   const t = useTranslations('Enrollment.Settings');
   const tLifecycle = useTranslations('SchoolLifecycle.errors');
   const stepLabels: Record<string, string> = {
-    placement: t('stepPlacement'),
     availability: t('stepAvailability'),
     interview: t('stepInterview'),
   };
 
   const {
-    register,
     handleSubmit,
     control,
     setValue,
-    formState: { isSubmitting, isDirty, errors },
+    formState: { isSubmitting, isDirty },
     reset,
   } = useForm<OnboardingSettingsFormValues, unknown, OnboardingSettingsInput>({
     resolver: zodResolver(onboardingSettingsSchema),
@@ -79,79 +69,16 @@ export function OnboardingSettingsForm({ workspaceId, initialSettings }: Props) 
     reset(data);
   }
 
-  const placementMode = useWatch({ control, name: 'placement.mode' });
-  const reusePlatformResult = useWatch({ control, name: 'placement.reusePlatformResult' });
   const interviewRequired = useWatch({ control, name: 'interview.required' });
-  const autoPlaceByScore = useWatch({ control, name: 'interview.autoPlaceByScore' });
   const collectAvailability = useWatch({ control, name: 'availability.collect' });
   const ageBandValues = useWatch({ control, name: 'ageBands.values' });
   const collectAgeBand = useWatch({ control, name: 'ageBands.collect' });
   const approvalMode = useWatch({ control, name: 'approval.mode' });
 
+  // The level test and placing by its score are not offered until there is a test (plan 91,
+  // 1.8-212); what a school stored for them goes back unchanged with the rest of the form.
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-8 max-w-lg">
-      {/* ── Placement ────────────────────────────────────────────────── */}
-      <section className="flex flex-col gap-4">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-(--ssz-text-muted)">
-          {t('sectionPlacement')}
-        </h2>
-
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="placement-mode">{t('placementMode')}</Label>
-          <Select
-            value={placementMode}
-            onValueChange={(v) =>
-              setValue('placement.mode', v as OnboardingSettingsInput['placement']['mode'], {
-                shouldDirty: true,
-              })
-            }
-          >
-            <SelectTrigger id="placement-mode">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="platform">{t('placementPlatform')}</SelectItem>
-              <SelectItem value="school">{t('placementSchool')}</SelectItem>
-              <SelectItem value="none">{t('placementNone')}</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-
-        {placementMode === 'platform' && (
-          <>
-            <div className="flex items-center justify-between">
-              <Label htmlFor="reuse-platform">{t('reusePlatformResult')}</Label>
-              <Switch
-                id="reuse-platform"
-                checked={reusePlatformResult}
-                onCheckedChange={(v) =>
-                  setValue('placement.reusePlatformResult', v, { shouldDirty: true })
-                }
-              />
-            </div>
-
-            {reusePlatformResult && (
-              <div className="flex flex-col gap-1.5">
-                <Label htmlFor="max-age">{t('maxResultAgeDays')}</Label>
-                <Input
-                  id="max-age"
-                  type="number"
-                  min={1}
-                  placeholder="365"
-                  {...register('placement.maxResultAgeDays', { valueAsNumber: true })}
-                  className="max-w-30"
-                />
-                {errors.placement?.maxResultAgeDays && (
-                  <p className="text-xs text-destructive">
-                    {errors.placement.maxResultAgeDays.message}
-                  </p>
-                )}
-              </div>
-            )}
-          </>
-        )}
-      </section>
-
       {/* ── Interview ────────────────────────────────────────────────── */}
       <section className="flex flex-col gap-4">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-(--ssz-text-muted)">
@@ -168,19 +95,6 @@ export function OnboardingSettingsForm({ workspaceId, initialSettings }: Props) 
             }
           />
         </div>
-
-        {!interviewRequired && (
-          <div className="flex items-center justify-between">
-            <Label htmlFor="auto-place">{t('autoPlaceByScore')}</Label>
-            <Switch
-              id="auto-place"
-              checked={autoPlaceByScore}
-              onCheckedChange={(v) =>
-                setValue('interview.autoPlaceByScore', v, { shouldDirty: true })
-              }
-            />
-          </div>
-        )}
       </section>
 
       {/* ── Availability ──────────────────────────────────────────────── */}

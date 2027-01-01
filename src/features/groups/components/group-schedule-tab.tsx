@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { DAY_LABEL_KEYS } from './overview-cards';
 import { CourseTimeline } from './course-timeline';
 import { LessonLog } from './lesson-log';
 import { SessionEditor, type AssignableTeacher } from './session-editor';
@@ -115,7 +116,7 @@ export function GroupScheduleTab({
           <ul className="mt-3 flex flex-col gap-1 text-xs text-(--ssz-text-secondary)">
             {sortedSlots.map((slot, i) => (
               <li key={slot.id ?? i} className="flex items-center gap-2">
-                <span className="w-[30px] font-bold text-primary-600">{slot.day}</span>
+                <span className="w-[30px] font-bold text-primary-600">{t(DAY_LABEL_KEYS[slot.day])}</span>
                 <span className="tabular-nums">
                   {slot.start}–{slot.end}
                 </span>

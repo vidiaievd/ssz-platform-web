@@ -86,11 +86,20 @@ describe('FaqList', () => {
 describe('ProductShot', () => {
   it('stands in a placeholder named by its caption until the screen is shot', () => {
     renderWithProviders(
-      <ProductShot shot="lessonText" caption="A lesson text with its translation" />,
+      <ProductShot shot="precheckAnswer" caption="An answer with the places to fix" />,
     );
     expect(
-      screen.getByRole('img', { name: 'A lesson text with its translation' }),
+      screen.getByRole('img', { name: 'An answer with the places to fix' }),
     ).toBeInTheDocument();
+  });
+
+  it('shows a light and a dark file of a screen that is shot', () => {
+    renderWithProviders(<ProductShot shot="groupProgress" caption="Progress of a group" />);
+    const pictures = screen.getAllByRole('img', { name: 'Progress of a group' });
+    expect(pictures.map((p) => decodeURIComponent(p.getAttribute('src') ?? ''))).toEqual([
+      expect.stringContaining('/marketing/shots/en/groupProgress-light.webp'),
+      expect.stringContaining('/marketing/shots/en/groupProgress-dark.webp'),
+    ]);
   });
 });
 

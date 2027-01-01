@@ -79,7 +79,9 @@
     "audio": "Lytting",
     "grammar": "Grammatikk",
     "exercise": "Øving",
-    "live": "Direktetime"
+    "live": "Direktetime",
+    "guide": "Forklaring",
+    "dialogue": "Dialog"
   },
   "exerciseTypes": {
     "multiple_choice": "Flervalg",

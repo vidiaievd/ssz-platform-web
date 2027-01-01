@@ -1,6 +1,7 @@
 'use client';
 
 import { useTransition } from 'react';
+import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { X, TrendingUp, AlertTriangle } from 'lucide-react';
 
@@ -13,11 +14,11 @@ import type { GroupTeacher } from '../types';
 
 type Tone = 'neutral' | 'accent' | 'success' | 'warning';
 
-const ROLE_CONFIG: Record<GroupTeacher['role'], { tone: Tone; label: string }> = {
-  primary:    { tone: 'success', label: 'Primary' },
-  'co-primary': { tone: 'accent',  label: 'Co-primary' },
-  substitute: { tone: 'neutral', label: 'Substitute' },
-};
+const ROLE_CONFIG = {
+  primary: { tone: 'success', labelKey: 'teachers.role.primary' },
+  'co-primary': { tone: 'accent', labelKey: 'teachers.role.coPrimary' },
+  substitute: { tone: 'neutral', labelKey: 'teachers.role.substitute' },
+} as const satisfies Record<GroupTeacher['role'], { tone: Tone; labelKey: string }>;
 
 type Props = {
   teacher: GroupTeacher;
@@ -38,7 +39,8 @@ export function TeacherRow({
 }: Props) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
-  const { tone, label } = ROLE_CONFIG[teacher.role];
+  const t = useTranslations('Groups');
+  const { tone, labelKey } = ROLE_CONFIG[teacher.role];
 
   function handleRemove() {
     startTransition(async () => {
@@ -64,17 +66,17 @@ export function TeacherRow({
           <span className="text-sm font-medium text-(--ssz-text-primary) truncate">
             {teacher.name}
           </span>
-          <StatusPill tone={tone}>{label}</StatusPill>
+          <StatusPill tone={tone}>{t(labelKey)}</StatusPill>
           {isOverloaded && (
             <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold bg-error-100 text-error-700 dark:bg-error-900/40 dark:text-error-400">
               <TrendingUp className="size-3" aria-hidden="true" />
-              Overloaded
+              {t('teachers.overloaded')}
             </span>
           )}
           {hasConflict && (
             <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold bg-warning-100 text-warning-700 dark:bg-warning-900/40 dark:text-warning-400">
               <AlertTriangle className="size-3" aria-hidden="true" />
-              Conflict
+              {t('teachers.conflict')}
             </span>
           )}
         </div>
@@ -95,7 +97,7 @@ export function TeacherRow({
               .join(' · ')}
           </p>
         ) : (
-          (teacher.hours !== undefined || teacher.langs?.length) && (
+          (teacher.hours !== undefined || !!teacher.langs?.length) && (
             <p className="mt-0.5 text-xs text-(--ssz-text-muted)">
               {[
                 teacher.hours !== undefined && teacher.max !== undefined

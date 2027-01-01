@@ -58,12 +58,15 @@ export const env = createEnv({
       .transform((v) => v === 'true'),
   },
   client: {
+    /** Address the public site asks to write to; unset — the site says it is being set up. */
+    NEXT_PUBLIC_CONTACT_EMAIL: z.string().email().optional(),
     NEXT_PUBLIC_ENABLE_DEV_ROUTES: z
       .enum(['true', 'false'])
       .default('false')
       .transform((v) => v === 'true'),
   },
   runtimeEnv: {
+    NEXT_PUBLIC_CONTACT_EMAIL: process.env.NEXT_PUBLIC_CONTACT_EMAIL || undefined,
     NODE_ENV: process.env.NODE_ENV,
     API_GATEWAY_URL: process.env.API_GATEWAY_URL,
     AUTH_SERVICE_URL: process.env.AUTH_SERVICE_URL,

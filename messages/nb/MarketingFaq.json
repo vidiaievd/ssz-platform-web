@@ -38,11 +38,11 @@
     },
     "payCancel": {
       "question": "Hvordan sier jeg opp Pluss?",
-      "answer": "Betaling for Pluss er ikke åpnet ennå — det er ingenting å betale nå. Når den åpner, kan du si opp når som helst: Pluss varer ut betalt periode, så går kontoen over til gratisplanen. Ordene dine, repetisjonen og leverte arbeider blir værende."
+      "answer": "Skriv til oss. Så lenge det ikke finnes nettbetaling, slår vi på Pluss via e-post: den varer ut den avtalte perioden, så går kontoen over til gratisplanen. Ordene dine, repetisjonen og leverte arbeider blir værende."
     },
     "payRefund": {
       "question": "Kan jeg få pengene tilbake?",
-      "answer": "Det trekkes ingen penger ennå: betalingen er ikke åpnet. Vilkår for refusjon kommer i brukervilkårene når betalingen åpner."
+      "answer": "Det finnes ingen nettbetaling ennå. Vilkårene for Pluss, også refusjon, avtaler vi på e-post før den slås på."
     },
     "micNeeded": {
       "question": "Trenger jeg mikrofon?",

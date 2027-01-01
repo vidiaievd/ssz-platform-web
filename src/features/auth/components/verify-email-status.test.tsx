@@ -43,7 +43,7 @@ describe('VerifyEmailStatus — the link from the letter', () => {
     verifyEmailConfirmAction.mockResolvedValue({ ok: true, value: { roles: ['student'], acceptedInviteRedirect: null } });
     renderStatus({ fromApp: true });
 
-    expect(await screen.findByText('Go back to the VoxOrd app and sign in with your password.')).toBeInTheDocument();
+    expect(await screen.findByText('Go back to the Voxamica app and sign in with your password.')).toBeInTheDocument();
     expect(replace).not.toHaveBeenCalled();
     expect(screen.getByRole('link', { name: 'Continue in the browser' })).toBeInTheDocument();
   });
@@ -53,7 +53,7 @@ describe('VerifyEmailStatus — the link from the letter', () => {
     renderStatus({ fromApp: true });
 
     expect(
-      await screen.findByText('The address is already confirmed. Go back to the VoxOrd app and sign in with your password.'),
+      await screen.findByText('The address is already confirmed. Go back to the Voxamica app and sign in with your password.'),
     ).toBeInTheDocument();
   });
 });

@@ -824,7 +824,11 @@
       "yours": "Your try",
       "tapHint": "Click the reference or your try to hear it.",
       "scale": "{seconds} s",
-      "view": { "label": "View of the word", "sounds": "Sounds", "wave": "Wave" },
+      "view": {
+        "label": "View of the word",
+        "sounds": "Sounds",
+        "wave": "Wave"
+      },
       "refLoading": "Getting the reference…",
       "refFailed": "Couldn't get the reference just now.",
       "retry": "Try again",
@@ -848,7 +852,8 @@
         "tryLimit": "You've tried this word enough for today — come back tomorrow.",
         "unsupported": "Words in this language can't be heard yet."
       }
-    }
+    },
+    "takeGone": "This recording is not available."
   },
   "minimalPairs": {
     "defaultTitle": "Listening practice",
@@ -1067,6 +1072,44 @@
       "askWhy": "AI suggests “{rating}”. Choose yourself: your rating decides when the task comes back for review.",
       "suggested": "suggested by AI",
       "ratedOther": "AI suggested “{rating}”."
+    },
+    "speech": {
+      "task": "Speech task",
+      "taskYes": "Done",
+      "taskPartly": "Half done",
+      "taskNo": "Not done",
+      "disagree": "I disagree",
+      "agreeAgain": "Take back my disagreement",
+      "noted": "Noted. The mark stays as it is.",
+      "saidOther": "I said something else",
+      "notMistake": "Not my mistake",
+      "restore": "Restore the remark",
+      "withdrawn": "Remark withdrawn: this rule will not come back sooner.",
+      "disputeRated": "The work is already rated — the rules have gone to review.",
+      "disputeFailed": "Not saved. Try again.",
+      "points": "{points} of {max, plural, one {# point} other {# points}}",
+      "reviewedCount": "{done} of {total, plural, one {# answer} other {# answers}} reviewed",
+      "promptPoints": "{points} of {max}",
+      "caveat": "This is AI's opinion, not a teacher's. It may have misheard: words with a <dotted>dotted line</dotted> were heard uncertainly, and there are no remarks on them.",
+      "partner": "Partner:",
+      "heard": "What AI heard",
+      "noRemarks": "No remarks on the language.",
+      "criterion": "{name}: {mark} of 3",
+      "criterionTwice": "{name}: {mark} of 3, counts twice",
+      "example": "Example answer",
+      "collapse": "Collapse",
+      "expand": "Show the review",
+      "noScore": "no score",
+      "notMadeOutTitle": "Could not make out the speech",
+      "notMadeOutBody": "The work is handed in; this does not affect your progress. For a new recording find a quiet place, hold the microphone closer and speak in full phrases.",
+      "unclearBody": "It does not affect the overall score. Try recording in a quiet place, closer to the microphone.",
+      "recordAgain": "Record again",
+      "listening": "AI is listening to your recordings — usually a minute or two. You need not wait: the review will appear in “My work”.",
+      "spentTitle": "This month's AI reviews are used up",
+      "spentBody": "New ones arrive on {date}. The work is handed in: compare it with the example answer and rate it yourself.",
+      "notByEar": "AI does not judge pronunciation or fluency here.",
+      "trainPronunciation": "Practise pronunciation",
+      "rulesSooner": "Rules from the remarks will come back sooner."
     }
   }
 }

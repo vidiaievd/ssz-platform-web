@@ -174,12 +174,12 @@ function TwoFactorSection() {
   }
 
   function downloadBackupCodes(codes: string[]) {
-    const content = `SSZ Platform — 2FA backup codes\n\n${codes.join('\n')}\n\nKeep these codes safe. Each can be used once.`;
+    const content = `Voxamica — 2FA backup codes\n\n${codes.join('\n')}\n\nKeep these codes safe. Each can be used once.`;
     const blob = new Blob([content], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'ssz-backup-codes.txt';
+    a.download = 'voxamica-backup-codes.txt';
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -187,7 +187,7 @@ function TwoFactorSection() {
   function printBackupCodes(codes: string[]) {
     const win = window.open('', '_blank');
     if (!win) return;
-    win.document.write(`<pre style="font-family:monospace;font-size:14px">SSZ Platform — 2FA backup codes\n\n${codes.join('\n')}\n\nKeep these codes safe. Each can be used once.</pre>`);
+    win.document.write(`<pre style="font-family:monospace;font-size:14px">Voxamica — 2FA backup codes\n\n${codes.join('\n')}\n\nKeep these codes safe. Each can be used once.</pre>`);
     win.print();
     win.close();
   }

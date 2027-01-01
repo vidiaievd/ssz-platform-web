@@ -57,6 +57,9 @@ describe('GET …/key — the advisory review beside the key (plan 91, 1.8-91)',
         { criterionId: 'c1', criterionName: 'Content', mark: 3, reason: 'All there.' },
         { criterionId: 'c2', criterionName: 'Language', mark: 1, reason: 'Tenses.' },
       ],
+      speech: null,
+      speechMarks: [],
+      availableAt: null,
     });
     expect(JSON.stringify(body)).not.toContain('not for this card');
   });

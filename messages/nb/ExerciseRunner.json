@@ -824,7 +824,11 @@
       "yours": "Ditt forsøk",
       "tapHint": "Klikk på forbildet eller forsøket ditt for å høre det.",
       "scale": "{seconds} s",
-      "view": { "label": "Visning av ordet", "sounds": "Lyder", "wave": "Bølge" },
+      "view": {
+        "label": "Visning av ordet",
+        "sounds": "Lyder",
+        "wave": "Bølge"
+      },
       "refLoading": "Henter forbildet…",
       "refFailed": "Fikk ikke hentet forbildet nå.",
       "retry": "Prøv igjen",
@@ -848,7 +852,8 @@
         "tryLimit": "Du har øvd nok på dette ordet i dag — kom tilbake i morgen.",
         "unsupported": "Ord på dette språket kan ikke høres ennå."
       }
-    }
+    },
+    "takeGone": "Dette opptaket er ikke tilgjengelig."
   },
   "minimalPairs": {
     "defaultTitle": "Lyttetrening",
@@ -1067,6 +1072,44 @@
       "askWhy": "KI foreslår «{rating}». Velg selv: vurderingen din bestemmer når oppgaven kommer tilbake til repetisjon.",
       "suggested": "foreslått av KI",
       "ratedOther": "KI foreslo «{rating}»."
+    },
+    "speech": {
+      "task": "Muntlig oppgave",
+      "taskYes": "Klart",
+      "taskPartly": "Delvis",
+      "taskNo": "Ikke klart",
+      "disagree": "Jeg er uenig",
+      "agreeAgain": "Trekk tilbake uenigheten",
+      "noted": "Notert. Vurderingen blir stående.",
+      "saidOther": "Jeg sa noe annet",
+      "notMistake": "Dette er ikke min feil",
+      "restore": "Ta merknaden tilbake",
+      "withdrawn": "Merknaden er trukket: regelen kommer ikke tidligere tilbake.",
+      "disputeRated": "Arbeidet er allerede vurdert — reglene er sendt til repetisjon.",
+      "disputeFailed": "Ikke lagret. Prøv igjen.",
+      "points": "{points} av {max} poeng",
+      "reviewedCount": "{done} av {total, plural, one {# replikk} other {# replikker}} vurdert",
+      "promptPoints": "{points} av {max}",
+      "caveat": "Dette er KI-ens mening, ikke lærerens. Den kan ha hørt feil: ord med <dotted>prikkete strek</dotted> er hørt usikkert, og de har ingen merknader.",
+      "partner": "Samtalepartner:",
+      "heard": "Dette hørte KI-en",
+      "noRemarks": "Ingen merknader til språket.",
+      "criterion": "{name}: {mark} av 3",
+      "criterionTwice": "{name}: {mark} av 3, teller dobbelt",
+      "example": "Eksempelsvar",
+      "collapse": "Skjul",
+      "expand": "Vis vurderingen",
+      "noScore": "uten poeng",
+      "notMadeOutTitle": "Klarte ikke å oppfatte talen",
+      "notMadeOutBody": "Oppgaven er levert, og dette påvirker ikke framgangen din. Finn et stille sted til et nytt opptak, hold mikrofonen nærmere og snakk i hele setninger.",
+      "unclearBody": "Det påvirker ikke totalvurderingen. Prøv å ta opp på et stille sted, nærmere mikrofonen.",
+      "recordAgain": "Ta opp på nytt",
+      "listening": "KI-en lytter til opptakene dine — vanligvis ett til to minutter. Du trenger ikke vente: vurderingen kommer i «Mine arbeider».",
+      "spentTitle": "Månedens KI-vurderinger er brukt opp",
+      "spentBody": "Nye kommer {date}. Arbeidet er levert: sammenlign det med eksempelsvaret og vurder det selv.",
+      "notByEar": "KI-en vurderer ikke uttale eller flyt her.",
+      "trainPronunciation": "Øv på uttale",
+      "rulesSooner": "Reglene fra merknadene kommer tidligere tilbake."
     }
   }
 }

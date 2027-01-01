@@ -22,6 +22,11 @@ import {
 } from '@/features/student/exercises/runner';
 import { useExerciseAudio } from '@/features/student/exercises/audio';
 import { ErrorState, LearningSkeleton } from '@/features/learning';
+import {
+  clearAnswerDraft,
+  readAnswerDraft,
+  saveAnswerDraft,
+} from '@/features/student/exercises/lib/answer-draft';
 import { submitPassed } from '@/features/student/exercises/lib/submit-passed';
 
 export interface GapFillSolverProps {
@@ -32,6 +37,33 @@ export interface GapFillSolverProps {
   language: string;
   /** Fired once, on the first check — the honest signal for progress. */
   onChecked?: (ok: boolean) => void;
+}
+
+/** Words put into the gaps and not checked yet, with when they were last touched. */
+interface GapFillDraft {
+  value: GapFillValue;
+  at: number;
+}
+
+/**
+ * The stored draft as this exercise can use it, or `null`. Read rather than trusted: a gap
+ * the author has since removed must not travel back to the engine with the next check.
+ */
+function readGapDraft(raw: unknown, projection: GapFillAttemptContent): GapFillDraft | null {
+  if (typeof raw !== 'object' || raw === null) return null;
+  const { value, at } = raw as Record<string, unknown>;
+  if (typeof value !== 'object' || value === null || typeof at !== 'number') return null;
+
+  const known = new Set(
+    projection.sentences.flatMap((sentence) =>
+      sentence.tokens.flatMap((token) => (token.kind === 'gap' ? [token.gapKey] : [])),
+    ),
+  );
+  const kept = Object.entries(value).filter(
+    (entry): entry is [string, string] =>
+      known.has(entry[0]) && typeof entry[1] === 'string' && entry[1].trim() !== '',
+  );
+  return kept.length === 0 ? null : { value: Object.fromEntries(kept), at };
 }
 
 /**
@@ -129,6 +161,17 @@ export function GapFillSolver({
           restoreConsidered.current = true;
 
           const saved = await fetchLastAttempt(exerciseId);
+          const draft = readGapDraft(
+            readAnswerDraft(exerciseId),
+            data.exerciseContent as GapFillAttemptContent,
+          );
+          const savedAt = Date.parse(saved?.submittedAt ?? saved?.scoredAt ?? '');
+          // Words typed after the last check are the newer work; a check made since — on the
+          // phone, say — wins over them.
+          if (draft !== null && !(savedAt > draft.at)) {
+            setValue(draft.value);
+            return;
+          }
           const placements = (saved?.submittedAnswer as GapFillSubmittedAnswer | null)?.placements;
           if (saved === null || !Array.isArray(placements) || placements.length === 0) return;
 
@@ -180,6 +223,13 @@ export function GapFillSolver({
     return <ErrorState onRetry={begin} />;
   }
 
+  /** The learner's own edits, kept in the browser until a check hands them to the engine. */
+  function changeValue(next: GapFillValue) {
+    setValue(next);
+    const filled = Object.values(next).some((word) => word.trim() !== '');
+    saveAnswerDraft(exerciseId, filled ? { value: next, at: Date.now() } : null);
+  }
+
   function showEmptyGaps() {
     if (pointOutTimer.current !== null) clearTimeout(pointOutTimer.current);
     setPointOut(true);
@@ -195,6 +245,7 @@ export function GapFillSolver({
       },
       {
         onSuccess: (data) => {
+          clearAnswerDraft(exerciseId);
           const details = data.details as GapFillSubmitDetails | undefined;
           const byGap: Record<string, GapVerdict> = {};
           for (const gap of details?.gaps ?? []) {
@@ -253,7 +304,7 @@ export function GapFillSolver({
       if (verdict.correct) kept[gapKey] = verdict;
       else delete nextValue[gapKey];
     }
-    setValue(nextValue);
+    changeValue(nextValue);
     setResults(Object.keys(kept).length > 0 ? kept : undefined);
     setReading(false);
     setRestored(null);
@@ -265,7 +316,7 @@ export function GapFillSolver({
    * so this drops the paint and leaves the attempt to be used as normal.
    */
   function answerAgain() {
-    setValue({});
+    changeValue({});
     setResults(undefined);
     setSolved(false);
     setReading(false);
@@ -278,7 +329,7 @@ export function GapFillSolver({
    * dropped along with the answers they were shown.
    */
   function restart() {
-    setValue({});
+    changeValue({});
     setResults(undefined);
     setRevealed(undefined);
     setSolved(false);
@@ -344,7 +395,7 @@ export function GapFillSolver({
         audioTranscript={transcript}
         {...(instruction === undefined ? {} : { instruction })}
         value={value}
-        onValueChange={setValue}
+        onValueChange={changeValue}
         onAnswerChange={setAllFilled}
         phase={isRevealed || solved ? 'feedback' : 'answering'}
         mode="practice"

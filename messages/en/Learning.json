@@ -422,6 +422,12 @@
         "wide": "Wide"
       }
     },
+    "dialogue": {
+      "play": "Play line",
+      "pause": "Pause line",
+      "translation": "Translation",
+      "listenWord": "Listen"
+    },
     "video": {
       "player": {
         "noSource": "This lesson doesn't have a video yet.",

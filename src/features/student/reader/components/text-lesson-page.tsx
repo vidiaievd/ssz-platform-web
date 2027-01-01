@@ -178,7 +178,7 @@ function ToggleGroup<T extends string>({
               compact ? 'px-2.5' : 'gap-1.5 px-3.5',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--ssz-border-focus)',
               active
-                ? 'bg-surface text-(--ssz-color-primary-700) shadow-(--ssz-shadow-sm)'
+                ? 'bg-surface text-(--ssz-color-primary-700) dark:text-(--ssz-text-accent) shadow-(--ssz-shadow-sm)'
                 : 'text-(--ssz-text-secondary)',
             )}
             style={{ transitionDuration: 'var(--ssz-duration-fast)' }}
@@ -187,7 +187,7 @@ function ToggleGroup<T extends string>({
               <Icon
                 size={13}
                 aria-hidden="true"
-                className={active && !compact ? 'text-(--ssz-color-primary-600)' : ''}
+                className={active && !compact ? 'text-(--ssz-color-primary-600) dark:text-(--ssz-text-accent)' : ''}
               />
             )}
             {!compact && labelOf(option)}
@@ -369,7 +369,7 @@ function ImmersiveMode({
             'text-xs font-semibold transition-colors',
             'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--ssz-border-focus)',
             showTranslation
-              ? 'border-(--ssz-color-primary-500) text-(--ssz-color-primary-600)'
+              ? 'border-(--ssz-color-primary-500) text-(--ssz-color-primary-600) dark:text-(--ssz-text-accent)'
               : 'border-(--ssz-border-default) text-(--ssz-text-secondary)',
           )}
           style={{ transitionDuration: 'var(--ssz-duration-fast)' }}
@@ -917,7 +917,7 @@ export function TextLessonPage({
 
           <div className="mb-4.5">
             <div className="mb-1.5 flex items-center justify-between gap-3">
-              <div className="text-[11px] font-bold tracking-wider text-(--ssz-color-primary-600) uppercase">
+              <div className="text-[11px] font-bold tracking-wider text-(--ssz-color-primary-600) dark:text-(--ssz-text-accent) uppercase">
                 {t('eyebrow', {
                   unit: unitPosition,
                   course: courseTitle,
@@ -955,7 +955,7 @@ export function TextLessonPage({
                   setElapsedSeconds(0);
                   setSecondPassActive(true);
                 }}
-                className="rounded-lg border-[1.5px] border-(--ssz-color-primary-500) px-3.5 py-1.5 text-xs font-semibold text-(--ssz-color-primary-600)"
+                className="rounded-lg border-[1.5px] border-(--ssz-color-primary-500) px-3.5 py-1.5 text-xs font-semibold text-(--ssz-color-primary-600) dark:text-(--ssz-text-accent)"
               >
                 {t('secondPassStart')}
               </button>

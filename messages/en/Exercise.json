@@ -26,8 +26,8 @@
   },
   "pronunciation": {
     "mobilePrompt": "Best on mobile",
-    "mobileDescription": "Pronunciation practice is best in the VoxOrd app with real-time feedback.",
-    "openApp": "Open in VoxOrd"
+    "mobileDescription": "Pronunciation practice is best in the Voxamica app with real-time feedback.",
+    "openApp": "Open in Voxamica"
   },
   "unsupportedType": "Exercise type \"{type}\" is not yet supported on web."
 }

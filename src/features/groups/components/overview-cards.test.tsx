@@ -101,4 +101,16 @@ describe('OverviewCards', () => {
     expect(screen.getByText('18:00–19:30')).toBeInTheDocument();
     expect(screen.getByText('Room 3')).toBeInTheDocument();
   });
+
+  it('draws nothing under a teacher name with neither hours nor languages', () => {
+    renderCards({
+      group: {
+        ...baseGroup,
+        studentCount: 3,
+        teachers: [{ userId: 't1', name: 'Kari Nordby', role: 'primary', langs: [] }],
+      },
+    });
+    expect(screen.getByText('Kari Nordby')).toBeInTheDocument();
+    expect(screen.queryByText('0')).not.toBeInTheDocument();
+  });
 });

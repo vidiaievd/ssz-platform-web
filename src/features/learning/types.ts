@@ -295,6 +295,8 @@ export interface UnitContentsItem {
   durationMinutes: number | null;
   xpReward: number | null;
   status: UnitContentsItemStatus;
+  /** `in_progress` only: the score of work handed in but not passed; null — begun, not finished. */
+  lastScore?: number | null;
 }
 
 export interface UnitContentsSection {

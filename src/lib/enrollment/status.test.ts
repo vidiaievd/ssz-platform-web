@@ -27,17 +27,16 @@ const platformResult: PlacementResult = {
 // ── onboardingSteps ───────────────────────────────────────────────────────────
 
 describe('onboardingSteps', () => {
-  it('default settings produce placement + availability + interview', () => {
+  it('default settings produce availability + interview', () => {
     expect(onboardingSteps(DEFAULT_ONBOARDING_SETTINGS)).toEqual([
-      'placement',
       'availability',
       'interview',
     ]);
   });
 
-  it('placement.mode=none removes placement step', () => {
-    const s = resolveOnboardingSettings({ placement: { mode: 'none', reusePlatformResult: false } });
-    expect(onboardingSteps(s)).not.toContain('placement');
+  it.each(['platform', 'school', 'none'] as const)('placement.mode=%s adds no step', (mode) => {
+    const s = resolveOnboardingSettings({ placement: { mode, reusePlatformResult: false } });
+    expect(onboardingSteps(s)).toEqual(['availability', 'interview']);
   });
 
   it('open-school shortcut (none + !required + !collect) → no steps', () => {
@@ -53,7 +52,6 @@ describe('onboardingSteps', () => {
   it('ageBands.collect=true adds ageBand step after availability', () => {
     const s = resolveOnboardingSettings({ ageBands: { values: ['kids', 'teens'], collect: true } });
     expect(onboardingSteps(s)).toEqual([
-      'placement',
       'availability',
       'ageBand',
       'interview',

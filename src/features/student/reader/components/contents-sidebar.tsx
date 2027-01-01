@@ -327,7 +327,7 @@ export function ContentsSidebar({
         </button>
         <div className="flex size-8 items-center justify-center rounded-[9px] bg-(--ssz-bg-brand-solid)">
           <span className="text-[11px] font-extrabold tracking-tighter text-(--ssz-text-on-brand)">
-            SSZ
+            V
           </span>
         </div>
       </aside>
@@ -345,7 +345,7 @@ export function ContentsSidebar({
         <div className="mb-3.5 flex items-center gap-2.5">
           <div className="flex size-8.5 shrink-0 items-center justify-center rounded-[9px] bg-(--ssz-bg-brand-solid)">
             <span className="text-[13px] font-extrabold tracking-tighter text-(--ssz-text-on-brand)">
-              SSZ
+              V
             </span>
           </div>
           <div className="min-w-0 flex-1">

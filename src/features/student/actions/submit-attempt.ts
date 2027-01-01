@@ -45,7 +45,7 @@ function toCorrectAnswer(value: unknown): string | string[] | undefined {
 export async function submitAttemptAction(input: SubmitAttemptInput) {
   return tryAction<AttemptResult>(async () => {
     if (input.type === 'pronunciation') {
-      throw new AppError('validation', 'Pronunciation exercises are handled in VoxOrd');
+      throw new AppError('validation', 'Pronunciation exercises are handled in the Voxamica app');
     }
 
     const locale = await getLocale();

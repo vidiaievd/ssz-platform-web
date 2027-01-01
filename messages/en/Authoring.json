@@ -3570,7 +3570,7 @@
       "noOrphans": "No marks are floating loose after text edits"
     },
     "preview": {
-      "phone": "VoxOrd",
+      "phone": "Phone",
       "desktop": "Web",
       "deviceLabel": "Device",
       "modeLabel": "Preview mode",
@@ -3780,7 +3780,7 @@
       }
     },
     "preview": {
-      "phone": "VoxOrd",
+      "phone": "Phone",
       "desktop": "Web",
       "reader": "Reader",
       "deviceLabel": "Device",
@@ -4006,7 +4006,7 @@
       "linked": "{count, plural, one {# row is} other {# rows are}} linked to the course dictionary and feed the vocabulary atom"
     },
     "preview": {
-      "phone": "VoxOrd",
+      "phone": "Phone",
       "desktop": "Web",
       "reader": "Reader",
       "deviceLabel": "Device",
