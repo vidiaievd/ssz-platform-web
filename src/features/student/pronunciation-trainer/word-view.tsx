@@ -71,7 +71,11 @@ export function WordView({ onOpenSound, ...wave }: WordViewProps) {
     ((atomId: string) =>
       tabOfAtom(atomId) !== null
         ? theory.open({ atomId, withCard: true })
-        : window.open(`/${locale}/student/pronunciation/sound/${encodeURIComponent(atomId)}`, '_blank', 'noopener'));
+        : window.open(
+            `/${locale}/student/pronunciation/sound/${encodeURIComponent(atomId)}`,
+            '_blank',
+            'noopener',
+          ));
   const chosen = useSyncExternalStore(
     subscribe,
     () => memory ?? readWordView(),
@@ -131,7 +135,7 @@ function Switch({
           className={cn(
             'rounded-full border px-3 py-0.5 text-xs',
             view === v
-              ? 'border-(--ssz-color-primary-500) bg-(--ssz-color-primary-50) font-semibold text-(--ssz-text-primary)'
+              ? 'border-(--ssz-color-primary-500) bg-(--ssz-color-primary-50) font-semibold text-(--ssz-color-primary-700)'
               : 'border-(--ssz-border-default) text-(--ssz-text-muted)',
           )}
         >

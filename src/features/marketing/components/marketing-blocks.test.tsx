@@ -86,7 +86,7 @@ describe('FaqList', () => {
 describe('ProductShot', () => {
   it('stands in a placeholder named by its caption until the screen is shot', () => {
     renderWithProviders(
-      <ProductShot shot="precheckAnswer" caption="An answer with the places to fix" />,
+      <ProductShot shot="assistantAnswer" caption="An answer with the places to fix" />,
     );
     expect(
       screen.getByRole('img', { name: 'An answer with the places to fix' }),

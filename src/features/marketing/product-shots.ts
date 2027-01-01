@@ -50,17 +50,17 @@ export function shotSrc(shot: ProductShotId, locale: string, theme: ShotTheme): 
 
 /** Spec 20 §8, in its order (numbers in the comments). */
 export const PRODUCT_SHOTS: Record<ProductShotId, ProductShotEntry> = {
-  soundFeedbackCard: { frame: 'phone', shot: false }, // 1
-  soundSessionStep: { frame: 'phone', shot: false }, // 2
-  readAloudMarked: { frame: 'desktop', shot: false }, // 3
+  soundFeedbackCard: { frame: 'phone', shot: true }, // 1
+  soundSessionStep: { frame: 'phone', shot: true }, // 2
+  readAloudMarked: { frame: 'desktop', shot: true }, // 3
   lessonText: { frame: 'desktop', shot: true }, // 4
-  precheckAnswer: { frame: 'desktop', shot: false }, // 5
+  precheckAnswer: { frame: 'desktop', shot: true }, // 5
   assistantAnswer: { frame: 'desktop', shot: false }, // 6
   selfCheckModel: { frame: 'desktop', shot: true }, // 7
   reviewQueueCard: { frame: 'desktop', shot: true }, // 8
   myWords: { frame: 'desktop', shot: true }, // 9
   phoneLessonReview: { frame: 'phone', shot: true }, // 10
-  reviewQueueAiDraft: { frame: 'desktop', shot: false }, // 11
+  reviewQueueAiDraft: { frame: 'desktop', shot: true }, // 11
   groupSchedule: { frame: 'desktop', shot: true }, // 12
   exerciseBuilder: { frame: 'desktop', shot: true }, // 13
   groupProgress: { frame: 'desktop', shot: true }, // 14
