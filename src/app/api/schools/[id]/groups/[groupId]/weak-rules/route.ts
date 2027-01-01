@@ -1,6 +1,6 @@
 import { type NextRequest, NextResponse } from 'next/server';
 
-import { getCurrentUser } from '@/features/auth/api/get-current-user';
+import { viewerOrOutage } from '@/features/auth/api/viewer-or-outage';
 import { getGroup } from '@/features/groups/api/queries';
 import { canSeePersonalResults } from '@/features/groups/lib/can-manage';
 import { resolveSchoolId } from '@/features/school/api/resolve-school-id';
@@ -22,7 +22,8 @@ export async function GET(req: NextRequest, { params }: Params) {
   const schoolId = await resolveSchoolId(id);
   if (!schoolId) return NextResponse.json({ error: 'School not found' }, { status: 404 });
 
-  const [role, viewer] = await Promise.all([getMySchoolRole(id), getCurrentUser()]);
+  const [role, viewer] = await Promise.all([getMySchoolRole(id), viewerOrOutage()]);
+  if (viewer instanceof NextResponse) return viewer;
   if (!role || !viewer || !canSeePersonalResults(role)) {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   }

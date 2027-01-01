@@ -13,7 +13,7 @@ import {
   Users,
 } from 'lucide-react';
 
-import { getCurrentUser } from '@/features/auth/api/get-current-user';
+import { getCurrentUserOrGuest } from '@/features/auth/api/get-current-user-or-guest';
 import { actionsForViewer, type MarketingAction } from '@/features/marketing/actions';
 import { CtaBand } from '@/features/marketing/components/cta-band';
 import { FeatureRow } from '@/features/marketing/components/feature-row';
@@ -57,7 +57,7 @@ export default async function ForSchoolsPage() {
     getTranslations('MarketingSchools'),
     getTranslations('Marketing.nav'),
     getTranslations('Marketing.blocks'),
-    getCurrentUser(),
+    getCurrentUserOrGuest(),
     readWorkspacePlans('school'),
   ]);
   const viewer = user ? { roles: user.roles } : null;

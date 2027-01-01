@@ -7,7 +7,12 @@ import { attemptRefresh } from '@/lib/auth/refresh';
 import { env } from '@/lib/env';
 import { AppError, type AppErrorCode } from '@/lib/errors';
 
-import { acceptCorrelationId, CORRELATION_HEADER, logUpstreamCall, type UpstreamOutcome } from './bff-log';
+import {
+  acceptCorrelationId,
+  CORRELATION_HEADER,
+  logUpstreamCall,
+  type UpstreamOutcome,
+} from './bff-log';
 import { resolveServiceUrl, type ServiceName } from './services';
 
 const SENSITIVE_KEYS = /password|token|secret|code|credential|authorization/i;
@@ -173,7 +178,10 @@ async function doRequest<TData, TBody>(
         logUpstream('←', method, url, { status: 401, durationMs });
         record(401, 'expected');
         const refreshed = await attemptRefresh();
-        if (refreshed) return doRequest(url, baseHeaders, opts, true);
+        if (refreshed === 'refreshed') return doRequest(url, baseHeaders, opts, true);
+        if (refreshed === 'unavailable') {
+          throw new AppError('upstream_unavailable', 'Session could not be renewed — auth is down');
+        }
         throw new AppError('unauthenticated', 'Session expired — refresh failed');
       }
 

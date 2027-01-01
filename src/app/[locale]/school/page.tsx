@@ -4,6 +4,7 @@ import { getLocale } from 'next-intl/server';
 import { getWorkspaces } from '@/features/workspaces/api/get-workspaces';
 import { STAFF_ROLES } from '@/features/workspaces/types';
 import { getCurrentUser } from '@/features/auth/api/get-current-user';
+import { isAppError } from '@/lib/errors';
 import type { WorkspaceContext } from '@/features/workspaces/types';
 import { wsHref } from '@/features/workspaces/lib/href';
 
@@ -39,6 +40,8 @@ export default async function SchoolIndexPage() {
   try {
     workspaces = await getWorkspaces();
   } catch (err) {
+    // Nobody knows who is asking: the error boundary says the service is down.
+    if (isAppError(err) && err.code === 'upstream_unavailable') throw err;
     console.error('[school/page] getWorkspaces failed:', err);
     workspacesError = err instanceof Error ? err.message : 'Failed to load workspaces';
   }

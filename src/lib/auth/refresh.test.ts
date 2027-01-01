@@ -41,12 +41,12 @@ describe('attemptRefresh', () => {
     mockCookieSet.mockImplementation(() => undefined);
   });
 
-  it('returns false and clears cookies when no refresh token', async () => {
+  it('refuses and clears cookies when no refresh token', async () => {
     mockCookieGet.mockReturnValue(undefined);
 
     const result = await attemptRefresh();
 
-    expect(result).toBe(false);
+    expect(result).toBe('refused');
     expect(mockCookieDelete).toHaveBeenCalled();
     expect(mockCookieSet).not.toHaveBeenCalled();
   });
@@ -72,24 +72,22 @@ describe('attemptRefresh', () => {
 
     const result = await attemptRefresh();
 
-    expect(result).toBe(false);
+    expect(result).toBe('refused');
     expect(asked).toBe(false);
   });
 
-  it('returns true and rotates cookies on a successful refresh', async () => {
+  it('rotates cookies on a successful refresh', async () => {
     withRefreshToken();
-    server.use(
-      http.post('http://auth.test/api/v1/auth/refresh', () => HttpResponse.json(TOKENS)),
-    );
+    server.use(http.post('http://auth.test/api/v1/auth/refresh', () => HttpResponse.json(TOKENS)));
 
     const result = await attemptRefresh();
 
-    expect(result).toBe(true);
+    expect(result).toBe('refreshed');
     expect(mockCookieSet).toHaveBeenCalledWith('ssz_at', 'new-access', expect.any(Object));
     expect(mockCookieSet).toHaveBeenCalledWith('ssz_rt', 'new-refresh', expect.any(Object));
   });
 
-  it('returns false and clears cookies when the Auth Service rejects the token', async () => {
+  it('refuses and clears cookies when the Auth Service rejects the token', async () => {
     withRefreshToken();
     server.use(
       http.post('http://auth.test/api/v1/auth/refresh', () =>
@@ -99,16 +97,12 @@ describe('attemptRefresh', () => {
 
     const result = await attemptRefresh();
 
-    expect(result).toBe(false);
+    expect(result).toBe('refused');
     expect(mockCookieDelete).toHaveBeenCalled();
     // The probe rewrites the refresh cookie with the value it already had; no new pair
     // was written, which is what a rejected refresh must leave behind.
     expect(mockCookieSet).not.toHaveBeenCalledWith('ssz_at', expect.anything(), expect.anything());
-    expect(mockCookieSet).not.toHaveBeenCalledWith(
-      'ssz_rt',
-      'new-refresh',
-      expect.anything(),
-    );
+    expect(mockCookieSet).not.toHaveBeenCalledWith('ssz_rt', 'new-refresh', expect.anything());
   });
 
   it('fires only one HTTP request when called concurrently', async () => {
@@ -121,15 +115,83 @@ describe('attemptRefresh', () => {
       }),
     );
 
-    const [r1, r2, r3] = await Promise.all([
-      attemptRefresh(),
-      attemptRefresh(),
-      attemptRefresh(),
-    ]);
+    const [r1, r2, r3] = await Promise.all([attemptRefresh(), attemptRefresh(), attemptRefresh()]);
 
     expect(callCount).toBe(1);
-    expect(r1).toBe(true);
-    expect(r2).toBe(true);
-    expect(r3).toBe(true);
+    expect(r1).toBe('refreshed');
+    expect(r2).toBe('refreshed');
+    expect(r3).toBe('refreshed');
+  });
+
+  // ── An auth service that does not answer (plan 91, 1.8-224) ─────────────────
+
+  it.each([500, 502, 503, 429])('keeps the session when the answer is %i', async (status) => {
+    withRefreshToken();
+    server.use(
+      http.post('http://auth.test/api/v1/auth/refresh', () => HttpResponse.json({}, { status })),
+    );
+
+    expect(await attemptRefresh()).toBe('unavailable');
+    expect(mockCookieDelete).not.toHaveBeenCalled();
+  });
+
+  it('keeps the session when the connection breaks', async () => {
+    withRefreshToken();
+    server.use(http.post('http://auth.test/api/v1/auth/refresh', () => HttpResponse.error()));
+
+    expect(await attemptRefresh()).toBe('unavailable');
+    expect(mockCookieDelete).not.toHaveBeenCalled();
+  });
+
+  it('asks again after an outage', async () => {
+    withRefreshToken();
+    server.use(http.post('http://auth.test/api/v1/auth/refresh', () => HttpResponse.error()));
+    await attemptRefresh();
+    server.use(http.post('http://auth.test/api/v1/auth/refresh', () => HttpResponse.json(TOKENS)));
+
+    expect(await attemptRefresh()).toBe('refreshed');
+  });
+
+  // ── Several requests at once (plan 91, 1.8-225) ─────────────────────────────
+
+  it('writes the cookies of every request that shared the exchange', async () => {
+    withRefreshToken();
+    server.use(http.post('http://auth.test/api/v1/auth/refresh', () => HttpResponse.json(TOKENS)));
+
+    await Promise.all([attemptRefresh(), attemptRefresh()]);
+
+    const written = mockCookieSet.mock.calls.filter(
+      ([name, value]) => name === 'ssz_at' && value === 'new-access',
+    );
+    expect(written).toHaveLength(2);
+  });
+
+  it('gives two users refreshing at once their own sessions', async () => {
+    const users = ['anna', 'bohdan'];
+    let reads = 0;
+    // The first two reads are the two callers' tokens; what the probe reads later is ignored.
+    mockCookieGet.mockImplementation((name) =>
+      name === 'ssz_rt' ? { value: users[reads++ % users.length]! } : undefined,
+    );
+    const asked: string[] = [];
+    server.use(
+      http.post('http://auth.test/api/v1/auth/refresh', async ({ request }) => {
+        const { refreshToken } = (await request.json()) as { refreshToken: string };
+        asked.push(refreshToken);
+        return HttpResponse.json({
+          ...TOKENS,
+          accessToken: `access-${refreshToken}`,
+          refreshToken: `refresh-${refreshToken}`,
+        });
+      }),
+    );
+
+    const results = await Promise.all(users.map(() => attemptRefresh()));
+
+    expect(results).toEqual(['refreshed', 'refreshed']);
+    expect(asked.toSorted()).toEqual(users);
+    for (const user of users) {
+      expect(mockCookieSet).toHaveBeenCalledWith('ssz_at', `access-${user}`, expect.any(Object));
+    }
   });
 });

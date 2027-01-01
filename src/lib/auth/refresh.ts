@@ -11,24 +11,39 @@ import {
 } from './cookies';
 import { resolveServiceUrl } from '../api/services';
 
-// Single-flight lock: deduplicates concurrent refresh calls within one process.
-// All 401s that fire in parallel await the same promise instead of each
-// triggering a separate refresh request.
-let inflight: Promise<boolean> | null = null;
+/**
+ * How a refresh ended. `refused` — there is no session to renew here: no refresh token, one the
+ * auth service turned down, or a render that could not keep the result. `unavailable` — nobody
+ * said anything about the token (no connection, a timeout, 5xx, 429): the session is as good as it
+ * was, the cookies stay, and the caller reports an outage instead of a sign-out (plan 91, 1.8-224).
+ */
+export type RefreshOutcome = 'refreshed' | 'refused' | 'unavailable';
 
-export async function attemptRefresh(): Promise<boolean> {
-  if (inflight) return inflight;
-  inflight = doRefresh().finally(() => {
-    inflight = null;
-  });
-  return inflight;
+type Exchange =
+  | { outcome: 'issued'; tokens: AuthTokensResponse }
+  | { outcome: 'refused' | 'unavailable' };
+
+/*
+  Exchanges under way in this process, by the refresh token they trade in. Requests of one browser
+  that hit a 401 together share one exchange; two users never do (plan 91, 1.8-225 — one lock for
+  everybody told the second user "refreshed" without giving them any cookies). Only the exchange is
+  shared: cookies belong to a request, so every caller writes its own.
+*/
+const inflight = new Map<string, Promise<Exchange>>();
+
+function exchange(refreshToken: string): Promise<Exchange> {
+  const running = inflight.get(refreshToken);
+  if (running) return running;
+  const started = requestExchange(refreshToken).finally(() => inflight.delete(refreshToken));
+  inflight.set(refreshToken, started);
+  return started;
 }
 
-async function doRefresh(): Promise<boolean> {
+export async function attemptRefresh(): Promise<RefreshOutcome> {
   const refreshToken = await readRefreshToken();
   if (!refreshToken) {
     await tryClearAuthCookies();
-    return false;
+    return 'refused';
   }
 
   /*
@@ -46,42 +61,43 @@ async function doRefresh(): Promise<boolean> {
     the login page — and the session the browser holds is left intact for the next Route
     Handler, which can refresh it properly.
   */
-  if (!(await canWriteAuthCookies())) return false;
+  if (!(await canWriteAuthCookies())) return 'refused';
 
+  const result = await exchange(refreshToken);
+  if (result.outcome === 'refused') await tryClearAuthCookies();
+  if (result.outcome !== 'issued') return result.outcome;
+
+  const { tokens } = result;
+  await writeAuthCookies({
+    accessToken: tokens.accessToken!,
+    refreshToken: tokens.refreshToken!,
+    accessTokenExpiresAt: tokens.accessTokenExpiresAt,
+    refreshTokenExpiresAt: tokens.refreshTokenExpiresAt,
+  });
+  return 'refreshed';
+}
+
+/** Never throws: every failure is an outcome. */
+async function requestExchange(refreshToken: string): Promise<Exchange> {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), env.UPSTREAM_TIMEOUT_MS);
   try {
-    const base = resolveServiceUrl('auth');
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), env.UPSTREAM_TIMEOUT_MS);
-
-    let res: Response;
-    try {
-      res = await fetch(`${base}/api/v1/auth/refresh`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ refreshToken }),
-        signal: controller.signal,
-        cache: 'no-store',
-      });
-    } finally {
-      clearTimeout(timeout);
-    }
-
-    if (!res.ok) {
-      await tryClearAuthCookies();
-      return false;
-    }
-
-    const tokens = (await res.json()) as AuthTokensResponse;
-    await writeAuthCookies({
-      accessToken: tokens.accessToken!,
-      refreshToken: tokens.refreshToken!,
-      accessTokenExpiresAt: tokens.accessTokenExpiresAt,
-      refreshTokenExpiresAt: tokens.refreshTokenExpiresAt,
+    const res = await fetch(`${resolveServiceUrl('auth')}/api/v1/auth/refresh`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ refreshToken }),
+      signal: controller.signal,
+      cache: 'no-store',
     });
-    return true;
+    if (res.status === 429 || res.status >= 500) return { outcome: 'unavailable' };
+    if (!res.ok) return { outcome: 'refused' };
+    return { outcome: 'issued', tokens: (await res.json()) as AuthTokensResponse };
   } catch {
-    await tryClearAuthCookies();
-    return false;
+    // The token may have been exchanged with the answer lost on the way; auth-service takes the
+    // old one again for a minute (1.8-216).
+    return { outcome: 'unavailable' };
+  } finally {
+    clearTimeout(timeout);
   }
 }
 

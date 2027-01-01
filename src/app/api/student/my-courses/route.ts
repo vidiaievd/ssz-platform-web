@@ -9,10 +9,10 @@ import { getMyCourses } from '@/features/student/api/get-my-courses';
  * overlay rather than a filter.
  */
 export async function GET() {
-  const user = await getCurrentUser();
-  if (!user?.userId) return NextResponse.json([], { status: 200 });
-
   try {
+    const user = await getCurrentUser();
+    if (!user?.userId) return NextResponse.json([], { status: 200 });
+
     return NextResponse.json(await getMyCourses(user.userId));
   } catch (e) {
     console.error('[student/my-courses] failed:', e);

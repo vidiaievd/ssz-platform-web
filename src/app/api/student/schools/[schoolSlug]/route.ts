@@ -9,10 +9,10 @@ export async function GET(
 ) {
   const { schoolSlug } = await params;
 
-  const user = await getCurrentUser();
-  if (!user?.userId) return NextResponse.json({ error: 'Unauthenticated' }, { status: 401 });
-
   try {
+    const user = await getCurrentUser();
+    if (!user?.userId) return NextResponse.json({ error: 'Unauthenticated' }, { status: 401 });
+
     const school = await getStudentSchool(user.userId, schoolSlug);
     if (!school) return NextResponse.json({ error: 'Not found' }, { status: 404 });
     return NextResponse.json(school);

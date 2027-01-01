@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { ClipboardCheck, MessagesSquare, SpellCheck } from 'lucide-react';
 
-import { getCurrentUser } from '@/features/auth/api/get-current-user';
+import { getCurrentUserOrGuest } from '@/features/auth/api/get-current-user-or-guest';
 import { actionsForViewer, type MarketingAction } from '@/features/marketing/actions';
 import { BeforeAfter } from '@/features/marketing/components/before-after';
 import { CtaBand } from '@/features/marketing/components/cta-band';
@@ -48,7 +48,7 @@ export default async function ForTutorsPage() {
   const [t, tNav, user, faq, plans] = await Promise.all([
     getTranslations('MarketingTutors'),
     getTranslations('Marketing.nav'),
-    getCurrentUser(),
+    getCurrentUserOrGuest(),
     readFaq(TEACHER_FAQ),
     readWorkspacePlans('tutor'),
   ]);

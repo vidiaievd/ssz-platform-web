@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 
-import { getCurrentUser } from '@/features/auth/api/get-current-user';
+import { getCurrentUserOrGuest } from '@/features/auth/api/get-current-user-or-guest';
 import { getInvitationsProvider } from '@/lib/invitations/provider';
 import { AppError } from '@/lib/errors';
 import { InviteCard } from '@/features/invitations/components/invite-card';
@@ -14,7 +14,7 @@ export default async function InvitePage({ params }: Params) {
   const { token } = await params;
 
   const [currentUser, previewResult] = await Promise.all([
-    getCurrentUser(),
+    getCurrentUserOrGuest(),
     fetchPreview(token),
   ]);
 

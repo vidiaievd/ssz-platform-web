@@ -3,7 +3,9 @@
 import { NextRequest } from 'next/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const attemptRefresh = vi.fn<() => Promise<boolean>>();
+import type { RefreshOutcome } from '@/lib/auth/refresh';
+
+const attemptRefresh = vi.fn<() => Promise<RefreshOutcome>>();
 const readAccessToken = vi.fn<() => Promise<string | undefined>>();
 
 vi.mock('@/lib/auth/refresh', () => ({ attemptRefresh: () => attemptRefresh() }));
@@ -16,7 +18,7 @@ const call = (url: string) => GET(new NextRequest(new URL(url, 'http://app.test'
 describe('GET /api/auth/session/refresh', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    attemptRefresh.mockResolvedValue(true);
+    attemptRefresh.mockResolvedValue('refreshed');
     readAccessToken.mockResolvedValue('fresh-access-token');
   });
 
@@ -28,13 +30,28 @@ describe('GET /api/auth/session/refresh', () => {
   });
 
   it('sends them to login in their own locale when the session cannot be renewed', async () => {
-    attemptRefresh.mockResolvedValue(false);
+    attemptRefresh.mockResolvedValue('refused');
 
     const res = await call('/api/auth/session/refresh?next=/uk/school/nordick/content');
 
     expect(res.headers.get('location')).toBe(
       'http://app.test/uk/login?redirect=%2Fschool%2Fnordick%2Fcontent',
     );
+  });
+
+  it('says the service is down, in their locale, when nobody answered about the session', async () => {
+    attemptRefresh.mockResolvedValue('unavailable');
+
+    const res = await call(
+      `/api/auth/session/refresh?next=${encodeURIComponent('/uk/student?a=1&b="><script>')}`,
+    );
+
+    expect(res.status).toBe(503);
+    expect(res.headers.get('location')).toBeNull();
+    const html = await res.text();
+    expect(html).toContain('Сервіс тимчасово недоступний');
+    expect(html).toContain('href="/uk/student?a=1&amp;b=%22%3E%3Cscript%3E"');
+    expect(html).not.toContain('<script>');
   });
 
   it('does not loop when the refresh reports success but leaves no token', async () => {

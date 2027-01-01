@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { AudioLines, Music, Timer } from 'lucide-react';
 
-import { getCurrentUser } from '@/features/auth/api/get-current-user';
+import { getCurrentUserOrGuest } from '@/features/auth/api/get-current-user-or-guest';
 import { actionsForViewer } from '@/features/marketing/actions';
 import { CtaBand } from '@/features/marketing/components/cta-band';
 import { FaqList } from '@/features/marketing/components/faq-list';
@@ -37,7 +37,7 @@ export default async function PronunciationPage() {
   const [t, tNav, user, faq] = await Promise.all([
     getTranslations('MarketingPronunciation'),
     getTranslations('Marketing.nav'),
-    getCurrentUser(),
+    getCurrentUserOrGuest(),
     readFaq(PRONUNCIATION_FAQ),
   ]);
   const actions = actionsForViewer(

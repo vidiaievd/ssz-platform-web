@@ -6,6 +6,7 @@ import { AlertTriangle, RefreshCw } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
+import { SERVICE_UNAVAILABLE_DIGEST } from '@/lib/errors';
 import { Link } from '@/lib/i18n/navigation';
 
 export type RouteErrorProps = {
@@ -20,6 +21,8 @@ export type RouteErrorProps = {
  */
 export function RouteError({ error, unstable_retry }: RouteErrorProps) {
   const t = useTranslations('Errors');
+  // Ours and passing: a reference to look up would be the same for everybody.
+  const outage = error.digest === SERVICE_UNAVAILABLE_DIGEST;
 
   useEffect(() => {
     // Server errors arrive with only a digest; the full stack is in the server log under it.
@@ -34,9 +37,11 @@ export function RouteError({ error, unstable_retry }: RouteErrorProps) {
           <AlertTriangle className="text-error-600 size-6" aria-hidden="true" />
         </span>
         <div className="space-y-1.5">
-          <h2 className="text-lg font-semibold text-(--ssz-text-primary)">{t('boundary_title')}</h2>
-          <p className="text-sm text-(--ssz-text-muted)">{t('boundary_body')}</p>
-          {error.digest && (
+          <h2 className="text-lg font-semibold text-(--ssz-text-primary)">
+            {outage ? t('upstream_unavailable') : t('boundary_title')}
+          </h2>
+          {!outage && <p className="text-sm text-(--ssz-text-muted)">{t('boundary_body')}</p>}
+          {error.digest && !outage && (
             <p className="font-mono text-xs text-(--ssz-text-muted)">
               {t('boundary_reference', { digest: error.digest })}
             </p>
