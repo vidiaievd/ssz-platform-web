@@ -4,10 +4,10 @@ import { getCurrentUser } from '@/features/auth/api/get-current-user';
 import { getStudentSchools } from '@/features/student/api/get-student-schools';
 
 export async function GET() {
-  const user = await getCurrentUser();
-  if (!user?.userId) return NextResponse.json([], { status: 200 });
-
   try {
+    const user = await getCurrentUser();
+    if (!user?.userId) return NextResponse.json([], { status: 200 });
+
     const schools = await getStudentSchools(user.userId);
     return NextResponse.json(schools);
   } catch (e) {

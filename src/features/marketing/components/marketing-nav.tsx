@@ -4,7 +4,7 @@ import { Logo, LogoMark } from '@/components/shared/brand/logo';
 import { LanguageSwitcher } from '@/components/shared/language-switcher';
 import { ThemeToggle } from '@/components/shared/theme-toggle';
 import { Button } from '@/components/ui/button';
-import { getCurrentUser } from '@/features/auth/api/get-current-user';
+import { getCurrentUserOrGuest } from '@/features/auth/api/get-current-user-or-guest';
 import { Link } from '@/lib/i18n/navigation';
 
 import { dashboardPathFor, MARKETING_ROUTES, SIGN_IN_PATH, SIGN_UP_PATHS } from '../routes';
@@ -18,7 +18,7 @@ import { MarketingMenu } from './marketing-menu';
 export async function MarketingNav() {
   const [t, user] = await Promise.all([
     getTranslations('Marketing.nav'),
-    getCurrentUser(),
+    getCurrentUserOrGuest(),
   ]);
 
   return (

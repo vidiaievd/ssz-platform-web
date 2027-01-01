@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 import { serverFetch } from '@/lib/api/server-fetcher';
 import { AppError } from '@/lib/errors';
-import { getCurrentUser } from '@/features/auth/api/get-current-user';
+import { viewerOrOutage } from '@/features/auth/api/viewer-or-outage';
 import type { Container } from '@/features/content/types';
 import { attachPublishStates } from '@/features/content-authoring/lib/attach-publish-states';
 
@@ -46,7 +46,8 @@ export async function GET(request: NextRequest) {
 
   if (ownedScope) {
     delete query.scope;
-    const user = await getCurrentUser();
+    const user = await viewerOrOutage();
+    if (user instanceof NextResponse) return user;
     if (!user?.userId) {
       return NextResponse.json(EMPTY_RESPONSE);
     }

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { AudioLines, BookA, ListChecks, Scale } from 'lucide-react';
 
-import { getCurrentUser } from '@/features/auth/api/get-current-user';
+import { getCurrentUserOrGuest } from '@/features/auth/api/get-current-user-or-guest';
 import { actionsForViewer } from '@/features/marketing/actions';
 import { CtaBand } from '@/features/marketing/components/cta-band';
 import { FeatureRow } from '@/features/marketing/components/feature-row';
@@ -37,7 +37,7 @@ export default async function MemoryPage() {
     getTranslations('MarketingMemory'),
     getTranslations('Marketing.nav'),
     getTranslations('Marketing.blocks'),
-    getCurrentUser(),
+    getCurrentUserOrGuest(),
   ]);
   const actions = actionsForViewer(
     [{ label: t('hero.startFree'), href: SIGN_UP_PATHS.student, signUp: true }],

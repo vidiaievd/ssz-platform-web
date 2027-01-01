@@ -1,6 +1,6 @@
 import { type NextRequest, NextResponse } from 'next/server';
 
-import { getCurrentUser } from '@/features/auth/api/get-current-user';
+import { viewerOrOutage } from '@/features/auth/api/viewer-or-outage';
 import { serverFetch } from '@/lib/api/server-fetcher';
 import { fetchProfileSummaries } from '@/lib/api/profile-directory';
 import { env } from '@/lib/env';
@@ -77,7 +77,8 @@ const HOUR_MS = 60 * 60 * 1000;
  * added upstream to slip through (invariant 1).
  */
 export async function GET(request: NextRequest) {
-  const user = await getCurrentUser();
+  const user = await viewerOrOutage();
+  if (user instanceof NextResponse) return user;
   // A session without a subject is not a learner this list could be about — and the
   // engine takes the id as given, so guessing one here would be handing it someone
   // else's work.

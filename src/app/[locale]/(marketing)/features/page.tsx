@@ -16,7 +16,7 @@ import {
   Smartphone,
 } from 'lucide-react';
 
-import { getCurrentUser } from '@/features/auth/api/get-current-user';
+import { getCurrentUserOrGuest } from '@/features/auth/api/get-current-user-or-guest';
 import { actionsForViewer, type MarketingAction } from '@/features/marketing/actions';
 import { CtaBand } from '@/features/marketing/components/cta-band';
 import { FeatureTile, FeatureTileGrid } from '@/features/marketing/components/feature-tile';
@@ -50,7 +50,7 @@ export default async function FeaturesPage() {
     getTranslations('MarketingFeatures'),
     getTranslations('Marketing.nav'),
     getTranslations('Marketing.blocks'),
-    getCurrentUser(),
+    getCurrentUserOrGuest(),
   ]);
   const actions = actionsForViewer(
     [

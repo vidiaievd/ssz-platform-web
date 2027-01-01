@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 
-import { getCurrentUser } from '@/features/auth/api/get-current-user';
+import { getCurrentUserOrGuest } from '@/features/auth/api/get-current-user-or-guest';
 import { actionsForViewer } from '@/features/marketing/actions';
 import { CtaBand } from '@/features/marketing/components/cta-band';
 import { faqJsonLd, FaqList } from '@/features/marketing/components/faq-list';
@@ -31,7 +31,7 @@ export default async function FaqPage() {
   const [t, tNav, user, groups] = await Promise.all([
     getTranslations('MarketingFaq'),
     getTranslations('Marketing.nav'),
-    getCurrentUser(),
+    getCurrentUserOrGuest(),
     Promise.all(
       FAQ_GROUPS.map(async (group) => ({ id: group.id, items: await readFaq(group.ids) })),
     ),

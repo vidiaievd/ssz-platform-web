@@ -5,12 +5,12 @@ import { getLocale, getMessages } from 'next-intl/server';
 import { Logo } from '@/components/shared/brand/logo';
 import { LanguageSwitcher } from '@/components/shared/language-switcher';
 import { ThemeToggle } from '@/components/shared/theme-toggle';
-import { getCurrentUser } from '@/features/auth/api/get-current-user';
+import { getCurrentUserOrGuest } from '@/features/auth/api/get-current-user-or-guest';
 import { AUTH_NAMESPACES, GLOBAL_NAMESPACES } from '@/lib/i18n/messages';
 import { pickMessages } from '@/lib/i18n/pick-messages';
 
 export default async function AuthLayout({ children }: { children: React.ReactNode }) {
-  const user = await getCurrentUser();
+  const user = await getCurrentUserOrGuest();
   if (user) {
     const locale = await getLocale();
     const isMgmt = user.roles.some((r) => r === 'school_admin' || r === 'tutor');

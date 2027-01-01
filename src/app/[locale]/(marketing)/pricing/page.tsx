@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 
-import { getCurrentUser } from '@/features/auth/api/get-current-user';
+import { getCurrentUserOrGuest } from '@/features/auth/api/get-current-user-or-guest';
 import { actionsForViewer, type MarketingAction } from '@/features/marketing/actions';
 import { CtaBand } from '@/features/marketing/components/cta-band';
 import { FaqList } from '@/features/marketing/components/faq-list';
@@ -58,7 +58,7 @@ export default async function PricingPage({ searchParams }: Partial<Props> = {})
     getTranslations('MarketingPricing'),
     getTranslations('Marketing.plans'),
     getTranslations('Marketing.nav'),
-    getCurrentUser(),
+    getCurrentUserOrGuest(),
     readFaq(PRICING_FAQ),
     searchParams ?? Promise.resolve({} as { for?: string | string[] }),
     readWorkspacePlans('tutor'),

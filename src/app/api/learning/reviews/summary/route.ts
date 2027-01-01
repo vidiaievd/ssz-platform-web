@@ -18,10 +18,10 @@ const EMPTY = {
 };
 
 export async function GET() {
-  const user = await getCurrentUser();
-  if (!user?.userId) return NextResponse.json(EMPTY, { status: 200 });
-
   try {
+    const user = await getCurrentUser();
+    if (!user?.userId) return NextResponse.json(EMPTY, { status: 200 });
+
     return NextResponse.json(await getReviewsSummary(user.userId));
   } catch (e) {
     console.error('[learning/reviews/summary] failed:', e);

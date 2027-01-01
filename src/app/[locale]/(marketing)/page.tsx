@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { getTranslations } from 'next-intl/server';
 import { GraduationCap, School, UserRound } from 'lucide-react';
 
-import { getCurrentUser } from '@/features/auth/api/get-current-user';
+import { getCurrentUserOrGuest } from '@/features/auth/api/get-current-user-or-guest';
 import { actionsForViewer, type MarketingViewer } from '@/features/marketing/actions';
 import { AudienceCard } from '@/features/marketing/components/audience-card';
 import { CourseCardGrid } from '@/features/marketing/components/course-card-grid';
@@ -53,7 +53,7 @@ export default async function HomePage() {
     getTranslations('MarketingHome'),
     getTranslations('Marketing.nav'),
     getTranslations('Common'),
-    getCurrentUser(),
+    getCurrentUserOrGuest(),
     readPublicCourses(HOME_COURSE_LIMIT),
     readFaq(HOME_FAQ),
   ]);

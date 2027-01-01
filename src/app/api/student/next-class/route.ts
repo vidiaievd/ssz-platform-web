@@ -10,10 +10,10 @@ import { getNextClass } from '@/features/student/api/get-next-class';
  * than an error the Home screen would have to handle.
  */
 export async function GET() {
-  const user = await getCurrentUser();
-  if (!user?.userId) return NextResponse.json(null, { status: 200 });
-
   try {
+    const user = await getCurrentUser();
+    if (!user?.userId) return NextResponse.json(null, { status: 200 });
+
     return NextResponse.json(await getNextClass(user.userId));
   } catch (e) {
     console.error('[student/next-class] failed:', e);

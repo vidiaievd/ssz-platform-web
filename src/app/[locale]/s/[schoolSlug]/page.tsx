@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { Globe, MapPin } from 'lucide-react';
 
 import { getPublicSchool } from '@/features/school/api/get-public-school';
-import { getCurrentUser } from '@/features/auth/api/get-current-user';
+import { getCurrentUserOrGuest } from '@/features/auth/api/get-current-user-or-guest';
 import { serverFetch } from '@/lib/api/server-fetcher';
 import { AppError } from '@/lib/errors';
 import { ApplyCta, type ApplyCtaState } from '@/features/enrollment/components/apply-cta';
@@ -49,7 +49,7 @@ export default async function PublicSchoolPage({ params }: Props) {
   const { locale, schoolSlug } = await params;
   const [school, user] = await Promise.all([
     getPublicSchool(schoolSlug),
-    getCurrentUser(),
+    getCurrentUserOrGuest(),
   ]);
   if (!school) notFound();
 
