@@ -26,8 +26,8 @@
   },
   "pronunciation": {
     "mobilePrompt": "Best på mobil",
-    "mobileDescription": "Uttaleøvelser er best i VoxOrd-appen med sanntidstilbakemelding.",
-    "openApp": "Åpne i VoxOrd"
+    "mobileDescription": "Uttaleøvelser er best i Voxamica-appen med sanntidstilbakemelding.",
+    "openApp": "Åpne i Voxamica"
   },
   "unsupportedType": "Øvelsestype \"{type}\" er ikke støttet på web ennå."
 }

@@ -3570,7 +3570,7 @@
       "noOrphans": "После правок текста нет потерянных отметок"
     },
     "preview": {
-      "phone": "VoxOrd",
+      "phone": "Телефон",
       "desktop": "Web",
       "deviceLabel": "Устройство",
       "modeLabel": "Режим просмотра",
@@ -3780,7 +3780,7 @@
       }
     },
     "preview": {
-      "phone": "VoxOrd",
+      "phone": "Телефон",
       "desktop": "Веб",
       "reader": "Читалка",
       "deviceLabel": "Устройство",
@@ -4006,7 +4006,7 @@
       "linked": "{count, plural, one {# строка привязана} few {# строки привязаны} many {# строк привязаны} other {# строки привязаны}} к словарю курса и питают атом лексики"
     },
     "preview": {
-      "phone": "VoxOrd",
+      "phone": "Телефон",
       "desktop": "Веб",
       "reader": "Читалка",
       "deviceLabel": "Устройство",

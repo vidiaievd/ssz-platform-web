@@ -47,7 +47,7 @@ function ShellHeader({ showSkip, onSkip }: ShellHeaderProps) {
           className="text-[14px] font-semibold"
           style={{ color: 'var(--ssz-text-primary)' }}
         >
-          SSZ Learn
+          Voxamica
         </span>
       </div>
 

@@ -91,7 +91,7 @@ describe('InflectionTablePreview', () => {
     const { user } = renderPreview(doc());
     await user.click(screen.getByRole('radio', { name: 'Reader' }));
     await user.click(screen.getByRole('button', { name: 'Start the table' }));
-    expect(screen.getByRole('radio', { name: 'VoxOrd' })).toBeChecked();
+    expect(screen.getByRole('radio', { name: 'Phone' })).toBeChecked();
   });
 
   it('draws a static preview that accepts nothing', async () => {

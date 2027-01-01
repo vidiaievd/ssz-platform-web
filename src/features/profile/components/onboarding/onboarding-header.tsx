@@ -12,8 +12,8 @@ export function OnboardingHeader() {
   const tUser = useTranslations('UserMenu');
   return (
     <header className="flex items-center justify-between px-4 py-3 border-b border-(--ssz-border-base)">
-      <span className="text-sm font-semibold text-(--ssz-text-primary) md:hidden">SSZ</span>
-      <span className="hidden md:block text-sm font-semibold text-(--ssz-text-primary) mx-auto">SSZ</span>
+      <span className="text-sm font-semibold text-(--ssz-text-primary) md:hidden">Voxamica</span>
+      <span className="hidden md:block text-sm font-semibold text-(--ssz-text-primary) mx-auto">Voxamica</span>
       <div className="flex items-center gap-1 md:absolute md:right-4 md:top-3">
         <LanguageSwitcher />
         <ThemeToggle />
