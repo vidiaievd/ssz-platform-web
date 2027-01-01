@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { useUiStore } from "@/stores/ui-store";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { SidebarBrand } from "./sidebar-brand";
 import { SidebarSection } from "./sidebar-section";
 import type { NavSection } from "./types";
 
@@ -49,6 +50,8 @@ export function Sidebar({ sections, schoolType, header }: SidebarProps) {
           collapsed ? "w-16" : "w-60",
         )}
       >
+        <SidebarBrand sections={sections} collapsed={collapsed} />
+
         {/* Workspace header */}
         <div
           className={cn(

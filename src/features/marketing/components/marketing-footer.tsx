@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 
+import { Logo } from '@/components/shared/brand/logo';
 import { LanguageSwitcher } from '@/components/shared/language-switcher';
 import { ThemeToggle } from '@/components/shared/theme-toggle';
 import { Link } from '@/lib/i18n/navigation';
@@ -94,9 +95,9 @@ export async function MarketingFooter() {
           <div className="sm:col-span-2 lg:col-span-1">
             <Link
               href={MARKETING_ROUTES.home}
-              className="text-sm font-semibold text-(--ssz-text-primary)"
+              className="inline-block rounded-sm focus-visible:outline-none focus-visible:shadow-focus-primary"
             >
-              {appName}
+              <Logo />
             </Link>
             <p className="mt-3 max-w-xs text-sm text-(--ssz-text-secondary)">{t('tagline')}</p>
           </div>
