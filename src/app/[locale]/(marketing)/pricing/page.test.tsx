@@ -79,15 +79,19 @@ describe('PricingPage (spec 20 §4.6)', () => {
     expect(text).not.toMatch(/ai\.[a-z_]+/);
   });
 
-  it('gives Free «Start free» and leaves Plus without a button until payment opens', async () => {
+  it('gives Free «Start free» and Plus «Write to us» while there is no online payment', async () => {
     await render();
     const free = screen.getByRole('article', { name: 'Free' });
     expect(within(free).getByRole('link', { name: 'Start free' })).toHaveAttribute(
       'href',
       '/register/student',
     );
-    expect(within(screen.getByRole('article', { name: 'Plus' })).queryByRole('link')).toBeNull();
-    expect(screen.getByText(/Payment for Plus opens later/)).toBeInTheDocument();
+    const plus = screen.getByRole('article', { name: 'Plus' });
+    expect(within(plus).getByRole('link', { name: 'Write to us' })).toHaveAttribute(
+      'href',
+      '/about#contact',
+    );
+    expect(screen.getByText(/we switch Plus on by email: write to us/)).toBeInTheDocument();
   });
 
   it('reads the tab from the address', async () => {

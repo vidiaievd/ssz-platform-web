@@ -9,6 +9,7 @@ import { pageMetadata } from '@/features/marketing/page-metadata';
 import { organizationData } from '@/features/marketing/structured-data';
 import { MARKETING_ROUTES } from '@/features/marketing/routes';
 import { Link } from '@/lib/i18n/navigation';
+import { env } from '@/lib/env';
 import type { Locale } from '@/lib/i18n/config';
 
 type Props = { params: Promise<{ locale: Locale }> };
@@ -25,9 +26,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 /**
  * About (spec 20 §4.7): why, how we work, where we are, the data, contact. No founder's name or
  * biography until the owner decides otherwise; the stage is told plainly. The contact block is the
- * target of «Write to us» (`CONTACT_PATH`) until the platform has its own address (spec 20, L8).
+ * target of «Write to us» (`CONTACT_PATH`): the address as text, so it can be copied as well as
+ * clicked. It comes from `NEXT_PUBLIC_CONTACT_EMAIL`; unset — the block says it is being set up (L8).
  */
 export default async function AboutPage() {
+  const email = env.NEXT_PUBLIC_CONTACT_EMAIL;
   const [t, tCommon] = await Promise.all([
     getTranslations('MarketingAbout'),
     getTranslations('Common'),
@@ -75,8 +78,18 @@ export default async function AboutPage() {
 
       <MarketingSection id="contact" tone="tinted" heading={t('contact.heading')} width="text">
         <p className="text-base leading-relaxed text-(--ssz-text-secondary) md:text-lg">
-          {t('contact.body')}
+          {email ? t('contact.write') : t('contact.body')}
         </p>
+        {email ? (
+          <p className="mt-4">
+            <a
+              href={`mailto:${email}`}
+              className="rounded font-medium break-all text-primary underline underline-offset-2 focus-visible:outline-none focus-visible:shadow-focus-primary"
+            >
+              {email}
+            </a>
+          </p>
+        ) : null}
       </MarketingSection>
     </>
   );
