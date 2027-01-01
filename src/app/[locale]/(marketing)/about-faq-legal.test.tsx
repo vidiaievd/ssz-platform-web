@@ -6,7 +6,12 @@ import { FAQ_GROUPS, HOME_FAQ, PRICING_FAQ, TEACHER_FAQ } from '@/features/marke
 import { enMessages } from '@/lib/i18n/messages';
 import { renderWithProviders } from '@/test/render';
 
-const state = vi.hoisted(() => ({ user: null as { roles: string[] } | null }));
+const state = vi.hoisted(() => ({
+  user: null as { roles: string[] } | null,
+  env: {} as { NEXT_PUBLIC_CONTACT_EMAIL?: string },
+}));
+
+vi.mock('@/lib/env', () => ({ env: state.env }));
 
 vi.mock('next-intl/server', () => ({
   getTranslations: async (arg: string | { namespace: string }) =>
@@ -41,6 +46,7 @@ const { LegalPlaceholder } = await import('@/features/legal/legal-placeholder');
 
 beforeEach(() => {
   state.user = null;
+  delete state.env.NEXT_PUBLIC_CONTACT_EMAIL;
   cleanup();
 });
 
@@ -87,6 +93,20 @@ describe('/about', () => {
     expect(screen.getByRole('link', { name: /privacy policy/i }).getAttribute('href')).toBe(
       '/privacy',
     );
+  });
+
+  it('shows the address to write to once it is set, and says it is being set up until then', async () => {
+    renderWithProviders(await AboutPage());
+    expect(screen.getByText(/are being set up/)).toBeInTheDocument();
+    cleanup();
+
+    state.env.NEXT_PUBLIC_CONTACT_EMAIL = 'hello@example.com';
+    renderWithProviders(await AboutPage());
+    expect(screen.getByRole('link', { name: 'hello@example.com' })).toHaveAttribute(
+      'href',
+      'mailto:hello@example.com',
+    );
+    expect(screen.queryByText(/are being set up/)).toBeNull();
   });
 });
 
