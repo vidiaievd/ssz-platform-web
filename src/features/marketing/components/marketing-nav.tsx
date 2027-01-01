@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 
+import { Logo, LogoMark } from '@/components/shared/brand/logo';
 import { LanguageSwitcher } from '@/components/shared/language-switcher';
 import { ThemeToggle } from '@/components/shared/theme-toggle';
 import { Button } from '@/components/ui/button';
@@ -15,8 +16,7 @@ import { MarketingMenu } from './marketing-menu';
  * phone; everything else folds into the menu sheet.
  */
 export async function MarketingNav() {
-  const [tCommon, t, user] = await Promise.all([
-    getTranslations('Common'),
+  const [t, user] = await Promise.all([
     getTranslations('Marketing.nav'),
     getCurrentUser(),
   ]);
@@ -27,9 +27,11 @@ export async function MarketingNav() {
         <div className="flex items-center gap-8">
           <Link
             href={MARKETING_ROUTES.home}
-            className="text-sm font-semibold text-(--ssz-text-primary)"
+            className="rounded-sm focus-visible:outline-none focus-visible:shadow-focus-primary"
           >
-            {tCommon('appName')}
+            {/* The name does not fit beside the button on the narrowest phones. */}
+            <LogoMark className="h-7 min-[420px]:hidden" />
+            <Logo className="hidden h-5 min-[420px]:block sm:h-6" />
           </Link>
           <MarketingMenu signedIn={user !== null} />
         </div>
@@ -46,7 +48,7 @@ export async function MarketingNav() {
               </Button>
             ) : (
               <>
-                <Button variant="ghost" size="sm" asChild className="hidden md:inline-flex">
+                <Button variant="ghost" size="sm" asChild className="hidden lg:inline-flex">
                   <Link href={SIGN_IN_PATH}>{t('signIn')}</Link>
                 </Button>
                 <Button variant="primary" size="sm" asChild>

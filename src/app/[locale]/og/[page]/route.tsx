@@ -5,6 +5,15 @@ import { hasLocale } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 import { ImageResponse } from 'next/og';
 
+import {
+  BUBBLE_PATH,
+  DOT_PATH,
+  LETTER_PATH,
+  LOCKUP_RATIO,
+  LOCKUP_VIEW_BOX,
+  LOGO_COLORS,
+  NAME_PATH,
+} from '@/components/shared/brand/logo-shapes';
 import { isMarketingRoute, OG_SIZE } from '@/features/marketing/og';
 import type { MarketingRoute } from '@/features/marketing/routes';
 import type { Locale } from '@/lib/i18n/config';
@@ -21,7 +30,6 @@ const COLORS = {
   background: '#faf8f5',
   text: '#111e19',
   primary: '#017c5d',
-  accent: '#cfa75c',
 } as const;
 
 /** The heading of each page, with explicit keys (spec 20 §6). */
@@ -75,9 +83,8 @@ export async function GET(
     return new Response('Not found', { status: 404 });
   }
 
-  const [title, common, regular, bold] = await Promise.all([
+  const [title, regular, bold] = await Promise.all([
     headline(locale, page),
-    getTranslations({ locale, namespace: 'Common' }),
     font('NotoSans-Regular.ttf'),
     font('NotoSans-Bold.ttf'),
   ]);
@@ -96,25 +103,13 @@ export async function GET(
         fontFamily: 'Noto Sans',
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
-        {/* The mark of `docs/brand/logo/mark.svg`. */}
-        <svg width="96" height="96" viewBox="0 0 64 64">
-          <path
-            d="M14 8h36a10 10 0 0 1 10 10v22a10 10 0 0 1-10 10H27l-11 9v-9h-2A10 10 0 0 1 4 40V18A10 10 0 0 1 14 8z"
-            fill={COLORS.primary}
-          />
-          <path
-            d="M12 29c2.2-11 4.6-11 6.8 0s4.6 8 6.8 0 3.8-4.5 5.6 0 3.2 2 4.6 0H45"
-            fill="none"
-            stroke={COLORS.background}
-            strokeWidth="3.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <circle cx="50" cy="29" r="4" fill={COLORS.accent} />
-        </svg>
-        <div style={{ display: 'flex', fontSize: 40, fontWeight: 700 }}>{common('appName')}</div>
-      </div>
+      {/* The logo of `docs/brand/logo`; the name is drawn, so it needs no font here. */}
+      <svg width={80 * LOCKUP_RATIO} height="80" viewBox={LOCKUP_VIEW_BOX}>
+        <path fill={LOGO_COLORS.bubble} d={BUBBLE_PATH} />
+        <path fill={LOGO_COLORS.letter} d={LETTER_PATH} />
+        <path fill={LOGO_COLORS.dot} d={DOT_PATH} />
+        <path fill={COLORS.text} d={NAME_PATH} />
+      </svg>
       <div
         style={{
           display: 'flex',

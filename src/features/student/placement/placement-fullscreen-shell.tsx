@@ -1,8 +1,9 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { Globe } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+
+import { Logo } from '@/components/shared/brand/logo';
 
 import { usePlacementStore } from './stores/placement-store';
 import { usePlacementQuestion } from './use-placement-question';
@@ -29,27 +30,7 @@ function ShellHeader({ showSkip, onSkip }: ShellHeaderProps) {
       className="flex shrink-0 items-center justify-between border-b px-6 py-[14px]"
       style={{ borderColor: 'var(--ssz-border-default)', background: 'var(--ssz-bg-base)' }}
     >
-      {/* Brand mark */}
-      <div className="flex items-center gap-[8px]">
-        <div
-          aria-hidden="true"
-          className="flex items-center justify-center"
-          style={{
-            width: 28,
-            height: 28,
-            borderRadius: 8,
-            background: 'var(--ssz-color-primary-500)',
-          }}
-        >
-          <Globe size={14} color="#fff" strokeWidth={1.5} />
-        </div>
-        <span
-          className="text-[14px] font-semibold"
-          style={{ color: 'var(--ssz-text-primary)' }}
-        >
-          Voxamica
-        </span>
-      </div>
+      <Logo />
 
       {/* 3-step breadcrumb */}
       <nav aria-label="Onboarding steps" className="flex items-center gap-[8px]">

@@ -79,8 +79,9 @@ export const config = {
   // So do the pronunciation theory pages (public/pronunciation-theory/<version>/, plan 91-pronunciation, Ф6):
   // static files the theory pop-up opens in an iframe, the same for every locale.
   // And the product screens of the public site (public/marketing/shots/).
+  // And the logo: the tab icons (src/app/icon.svg, apple-icon.png) and public/brand/.
   // /api is matched only to stamp the correlation id (see the early return above).
   matcher: [
-    '/((?!_next/static|_next/image|favicon\\.ico|robots\\.txt|sitemap\\.xml|pronunciation-theory/|marketing/shots/).*)',
+    '/((?!_next/static|_next/image|favicon\\.ico|icon\\.svg|apple-icon\\.png|brand/|robots\\.txt|sitemap\\.xml|pronunciation-theory/|marketing/shots/).*)',
   ],
 };

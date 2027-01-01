@@ -18,7 +18,12 @@ function absolute(path: string): string {
 }
 
 function organization(name: string): Node {
-  return { '@type': 'Organization', name, url: siteUrl().origin };
+  return {
+    '@type': 'Organization',
+    name,
+    url: siteUrl().origin,
+    logo: absolute('/brand/mark-512.png'),
+  };
 }
 
 export function organizationData(name: string, description: string): Node {

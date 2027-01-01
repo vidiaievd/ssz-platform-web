@@ -54,7 +54,7 @@ export function MarketingMenu({ signedIn }: { signedIn: boolean }) {
     <>
       <nav
         aria-label={t('label')}
-        className="hidden items-center gap-5 text-sm text-(--ssz-text-secondary) md:flex"
+        className="hidden items-center gap-5 text-sm text-(--ssz-text-secondary) lg:flex"
       >
         <DropdownMenu>
           <DropdownMenuTrigger className={`${linkClass} inline-flex items-center gap-1`}>
@@ -99,7 +99,7 @@ export function MarketingMenu({ signedIn }: { signedIn: boolean }) {
 
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger asChild>
-          <Button variant="ghost" size="icon" className="md:hidden" aria-label={t('openMenu')}>
+          <Button variant="ghost" size="icon" className="lg:hidden" aria-label={t('openMenu')}>
             <Menu className="size-5" aria-hidden />
           </Button>
         </SheetTrigger>
