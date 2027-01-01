@@ -78,6 +78,7 @@ describe('proxy — the correlation id (OQ-43)', () => {
     expect(re.test('/pronunciation-theory/29e53e7d2c/audio/w_pen.mp3')).toBe(false);
     // A page whose name merely starts the same way is still a locale route.
     expect(re.test('/pronunciation-theory-guide')).toBe(true);
+    expect(re.test('/marketing/shots/nb/groupProgress-dark.webp')).toBe(false);
   });
 });
 

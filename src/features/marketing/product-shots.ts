@@ -1,11 +1,8 @@
 /**
- * Product screens the site shows (spec 20 §8; brief «the product is the illustration»). Until they
- * are shot on the stand with the launch course (spec 20 §9, step 11) every entry has no files and
- * `ProductShot` draws a placeholder of the same size, so pages are laid out once and the pictures
- * drop in without moving anything.
- *
- * Files go to `public/marketing/shots/<id>-<theme>.webp` (one set per locale where the screen
- * carries interface text — step 11 adds the locale to the path when it gets there).
+ * Product screens the site shows (spec 20 §8; brief «the product is the illustration»). They are
+ * shot on the stand with demo data by `scripts/shoot-product-screens.mjs` (platform plan 108).
+ * A screen not shot yet has `shot: false` and `ProductShot` draws a placeholder of the same size,
+ * so pages are laid out once and the pictures drop in without moving anything.
  */
 
 /** How the screen is framed: a desktop window or an upright phone. */
@@ -30,31 +27,42 @@ export type ProductShotId =
 
 export type ProductShotEntry = {
   frame: ShotFrame;
-  /** Light and dark versions; `null` until the screen is shot. */
-  files: { light: string; dark: string } | null;
+  /** Whether the files exist: light and dark, in every language of `SHOT_LOCALES`. */
+  shot: boolean;
 };
 
 /** Pixel size of the files of each frame; the placeholder keeps the same proportions. */
 export const SHOT_SIZE: Record<ShotFrame, { width: number; height: number }> = {
   desktop: { width: 1440, height: 900 },
-  phone: { width: 390, height: 844 },
+  phone: { width: 780, height: 1688 },
 };
+
+/** Languages the screens are shot in (OQ-229); the other locales show the first one. */
+export const SHOT_LOCALES = ['en', 'nb'] as const;
+
+export type ShotTheme = 'light' | 'dark';
+
+/** Where `scripts/shoot-product-screens.mjs` puts a file, as the site asks for it. */
+export function shotSrc(shot: ProductShotId, locale: string, theme: ShotTheme): string {
+  const shotLocale = SHOT_LOCALES.find((l) => l === locale) ?? SHOT_LOCALES[0];
+  return `/marketing/shots/${shotLocale}/${shot}-${theme}.webp`;
+}
 
 /** Spec 20 §8, in its order (numbers in the comments). */
 export const PRODUCT_SHOTS: Record<ProductShotId, ProductShotEntry> = {
-  soundFeedbackCard: { frame: 'phone', files: null }, // 1
-  soundSessionStep: { frame: 'phone', files: null }, // 2
-  readAloudMarked: { frame: 'desktop', files: null }, // 3
-  lessonText: { frame: 'desktop', files: null }, // 4
-  precheckAnswer: { frame: 'desktop', files: null }, // 5
-  assistantAnswer: { frame: 'desktop', files: null }, // 6
-  selfCheckModel: { frame: 'desktop', files: null }, // 7
-  reviewQueueCard: { frame: 'desktop', files: null }, // 8
-  myWords: { frame: 'desktop', files: null }, // 9
-  phoneLessonReview: { frame: 'phone', files: null }, // 10
-  reviewQueueAiDraft: { frame: 'desktop', files: null }, // 11
-  groupSchedule: { frame: 'desktop', files: null }, // 12
-  exerciseBuilder: { frame: 'desktop', files: null }, // 13
-  groupProgress: { frame: 'desktop', files: null }, // 14
-  schoolAiSettings: { frame: 'desktop', files: null }, // 15
+  soundFeedbackCard: { frame: 'phone', shot: false }, // 1
+  soundSessionStep: { frame: 'phone', shot: false }, // 2
+  readAloudMarked: { frame: 'desktop', shot: false }, // 3
+  lessonText: { frame: 'desktop', shot: true }, // 4
+  precheckAnswer: { frame: 'desktop', shot: false }, // 5
+  assistantAnswer: { frame: 'desktop', shot: false }, // 6
+  selfCheckModel: { frame: 'desktop', shot: true }, // 7
+  reviewQueueCard: { frame: 'desktop', shot: true }, // 8
+  myWords: { frame: 'desktop', shot: true }, // 9
+  phoneLessonReview: { frame: 'phone', shot: true }, // 10
+  reviewQueueAiDraft: { frame: 'desktop', shot: false }, // 11
+  groupSchedule: { frame: 'desktop', shot: true }, // 12
+  exerciseBuilder: { frame: 'desktop', shot: true }, // 13
+  groupProgress: { frame: 'desktop', shot: true }, // 14
+  schoolAiSettings: { frame: 'desktop', shot: true }, // 15
 };

@@ -78,8 +78,9 @@ export const config = {
   // robots.txt and sitemap.xml live at the root — the locale middleware would redirect them to /en/….
   // So do the pronunciation theory pages (public/pronunciation-theory/<version>/, plan 91-pronunciation, Ф6):
   // static files the theory pop-up opens in an iframe, the same for every locale.
+  // And the product screens of the public site (public/marketing/shots/).
   // /api is matched only to stamp the correlation id (see the early return above).
   matcher: [
-    '/((?!_next/static|_next/image|favicon\\.ico|robots\\.txt|sitemap\\.xml|pronunciation-theory/).*)',
+    '/((?!_next/static|_next/image|favicon\\.ico|robots\\.txt|sitemap\\.xml|pronunciation-theory/|marketing/shots/).*)',
   ],
 };
