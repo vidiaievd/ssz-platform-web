@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { readAccessToken } from '@/lib/auth/cookies';
 import { attemptRefresh } from '@/lib/auth/refresh';
 import { DEFAULT_LOCALE, LOCALES } from '@/lib/i18n/config';
+import { loadMessages } from '@/lib/i18n/messages';
 
 /**
  * Renew the session for a navigation, then send the visitor where they were going.
@@ -34,6 +35,45 @@ function localeOf(next: string | null): string {
   return (LOCALES as readonly string[]).includes(first) ? first : DEFAULT_LOCALE;
 }
 
+/**
+ * The auth service did not answer, and the session is still good (plan 91, 1.8-224): say so and
+ * offer the same page again. Not the login page — the visitor is signed in, and a password would
+ * not get past a service that is down. Not a redirect either: `proxy.ts` would send it back here.
+ */
+async function outagePage(locale: string, next: string): Promise<NextResponse> {
+  const { Errors: t } = await loadMessages(locale);
+  // `URL` percent-encodes quotes and angle brackets, so the path is safe inside the attribute
+  // once its ampersands are escaped.
+  const url = new URL(next, 'http://same-origin');
+  const href = `${url.pathname}${url.search}`
+    .replaceAll('&', '&amp;')
+    .replaceAll('"', '&quot;')
+    .replaceAll('<', '&lt;');
+  const html = `<!doctype html>
+<html lang="${locale}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>${t.boundary_title}</title>
+</head>
+<body style="min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1.5rem;text-align:center;font-family:system-ui,sans-serif">
+<main role="alert">
+<h1 style="font-size:1.25rem;margin:0 0 1rem">${t.upstream_unavailable}</h1>
+<a href="${href}">${t.retry}</a>
+</main>
+</body>
+</html>`;
+  return new NextResponse(html, {
+    status: 503,
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'Retry-After': '10',
+    },
+  });
+}
+
 export async function GET(request: NextRequest) {
   const next = safeNext(request.nextUrl.searchParams.get('next'));
   const locale = localeOf(next);
@@ -42,7 +82,8 @@ export async function GET(request: NextRequest) {
   if (next) loginUrl.searchParams.set('redirect', next.slice(locale.length + 1) || '/');
 
   const refreshed = await attemptRefresh();
-  if (!refreshed) return NextResponse.redirect(loginUrl);
+  if (refreshed === 'unavailable') return outagePage(locale, next ?? `/${locale}`);
+  if (refreshed === 'refused') return NextResponse.redirect(loginUrl);
 
   /*
     The renewed token has to be readable before we send anyone back, or the redirect
