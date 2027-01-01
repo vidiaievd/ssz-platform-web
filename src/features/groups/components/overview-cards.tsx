@@ -17,7 +17,7 @@ const DAY_ORDER: Record<Weekday, number> = {
 };
 
 /** Message keys for the short weekday labels — mirrors timetable-grid.tsx. */
-const DAY_LABEL_KEYS = {
+export const DAY_LABEL_KEYS = {
   Mon: 'timetable.weekdayShort.mon',
   Tue: 'timetable.weekdayShort.tue',
   Wed: 'timetable.weekdayShort.wed',
